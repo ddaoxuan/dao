@@ -7,7 +7,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
 	title: "Dawid Dao Xuan",
-	description: "Hunting?",
+	description:
+		"Senior software engineer specializing in high-performance, enterprise-scale e-commerce storefronts built with Next.js.",
 };
 
 export default function RootLayout({
@@ -16,9 +17,9 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
-			<body className={`${GeistSans.className} antialiased`}>
-				<div className="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
+		<html lang="en" className="overflow-x-clip">
+			<body className={`${GeistSans.className} overflow-x-clip antialiased`}>
+				<div className="absolute inset-x-0 top-0 z-[-2] h-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
 				{children}
 				<Analytics />
 				<SpeedInsights />
