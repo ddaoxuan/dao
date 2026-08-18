@@ -5,7 +5,7 @@ export default function Home() {
 		<div className="flex flex-col min-h-dvh text-white">
 			<main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8">
 				<div className="max-w-md mx-auto text-center">
-					<h1 className="text-5xl mb-6">
+					<h1 className="min-w-0 text-5xl mb-6 [overflow-wrap:anywhere]">
 						Hey<span className="text-4xl">&#128075;</span>, I&apos;m Dawid
 					</h1>
 					<p className="text-base mb-8 break-words">
@@ -54,7 +54,7 @@ export default function Home() {
 							<span>Check out my GitHub</span>
 						</a>
 					</div>
-					<span className="text-xs text-gray-500 mt-2">
+					<p className="mt-2 text-xs text-gray-500">
 						Yes, I made it with{" "}
 						<a
 							className="underline hover:text-orange-500 transition-colors"
@@ -64,7 +64,7 @@ export default function Home() {
 						>
 							v0
 						</a>
-					</span>
+					</p>
 				</div>
 			</main>
 		</div>
