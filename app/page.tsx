@@ -2,21 +2,21 @@ import { Github, Linkedin, Twitter } from "lucide-react";
 
 export default function Home() {
 	return (
-		<div className="flex flex-col min-h-dvh text-white">
-			<main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8">
-				<div className="max-w-md mx-auto text-center">
-					<h1 className="text-5xl mb-6">
-						Hey<span className="text-4xl">&#128075;</span>, I&apos;m Dawid
+		<div className="flex min-h-dvh flex-col">
+			<main className="portfolio-main flex flex-1 flex-col items-center justify-center">
+				<div className="portfolio-intro">
+					<h1 className="portfolio-title">
+						Hey<span className="portfolio-wave">&#128075;</span>, I&apos;m Dawid
 					</h1>
-					<p className="text-base mb-8 break-words">
+					<p className="portfolio-copy break-words">
 						Senior Software Engineer with over 5 years of experience building
 						enterprise-scale, high-performance e-commerce storefronts—primarily
 						using Next.js{" "}
-						<span className="block mt-6 text-xs">
-							<span className="text-orange-500">Currently</span>: Senior
+						<span className="portfolio-employment">
+							<span className="portfolio-current">Currently</span>: Senior
 							Frontend Developer @
 							<a
-								className="underline hover:text-orange-500 transition-colors"
+								className="portfolio-text-link"
 								target="_blank"
 								rel="noopener noreferrer"
 								href="https://virginexperiencedays.co.uk"
@@ -25,39 +25,39 @@ export default function Home() {
 							</a>
 						</span>
 					</p>
-					<div className="space-y-4">
+					<div className="portfolio-links">
 						<a
 							target="_blank"
 							rel="noopener noreferrer"
 							href="https://go.daoxuan.dev/x?utm_source=website"
-							className="flex items-center justify-center space-x-2 p-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600"
+							className="portfolio-social-link"
 						>
-							<Twitter className="w-5 h-5" />
+							<Twitter />
 							<span>Follow me on Twitter</span>
 						</a>
 						<a
 							target="_blank"
 							rel="noopener noreferrer"
 							href="https://go.daoxuan.dev/linkedin?utm_source=website"
-							className="flex items-center justify-center space-x-2 p-2 rounded-lg bg-blue-700 text-white hover:bg-blue-800"
+							className="portfolio-social-link"
 						>
-							<Linkedin className="w-5 h-5" />
+							<Linkedin />
 							<span>Connect on LinkedIn</span>
 						</a>
 						<a
 							target="_blank"
 							rel="noopener noreferrer"
 							href="https://go.daoxuan.dev/github?utm_source=website"
-							className="flex items-center justify-center space-x-2 p-2 rounded-lg bg-gray-800 text-white hover:bg-gray-900"
+							className="portfolio-social-link"
 						>
-							<Github className="w-5 h-5" />
+							<Github />
 							<span>Check out my GitHub</span>
 						</a>
 					</div>
-					<span className="text-xs text-gray-500 mt-2">
+					<span className="portfolio-credit">
 						Yes, I made it with{" "}
 						<a
-							className="underline hover:text-orange-500 transition-colors"
+							className="portfolio-text-link"
 							target="_blank"
 							rel="noopener noreferrer"
 							href="https://v0.dev/"
