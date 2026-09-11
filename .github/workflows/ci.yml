@@ -12,11 +12,12 @@ concurrency:
 env:
   NEXT_TELEMETRY_DISABLED: "1"
 
-# pnpm 11 exits non-zero when it skips a dependency's build script. esbuild,
-# sharp and @vercel/speed-insights all work without theirs (their binaries ship
-# in platform-specific packages), and the allowlist setting only lives in
-# pnpm-workspace.yaml -- which makes Vercel read this repo as a monorepo and
-# fail the deployment. So the installs below downgrade that back to a warning.
+# pnpm is pinned to 10.x deliberately. pnpm 11 turns a skipped dependency build
+# script into a hard error, and under CI=true it re-checks on every `pnpm run`,
+# so each job fails before reaching its gate. esbuild, sharp and
+# @vercel/speed-insights do not need their build scripts here, and the setting
+# that would allowlist them lives only in pnpm-workspace.yaml -- a file that
+# makes Vercel read this repo as a monorepo and fail the deployment.
 
 jobs:
   lint:
@@ -26,12 +27,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
         with:
-          version: 11.15.1
+          version: 10.15.1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
+      - run: pnpm install --frozen-lockfile
       - run: pnpm lint
 
   typecheck:
@@ -41,12 +42,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
         with:
-          version: 11.15.1
+          version: 10.15.1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
+      - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
 
   test:
@@ -56,12 +57,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
         with:
-          version: 11.15.1
+          version: 10.15.1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
+      - run: pnpm install --frozen-lockfile
       - run: pnpm test
 
   e2e:
@@ -71,12 +72,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
         with:
-          version: 11.15.1
+          version: 10.15.1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
+      - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
