@@ -1,8 +1,6 @@
 import { Github, Linkedin, Twitter } from "lucide-react";
 
 export default function Home() {
-	const deliberatelyBroken: number = "not a number";
-
 	return (
 		<div className="flex flex-col min-h-dvh text-white">
 			<main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8">
@@ -48,6 +46,7 @@ export default function Home() {
 						</a>
 						<a
 							target="_blank"
+							rel="noopener noreferrer"
 							href="https://go.daoxuan.dev/github?utm_source=website"
 							className="flex items-center justify-center space-x-2 p-2 rounded-lg bg-gray-800 text-white hover:bg-gray-900"
 						>
