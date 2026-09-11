@@ -12,6 +12,12 @@ concurrency:
 env:
   NEXT_TELEMETRY_DISABLED: "1"
 
+# pnpm 11 exits non-zero when it skips a dependency's build script. esbuild,
+# sharp and @vercel/speed-insights all work without theirs (their binaries ship
+# in platform-specific packages), and the allowlist setting only lives in
+# pnpm-workspace.yaml -- which makes Vercel read this repo as a monorepo and
+# fail the deployment. So the installs below downgrade that back to a warning.
+
 jobs:
   lint:
     name: lint
@@ -25,7 +31,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
       - run: pnpm lint
 
   typecheck:
@@ -40,7 +46,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
       - run: pnpm typecheck
 
   test:
@@ -55,7 +61,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
       - run: pnpm test
 
   e2e:
@@ -70,7 +76,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
