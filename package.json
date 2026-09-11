@@ -6,7 +6,11 @@
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
-		"lint": "next lint"
+		"lint": "next lint",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:e2e": "playwright test"
 	},
 	"dependencies": {
 		"@vercel/analytics": "^1.4.1",
@@ -22,14 +26,21 @@
 		"tailwindcss-animate": "^1.0.7"
 	},
 	"devDependencies": {
+		"@playwright/test": "^1.63.0",
 		"@tailwindcss/postcss": "^4.0.0",
+		"@testing-library/dom": "^10.4.1",
+		"@testing-library/jest-dom": "^7.0.1",
+		"@testing-library/react": "^16.3.3",
 		"@types/node": "^20.17.16",
 		"@types/react": "19.2.7",
 		"@types/react-dom": "19.2.3",
 		"eslint": "^9.19.0",
 		"eslint-config-next": "^15.1.6",
+		"jsdom": "^30.0.1",
 		"postcss": "^8.5.1",
 		"tailwindcss": "^4.0.0",
-		"typescript": "^5.7.3"
-	}
+		"typescript": "^5.7.3",
+		"vitest": "^3.2.7"
+	},
+	"packageManager": "pnpm@11.15.1"
 }
