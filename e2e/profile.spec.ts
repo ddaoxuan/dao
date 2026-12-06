@@ -69,14 +69,40 @@ test("home is the name, one plain line, the writing and the links", async ({ pag
 	await page.goto(BASE);
 
 	await expect(page.locator("h1")).toHaveText("Dawid Daoxuan");
-	await expect(page.locator(".banner .lead")).toContainText("Forward Deployed Engineer at Vercel");
-	const essays = page.locator('a[href^="/prototypes/profile/blog/"]');
-	await expect(essays).toHaveCount(3);
+	await expect(page.locator(".id .lead")).toContainText("Forward Deployed Engineer at Vercel");
+	await expect(page.locator(".essays a")).toHaveCount(3);
 	for (const name of ["X", "LinkedIn", "GitHub"]) {
 		await expect(page.getByRole("link", { name, exact: true }).first()).toHaveAttribute(
 			"href",
 			/^https:\/\/go\.daoxuan\.dev\//,
 		);
+	}
+});
+
+test("the console shows the avatar, a ticking London clock and this site's build", async ({
+	page,
+}) => {
+	await page.goto(BASE);
+
+	const avatar = page.locator(".id__avatar");
+	await expect(avatar).toBeVisible();
+	expect(await avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+
+	// The server renders a placeholder; the client fills in London time.
+	const clock = page.locator(".clock__time time");
+	await expect(clock).toHaveText(/^\d{2}:\d{2}:\d{2}$/);
+	await expect(page.locator(".card--deploy")).toContainText("Built");
+	// GitHub and weather cards depend on the network at build time and are allowed to be absent.
+});
+
+test("every essay has a generated cover image", async ({ page, request }) => {
+	await page.goto(`${BASE}/blog`);
+	const covers = page.locator(".essay__cover");
+	await expect(covers).toHaveCount(3);
+	for (const src of await covers.evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")))) {
+		const res = await request.get(src!);
+		expect(res.status()).toBe(200);
+		expect(res.headers()["content-type"]).toBe("image/png");
 	}
 });
 

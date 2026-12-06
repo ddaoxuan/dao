@@ -1,11 +1,12 @@
 /**
- * The Vantage tokens from tokens.css, as sRGB for next/og, which cannot read
- * CSS variables or parse oklch. Keep in step with tokens.css.
+ * The page tokens from tokens.css, as sRGB for next/og, which cannot read CSS
+ * variables or parse oklch. Keep in step with tokens.css.
  */
 export const ogTokens = {
-	paper: "#04090c", // --color-paper oklch(13.5% 0.012 235)
-	ink: "#ebeff2", // --color-ink oklch(95% 0.006 230)
-	muted: "#89949a", // --color-muted oklch(66% 0.016 230)
-	rule: "#30393f", // --color-rule-2 oklch(34% 0.016 235)
-	accent: "#bcf053", // --color-accent oklch(89% 0.19 126)
+	paper: "#090a0d", // --color-paper oklch(14.5% 0.006 255)
+	ink: "#edeff1", // --color-ink oklch(95% 0.004 255)
+	muted: "#8e9398", // --color-muted oklch(66% 0.01 255)
+	rule: "#2b2e32", // --color-rule oklch(30% 0.008 255)
+	/** --heat-0 to --heat-4: paper-3 warming to the accent oklch(74% 0.15 38). */
+	heat: ["#1a1d21", "#583125", "#934d37", "#ca6a4c", "#f98662"],
 } as const;

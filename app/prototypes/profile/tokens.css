@@ -1,5 +1,5 @@
-/*! Hallmark render stamp (kept through minification so the render tier reads it; mirrors profile.css) · hero: Banner (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) · posture: restrained · job: listen */
-/* Declared on .pf as well as :root: next/font sets --font-geologica on .pf, and a token resolves where it is declared. */
+/*! Hallmark render stamp (kept through minification so the render tier reads it; mirrors profile.css) · theme: custom · hero: Bento (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) · posture: restrained · job: listen */
+/* Declared on .pf as well as :root: next/font sets its variables on .pf, and a token resolves where it is declared. */
 :root, .pf {
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
@@ -16,29 +16,34 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --color-error: oklch(72% 0.15 27);
-  --color-success: oklch(76% 0.13 150);
-  --color-paper: oklch(13.5% 0.012 235);
-  --color-paper-2: oklch(17% 0.014 235);
-  --color-paper-3: oklch(21% 0.016 235);
-  --color-ink: oklch(95% 0.006 230);
-  --color-ink-2: oklch(82% 0.012 230);
-  --color-muted: oklch(66% 0.016 230);
-  --color-rule: oklch(27% 0.014 235);
-  --color-rule-2: oklch(34% 0.016 235);
-  --color-accent: oklch(89% 0.19 126);
-  --color-accent-hi: oklch(93% 0.17 126);
-  --color-accent-ink: oklch(19% 0.04 126);
-  --color-focus: oklch(89% 0.19 126);
-  --color-slot: oklch(21% 0.016 235);
-  --font-display: var(--font-geologica), "Geologica", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-geologica), "Geologica", ui-sans-serif, system-ui, sans-serif;
-  /* Lime as text or a ring on paper: the fill colour on dark, a deep lime on light. */
-  --color-accent-text: oklch(89% 0.19 126);
-  --radius-card: 4px;
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+  /* Graphite ground, steel ink, one ember accent that is also the heat of the GitHub calendar. */
+  --color-paper: oklch(14.5% 0.006 255);
+  --color-paper-2: oklch(18% 0.007 255);
+  --color-paper-3: oklch(23% 0.008 255);
+  --color-ink: oklch(95% 0.004 255);
+  --color-ink-2: oklch(80% 0.008 255);
+  --color-muted: oklch(66% 0.01 255);
+  --color-rule: oklch(30% 0.008 255);
+  --color-rule-2: oklch(38% 0.01 255);
+  --color-accent: oklch(74% 0.15 38);
+  --color-accent-ink: oklch(18% 0.03 38);
+  --color-accent-text: oklch(76% 0.14 38);
+  --color-focus: oklch(76% 0.15 38);
+  --heat-0: var(--color-paper-3);
+  --heat-1: oklch(36% 0.06 38);
+  --heat-2: oklch(50% 0.1 38);
+  --heat-3: oklch(63% 0.13 38);
+  --heat-4: oklch(74% 0.15 38);
+  --font-display: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --radius-card: 14px;
+  --radius-inner: 6px;
   --radius-pill: 999px;
   --shadow-card: none;
-  --tracking-display: -0.035em;
+  --tracking-display: -0.045em;
 }
 :root, .pf {
   color-scheme: dark light;
@@ -69,29 +74,27 @@
   --z-modal: 400;
   --z-toast: 500;
   --z-tooltip: 600;
-  --point-lo: oklch(42% 0.04 245);
-  --point-mid: oklch(70% 0.04 232);
-  --point-hi: oklch(96% 0.02 215);
   --rule-hair: 1px;
-  --tick: 10px;
-  --display-weight: 300;
 }
 @media (max-width: 60rem) { :root, .pf { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
 @media (max-width: 40rem) { :root, .pf { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
-/* Light mode, derived from the same tokens: the steel ground turned to a pale steel sheet, ink and rules
-   mirrored, the lime kept as the fill signal and deepened wherever it has to read as text or a ring. */
+/* Light mode, derived from the same tokens: graphite turned to a pale sheet, ink mirrored,
+   the ember kept for heat and deepened wherever it reads as text or a ring. */
 @media (prefers-color-scheme: light) {
   :root, .pf {
-    --color-paper: oklch(97.5% 0.004 235);
-    --color-paper-2: oklch(94.5% 0.006 235);
-    --color-paper-3: oklch(91% 0.008 235);
-    --color-ink: oklch(19% 0.014 235);
-    --color-ink-2: oklch(32% 0.014 235);
-    --color-muted: oklch(46% 0.014 235);
-    --color-rule: oklch(88% 0.008 235);
-    --color-rule-2: oklch(78% 0.01 235);
-    --color-accent-text: oklch(46% 0.14 128);
-    --color-focus: oklch(50% 0.16 128);
-    --color-slot: oklch(91% 0.008 235);
+    --color-paper: oklch(98% 0.003 255);
+    --color-paper-2: oklch(95.5% 0.004 255);
+    --color-paper-3: oklch(92% 0.005 255);
+    --color-ink: oklch(17% 0.008 255);
+    --color-ink-2: oklch(30% 0.008 255);
+    --color-muted: oklch(45% 0.01 255);
+    --color-rule: oklch(89% 0.005 255);
+    --color-rule-2: oklch(80% 0.008 255);
+    --color-accent-text: oklch(50% 0.16 38);
+    --color-focus: oklch(52% 0.17 38);
+    --heat-1: oklch(88% 0.05 38);
+    --heat-2: oklch(78% 0.1 38);
+    --heat-3: oklch(68% 0.14 38);
+    --heat-4: oklch(60% 0.17 38);
   }
 }

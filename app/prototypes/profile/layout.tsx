@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { LondonTimeInline } from "./_components/london-clock";
 import { Container, path } from "./_components/ui";
+import { getDeploy } from "./_data/deploy";
+import { credits } from "./_data/photos";
 import { profile } from "./_data/profile";
 import "./profile.css";
 
-// Self-hosted latin subset (SIL OFL, see _fonts/LICENSE.md): one variable file,
-// weight 200 to 500 and the SHRP (sharpness) axis. No network at build.
-const geologica = localFont({
-	src: [{ path: "./_fonts/Geologica-var.woff2", weight: "200 500", style: "normal" }],
-	variable: "--font-geologica",
-	display: "swap",
-});
+// Geist and Geist Mono from the geist package already in the project: no network at build.
+const fonts = `${GeistSans.variable} ${GeistMono.variable}`;
 
 export const metadata: Metadata = {
 	title: { default: profile.name, template: `%s · ${profile.name}` },
@@ -28,9 +27,19 @@ const nav = [
 	{ href: path("#contact"), label: "Contact" },
 ];
 
+const builtFormat = new Intl.DateTimeFormat("en-GB", {
+	timeZone: "Europe/London",
+	day: "numeric",
+	month: "short",
+	hour: "2-digit",
+	minute: "2-digit",
+	hourCycle: "h23",
+});
+
 export default function ProfileLayout({ children }: { children: ReactNode }) {
+	const deploy = getDeploy();
 	return (
-		<div className={`pf ${geologica.variable}`}>
+		<div className={`pf ${fonts}`}>
 			<a className="skip" href="#main">
 				Skip to content
 			</a>
@@ -53,9 +62,37 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 			<main id="main">{children}</main>
 			<footer className="close">
 				<Container>
-					<p>
-						{profile.name}, {profile.location.city}
-					</p>
+					<div>
+						<p>
+							{profile.name}, {profile.location.city}
+						</p>
+						<p className="live">
+							<span>
+								London <LondonTimeInline />
+							</span>
+							<span>
+								Built{" "}
+								<time className="figure" dateTime={deploy.builtAt}>
+									{builtFormat.format(new Date(deploy.builtAt))}
+								</time>
+								{deploy.sha ? <span className="figure"> {deploy.sha}</span> : null}
+							</span>
+						</p>
+						{credits.length ? (
+							<p data-credits="">
+								Photographs:{" "}
+								{credits.map((c, i) => (
+									<span key={c.creditUrl}>
+										{i ? ", " : null}
+										<a href={c.creditUrl} target="_blank" rel="noopener noreferrer">
+											{c.credit}
+										</a>{" "}
+										({c.licence}, Wikimedia Commons)
+									</span>
+								))}
+							</p>
+						) : null}
+					</div>
 					<ul>
 						{profile.links.map((link) => (
 							<li key={link.label}>

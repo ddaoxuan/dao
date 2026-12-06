@@ -15,6 +15,7 @@ export default async function Image({
 	// A plain object in Next 15, a Promise from Next 16; awaiting covers both.
 	params: { slug: string } | Promise<{ slug: string }>;
 }) {
-	const post = getPost((await params).slug);
-	return renderOgImage({ kicker: "Writing", title: post?.title ?? "Writing" });
+	const { slug } = await params;
+	const post = getPost(slug);
+	return renderOgImage({ kicker: "Writing", title: post?.title ?? "Writing", slug });
 }

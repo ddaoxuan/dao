@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-	return renderOgImage({ kicker: profile.location.city, title: profile.name });
+	return renderOgImage({ kicker: profile.location.city, title: profile.name, slug: "home" });
 }

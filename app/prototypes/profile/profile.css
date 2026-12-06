@@ -1,17 +1,16 @@
-/* Hallmark · shape: Long Document (draw 270dd2) · genre: modern-minimal · theme: Vantage (by request) · redesign: full
- * hero: Banner (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) (draw dealt Corridor; swapped, three lines of fact cannot hold a full screen) · nav: edge-aligned, the wordmark and three text links, vast space between (draw dealt slab; swapped, too heavy for the theme) · footer: letter close · imagery: none, no cloud: the owner has no scan or product to show and asked for no made-up visuals · signature: the name set large in Geologica 300 with sharpened corners on the steel ground, the writing in a corner-ticked frame · vantage: no subject/steel
- * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · scheme: dark first, light derived from the same tokens · contrast: pass · fold: pass · job: listen (read the writing) · copy: plain facts, first person, the owner's own line · v2.0.0 */
-/* Hallmark · pre-emit critique: P3 H5 E4 S4 R5 V4 · weakest: P, a page of facts argues nothing by design; the owner asked for no positioning, so the name, the line and the writing carry it */
-/* Hallmark · dropped the Formwork system, the plate, the ink statement, What I work on, How I work, Tools I reach for, Lately and Elsewhere's projects slot, all Oswald and Archivo files · the owner rejected the style and the copy; facts kept, missing material is two quiet blanks a page */
+/* Hallmark · shape: Console (a bento of live cards), then writing, about, contact · genre: modern-minimal · theme: custom · redesign: full · job: listen · idea: "the site reports on itself: London time, its own last deploy, his GitHub year, all real" · vibe: "a quiet instrument panel for one engineer"
+ * paper: oklch(14.5% 0.006 255) graphite · accent: oklch(74% 0.15 38) ember, also the GitHub heat · display: Geist · body: Geist · outlier: Geist Mono for figures, times and hashes only · hero: Bento (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) · nav: edge-aligned, three text links, the wordmark hidden on home where the bare name leads · footer: letter close · imagery: the GitHub avatar, generated light-band covers (deliberately unlike the real heatmap), a credited London library photo, two dashed photo slots · signature: the console, every card live and true, echoed by a live strip in every footer
+ * axes: dark/grotesk-sans/chromatic-coral · posture: restrained · scheme: dark first, light derived from the same tokens · contrast: pass · fold: pass · copy: plain facts, first person · v2.0.0 */
+/* Hallmark · waive 81 · the desk and talk frames on /about are quiet dashed frames captioned "photo to come", not a photo · only the owner has his desk and his talks, and a stock picture there would claim them as his; the London frame holds a credited library photo */
+/* Hallmark · dropped Vantage, Geologica and the corner-ticked list · the owner said the last build read as a copy of the Vantage sample and asked for a live hero; facts and essays kept */
+/* Hallmark · finish-review: subagent · 8 findings · 7 resolved 1 partial · partial: the essay column stays left-aligned under its head (the gap and stray rule are gone) · gap: none */
 /* Hallmark · dropped {href} · the ButtonLink and TextLink components from the first build; every URL they carried still renders */
-/* Hallmark · dropped {path("/about")} · the essay's author line, cut because the owner asked for as few words as possible; /about stays in the nav on every page */
-/* Hallmark · reworded "Core Web Vitals on commerce product pages" to "Fixing Core Web Vitals on product pages", "ISR and Partial Prerendering for large catalogs" to "Rendering large catalogs with ISR and Partial Prerendering", "Moving a storefront to Vercel" to "Moving a storefront to Vercel, one route at a time" · the owner asked for plain, specific titles; slugs unchanged */
-/* Hallmark · dropped headings and ids What I work on, Latest writing, Selected work, Now, FAQ, How I work, Talks, Open source, Tools I reach for, the old hero line, and the 1 min read figure in lists · the owner cut them; facts kept: the role, the city, 5+ years, the essays, the links */
-/* Hallmark · hero-review: fix · 5 findings · 5 resolved (name to container width, frame hung in the gutter, ticks visible, Writing head tied to its list, nav wordmark hidden on home; SHRP 100 confirmed rendering) */
-/* Hallmark · finish-review: subagent · 8 findings · 7 resolved 1 partial · partial: lime now marks link hover on every page, no current-nav state (the layout is a server component without the route) · gap: none */
-/* Hallmark · waive 77 · Long Document: /about's experience is two plain rows (Vercel now, earlier roles to come) · the owner asked for plain facts only, so the section is not padded to look fuller */
-/* Hallmark · waive 78 · the essay pages are a Long Document whose h2 heads sit inline in a 65ch column · essay subheads at 31px read as running heads; the index pages keep h2 at section size */
-/* Hallmark · dismissed 77 · four sections a page is the owner's brief: the name, one line, the writing, the links */
+/* Hallmark · dropped headings and ids from earlier rounds (What I work on, Latest writing, Selected work, Now, FAQ, How I work, Talks, Open source, Tools I reach for) · the owner cut them; facts kept: role, city, 5+ years, the essays, the links */
+/* Hallmark · waive 77 · /about's experience is two plain rows (Vercel now, earlier roles to come) · the owner asked for plain facts only, so the section is not padded to look fuller */
+/* Hallmark · waive 78 · /blog's h2s are the essay titles in a list and the essay pages carry inline subheads in a 50ch column · both are long-document pages; home keeps h2 at section size */
+/* Hallmark · dismissed 77 · /blog and the essays are an index and one essay, not landing strips; the owner wants the pages lean below the console */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: H, the cards compete; the name stands on the bare page and leads, the data is carded in one small voice with the GitHub figure set large */
+/* Hallmark · hero-review: fix · 5 findings · 4 resolved 1 partial (the GitHub year moved onto the first row beside the name; the name taken out of its card; covers redrawn as light bands, unlike the real heatmap; the contribution total set as a figure; partial: the build card stays sparse until a Vercel deploy fills commit, branch and message) */
 @import "./tokens.css";
 @import "./base.css" layer(base);
 
@@ -27,8 +26,6 @@
 	color: var(--color-ink-2);
 	font-family: var(--font-body);
 	font-size: 1.0625rem;
-	font-weight: 300;
-	font-variation-settings: "SHRP" 0;
 	line-height: 1.6;
 }
 
@@ -47,41 +44,46 @@
 .pf h3 {
 	color: var(--color-ink);
 	font-family: var(--font-display);
-	font-weight: 300;
-	font-variation-settings: "SHRP" 100;
+	font-weight: 500;
 	letter-spacing: var(--tracking-display);
-	line-height: 1;
+	line-height: 1.02;
 }
 
 .pf h3 {
-	font-weight: 400;
-	letter-spacing: -0.015em;
-	line-height: 1.25;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
 }
 
 .pf a {
 	color: inherit;
 	text-decoration-color: var(--color-rule-2);
+	text-underline-offset: 0.2em;
 	transition:
 		color var(--dur-short) var(--ease-out),
-		text-decoration-color var(--dur-short) var(--ease-out);
+		text-decoration-color var(--dur-short) var(--ease-out),
+		border-color var(--dur-short) var(--ease-out),
+		background-color var(--dur-short) var(--ease-out);
 }
 
-/* Lime's one job on every page: the link under the pointer. */
 .pf a:hover {
 	color: var(--color-accent-text);
 	text-decoration-color: var(--color-accent-text);
 }
 
 .pf a:active {
-	color: var(--color-accent-text);
+	color: var(--color-accent);
 }
 
 .pf a:focus-visible,
 .pf [tabindex]:focus-visible {
 	outline: 2px solid var(--color-focus);
 	outline-offset: 3px;
-	border-radius: var(--radius-card);
+	border-radius: var(--radius-inner);
+}
+
+.pf .figure {
+	font-family: var(--font-outlier);
+	font-variant-numeric: tabular-nums;
 }
 
 .pf .skip {
@@ -98,7 +100,7 @@
 	top: var(--space-md);
 }
 
-/* Nav: the wordmark and three text links at opposite edges. */
+/* Nav. */
 .nav {
 	display: flex;
 	flex-wrap: wrap;
@@ -111,9 +113,13 @@
 
 .pf .wordmark {
 	color: var(--color-ink);
-	font-weight: 400;
+	font-weight: 500;
 	text-decoration: none;
 	white-space: nowrap;
+}
+
+.pf:has(.console) .wordmark {
+	visibility: hidden;
 }
 
 .nav ul {
@@ -129,32 +135,485 @@
 	align-items: center;
 	min-height: 44px;
 	font-size: var(--text-sm);
-	font-weight: 400;
 	text-decoration: none;
 	white-space: nowrap;
 }
 
-/* Banner hero: the name or page title large, one plain line under it. */
+/* The console: a bento of live cards. */
+.console {
+	padding-block: var(--space-lg) var(--space-2xl);
+}
+
+.console__grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-md);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	min-width: 0;
+	padding: var(--space-lg);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-card);
+	background: var(--color-paper-2);
+}
+
+.pf .card__label {
+	color: var(--color-muted);
+	font-family: var(--font-body);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	letter-spacing: 0;
+}
+
+.card__foot {
+	margin-top: auto;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+/* The identity sits on the bare page; only the data is carded. */
+.id {
+	grid-column: 1 / span 5;
+	grid-row: span 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--space-xl);
+	min-width: 0;
+	padding-block: var(--space-md);
+}
+
+.id__avatar {
+	width: 88px;
+	height: 88px;
+	border-radius: 50%;
+	outline: 1px solid var(--color-rule-2);
+	outline-offset: -1px;
+}
+
+.id h1 {
+	max-width: 9ch;
+	font-size: clamp(3rem, 6.4vw, 6.5rem);
+	line-height: 0.92;
+}
+
+.id .lead {
+	max-width: 40ch;
+	margin-top: var(--space-lg);
+	color: var(--color-ink-2);
+}
+
+.id__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-lg);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.id__links li:has(.fill) {
+	display: inline-flex;
+	align-items: center;
+}
+
+.id__links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--color-ink);
+	text-decoration: underline;
+}
+
+.card--time {
+	grid-column: 6 / span 3;
+}
+
+.card--time .card__foot {
+	margin-top: 0;
+}
+
+.clock__time {
+	color: var(--color-ink);
+	font-family: var(--font-outlier);
+	font-size: clamp(2.5rem, 4vw, 3.5rem);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.clock__sep,
+.clock__sec {
+	color: var(--color-muted);
+}
+
+.clock__day {
+	margin-top: var(--space-xs);
+	color: var(--color-ink-2);
+	font-size: var(--text-sm);
+}
+
+.card--deploy {
+	grid-column: 9 / span 4;
+}
+
+/* Environment and commit share a row; the longer branch and the build time take their own. */
+.deploy {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-sm);
+	margin: 0;
+}
+
+.deploy__wide {
+	grid-column: 1 / -1;
+}
+
+.deploy dt {
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+}
+
+.deploy dd {
+	margin: var(--space-2xs) 0 0;
+	overflow: hidden;
+	color: var(--color-ink);
+	font-size: var(--text-sm);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.deploy__message {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.card--github {
+	grid-column: 6 / span 7;
+}
+
+.github__total {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2xs) var(--space-sm);
+	color: var(--color-ink-2);
+	font-size: var(--text-sm);
+}
+
+.github__figure {
+	color: var(--color-ink);
+	font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.heatmap {
+	display: grid;
+	grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+	gap: var(--space-2xs);
+}
+
+.heatmap__week {
+	display: grid;
+	grid-template-rows: repeat(7, auto);
+	gap: var(--space-2xs);
+}
+
+.heatmap__day {
+	aspect-ratio: 1;
+	border-radius: 2px;
+	background: var(--heat-0);
+}
+
+.heatmap__day--none {
+	background: transparent;
+}
+
+.heatmap__day[data-level="1"] {
+	background: var(--heat-1);
+}
+
+.heatmap__day[data-level="2"] {
+	background: var(--heat-2);
+}
+
+.heatmap__day[data-level="3"] {
+	background: var(--heat-3);
+}
+
+.heatmap__day[data-level="4"] {
+	background: var(--heat-4);
+}
+
+.activity {
+	display: grid;
+	gap: var(--space-xs);
+	margin: 0;
+	padding: var(--space-md) 0 0;
+	border-top: 1px solid var(--color-rule);
+	list-style: none;
+	font-size: var(--text-sm);
+}
+
+.activity li {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-md);
+	min-width: 0;
+}
+
+.activity li > span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.activity time {
+	flex-shrink: 0;
+	color: var(--color-muted);
+}
+
+.essay__cover {
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-inner);
+	outline: 1px solid var(--color-rule);
+	outline-offset: -1px;
+}
+
+/* Sections below the console. */
+.section {
+	padding-block: var(--section-gap-s) 0;
+}
+
+.console + .section {
+	padding-top: var(--space-2xl);
+}
+
+.pf main > .section:last-child {
+	padding-bottom: var(--space-3xl);
+}
+
+.section > .container > h2,
+.about__text h2 {
+	margin-bottom: var(--space-xl);
+	font-size: var(--text-section);
+}
+
+/* Writing: each essay a row with its cover. */
+.essays {
+	display: grid;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pf .essay {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-lg) var(--gap-columns);
+	align-items: center;
+	padding-block: var(--space-md);
+	border-top: 1px solid var(--color-rule);
+	text-decoration: none;
+}
+
+.pf .essay:hover {
+	color: inherit;
+}
+
+.pf .essay:hover .essay__title {
+	color: var(--color-accent-text);
+}
+
+.essay__cover {
+	grid-column: 1 / span 4;
+}
+
+.essay__text {
+	display: grid;
+	gap: var(--space-xs);
+	grid-column: 5 / span 8;
+	min-width: 0;
+}
+
+.pf .essay__title {
+	max-width: none;
+	font-size: var(--text-title);
+}
+
+.essay__summary {
+	max-width: 60ch;
+	color: var(--color-ink-2);
+}
+
+.essay__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+/* About on home: the London photo beside two lines. */
+.pf .about {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--gap-columns);
+	align-items: start;
+}
+
+.about .photo {
+	grid-column: 1 / span 6;
+}
+
+.about__text {
+	grid-column: 8 / span 5;
+}
+
+.about__text .lead {
+	color: var(--color-ink-2);
+}
+
+.about__text p + p,
+.more {
+	margin-top: var(--space-lg);
+}
+
+.about__text a,
+.more a {
+	color: var(--color-ink);
+	text-decoration: underline;
+}
+
+/* Photo slots. */
+.photo {
+	margin: 0;
+	min-width: 0;
+}
+
+.photo__frame {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-card);
+	background: var(--color-paper-2);
+}
+
+.photo__frame img {
+	object-fit: cover;
+}
+
+/* A photo slot waiting for the owner: a quiet dashed frame, like the text blanks. */
+.photo__frame:has(.photo__standin) {
+	border-style: dashed;
+	border-color: var(--color-rule-2);
+	background: transparent;
+}
+
+.photo__standin {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+.photo figcaption {
+	margin-top: var(--space-sm);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+.photos {
+	display: grid;
+	max-width: 880px;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: var(--gap-columns);
+	align-items: end;
+}
+
+/* Contact. */
+.links {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-md);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.links li {
+	display: flex;
+	min-width: 0;
+}
+
+.pf .links a {
+	display: grid;
+	gap: var(--space-2xs);
+	width: 100%;
+	padding: var(--space-lg);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-card);
+	text-decoration: none;
+}
+
+.pf .links a:hover {
+	border-color: var(--color-accent-text);
+}
+
+.links__name {
+	color: var(--color-ink);
+	font-size: var(--text-title);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+.links__url {
+	overflow: hidden;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.links li:last-child {
+	align-items: center;
+	padding: var(--space-lg);
+	border: 1px dashed var(--color-rule-2);
+	border-radius: var(--radius-card);
+}
+
+/* A fact the owner has not given yet: a quiet blank to fill. */
+.fill {
+	color: var(--color-muted);
+	font-size: var(--text-md);
+}
+
+.cv .fill {
+	padding: 0 0.3em;
+	border: 1px dashed var(--color-rule-2);
+	border-radius: var(--radius-inner);
+}
+
+/* Banner hero for the inner pages. */
 .banner {
 	padding-block: var(--space-3xl);
 }
 
 .banner h1 {
-	max-width: 14ch;
-	font-size: clamp(3rem, 7vw + 0.5rem, 7rem);
+	max-width: 16ch;
+	font-size: clamp(3rem, 7vw + 0.5rem, 6.5rem);
 	line-height: 0.98;
-}
-
-/* Home: the name is the hero's only visual, set to the container's width. */
-.banner--home h1 {
-	max-width: none;
-	font-size: clamp(2.75rem, 12.5vw, 11rem);
-	line-height: 0.92;
-}
-
-/* On home the name is already the page; the nav wordmark would say it twice. */
-.pf:has(.banner--home) .wordmark {
-	visibility: hidden;
 }
 
 .banner .lead {
@@ -167,131 +626,43 @@
 	padding-top: var(--space-lg);
 }
 
-/* Sections. */
-.section {
-	padding-block: var(--section-gap-s) 0;
-}
-
-.pf main > .section:last-child {
-	padding-bottom: var(--space-3xl);
-}
-
-#contact {
-	padding-top: var(--section-gap);
-}
-
-.section > .container > h2 {
-	margin-bottom: var(--space-lg);
-	font-size: var(--text-section);
-}
-
-/* Hairline frame drawn only at its corners. */
-/* The frame hangs into the gutter so the list keeps the page's left edge. */
-.ticks {
-	--tick: 16px;
-	position: relative;
-	padding-block: var(--space-xl);
-}
-
-.ticks::before {
-	content: "";
-	position: absolute;
-	inset: 0 calc(-1 * var(--space-lg));
-	pointer-events: none;
-	border: var(--rule-hair) solid var(--color-muted);
-	-webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
-	mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
-}
-
-/* Rows: the writing, the experience and the links share one ruled list. */
-.rows {
+/* Experience. */
+.cv {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.rows > li {
+.cv li {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	gap: var(--space-xs) var(--gap-columns);
 	align-items: baseline;
 	padding-block: var(--space-lg);
-	border-top: var(--rule-hair) solid var(--color-rule);
+	border-top: 1px solid var(--color-rule);
 }
 
-.ticks .rows > li:first-child {
-	border-top: 0;
-	padding-top: 0;
-}
-
-.rows .row__main {
-	grid-column: 1 / span 8;
-	min-width: 0;
-}
-
-.rows .row__side {
-	grid-column: 9 / span 4;
-	justify-self: end;
-	color: var(--color-muted);
-	font-size: var(--text-sm);
-	font-weight: 400;
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
-}
-
-.rows h3 {
-	max-width: none;
-	font-size: var(--text-title);
-}
-
-.rows h3 a {
-	text-decoration: none;
-}
-
-.rows p {
-	max-width: 62ch;
-	margin-top: var(--space-xs);
-	color: var(--color-muted);
-}
-
-/* Contact rows: the name large, the address it goes to beside it. */
-.links .row__main a {
-	color: var(--color-ink);
-	font-size: var(--text-title);
-	font-weight: 400;
-	text-decoration: none;
-}
-
-/* Experience rows. */
-.cv .row__when {
+.cv__when {
 	grid-column: 1 / span 2;
 	color: var(--color-muted);
 	font-size: var(--text-sm);
-	font-weight: 400;
 }
 
-.cv .row__when.is-now {
+.cv__when.is-now {
 	color: var(--color-accent-text);
 }
 
-.cv .row__main {
-	grid-column: 3 / span 10;
+.cv__role {
+	grid-column: 3 / span 6;
+	color: var(--color-ink);
+	font-size: var(--text-title);
+	letter-spacing: -0.02em;
 }
 
-.cv .row__main p {
-	margin-top: var(--space-2xs);
-}
-
-/* A fact the owner has not given yet: a quiet blank to fill. */
-.fill {
-	padding: 0 0.3em;
-	border: 1px dashed var(--color-rule-2);
-	border-radius: var(--radius-card);
-	color: var(--color-muted);
-	font-size: var(--text-md);
-	font-weight: 300;
-	-webkit-box-decoration-break: clone;
-	box-decoration-break: clone;
+.cv__org {
+	grid-column: 9 / span 4;
+	justify-self: end;
+	color: var(--color-ink-2);
 }
 
 /* Posts: a long document. */
@@ -303,7 +674,6 @@
 	padding: 0;
 	list-style: none;
 	font-size: var(--text-sm);
-	font-weight: 400;
 }
 
 .crumbs li + li::before {
@@ -318,6 +688,16 @@
 	line-height: 1.04;
 }
 
+.post-head .post-cover {
+	width: 100%;
+	max-width: 720px;
+	height: auto;
+	margin-top: var(--space-xl);
+	border-radius: var(--radius-card);
+	outline: 1px solid var(--color-rule);
+	outline-offset: -1px;
+}
+
 .meta {
 	display: flex;
 	flex-wrap: wrap;
@@ -325,19 +705,23 @@
 	margin-top: var(--space-lg);
 	color: var(--color-muted);
 	font-size: var(--text-sm);
-	font-weight: 400;
-	font-variant-numeric: tabular-nums;
 }
 
-/* Geologica's 0 is narrow, so ch runs short: 48ch lands near 68 characters a line. */
+.banner.post-head {
+	padding-bottom: var(--space-3xl);
+}
+
+.post-head + .section {
+	padding-top: var(--space-lg);
+}
+
 .post-head .lead {
 	max-width: 46ch;
 }
 
+/* Geist's 0 is narrow, so ch runs short: 50ch lands near 68 characters a line. */
 .prose {
-	max-width: 48ch;
-	padding-top: var(--space-lg);
-	border-top: var(--rule-hair) solid var(--color-rule);
+	max-width: 50ch;
 	font-size: var(--text-lead);
 	line-height: 1.7;
 }
@@ -368,9 +752,10 @@
 .prose pre {
 	overflow-x: auto;
 	padding: var(--space-lg);
+	border-radius: var(--radius-inner);
 	background: var(--color-paper-2);
-	border-radius: var(--radius-card);
 	color: var(--color-ink);
+	font-family: var(--font-outlier);
 	font-size: var(--text-sm);
 	line-height: 1.6;
 }
@@ -378,10 +763,9 @@
 /* Footer: a letter close. */
 .close {
 	padding-block: var(--space-2xl);
-	border-top: var(--rule-hair) solid var(--color-rule);
+	border-top: 1px solid var(--color-rule);
 	color: var(--color-muted);
 	font-size: var(--text-sm);
-	font-weight: 400;
 }
 
 .close .container {
@@ -390,6 +774,18 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-xs) var(--space-lg);
+}
+
+/* The live strip: the console's idea, carried into every footer. */
+.live {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	margin-top: var(--space-xs);
+}
+
+.live .figure {
+	color: var(--color-ink-2);
 }
 
 .close ul {
@@ -407,31 +803,99 @@
 	min-height: 44px;
 }
 
+/* The console arrives once: cards fade up in order. Visible by default; no script involved. */
+@media (prefers-reduced-motion: no-preference) {
+	.card {
+		animation: card-in var(--dur-long) var(--ease-out) both;
+	}
+
+	.card:nth-child(2) {
+		animation-delay: 60ms;
+	}
+
+	.card:nth-child(3) {
+		animation-delay: 120ms;
+	}
+
+	.card:nth-child(4) {
+		animation-delay: 180ms;
+	}
+
+
+	@keyframes card-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+}
+
 @media (max-width: 60rem) {
-	.rows > li {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.rows .row__main,
-	.rows .row__side,
-	.cv .row__when,
-	.cv .row__main {
+	.id,
+	.card--github {
 		grid-column: 1 / -1;
-		justify-self: start;
 	}
 
-	.ticks {
-		padding-block: var(--space-lg);
+	.id {
+		grid-row: auto;
+	}
+
+	.card--time,
+	.card--deploy {
+		grid-column: span 6;
+	}
+
+	.links {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.about .photo,
+	.about__text {
+		grid-column: 1 / -1;
+	}
+
+	/* Half a year of the calendar on a tablet. */
+	.heatmap {
+		grid-template-columns: repeat(26, minmax(0, 1fr));
+	}
+
+	.heatmap__week--older {
+		display: none;
 	}
 }
 
 @media (max-width: 40rem) {
-	/* No gutter to hang into: the list keeps the page edge, the ticks sit just outside it. */
-	.ticks {
-		padding-inline: 0;
+	.card--time,
+	.card--deploy {
+		grid-column: 1 / -1;
 	}
 
-	.ticks::before {
-		inset: 0 calc(-1 * var(--space-xs));
+	.card {
+		padding: var(--space-lg);
+	}
+
+	.id__avatar {
+		width: 64px;
+		height: 64px;
+	}
+
+	.essay__cover,
+	.essay__text {
+		grid-column: 1 / -1;
+	}
+
+	.links {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.photos {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cv__when,
+	.cv__role,
+	.cv__org {
+		grid-column: 1 / -1;
+		justify-self: start;
 	}
 }

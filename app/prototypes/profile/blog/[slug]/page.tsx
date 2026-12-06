@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -81,6 +82,15 @@ export default async function PostPage({ params }: Props) {
 					<h1 id="post-title">{post.title}</h1>
 					<PostMeta post={post} />
 					<p className="lead">{post.summary}</p>
+					<Image
+						src={path(`/blog/${post.slug}/cover`)}
+						alt=""
+						width={1200}
+						height={630}
+						unoptimized
+						priority
+						className="post-cover"
+					/>
 				</Container>
 			</section>
 			<section aria-label="Essay" className="section">

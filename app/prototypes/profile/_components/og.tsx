@@ -4,82 +4,112 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { profile } from "../_data/profile";
+import { bandStops, coverArt } from "./cover-art";
 import { ogTokens as t } from "./og-tokens";
 
 export const ogSize = { width: 1200, height: 630 };
 
-// next/og cannot read next/font, so the cards load static Geologica cuts from
-// the folder (_fonts, SIL OFL). Rendered at build time.
-const fontDir = join(process.cwd(), "app/prototypes/profile/_fonts");
+// next/og cannot read next/font, so the cards load Geist from the geist
+// package already in the project. Rendered at build time.
+const fontDir = join(process.cwd(), "node_modules/geist/dist/fonts");
 
-/** 1200x630 card in Vantage: steel ground, Geologica 300, corner ticks, one lime mark. */
-export async function renderOgImage({ kicker, title }: { kicker: string; title: string }) {
-	const [light, regular] = await Promise.all([
-		readFile(join(fontDir, "Geologica-300.ttf")),
-		readFile(join(fontDir, "Geologica-400.ttf")),
+async function fonts() {
+	const [sans, mono] = await Promise.all([
+		readFile(join(fontDir, "geist-sans/Geist-Medium.ttf")),
+		readFile(join(fontDir, "geist-mono/GeistMono-Regular.ttf")),
 	]);
+	return [
+		{ name: "Geist", data: sans, weight: 500 as const, style: "normal" as const },
+		{ name: "Geist Mono", data: mono, weight: 400 as const, style: "normal" as const },
+	];
+}
 
-	const tick = (pos: Record<string, number>, sides: string[]) => (
+/** The slug's light bands, as one gradient (satori renders linear gradients). */
+function Bands({ slug, width, height, radius = 12 }: { slug: string; width: number; height: number; radius?: number }) {
+	return (
 		<div
 			style={{
-				position: "absolute",
-				width: 24,
-				height: 24,
-				...pos,
-				...Object.fromEntries(sides.map((side) => [side, `2px solid ${t.rule}`])),
+				width,
+				height,
+				borderRadius: radius,
+				backgroundImage: bandStops(coverArt(slug), t.heat),
 			}}
 		/>
 	);
+}
 
+/** Cover art alone, full bleed, for a post's cover image. */
+export async function renderCover(slug: string, size = ogSize) {
 	return new ImageResponse(
 		(
 			<div
 				style={{
-					position: "relative",
 					width: "100%",
 					height: "100%",
 					display: "flex",
-					flexDirection: "column",
-					justifyContent: "space-between",
-					padding: 88,
 					background: t.paper,
-					color: t.ink,
-					fontFamily: "Geologica",
 				}}
 			>
-				{tick({ top: 40, left: 40 }, ["borderTop", "borderLeft"])}
-				{tick({ top: 40, right: 40 }, ["borderTop", "borderRight"])}
-				{tick({ bottom: 40, left: 40 }, ["borderBottom", "borderLeft"])}
-				{tick({ bottom: 40, right: 40 }, ["borderBottom", "borderRight"])}
-				<div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, fontWeight: 400 }}>
-					<span style={{ width: 12, height: 12, borderRadius: 6, background: t.accent }} />
-					<span>{kicker}</span>
-				</div>
+				<Bands slug={slug} width={size.width} height={size.height} radius={0} />
+			</div>
+		),
+		{ ...size, fonts: await fonts() },
+	);
+}
+
+/** 1200x630 share card: the slug's light bands on the right, the title in Geist on the left. */
+export async function renderOgImage({
+	kicker,
+	title,
+	slug,
+}: {
+	kicker: string;
+	title: string;
+	slug: string;
+}) {
+	return new ImageResponse(
+		(
+			<div
+				style={{
+					width: "100%",
+					height: "100%",
+					display: "flex",
+					background: t.paper,
+					color: t.ink,
+					fontFamily: "Geist",
+				}}
+			>
 				<div
 					style={{
 						display: "flex",
-						fontSize: title.length > 40 ? 72 : 96,
-						fontWeight: 300,
-						lineHeight: 1.02,
-						letterSpacing: "-0.035em",
-						maxWidth: 1000,
+						flexDirection: "column",
+						justifyContent: "space-between",
+						width: 640,
+						padding: "72px 0 72px 72px",
 					}}
 				>
-					{title}
+					<div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 24, color: t.muted }}>
+						{kicker}
+					</div>
+					<div
+						style={{
+							display: "flex",
+							fontSize: title.length > 40 ? 58 : 76,
+							lineHeight: 1.04,
+							letterSpacing: "-0.03em",
+						}}
+					>
+						{title}
+					</div>
+					<div style={{ display: "flex", fontSize: 24, color: t.muted }}>
+						{profile.name}, {profile.role} at {profile.employer.name}
+					</div>
 				</div>
-				<div style={{ display: "flex", fontSize: 26, fontWeight: 400, color: t.muted }}>
-					{title === profile.name
-						? `${profile.role} at ${profile.employer.name}, ${profile.location.city}`
-						: `${profile.name}, ${profile.role} at ${profile.employer.name}`}
+				<div style={{ display: "flex", alignItems: "center", padding: "48px 48px 48px 24px" }}>
+					<Bands slug={slug} width={464} height={534} />
 				</div>
 			</div>
 		),
-		{
-			...ogSize,
-			fonts: [
-				{ name: "Geologica", data: light, weight: 300, style: "normal" },
-				{ name: "Geologica", data: regular, weight: 400, style: "normal" },
-			],
-		},
+		{ ...ogSize, fonts: await fonts() },
 	);
 }

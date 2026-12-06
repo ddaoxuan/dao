@@ -32,7 +32,7 @@ export default function BlogIndexPage() {
 			</section>
 			<section aria-label="Essays" className="section">
 				<Container>
-					<EssayList posts={posts} />
+					<EssayList posts={posts} headingLevel={2} />
 				</Container>
 			</section>
 		</>

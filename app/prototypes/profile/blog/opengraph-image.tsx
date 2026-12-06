@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-	return renderOgImage({ kicker: "Writing", title: "Writing on Next.js performance" });
+	return renderOgImage({ kicker: "Writing", title: "Writing on Next.js performance", slug: "writing" });
 }
