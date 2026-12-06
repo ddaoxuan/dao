@@ -1,0 +1,19 @@
+/* Styles scoped to the Swiss editorial prototype via the .editorial wrapper. */
+.editorial {
+	--ed-accent: #e30613;
+	--ed-ink: #000;
+	--ed-paper: #fff;
+	--ed-rule: #000;
+	--font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.editorial a:focus-visible,
+.editorial button:focus-visible {
+	outline: 2px solid var(--ed-accent);
+	outline-offset: 3px;
+}
+
+.editorial ::selection {
+	background: var(--ed-accent);
+	color: #fff;
+}
