@@ -39,14 +39,14 @@ export function formatDate(iso: string): string {
 	}).format(new Date(iso));
 }
 
-// Sample posts on topics from the owner's field. They are flagged as samples
-// in the UI until replaced with real writing.
+// Sample posts on topics from the owner's field, listed as samples in the PR
+// until replaced with real writing.
 const allPosts: Post[] = [
 	{
 		slug: "core-web-vitals-commerce-pdp",
-		title: "Core Web Vitals on commerce product pages",
+		title: "Fixing Core Web Vitals on product pages",
 		summary:
-			"Product pages usually fail Core Web Vitals on Largest Contentful Paint and Interaction to Next Paint, and the fixes are mostly about the hero image, hydration cost and third-party scripts.",
+			"Where product pages lose LCP and INP, and the fixes I start with: the main image, hydration and third-party scripts.",
 		date: "2026-11-18",
 		tags: ["Core Web Vitals", "Next.js", "Commerce"],
 		body: [
@@ -85,9 +85,9 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: "isr-and-ppr-for-large-catalogs",
-		title: "ISR and Partial Prerendering for large catalogs",
+		title: "Rendering large catalogs with ISR and Partial Prerendering",
 		summary:
-			"For catalogs with many products, pre-render the pages that sell, generate the rest on demand with ISR, and use Partial Prerendering to keep a static shell while streaming price and stock.",
+			"Pre-render the products that sell, render the rest on first request, and stream price and stock into a static shell.",
 		date: "2026-10-27",
 		tags: ["ISR", "PPR", "Caching"],
 		body: [
@@ -125,9 +125,9 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: "moving-a-storefront-to-vercel",
-		title: "Moving a storefront to Vercel",
+		title: "Moving a storefront to Vercel, one route at a time",
 		summary:
-			"A storefront migration to Vercel is safest done route by route behind the existing domain, with caching, redirects and analytics verified before traffic moves.",
+			"How I move a storefront behind its existing domain route by route, and what I check before each cutover.",
 		date: "2026-09-30",
 		tags: ["Vercel", "Migration", "Commerce"],
 		body: [

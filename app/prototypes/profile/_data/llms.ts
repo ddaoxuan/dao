@@ -1,4 +1,3 @@
-import { areas } from "./expertise";
 import { faq } from "./faq";
 import { posts } from "./posts";
 import { absoluteUrl, profile, sameAs } from "./profile";
@@ -8,17 +7,13 @@ export function buildLlmsTxt(): string {
 	const lines = [
 		`# ${profile.name}`,
 		"",
-		`> ${profile.name} is a London-based ${profile.role} at ${profile.employer.name} with ${profile.experience}. He specialises in Next.js performance, commerce storefronts and the Vercel platform.`,
-		"",
-		"## Expertise",
-		"",
-		...areas.map((area) => `- ${area.name}: ${area.summary}`),
+		`> ${profile.name} is a ${profile.role} at ${profile.employer.name}, based in ${profile.location.city}, with ${profile.experience}.`,
 		"",
 		"## Key pages",
 		"",
-		`- [Home](${absoluteUrl()}): who he is and what he works on`,
-		`- [About](${absoluteUrl("/about")}): experience, engineering principles and skills`,
-		`- [Writing](${absoluteUrl("/blog")}): posts on Next.js commerce performance`,
+		`- [Home](${absoluteUrl()}): who he is and what he writes`,
+		`- [About](${absoluteUrl("/about")}): short bio and experience`,
+		`- [Writing](${absoluteUrl("/blog")}): posts on Next.js performance for e-commerce`,
 		"",
 		"## Writing",
 		"",

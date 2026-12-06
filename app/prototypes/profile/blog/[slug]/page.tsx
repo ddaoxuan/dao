@@ -83,16 +83,12 @@ export default async function PostPage({ params }: Props) {
 					<p className="lead">{post.summary}</p>
 				</Container>
 			</section>
-			<section aria-label="Essay">
+			<section aria-label="Essay" className="section">
 				<Container>
 					<article className="prose" aria-labelledby="post-title">
 						{post.body.map((block, index) => (
 							<PostBlock key={index} block={block} />
 						))}
-						<p className="author">
-							Written by {profile.name}, {profile.role} at {profile.employer.name} in{" "}
-							{profile.location.city}. <Link href={path("/about")}>More about him</Link>.
-						</p>
 					</article>
 				</Container>
 			</section>

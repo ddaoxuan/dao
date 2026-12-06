@@ -7,23 +7,11 @@ import { Container, path } from "./_components/ui";
 import { profile } from "./_data/profile";
 import "./profile.css";
 
-// Self-hosted latin subsets (SIL OFL, see _fonts/LICENSE.md): no network at build.
-const oswald = localFont({
-	src: [{ path: "./_fonts/Oswald-700.woff2", weight: "700", style: "normal" }],
-	variable: "--font-oswald",
-	display: "swap",
-});
-const archivo = localFont({
-	src: [
-		{ path: "./_fonts/Archivo-400.woff2", weight: "400", style: "normal" },
-		{ path: "./_fonts/Archivo-500.woff2", weight: "500", style: "normal" },
-	],
-	variable: "--font-archivo",
-	display: "swap",
-});
-const archivoNarrow = localFont({
-	src: [{ path: "./_fonts/ArchivoNarrow-500.woff2", weight: "500", style: "normal" }],
-	variable: "--font-archivo-narrow",
+// Self-hosted latin subset (SIL OFL, see _fonts/LICENSE.md): one variable file,
+// weight 200 to 500 and the SHRP (sharpness) axis. No network at build.
+const geologica = localFont({
+	src: [{ path: "./_fonts/Geologica-var.woff2", weight: "200 500", style: "normal" }],
+	variable: "--font-geologica",
 	display: "swap",
 });
 
@@ -42,7 +30,7 @@ const nav = [
 
 export default function ProfileLayout({ children }: { children: ReactNode }) {
 	return (
-		<div className={`pf ${oswald.variable} ${archivo.variable} ${archivoNarrow.variable}`}>
+		<div className={`pf ${geologica.variable}`}>
 			<a className="skip" href="#main">
 				Skip to content
 			</a>
@@ -63,11 +51,10 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
 				</Container>
 			</header>
 			<main id="main">{children}</main>
-			<footer className="colophon">
+			<footer className="close">
 				<Container>
 					<p>
-						{profile.name}, {profile.location.city}. {profile.role} at {profile.employer.name}.
-						Set in Oswald and Archivo.
+						{profile.name}, {profile.location.city}
 					</p>
 					<ul>
 						{profile.links.map((link) => (

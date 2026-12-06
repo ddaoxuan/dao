@@ -15,6 +15,6 @@ export const faq: FaqItem[] = [
 	{
 		question: "What does Dawid write about?",
 		answer:
-			"Next.js performance for commerce: Core Web Vitals on product pages, caching large catalogs with ISR and Partial Prerendering, and moving storefronts to Vercel.",
+			"Next.js performance for e-commerce: Core Web Vitals on product pages, rendering large catalogs, and moving storefronts to Vercel.",
 	},
 ];

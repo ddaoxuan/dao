@@ -65,15 +65,19 @@ for (const { path, types } of PAGES) {
 	});
 }
 
-test("home leads with expertise and the latest essay", async ({ page }) => {
+test("home is the name, one plain line, the writing and the links", async ({ page }) => {
 	await page.goto(BASE);
 
-	await expect(page.locator("h1")).toHaveText("I make Next.js storefronts fast");
-	// The first screen leads with the latest essay, not a sales action.
-	await expect(page.getByRole("link", { name: "Read the essay" })).toHaveAttribute(
-		"href",
-		/\/prototypes\/profile\/blog\/[a-z0-9-]+$/,
-	);
+	await expect(page.locator("h1")).toHaveText("Dawid Daoxuan");
+	await expect(page.locator(".banner .lead")).toContainText("Forward Deployed Engineer at Vercel");
+	const essays = page.locator('a[href^="/prototypes/profile/blog/"]');
+	await expect(essays).toHaveCount(3);
+	for (const name of ["X", "LinkedIn", "GitHub"]) {
+		await expect(page.getByRole("link", { name, exact: true }).first()).toHaveAttribute(
+			"href",
+			/^https:\/\/go\.daoxuan\.dev\//,
+		);
+	}
 });
 
 test("no page offers services or reads as job hunting", async ({ page }) => {

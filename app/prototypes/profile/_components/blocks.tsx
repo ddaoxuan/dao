@@ -14,48 +14,52 @@ export function PostMeta({ post }: { post: Post }) {
 	);
 }
 
-/**
- * The writing as a numbered index, newest first; the lead row is set larger.
- * On /blog (`full`) titles are the page's section heads and carry their summary.
- */
-export function EssayIndex({ posts, full = false }: { posts: Post[]; full?: boolean }) {
-	const Heading = full ? "h2" : "h3";
+/** The writing, newest first, in a corner-ticked frame: title, one line, date. */
+export function EssayList({ posts }: { posts: Post[] }) {
 	return (
-		<ol className={full ? "index index--full" : "index"}>
-			{posts.map((post) => (
-				<li key={post.slug}>
-					<Heading>
-						<Link href={path(`/blog/${post.slug}`)}>{post.title}</Link>
-					</Heading>
-					<p className="meta">
-						<time dateTime={post.date}>{formatDate(post.date)}</time>
-					</p>
-					{full ? <p className="index__summary">{post.summary}</p> : null}
-				</li>
-			))}
-		</ol>
+		<div className="ticks">
+			<ol className="rows">
+				{posts.map((post) => (
+					<li key={post.slug}>
+						<div className="row__main">
+							<h3>
+								<Link href={path(`/blog/${post.slug}`)}>{post.title}</Link>
+							</h3>
+							<p>{post.summary}</p>
+						</div>
+						<time className="row__side" dateTime={post.date}>
+							{formatDate(post.date)}
+						</time>
+					</li>
+				))}
+			</ol>
+		</div>
 	);
 }
 
-/** The close: how to reach him, on a darker band. Email stays a quiet blank. */
-export function SayHello() {
+const display = (href: string) => href.replace(/^https:\/\//, "").replace(/\?.*$/, "");
+
+/** X, LinkedIn, GitHub and the email blank. */
+export function Contact() {
 	return (
-		<section id="contact" aria-labelledby="contact-heading" className="band-paper">
-			<Container className="cols">
-				<div className="head">
-					<h2 id="contact-heading">Say hello</h2>
-					<p className="lead">Happy to talk Next.js, performance and commerce.</p>
-				</div>
-				<ul className="reach">
+		<section id="contact" aria-labelledby="contact-heading" className="section">
+			<Container>
+				<h2 id="contact-heading">Contact</h2>
+				<ul className="rows links">
 					{profile.links.map((link) => (
 						<li key={link.label}>
-							<a href={link.href} target="_blank" rel="noopener noreferrer">
-								{link.label}
-							</a>
+							<span className="row__main">
+								<a href={link.href} target="_blank" rel="noopener noreferrer">
+									{link.label}
+								</a>
+							</span>
+							<span className="row__side">{display(link.href)}</span>
 						</li>
 					))}
 					<li>
-						<Fill name="email">{slots.email}</Fill>
+						<span className="row__main">
+							<Fill name="email">{slots.email}</Fill>
+						</span>
 					</li>
 				</ul>
 			</Container>

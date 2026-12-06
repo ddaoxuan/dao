@@ -1,16 +1,17 @@
-/* Hallmark · shape: Index-First (draw 0fec87 dealt Conversational FAQ; swapped, the owner bans a visible FAQ) · genre: editorial · theme: Formwork (deal 1/3, seed personal-senior-web-engineer-b6c8·7ab8e892·2026-12-06·r0) · redesign: full
- * hero: Counter (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) · nav: edge-aligned, wordmark and three text links, no rule (draw dealt search-led; swapped, nothing to search) · footer: colophon block · imagery: none, words carry it · signature: the latest essay cast as a plate on the first screen · formwork: drawing, no grain
- * axes: light/display-condensed/warm · posture: restrained · contrast: pass · fold: pass · job: listen (read the writing) · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, a personal site argues little; the writing leads instead of a bio, and the first screen is the latest essay, not a portrait */
-/* Hallmark · hero-review: fix · 5 findings · 5 resolved */
-/* Hallmark · finish-review: subagent · 8 findings · 6 resolved 1 partial 1 to owner · partial: section heads What I work on and Say hello kept, the owner named them; to owner: the How I work principles are drafts, flagged in the PR · gap: none */
-/* Hallmark · dropped {href} · the ButtonLink and TextLink components in ui.tsx; every URL they carried (/about, /blog, the essays) still renders through the nav, the index and the plate */
-/* Hallmark · dropped the stat strip, the three expertise cards, the visible FAQ, the selected-work and talks sections, the amber TODO boxes · the owner asked for them gone; facts kept as rows, FAQ facts kept in llms.txt, missing material as two quiet slots a page */
-/* Hallmark · dropped headings Selected work, Latest writing, Now, FAQ, Talks, Open source, the old hero line and the expertise card titles, ids expertise, now, faq, talks, open-source, experience, principles, skills · the owner cut the template sections; the expertise names are rows under What I work on, the writing is the index, Now is the Lately row, FAQ facts live in llms.txt, missing material is two quiet slots a page */
-/* Hallmark · dropped the 5+ figure from the proof strip · the strip is gone at the owner's request; 5+ years now sits once, in the ink statement (finish review, gate 69) */
-/* Hallmark · waive 78 · the essay pages are a Long Document whose h2 heads are inline in the prose · essay subheads at 31px read as running heads inside a 68ch column; the index pages keep h2 at section size */
-/* Hallmark · dismissed 77 · /blog is the writing index of three essays and the close; /blog/<slug> is one essay, a long document, not a landing strip */
-/* Hallmark · dismissed 58 · the 120-word window is essay prose in a 68ch column, and the hero's text blocks are the plate (date, title) beside the headline and lead */
+/* Hallmark · shape: Long Document (draw 270dd2) · genre: modern-minimal · theme: Vantage (by request) · redesign: full
+ * hero: Banner (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) (draw dealt Corridor; swapped, three lines of fact cannot hold a full screen) · nav: edge-aligned, the wordmark and three text links, vast space between (draw dealt slab; swapped, too heavy for the theme) · footer: letter close · imagery: none, no cloud: the owner has no scan or product to show and asked for no made-up visuals · signature: the name set large in Geologica 300 with sharpened corners on the steel ground, the writing in a corner-ticked frame · vantage: no subject/steel
+ * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · scheme: dark first, light derived from the same tokens · contrast: pass · fold: pass · job: listen (read the writing) · copy: plain facts, first person, the owner's own line · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H5 E4 S4 R5 V4 · weakest: P, a page of facts argues nothing by design; the owner asked for no positioning, so the name, the line and the writing carry it */
+/* Hallmark · dropped the Formwork system, the plate, the ink statement, What I work on, How I work, Tools I reach for, Lately and Elsewhere's projects slot, all Oswald and Archivo files · the owner rejected the style and the copy; facts kept, missing material is two quiet blanks a page */
+/* Hallmark · dropped {href} · the ButtonLink and TextLink components from the first build; every URL they carried still renders */
+/* Hallmark · dropped {path("/about")} · the essay's author line, cut because the owner asked for as few words as possible; /about stays in the nav on every page */
+/* Hallmark · reworded "Core Web Vitals on commerce product pages" to "Fixing Core Web Vitals on product pages", "ISR and Partial Prerendering for large catalogs" to "Rendering large catalogs with ISR and Partial Prerendering", "Moving a storefront to Vercel" to "Moving a storefront to Vercel, one route at a time" · the owner asked for plain, specific titles; slugs unchanged */
+/* Hallmark · dropped headings and ids What I work on, Latest writing, Selected work, Now, FAQ, How I work, Talks, Open source, Tools I reach for, the old hero line, and the 1 min read figure in lists · the owner cut them; facts kept: the role, the city, 5+ years, the essays, the links */
+/* Hallmark · hero-review: fix · 5 findings · 5 resolved (name to container width, frame hung in the gutter, ticks visible, Writing head tied to its list, nav wordmark hidden on home; SHRP 100 confirmed rendering) */
+/* Hallmark · finish-review: subagent · 8 findings · 7 resolved 1 partial · partial: lime now marks link hover on every page, no current-nav state (the layout is a server component without the route) · gap: none */
+/* Hallmark · waive 77 · Long Document: /about's experience is two plain rows (Vercel now, earlier roles to come) · the owner asked for plain facts only, so the section is not padded to look fuller */
+/* Hallmark · waive 78 · the essay pages are a Long Document whose h2 heads sit inline in a 65ch column · essay subheads at 31px read as running heads; the index pages keep h2 at section size */
+/* Hallmark · dismissed 77 · four sections a page is the owner's brief: the name, one line, the writing, the links */
 @import "./tokens.css";
 @import "./base.css" layer(base);
 
@@ -23,10 +24,12 @@
 	flex-direction: column;
 	min-height: 100dvh;
 	background: var(--color-paper);
-	color: var(--color-ink);
+	color: var(--color-ink-2);
 	font-family: var(--font-body);
-	font-size: var(--text-md);
-	line-height: 1.55;
+	font-size: 1.0625rem;
+	font-weight: 300;
+	font-variation-settings: "SHRP" 0;
+	line-height: 1.6;
 }
 
 .pf main {
@@ -39,27 +42,46 @@
 	padding-inline: var(--gutter);
 }
 
-/* Formwork heads: Oswald 700 capitals. */
 .pf h1,
 .pf h2,
 .pf h3 {
-	text-transform: uppercase;
+	color: var(--color-ink);
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-variation-settings: "SHRP" 100;
+	letter-spacing: var(--tracking-display);
+	line-height: 1;
+}
+
+.pf h3 {
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	line-height: 1.25;
 }
 
 .pf a {
 	color: inherit;
-	transition: color var(--dur-short) var(--ease-out);
+	text-decoration-color: var(--color-rule-2);
+	transition:
+		color var(--dur-short) var(--ease-out),
+		text-decoration-color var(--dur-short) var(--ease-out);
 }
 
+/* Lime's one job on every page: the link under the pointer. */
 .pf a:hover {
-	color: var(--color-accent);
+	color: var(--color-accent-text);
+	text-decoration-color: var(--color-accent-text);
+}
+
+.pf a:active {
+	color: var(--color-accent-text);
 }
 
 .pf a:focus-visible,
-.pf button:focus-visible,
 .pf [tabindex]:focus-visible {
 	outline: 2px solid var(--color-focus);
 	outline-offset: 3px;
+	border-radius: var(--radius-card);
 }
 
 .pf .skip {
@@ -76,14 +98,7 @@
 	top: var(--space-md);
 }
 
-/* Twelve columns inside the container. */
-.cols {
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	gap: var(--gap-columns);
-}
-
-/* Nav: edge-aligned, the wordmark and three text links. */
+/* Nav: the wordmark and three text links at opposite edges. */
 .nav {
 	display: flex;
 	flex-wrap: wrap;
@@ -94,11 +109,9 @@
 	padding-block: var(--space-sm);
 }
 
-.wordmark {
-	font-family: var(--font-display);
-	font-size: var(--text-lg);
-	font-weight: var(--display-weight);
-	text-transform: uppercase;
+.pf .wordmark {
+	color: var(--color-ink);
+	font-weight: 400;
 	text-decoration: none;
 	white-space: nowrap;
 }
@@ -116,416 +129,169 @@
 	align-items: center;
 	min-height: 44px;
 	font-size: var(--text-sm);
-	font-weight: 500;
+	font-weight: 400;
 	text-decoration: none;
 	white-space: nowrap;
 }
 
-/* Hero, Counter: the head on the left, the latest essay cast as a plate on the right. */
-.hero {
-	display: grid;
-	align-content: center;
-	min-height: calc(100dvh - 72px);
-	padding-block: var(--space-2xl);
-}
-
-.hero__grid {
-	display: grid;
-	grid-template-columns: 7fr 5fr;
-	align-items: center;
-	gap: var(--space-3xl);
-}
-
-.hero h1 {
-	max-width: 17ch;
-	font-size: clamp(2.75rem, 5vw + 0.25rem, 5.25rem);
-	line-height: 1.02;
-}
-
-.hero .lead {
-	margin-top: var(--space-lg);
-	color: var(--color-ink-2);
-}
-
-/* Banner hero for the inner pages. */
+/* Banner hero: the name or page title large, one plain line under it. */
 .banner {
 	padding-block: var(--space-3xl);
 }
 
-/* The section after a Banner hero sits close under it: the banner is a head, not a screen. */
+.banner h1 {
+	max-width: 14ch;
+	font-size: clamp(3rem, 7vw + 0.5rem, 7rem);
+	line-height: 0.98;
+}
+
+/* Home: the name is the hero's only visual, set to the container's width. */
+.banner--home h1 {
+	max-width: none;
+	font-size: clamp(2.75rem, 12.5vw, 11rem);
+	line-height: 0.92;
+}
+
+/* On home the name is already the page; the nav wordmark would say it twice. */
+.pf:has(.banner--home) .wordmark {
+	visibility: hidden;
+}
+
+.banner .lead {
+	max-width: 46ch;
+	margin-top: var(--space-xl);
+	color: var(--color-ink-2);
+}
+
 .banner + .section {
 	padding-top: var(--space-lg);
 }
 
-.banner h1 {
-	max-width: 16ch;
-	line-height: 1.02;
-}
-
-.banner .lead {
-	margin-top: var(--space-lg);
-	color: var(--color-ink-2);
-}
-
-.plate {
-	margin: 0;
-}
-
-.plate__body {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: flex-start;
-	min-height: min(64dvh, 600px);
-	padding: var(--space-3xl) var(--space-2xl);
-	background: var(--color-plate);
-	border: var(--rule-bar) solid var(--color-ink);
-	box-shadow: var(--shadow-card);
-}
-
-.plate h2 {
-	max-width: 16ch;
-	margin-top: var(--space-lg);
-	font-size: var(--text-3xl);
-	line-height: 1.02;
-}
-
-.plate__summary {
-	max-width: 44ch;
-	margin-top: var(--space-md);
-	color: var(--color-ink-2);
-}
-
-.plate .btn {
-	margin-top: var(--space-xl);
-}
-
-/* Meta: a date and a reading time, set apart by space, never by dots. */
-.meta {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-2xs) var(--space-lg);
-	color: var(--color-muted);
-	font-family: var(--font-outlier);
-	font-size: var(--text-sm);
-	font-weight: 500;
-	font-variant-numeric: tabular-nums;
-}
-
-/* The one control: a red primary that presses in. */
-.pf .btn {
-	display: inline-flex;
-	align-items: center;
-	min-height: 48px;
-	padding: 0 var(--space-lg);
-	border: 0;
-	border-radius: var(--radius-pill);
-	background: var(--color-accent);
-	color: var(--color-accent-ink);
-	box-shadow: 0 3px 0 var(--color-accent-deep);
-	font-family: var(--font-display);
-	font-size: var(--text-md);
-	font-weight: var(--display-weight);
-	letter-spacing: 0.02em;
-	line-height: 1;
-	text-decoration: none;
-	text-transform: uppercase;
-	white-space: nowrap;
-	cursor: pointer;
-	transition:
-		translate var(--dur-micro) var(--ease-out),
-		box-shadow var(--dur-micro) var(--ease-out),
-		background-color var(--dur-short) var(--ease-out);
-}
-
-.pf .btn:hover {
-	background: color-mix(in oklch, var(--color-accent) 85%, var(--color-ink));
-	color: var(--color-accent-ink);
-}
-
-.pf .btn:active {
-	translate: 0 3px;
-	box-shadow: 0 0 0 var(--color-accent-deep);
-}
-
-.pf .btn:disabled,
-.pf .btn[aria-disabled="true"] {
-	opacity: 0.55;
-	cursor: not-allowed;
-	translate: none;
-}
-
 /* Sections. */
 .section {
-	padding-block: var(--section-gap);
+	padding-block: var(--section-gap-s) 0;
 }
 
-.section--l {
-	padding-block: var(--section-gap-l) var(--section-gap);
+.pf main > .section:last-child {
+	padding-bottom: var(--space-3xl);
 }
 
-.head {
-	display: grid;
-	align-content: start;
-	gap: var(--space-md);
-	margin-bottom: var(--space-2xl);
+#contact {
+	padding-top: var(--section-gap);
 }
 
-.head .lead {
-	color: var(--color-ink-2);
+.section > .container > h2 {
+	margin-bottom: var(--space-lg);
+	font-size: var(--text-section);
 }
 
-.bar {
-	border-top: var(--rule-bar) solid var(--color-ink);
+/* Hairline frame drawn only at its corners. */
+/* The frame hangs into the gutter so the list keeps the page's left edge. */
+.ticks {
+	--tick: 16px;
+	position: relative;
+	padding-block: var(--space-xl);
 }
 
-/* Index of writing: a real ordered list, the newest row set larger. */
-.index {
+.ticks::before {
+	content: "";
+	position: absolute;
+	inset: 0 calc(-1 * var(--space-lg));
+	pointer-events: none;
+	border: var(--rule-hair) solid var(--color-muted);
+	-webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+	mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+}
+
+/* Rows: the writing, the experience and the links share one ruled list. */
+.rows {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	counter-reset: essay;
-	border-top: var(--rule-bar) solid var(--color-ink);
 }
 
-.index li {
-	counter-increment: essay;
+.rows > li {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	gap: var(--space-xs) var(--gap-columns);
 	align-items: baseline;
 	padding-block: var(--space-lg);
-	border-bottom: var(--rule-hair) solid var(--color-rule);
+	border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-.index li::before {
-	content: counter(essay, decimal-leading-zero);
-	grid-column: 1;
-	color: var(--color-muted);
-	font-family: var(--font-outlier);
-	font-size: var(--text-lg);
-	font-weight: 500;
-	font-variant-numeric: tabular-nums;
+.ticks .rows > li:first-child {
+	border-top: 0;
+	padding-top: 0;
 }
 
-.index h2,
-.index h3 {
-	grid-column: 2 / span 7;
-	max-width: none;
-	font-size: var(--text-title);
-	line-height: 1.15;
-}
-
-.index li:first-child h2,
-.index li:first-child h3 {
-	font-size: var(--text-2xl);
-}
-
-.index h2 a,
-.index h3 a {
-	text-decoration: none;
-}
-
-.index .meta {
-	grid-column: 9 / span 4;
-	justify-content: flex-end;
-}
-
-.index .index__summary {
-	grid-column: 2 / span 7;
-	max-width: 60ch;
-	color: var(--color-ink-2);
-}
-
-/* On /blog the titles are the section heads. */
-.index--full h2,
-.index--full li:first-child h2 {
-	font-size: var(--text-section);
-	line-height: 1.02;
-}
-
-.index--full li {
-	padding-block: var(--space-xl);
-}
-
-/* Statement on the ink band. */
-.band-ink {
-	padding-block: var(--section-gap-s);
-	background: var(--color-ink);
-	color: var(--color-plate-ink);
-}
-
-.statement {
-	max-width: 22ch;
-	font-family: var(--font-display);
-	font-size: var(--text-display);
-	font-weight: var(--display-weight);
-	letter-spacing: var(--tracking-display);
-	line-height: 1.02;
-	text-transform: uppercase;
-	text-wrap: balance;
-	overflow-wrap: break-word;
+.rows .row__main {
+	grid-column: 1 / span 8;
 	min-width: 0;
 }
 
-/* Rows: a title on five columns, its line on the other seven. */
-.rows {
-	margin: 0;
-	border-top: var(--rule-bar) solid var(--color-ink);
+.rows .row__side {
+	grid-column: 9 / span 4;
+	justify-self: end;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
-.rows > div {
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	gap: var(--space-xs) var(--gap-columns);
-	align-items: baseline;
-	padding-block: var(--space-xl);
-	border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.rows dt {
-	grid-column: 1 / span 5;
-	font-family: var(--font-display);
+.rows h3 {
+	max-width: none;
 	font-size: var(--text-title);
-	font-weight: var(--display-weight);
-	line-height: 1.15;
-	text-transform: uppercase;
 }
 
-.rows dd {
-	grid-column: 6 / span 7;
-	margin: 0;
-	max-width: 52ch;
-	color: var(--color-ink-2);
-	font-size: var(--text-lead);
-	line-height: 1.45;
-}
-
-/* Contact on a darker paper band. */
-.band-paper {
-	padding-block: var(--section-gap-s);
-	background: var(--color-paper-2);
-	color: var(--color-ink);
-}
-
-.band-paper .cols > .head,
-.elsewhere-head {
-	grid-column: 1 / span 5;
-	margin-bottom: 0;
-}
-
-.reach {
-	grid-column: 7 / span 6;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	border-top: var(--rule-bar) solid var(--color-ink);
-}
-
-.reach li {
-	display: flex;
-	align-items: center;
-	min-height: 72px;
-	border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.reach a {
-	font-family: var(--font-display);
-	font-size: var(--text-2xl);
-	font-weight: var(--display-weight);
-	text-transform: uppercase;
+.rows h3 a {
 	text-decoration: none;
+}
+
+.rows p {
+	max-width: 62ch;
+	margin-top: var(--space-xs);
+	color: var(--color-muted);
+}
+
+/* Contact rows: the name large, the address it goes to beside it. */
+.links .row__main a {
+	color: var(--color-ink);
+	font-size: var(--text-title);
+	font-weight: 400;
+	text-decoration: none;
+}
+
+/* Experience rows. */
+.cv .row__when {
+	grid-column: 1 / span 2;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	font-weight: 400;
+}
+
+.cv .row__when.is-now {
+	color: var(--color-accent-text);
+}
+
+.cv .row__main {
+	grid-column: 3 / span 10;
+}
+
+.cv .row__main p {
+	margin-top: var(--space-2xs);
 }
 
 /* A fact the owner has not given yet: a quiet blank to fill. */
 .fill {
-	padding: 0 0.25em;
-	border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent);
-	border-radius: 0;
+	padding: 0 0.3em;
+	border: 1px dashed var(--color-rule-2);
+	border-radius: var(--radius-card);
 	color: var(--color-muted);
-	font-family: var(--font-body);
 	font-size: var(--text-md);
-	font-weight: 400;
-	text-transform: none;
+	font-weight: 300;
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
-}
-
-/* About: experience as a table, principles four across, skills as a statement. */
-.table {
-	width: 100%;
-	border-collapse: collapse;
-	border-top: var(--rule-bar) solid var(--color-ink);
-}
-
-.table th,
-.table td {
-	padding: var(--space-lg) var(--space-md) var(--space-lg) 0;
-	border-bottom: var(--rule-hair) solid var(--color-rule);
-	text-align: left;
-	vertical-align: baseline;
-}
-
-.table th {
-	color: var(--color-muted);
-	font-size: var(--text-sm);
-	font-weight: 500;
-	white-space: nowrap;
-}
-
-.table td {
-	font-variant-numeric: tabular-nums;
-}
-
-.table td:first-child {
-	font-family: var(--font-outlier);
-	font-weight: 500;
-	white-space: nowrap;
-}
-
-.table td:nth-child(2) {
-	font-family: var(--font-display);
-	font-size: var(--text-title);
-	font-weight: var(--display-weight);
-	text-transform: uppercase;
-}
-
-.principles {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: var(--gap-columns);
-}
-
-.principles li {
-	padding-top: var(--space-lg);
-	border-top: var(--rule-bar) solid var(--color-ink);
-}
-
-.principles h3 {
-	font-size: var(--text-title);
-	text-transform: uppercase;
-}
-
-.principles p {
-	margin-top: var(--space-sm);
-	color: var(--color-ink-2);
-}
-
-.skills {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-xs) var(--space-xl);
-	font-family: var(--font-display);
-	font-size: var(--text-section);
-	font-weight: var(--display-weight);
-	line-height: 1.1;
-	text-transform: uppercase;
 }
 
 /* Posts: a long document. */
@@ -533,11 +299,11 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-xs);
-	margin: 0;
+	margin: 0 0 var(--space-xl);
 	padding: 0;
 	list-style: none;
 	font-size: var(--text-sm);
-	font-weight: 500;
+	font-weight: 400;
 }
 
 .crumbs li + li::before {
@@ -546,34 +312,32 @@
 	color: var(--color-muted);
 }
 
-
-
-.post-head {
-	padding-bottom: var(--space-2xl);
-}
-
 .post-head h1 {
-	max-width: 18ch;
-	margin-top: var(--space-xl);
+	max-width: 22ch;
 	font-size: var(--text-display-s);
-	line-height: 1.02;
+	line-height: 1.04;
 }
 
-.post-head .meta {
+.meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
 	margin-top: var(--space-lg);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
 }
 
+/* Geologica's 0 is narrow, so ch runs short: 48ch lands near 68 characters a line. */
 .post-head .lead {
-	margin-top: var(--space-xl);
-	max-width: 60ch;
-	color: var(--color-ink-2);
+	max-width: 46ch;
 }
 
 .prose {
-	max-width: 68ch;
-	padding-bottom: var(--section-gap);
-	border-top: var(--rule-bar) solid var(--color-ink);
-	padding-top: var(--space-2xl);
+	max-width: 48ch;
+	padding-top: var(--space-lg);
+	border-top: var(--rule-hair) solid var(--color-rule);
 	font-size: var(--text-lead);
 	line-height: 1.7;
 }
@@ -585,12 +349,16 @@
 .prose h2 {
 	margin-top: var(--space-2xl);
 	font-size: var(--text-2xl);
-	text-transform: uppercase;
-	line-height: 1.1;
+	line-height: 1.15;
 }
 
 .prose ul {
-	padding-left: var(--space-lg);
+	padding-left: 1.1em;
+	list-style: disc;
+}
+
+.prose li::marker {
+	color: var(--color-muted);
 }
 
 .prose li + li {
@@ -601,118 +369,69 @@
 	overflow-x: auto;
 	padding: var(--space-lg);
 	background: var(--color-paper-2);
-	border-left: var(--rule-bar) solid var(--color-ink);
+	border-radius: var(--radius-card);
+	color: var(--color-ink);
 	font-size: var(--text-sm);
 	line-height: 1.6;
 }
 
-.prose .author {
-	padding-top: var(--space-xl);
-	border-top: var(--rule-hair) solid var(--color-rule);
-	color: var(--color-ink-2);
-	font-size: var(--text-md);
-}
-
-/* Footer: a colophon block. */
-.colophon {
+/* Footer: a letter close. */
+.close {
 	padding-block: var(--space-2xl);
-	border-top: var(--rule-bar) solid var(--color-ink);
+	border-top: var(--rule-hair) solid var(--color-rule);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	font-weight: 400;
 }
 
-.colophon p {
-	max-width: 60ch;
-	color: var(--color-ink-2);
+.close .container {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-xs) var(--space-lg);
 }
 
-.colophon ul {
+.close ul {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-xs) var(--space-lg);
-	margin: var(--space-md) 0 0;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.colophon li a {
+.close a {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
-	white-space: nowrap;
 }
 
 @media (max-width: 60rem) {
-	.hero {
-		min-height: 0;
-	}
-
-	.plate__body {
-		min-height: 0;
-	}
-
-	.hero__grid {
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-2xl);
-	}
-
-	.index li,
-	.rows > div {
+	.rows > li {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.index li::before,
-	.index h2,
-	.index h3,
-	.index .meta,
-	.index .index__summary,
-	.rows dt,
-	.rows dd,
-	.band-paper .cols > .head,
-	.elsewhere-head,
-	.reach {
+	.rows .row__main,
+	.rows .row__side,
+	.cv .row__when,
+	.cv .row__main {
 		grid-column: 1 / -1;
+		justify-self: start;
 	}
 
-	.index .meta {
-		justify-content: flex-start;
-	}
-
-	.band-paper .cols > .head,
-	.elsewhere-head {
-		margin-bottom: var(--space-xl);
-	}
-
-	.principles {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.ticks {
+		padding-block: var(--space-lg);
 	}
 }
 
 @media (max-width: 40rem) {
-	/* Code samples wrap on a phone rather than hide behind a sideways scroll. */
-	.prose pre {
-		white-space: pre-wrap;
-		overflow-wrap: break-word;
+	/* No gutter to hang into: the list keeps the page edge, the ticks sit just outside it. */
+	.ticks {
+		padding-inline: 0;
 	}
 
-	.principles {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.plate__body {
-		padding: var(--space-lg);
-	}
-
-	.table th:last-child,
-	.table td:last-child {
-		padding-right: 0;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.pf .btn {
-		transition: background-color var(--dur-short) linear;
-	}
-
-	.pf .btn:active {
-		translate: none;
+	.ticks::before {
+		inset: 0 calc(-1 * var(--space-xs));
 	}
 }

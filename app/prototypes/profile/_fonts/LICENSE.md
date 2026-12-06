@@ -1,2 +1,2 @@
-Oswald (Vernon Adams and contributors), Archivo and Archivo Narrow (Omnibus-Type) are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
-Latin subsets downloaded from Google Fonts. The .woff2 files serve the pages through next/font/local; the .ttf files serve the OG images (next/og cannot read woff2 or next/font).
+Geologica (Monokrom, Sorkin Type) is licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Latin subset downloaded from Google Fonts. Geologica-var.woff2 (wght 200 to 500, SHRP 0 to 100) serves the pages through next/font/local; the static .ttf files serve the OG images (next/og cannot read woff2 or next/font).

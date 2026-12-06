@@ -10,11 +10,6 @@ export const profile = {
 	employer: { name: "Vercel", url: "https://vercel.com" },
 	location: { city: "London", country: "GB" },
 	experience: "5+ years building high-performance e-commerce storefronts with Next.js",
-	/** Answer-first line: what he is expert in (the home h1). */
-	headline: "I make Next.js storefronts fast",
-	/** The longer positioning, for metadata, OG and llms.txt. */
-	positioning:
-		"I make Next.js commerce storefronts fast, and help teams get the most out of the Vercel platform.",
 	links: [
 		{ label: "X", href: "https://go.daoxuan.dev/x?utm_source=website" },
 		{ label: "LinkedIn", href: "https://go.daoxuan.dev/linkedin?utm_source=website" },
@@ -44,10 +39,8 @@ export const knowsAbout = [
  * (`<Fill>`), at most two a page, and is listed in the PR for the owner.
  */
 export const slots = {
-	email: "Email address to come",
-	now: "A note on current focus to come",
-	earlierRoles: "Earlier roles and dates to come",
-	inPublic: "Projects, talks and open source to come",
+	email: "Email to come",
+	earlierRoles: "Earlier roles to come",
 } as const;
 
 export function absoluteUrl(path = ""): string {
