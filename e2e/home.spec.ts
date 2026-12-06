@@ -56,3 +56,87 @@ test.describe("home page", () => {
 		expect(errors).toEqual([]);
 	});
 });
+
+test.describe("home page on a narrow screen with classic scrollbars", () => {
+	// Headless Chromium hides scrollbars by default, which hides the bug: a
+	// background sized to the viewport width (100vw) overflows the page once a
+	// vertical scrollbar takes layout width, as it does on Windows, Linux and
+	// macOS with "always show scrollbars". 400px tall makes the page scroll.
+	// Launch options can't change inside a describe group, so this test starts
+	// its own browser.
+	test("does not scroll sideways", async ({
+		playwright,
+		browserName,
+		baseURL,
+	}) => {
+		const browser = await playwright[browserName].launch({
+			ignoreDefaultArgs: ["--hide-scrollbars"],
+		});
+
+		try {
+			const page = await browser.newPage({
+				baseURL,
+				viewport: { width: 375, height: 400 },
+			});
+			await page.goto("/");
+
+			const layout = await page.evaluate(() => {
+				const root = document.documentElement;
+				const scrollbarWidth = window.innerWidth - root.clientWidth;
+				window.scrollTo(500, 0);
+
+				return {
+					scrollbarWidth,
+					clientWidth: root.clientWidth,
+					scrollWidth: root.scrollWidth,
+					scrollX: window.scrollX,
+				};
+			});
+
+			// Without a scrollbar taking width this test proves nothing.
+			expect(layout.scrollbarWidth).toBeGreaterThan(0);
+			expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
+			expect(layout.scrollX).toBe(0);
+		} finally {
+			await browser.close();
+		}
+	});
+});
+
+test.describe("home page metadata", () => {
+	const SITE_URL = "https://www.daoxuan.dev";
+
+	test("describes the current role for search and link previews", async ({
+		page,
+	}) => {
+		await page.goto("/");
+
+		const meta = (selector: string) => page.locator(`head meta[${selector}]`);
+
+		await expect(meta('name="description"')).toHaveAttribute(
+			"content",
+			/^Forward Deployed Engineer at Vercel/,
+		);
+		await expect(meta('property="og:title"')).toHaveAttribute(
+			"content",
+			"Dawid Dao Xuan",
+		);
+		await expect(meta('property="og:description"')).toHaveAttribute(
+			"content",
+			/^Forward Deployed Engineer at Vercel/,
+		);
+		await expect(meta('property="og:url"')).toHaveAttribute("content", SITE_URL);
+		await expect(meta('name="twitter:card"')).toHaveAttribute(
+			"content",
+			"summary",
+		);
+		await expect(meta('name="twitter:title"')).toHaveAttribute(
+			"content",
+			"Dawid Dao Xuan",
+		);
+		await expect(meta('name="twitter:description"')).toHaveAttribute(
+			"content",
+			/^Forward Deployed Engineer at Vercel/,
+		);
+	});
+});
