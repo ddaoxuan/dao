@@ -26,9 +26,7 @@ export function buildLlmsTxt(): string {
 		"",
 		"## FAQ",
 		"",
-		...faq
-			.filter((item) => !item.answer.startsWith("TODO"))
-			.map((item) => `- ${item.question} ${item.answer}`),
+		...faq.map((item) => `- ${item.question} ${item.answer}`),
 		"",
 		"## Profiles",
 		"",

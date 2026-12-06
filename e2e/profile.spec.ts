@@ -4,7 +4,7 @@ const BASE = "/prototypes/profile";
 const SITE_URL = "https://www.daoxuan.dev";
 
 const PAGES = [
-	{ path: BASE, types: ["WebSite", "Person", "FAQPage"] },
+	{ path: BASE, types: ["WebSite", "Person"] },
 	{ path: `${BASE}/about`, types: ["ProfilePage", "BreadcrumbList"] },
 	{ path: `${BASE}/blog`, types: ["Blog", "BreadcrumbList"] },
 	{
@@ -65,17 +65,14 @@ for (const { path, types } of PAGES) {
 	});
 }
 
-test("home leads with expertise and has no sales or hiring language", async ({ page }) => {
+test("home leads with expertise and the latest essay", async ({ page }) => {
 	await page.goto(BASE);
 
-	await expect(page.locator("h1")).toContainText("Next.js commerce storefronts fast");
-	await expect(page.getByRole("link", { name: "Read the writing" })).toHaveAttribute(
+	await expect(page.locator("h1")).toHaveText("I make Next.js storefronts fast");
+	// The first screen leads with the latest essay, not a sales action.
+	await expect(page.getByRole("link", { name: "Read the essay" })).toHaveAttribute(
 		"href",
-		`${BASE}/blog`,
-	);
-	await expect(page.getByRole("link", { name: "About me" })).toHaveAttribute(
-		"href",
-		`${BASE}/about`,
+		/\/prototypes\/profile\/blog\/[a-z0-9-]+$/,
 	);
 });
 
@@ -90,13 +87,12 @@ test("no page offers services or reads as job hunting", async ({ page }) => {
 	}
 });
 
-test("unknown copy is rendered as a visible placeholder", async ({ page }) => {
-	await page.goto(BASE);
-
-	const placeholders = page.locator("[data-todo]");
-	expect(await placeholders.count()).toBeGreaterThan(0);
-	for (const text of await placeholders.allTextContents()) {
-		expect(text).toMatch(/^TODO/);
+test("missing facts are quiet blanks, at most two a page, never TODO text", async ({ page }) => {
+	for (const { path } of PAGES) {
+		await page.goto(path);
+		const blanks = page.locator("[data-fill]");
+		expect(await blanks.count(), path).toBeLessThanOrEqual(2);
+		await expect(page.locator("body"), path).not.toContainText("TODO");
 	}
 });
 

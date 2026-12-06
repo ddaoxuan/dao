@@ -4,7 +4,7 @@ import { faq } from "./faq";
 import { buildLlmsTxt } from "./llms";
 import { formatDate, getPost, posts, readingTime } from "./posts";
 import { absoluteUrl } from "./profile";
-import { blogPostingSchema, faqSchema, personSchema } from "./seo";
+import { blogPostingSchema, personSchema, websiteSchema } from "./seo";
 
 describe("posts", () => {
 	it("has unique slugs, newest first", () => {
@@ -38,11 +38,10 @@ describe("structured data", () => {
 		expect(person.sameAs).toHaveLength(3);
 	});
 
-	it("never publishes a TODO answer in FAQPage", () => {
-		const schema = faqSchema([...faq, { question: "Placeholder?", answer: "TODO: answer" }]);
-		const answers = schema.mainEntity.map((q) => q.acceptedAnswer.text);
-		expect(answers.length).toBeGreaterThan(0);
-		expect(answers.some((text) => text.includes("TODO"))).toBe(false);
+	it("declares the site as a WebSite authored by the person", () => {
+		const site = websiteSchema();
+		expect(site["@type"]).toBe("WebSite");
+		expect(site.author["@id"]).toBe(personSchema()["@id"]);
 	});
 
 	it("links each BlogPosting to its canonical URL", () => {

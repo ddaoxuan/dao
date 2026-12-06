@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 
-import type { FaqItem } from "./faq";
 import type { Post } from "./posts";
 import { absoluteUrl, BASE_PATH, knowsAbout, profile, sameAs } from "./profile";
-
-const isTodo = (text: string) => text.startsWith("TODO");
 
 export function pageMetadata({
 	title,
@@ -90,21 +87,6 @@ export function profilePageSchema() {
 		url: absoluteUrl("/about"),
 		isPartOf: { "@id": websiteId },
 		mainEntity: personSchema(),
-	};
-}
-
-/** FAQPage. Placeholder answers are left out so no TODO reaches search engines. */
-export function faqSchema(items: FaqItem[]) {
-	return {
-		"@context": "https://schema.org",
-		"@type": "FAQPage",
-		mainEntity: items
-			.filter((item) => !isTodo(item.answer))
-			.map((item) => ({
-				"@type": "Question",
-				name: item.question,
-				acceptedAnswer: { "@type": "Answer", text: item.answer },
-			})),
 	};
 }
 

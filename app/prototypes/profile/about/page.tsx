@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 
-import { SayHello, TodoList } from "../_components/blocks";
 import { JsonLd } from "../_components/json-ld";
-import { Container, Copy, Section, Todo } from "../_components/ui";
-import { openSource, principles, skills, talks, timeline } from "../_data/expertise";
-import { profile } from "../_data/profile";
+import { Container, Fill } from "../_components/ui";
+import { principles, skills } from "../_data/expertise";
+import { profile, slots } from "../_data/profile";
 import { breadcrumbSchema, pageMetadata, profilePageSchema } from "../_data/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,100 +24,94 @@ export default function AboutPage() {
 				])}
 			/>
 
-			<section aria-labelledby="about-heading" className="py-16 sm:py-20">
+			<section aria-labelledby="about-heading" className="banner">
 				<Container>
-					<h1
-						id="about-heading"
-						className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl"
-					>
-						About
-					</h1>
-					<p className="mt-5 max-w-2xl text-lg text-(--pf-muted)">
-						I&apos;m {profile.name}, a {profile.role} at {profile.employer.name} based in{" "}
-						{profile.location.city}, with {profile.experience}.
+					<h1 id="about-heading">{profile.name}</h1>
+					<p className="lead">
+						{profile.role} at {profile.employer.name}, based in {profile.location.city}.
 					</p>
 				</Container>
 			</section>
 
-			<Section
-				id="experience"
-				title="Experience"
-				lead={`I'm currently a ${profile.role} at ${profile.employer.name}; before that I built e-commerce storefronts with Next.js.`}
-			>
-				<ol className="border-l border-(--pf-border)">
-					{timeline.map((role, index) => (
-						<li key={index} className="relative pb-8 pl-6 last:pb-0">
-							<span
-								aria-hidden="true"
-								className="absolute top-2 -left-[5px] size-2.5 rounded-full bg-(--pf-accent)"
-							/>
-							<p className="text-sm text-(--pf-muted)">
-								<Copy text={role.period} />
-							</p>
-							<h3 className="mt-1 font-semibold">
-								<Copy text={role.title} /> · <Copy text={role.org} />
-							</h3>
-							<p className="mt-1 text-(--pf-muted)">
-								<Copy text={role.detail} />
-							</p>
-						</li>
-					))}
-				</ol>
-			</Section>
+			<section aria-labelledby="experience-heading" className="section">
+				<Container>
+					<div className="head">
+						<h2 id="experience-heading">Where I have worked</h2>
+					</div>
+					<table className="table">
+						<thead>
+							<tr>
+								<th scope="col">When</th>
+								<th scope="col">Role</th>
+								<th scope="col">Where</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Now</td>
+								<td>{profile.role}</td>
+								<td>{profile.employer.name}</td>
+							</tr>
+							<tr>
+								<td>5+ years</td>
+								<td>E-commerce storefronts with Next.js</td>
+								<td>
+									<Fill name="earlier-roles">{slots.earlierRoles}</Fill>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</Container>
+			</section>
 
-			<Section
-				id="principles"
-				title="How I work"
-				lead="I measure before I optimise, ship less JavaScript and write my reasoning down."
-			>
-				<p className="mb-5 text-sm">
-					<Todo>TODO: draft principles, confirm or rewrite in your own words</Todo>
-				</p>
-				<dl className="grid gap-4 sm:grid-cols-2">
-					{principles.map((item) => (
-						<div
-							key={item.title}
-							className="rounded-xl border border-(--pf-border) bg-(--pf-surface) p-5"
-						>
-							<dt className="font-semibold">{item.title}</dt>
-							<dd className="mt-2 text-sm text-(--pf-muted)">{item.detail}</dd>
-						</div>
-					))}
-				</dl>
-			</Section>
+			<section aria-labelledby="principles-heading" className="section">
+				<Container>
+					<div className="head">
+						<h2 id="principles-heading">How I work</h2>
+					</div>
+					<ul className="principles">
+						{principles.map((item) => (
+							<li key={item.title}>
+								<h3>{item.title}</h3>
+								<p>{item.detail}</p>
+							</li>
+						))}
+					</ul>
+				</Container>
+			</section>
 
-			<Section
-				id="skills"
-				title="Skills"
-				lead="My core stack is Next.js, React and Vercel, applied to e-commerce."
-			>
-				<ul className="flex flex-wrap gap-2">
-					{skills.map((skill) => (
-						<li
-							key={skill}
-							className="rounded-full border border-(--pf-border) bg-(--pf-surface) px-3 py-1 text-sm"
-						>
-							{skill}
-						</li>
-					))}
-				</ul>
-			</Section>
+			<section aria-labelledby="skills-heading" className="band-paper">
+				<Container>
+					<div className="head">
+						<h2 id="skills-heading">Tools I reach for</h2>
+					</div>
+					<ul className="skills">
+						{skills.map((skill) => (
+							<li key={skill}>{skill}</li>
+						))}
+					</ul>
+				</Container>
+			</section>
 
-			<Section id="talks" title="Talks" lead="Talks and podcast appearances.">
-				<TodoList items={talks} />
-			</Section>
-
-			<Section id="open-source" title="Open source" lead="Open-source projects and contributions.">
-				<TodoList items={openSource} />
-			</Section>
-
-			<Section
-				id="contact"
-				title="Say hello"
-				lead="I'm always happy to talk about Next.js, performance and commerce."
-			>
-				<SayHello />
-			</Section>
+			<section aria-labelledby="elsewhere-heading" className="section">
+				<Container className="cols">
+					<div className="head elsewhere-head">
+						<h2 id="elsewhere-heading">Elsewhere</h2>
+						<p className="lead">
+							<Fill name="in-public">{slots.inPublic}</Fill>
+						</p>
+					</div>
+					<ul className="reach">
+						{profile.links.map((link) => (
+							<li key={link.label}>
+								<a href={link.href} target="_blank" rel="noopener noreferrer">
+									{link.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</Container>
+			</section>
 		</>
 	);
 }

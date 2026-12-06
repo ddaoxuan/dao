@@ -1,5 +1,5 @@
-// Facts only. Anything unknown is a `TODO` string and renders as a visibly
-// marked placeholder, never as invented copy.
+// Facts only. Anything unknown is a quiet slot (see `slots`), listed in the PR
+// for the owner to fill, never invented copy.
 
 export const SITE_URL = "https://www.daoxuan.dev";
 export const BASE_PATH = "/prototypes/profile";
@@ -10,7 +10,9 @@ export const profile = {
 	employer: { name: "Vercel", url: "https://vercel.com" },
 	location: { city: "London", country: "GB" },
 	experience: "5+ years building high-performance e-commerce storefronts with Next.js",
-	/** Answer-first line: what he is expert in. */
+	/** Answer-first line: what he is expert in (the home h1). */
+	headline: "I make Next.js storefronts fast",
+	/** The longer positioning, for metadata, OG and llms.txt. */
 	positioning:
 		"I make Next.js commerce storefronts fast, and help teams get the most out of the Vercel platform.",
 	links: [
@@ -37,10 +39,15 @@ export const knowsAbout = [
 	"Caching and Incremental Static Regeneration",
 ];
 
-/** Placeholders the owner must fill before this prototype ships. */
-export const TODO = {
-	email: "TODO: email address",
-	now: "TODO: what you are focused on lately (2 or 3 lines)",
+/**
+ * Facts the owner has not given yet. Each renders as a quiet blank
+ * (`<Fill>`), at most two a page, and is listed in the PR for the owner.
+ */
+export const slots = {
+	email: "Email address to come",
+	now: "A note on current focus to come",
+	earlierRoles: "Earlier roles and dates to come",
+	inPublic: "Projects, talks and open source to come",
 } as const;
 
 export function absoluteUrl(path = ""): string {

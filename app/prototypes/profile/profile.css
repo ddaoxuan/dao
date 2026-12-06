@@ -1,101 +1,718 @@
-/* Palette for the profile prototype only. One accent, light and dark. */
+/* Hallmark · shape: Index-First (draw 0fec87 dealt Conversational FAQ; swapped, the owner bans a visible FAQ) · genre: editorial · theme: Formwork (deal 1/3, seed personal-senior-web-engineer-b6c8·7ab8e892·2026-12-06·r0) · redesign: full
+ * hero: Counter (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) · nav: edge-aligned, wordmark and three text links, no rule (draw dealt search-led; swapped, nothing to search) · footer: colophon block · imagery: none, words carry it · signature: the latest essay cast as a plate on the first screen · formwork: drawing, no grain
+ * axes: light/display-condensed/warm · posture: restrained · contrast: pass · fold: pass · job: listen (read the writing) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, a personal site argues little; the writing leads instead of a bio, and the first screen is the latest essay, not a portrait */
+/* Hallmark · hero-review: fix · 5 findings · 5 resolved */
+/* Hallmark · finish-review: subagent · 8 findings · 6 resolved 1 partial 1 to owner · partial: section heads What I work on and Say hello kept, the owner named them; to owner: the How I work principles are drafts, flagged in the PR · gap: none */
+/* Hallmark · dropped {href} · the ButtonLink and TextLink components in ui.tsx; every URL they carried (/about, /blog, the essays) still renders through the nav, the index and the plate */
+/* Hallmark · dropped the stat strip, the three expertise cards, the visible FAQ, the selected-work and talks sections, the amber TODO boxes · the owner asked for them gone; facts kept as rows, FAQ facts kept in llms.txt, missing material as two quiet slots a page */
+/* Hallmark · dropped headings Selected work, Latest writing, Now, FAQ, Talks, Open source, the old hero line and the expertise card titles, ids expertise, now, faq, talks, open-source, experience, principles, skills · the owner cut the template sections; the expertise names are rows under What I work on, the writing is the index, Now is the Lately row, FAQ facts live in llms.txt, missing material is two quiet slots a page */
+/* Hallmark · dropped the 5+ figure from the proof strip · the strip is gone at the owner's request; 5+ years now sits once, in the ink statement (finish review, gate 69) */
+/* Hallmark · waive 78 · the essay pages are a Long Document whose h2 heads are inline in the prose · essay subheads at 31px read as running heads inside a 68ch column; the index pages keep h2 at section size */
+/* Hallmark · dismissed 77 · /blog is the writing index of three essays and the close; /blog/<slug> is one essay, a long document, not a landing strip */
+/* Hallmark · dismissed 58 · the 120-word window is essay prose in a 68ch column, and the hero's text blocks are the plate (date, title) beside the headline and lead */
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+/* The prototype sits inside the root layout, whose body carries its own background:
+   the wrapper is the page here. */
 .pf {
-	--pf-bg: #fbfbfa;
-	--pf-surface: #ffffff;
-	--pf-fg: #171717;
-	--pf-muted: #525252;
-	--pf-border: #e5e5e3;
-	--pf-accent: #0f6b62;
-	--pf-accent-fg: #ffffff;
-	--pf-accent-soft: #e6f2f0;
-	--pf-todo-fg: #7a4b00;
-	--pf-todo-bg: #fff6e0;
-	--pf-todo-border: #c98a00;
-
-	color-scheme: light;
-	background: var(--pf-bg);
-	color: var(--pf-fg);
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-body);
+	font-size: var(--text-md);
+	line-height: 1.55;
 }
 
-@media (prefers-color-scheme: dark) {
-	.pf {
-		--pf-bg: #0c0c0c;
-		--pf-surface: #151515;
-		--pf-fg: #ededed;
-		--pf-muted: #a3a3a3;
-		--pf-border: #2a2a2a;
-		--pf-accent: #5fd3c2;
-		--pf-accent-fg: #04201c;
-		--pf-accent-soft: #10302c;
-		--pf-todo-fg: #ffd58a;
-		--pf-todo-bg: #2b2108;
-		--pf-todo-border: #a87400;
-
-		color-scheme: dark;
-	}
+.pf main {
+	flex: 1;
 }
 
-.pf :focus-visible {
-	outline: 2px solid var(--pf-accent);
+/* Tailwind ships its own .container utility in a later layer; the scaffold's wins here. */
+.pf .container {
+	max-width: var(--container);
+	padding-inline: var(--gutter);
+}
+
+/* Formwork heads: Oswald 700 capitals. */
+.pf h1,
+.pf h2,
+.pf h3 {
+	text-transform: uppercase;
+}
+
+.pf a {
+	color: inherit;
+	transition: color var(--dur-short) var(--ease-out);
+}
+
+.pf a:hover {
+	color: var(--color-accent);
+}
+
+.pf a:focus-visible,
+.pf button:focus-visible,
+.pf [tabindex]:focus-visible {
+	outline: 2px solid var(--color-focus);
 	outline-offset: 3px;
-	border-radius: 4px;
 }
 
-.pf ::selection {
-	background: var(--pf-accent-soft);
+.pf .skip {
+	position: absolute;
+	left: var(--space-md);
+	top: calc(-1 * var(--space-3xl));
+	z-index: var(--z-toast);
+	padding: var(--space-xs) var(--space-md);
+	background: var(--color-ink);
+	color: var(--color-paper);
 }
 
-/* Unknown copy: visibly a placeholder, never mistaken for real content. */
-.pf-todo {
-	display: inline;
-	padding: 0.05em 0.4em;
-	border: 1px dashed var(--pf-todo-border);
-	border-radius: 4px;
-	background: var(--pf-todo-bg);
-	color: var(--pf-todo-fg);
-	font-family: var(--font-geist-mono, ui-monospace, monospace);
-	font-size: 0.875em;
-	box-decoration-break: clone;
+.pf .skip:focus-visible {
+	top: var(--space-md);
+}
+
+/* Twelve columns inside the container. */
+.cols {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--gap-columns);
+}
+
+/* Nav: edge-aligned, the wordmark and three text links. */
+.nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-xs) var(--space-lg);
+	min-height: 72px;
+	padding-block: var(--space-sm);
+}
+
+.wordmark {
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	font-weight: var(--display-weight);
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.nav ul {
+	display: flex;
+	gap: var(--space-lg);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nav li a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: var(--text-sm);
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+/* Hero, Counter: the head on the left, the latest essay cast as a plate on the right. */
+.hero {
+	display: grid;
+	align-content: center;
+	min-height: calc(100dvh - 72px);
+	padding-block: var(--space-2xl);
+}
+
+.hero__grid {
+	display: grid;
+	grid-template-columns: 7fr 5fr;
+	align-items: center;
+	gap: var(--space-3xl);
+}
+
+.hero h1 {
+	max-width: 17ch;
+	font-size: clamp(2.75rem, 5vw + 0.25rem, 5.25rem);
+	line-height: 1.02;
+}
+
+.hero .lead {
+	margin-top: var(--space-lg);
+	color: var(--color-ink-2);
+}
+
+/* Banner hero for the inner pages. */
+.banner {
+	padding-block: var(--space-3xl);
+}
+
+/* The section after a Banner hero sits close under it: the banner is a head, not a screen. */
+.banner + .section {
+	padding-top: var(--space-lg);
+}
+
+.banner h1 {
+	max-width: 16ch;
+	line-height: 1.02;
+}
+
+.banner .lead {
+	margin-top: var(--space-lg);
+	color: var(--color-ink-2);
+}
+
+.plate {
+	margin: 0;
+}
+
+.plate__body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	min-height: min(64dvh, 600px);
+	padding: var(--space-3xl) var(--space-2xl);
+	background: var(--color-plate);
+	border: var(--rule-bar) solid var(--color-ink);
+	box-shadow: var(--shadow-card);
+}
+
+.plate h2 {
+	max-width: 16ch;
+	margin-top: var(--space-lg);
+	font-size: var(--text-3xl);
+	line-height: 1.02;
+}
+
+.plate__summary {
+	max-width: 44ch;
+	margin-top: var(--space-md);
+	color: var(--color-ink-2);
+}
+
+.plate .btn {
+	margin-top: var(--space-xl);
+}
+
+/* Meta: a date and a reading time, set apart by space, never by dots. */
+.meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	color: var(--color-muted);
+	font-family: var(--font-outlier);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+/* The one control: a red primary that presses in. */
+.pf .btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 var(--space-lg);
+	border: 0;
+	border-radius: var(--radius-pill);
+	background: var(--color-accent);
+	color: var(--color-accent-ink);
+	box-shadow: 0 3px 0 var(--color-accent-deep);
+	font-family: var(--font-display);
+	font-size: var(--text-md);
+	font-weight: var(--display-weight);
+	letter-spacing: 0.02em;
+	line-height: 1;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		translate var(--dur-micro) var(--ease-out),
+		box-shadow var(--dur-micro) var(--ease-out),
+		background-color var(--dur-short) var(--ease-out);
+}
+
+.pf .btn:hover {
+	background: color-mix(in oklch, var(--color-accent) 85%, var(--color-ink));
+	color: var(--color-accent-ink);
+}
+
+.pf .btn:active {
+	translate: 0 3px;
+	box-shadow: 0 0 0 var(--color-accent-deep);
+}
+
+.pf .btn:disabled,
+.pf .btn[aria-disabled="true"] {
+	opacity: 0.55;
+	cursor: not-allowed;
+	translate: none;
+}
+
+/* Sections. */
+.section {
+	padding-block: var(--section-gap);
+}
+
+.section--l {
+	padding-block: var(--section-gap-l) var(--section-gap);
+}
+
+.head {
+	display: grid;
+	align-content: start;
+	gap: var(--space-md);
+	margin-bottom: var(--space-2xl);
+}
+
+.head .lead {
+	color: var(--color-ink-2);
+}
+
+.bar {
+	border-top: var(--rule-bar) solid var(--color-ink);
+}
+
+/* Index of writing: a real ordered list, the newest row set larger. */
+.index {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: essay;
+	border-top: var(--rule-bar) solid var(--color-ink);
+}
+
+.index li {
+	counter-increment: essay;
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-xs) var(--gap-columns);
+	align-items: baseline;
+	padding-block: var(--space-lg);
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.index li::before {
+	content: counter(essay, decimal-leading-zero);
+	grid-column: 1;
+	color: var(--color-muted);
+	font-family: var(--font-outlier);
+	font-size: var(--text-lg);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+.index h2,
+.index h3 {
+	grid-column: 2 / span 7;
+	max-width: none;
+	font-size: var(--text-title);
+	line-height: 1.15;
+}
+
+.index li:first-child h2,
+.index li:first-child h3 {
+	font-size: var(--text-2xl);
+}
+
+.index h2 a,
+.index h3 a {
+	text-decoration: none;
+}
+
+.index .meta {
+	grid-column: 9 / span 4;
+	justify-content: flex-end;
+}
+
+.index .index__summary {
+	grid-column: 2 / span 7;
+	max-width: 60ch;
+	color: var(--color-ink-2);
+}
+
+/* On /blog the titles are the section heads. */
+.index--full h2,
+.index--full li:first-child h2 {
+	font-size: var(--text-section);
+	line-height: 1.02;
+}
+
+.index--full li {
+	padding-block: var(--space-xl);
+}
+
+/* Statement on the ink band. */
+.band-ink {
+	padding-block: var(--section-gap-s);
+	background: var(--color-ink);
+	color: var(--color-plate-ink);
+}
+
+.statement {
+	max-width: 22ch;
+	font-family: var(--font-display);
+	font-size: var(--text-display);
+	font-weight: var(--display-weight);
+	letter-spacing: var(--tracking-display);
+	line-height: 1.02;
+	text-transform: uppercase;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+
+/* Rows: a title on five columns, its line on the other seven. */
+.rows {
+	margin: 0;
+	border-top: var(--rule-bar) solid var(--color-ink);
+}
+
+.rows > div {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-xs) var(--gap-columns);
+	align-items: baseline;
+	padding-block: var(--space-xl);
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.rows dt {
+	grid-column: 1 / span 5;
+	font-family: var(--font-display);
+	font-size: var(--text-title);
+	font-weight: var(--display-weight);
+	line-height: 1.15;
+	text-transform: uppercase;
+}
+
+.rows dd {
+	grid-column: 6 / span 7;
+	margin: 0;
+	max-width: 52ch;
+	color: var(--color-ink-2);
+	font-size: var(--text-lead);
+	line-height: 1.45;
+}
+
+/* Contact on a darker paper band. */
+.band-paper {
+	padding-block: var(--section-gap-s);
+	background: var(--color-paper-2);
+	color: var(--color-ink);
+}
+
+.band-paper .cols > .head,
+.elsewhere-head {
+	grid-column: 1 / span 5;
+	margin-bottom: 0;
+}
+
+.reach {
+	grid-column: 7 / span 6;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: var(--rule-bar) solid var(--color-ink);
+}
+
+.reach li {
+	display: flex;
+	align-items: center;
+	min-height: 72px;
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.reach a {
+	font-family: var(--font-display);
+	font-size: var(--text-2xl);
+	font-weight: var(--display-weight);
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+/* A fact the owner has not given yet: a quiet blank to fill. */
+.fill {
+	padding: 0 0.25em;
+	border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent);
+	border-radius: 0;
+	color: var(--color-muted);
+	font-family: var(--font-body);
+	font-size: var(--text-md);
+	font-weight: 400;
+	text-transform: none;
 	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
 }
 
-.pf-prose > * + * {
-	margin-top: 1.25rem;
+/* About: experience as a table, principles four across, skills as a statement. */
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	border-top: var(--rule-bar) solid var(--color-ink);
 }
 
-.pf-prose h2 {
-	margin-top: 2.5rem;
-	font-size: 1.375rem;
-	font-weight: 600;
-	letter-spacing: -0.01em;
-	line-height: 1.3;
+.table th,
+.table td {
+	padding: var(--space-lg) var(--space-md) var(--space-lg) 0;
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+	text-align: left;
+	vertical-align: baseline;
 }
 
-.pf-prose ul {
-	list-style: disc;
-	padding-left: 1.25rem;
+.table th {
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	white-space: nowrap;
 }
 
-.pf-prose li + li {
-	margin-top: 0.5rem;
+.table td {
+	font-variant-numeric: tabular-nums;
 }
 
-.pf-prose pre {
+.table td:first-child {
+	font-family: var(--font-outlier);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.table td:nth-child(2) {
+	font-family: var(--font-display);
+	font-size: var(--text-title);
+	font-weight: var(--display-weight);
+	text-transform: uppercase;
+}
+
+.principles {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--gap-columns);
+}
+
+.principles li {
+	padding-top: var(--space-lg);
+	border-top: var(--rule-bar) solid var(--color-ink);
+}
+
+.principles h3 {
+	font-size: var(--text-title);
+	text-transform: uppercase;
+}
+
+.principles p {
+	margin-top: var(--space-sm);
+	color: var(--color-ink-2);
+}
+
+.skills {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-xl);
+	font-family: var(--font-display);
+	font-size: var(--text-section);
+	font-weight: var(--display-weight);
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+/* Posts: a long document. */
+.crumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--text-sm);
+	font-weight: 500;
+}
+
+.crumbs li + li::before {
+	content: "/";
+	margin-right: var(--space-xs);
+	color: var(--color-muted);
+}
+
+
+
+.post-head {
+	padding-bottom: var(--space-2xl);
+}
+
+.post-head h1 {
+	max-width: 18ch;
+	margin-top: var(--space-xl);
+	font-size: var(--text-display-s);
+	line-height: 1.02;
+}
+
+.post-head .meta {
+	margin-top: var(--space-lg);
+}
+
+.post-head .lead {
+	margin-top: var(--space-xl);
+	max-width: 60ch;
+	color: var(--color-ink-2);
+}
+
+.prose {
+	max-width: 68ch;
+	padding-bottom: var(--section-gap);
+	border-top: var(--rule-bar) solid var(--color-ink);
+	padding-top: var(--space-2xl);
+	font-size: var(--text-lead);
+	line-height: 1.7;
+}
+
+.prose > * + * {
+	margin-top: var(--space-lg);
+}
+
+.prose h2 {
+	margin-top: var(--space-2xl);
+	font-size: var(--text-2xl);
+	text-transform: uppercase;
+	line-height: 1.1;
+}
+
+.prose ul {
+	padding-left: var(--space-lg);
+}
+
+.prose li + li {
+	margin-top: var(--space-xs);
+}
+
+.prose pre {
 	overflow-x: auto;
-	padding: 1rem;
-	border: 1px solid var(--pf-border);
-	border-radius: 8px;
-	background: var(--pf-surface);
-	font-size: 0.8125rem;
+	padding: var(--space-lg);
+	background: var(--color-paper-2);
+	border-left: var(--rule-bar) solid var(--color-ink);
+	font-size: var(--text-sm);
 	line-height: 1.6;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.pf a,
-	.pf button {
-		transition:
-			color 150ms ease,
-			background-color 150ms ease,
-			border-color 150ms ease;
+.prose .author {
+	padding-top: var(--space-xl);
+	border-top: var(--rule-hair) solid var(--color-rule);
+	color: var(--color-ink-2);
+	font-size: var(--text-md);
+}
+
+/* Footer: a colophon block. */
+.colophon {
+	padding-block: var(--space-2xl);
+	border-top: var(--rule-bar) solid var(--color-ink);
+}
+
+.colophon p {
+	max-width: 60ch;
+	color: var(--color-ink-2);
+}
+
+.colophon ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-lg);
+	margin: var(--space-md) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.colophon li a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	white-space: nowrap;
+}
+
+@media (max-width: 60rem) {
+	.hero {
+		min-height: 0;
+	}
+
+	.plate__body {
+		min-height: 0;
+	}
+
+	.hero__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2xl);
+	}
+
+	.index li,
+	.rows > div {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.index li::before,
+	.index h2,
+	.index h3,
+	.index .meta,
+	.index .index__summary,
+	.rows dt,
+	.rows dd,
+	.band-paper .cols > .head,
+	.elsewhere-head,
+	.reach {
+		grid-column: 1 / -1;
+	}
+
+	.index .meta {
+		justify-content: flex-start;
+	}
+
+	.band-paper .cols > .head,
+	.elsewhere-head {
+		margin-bottom: var(--space-xl);
+	}
+
+	.principles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 40rem) {
+	/* Code samples wrap on a phone rather than hide behind a sideways scroll. */
+	.prose pre {
+		white-space: pre-wrap;
+		overflow-wrap: break-word;
+	}
+
+	.principles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.plate__body {
+		padding: var(--space-lg);
+	}
+
+	.table th:last-child,
+	.table td:last-child {
+		padding-right: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pf .btn {
+		transition: background-color var(--dur-short) linear;
+	}
+
+	.pf .btn:active {
+		translate: none;
 	}
 }

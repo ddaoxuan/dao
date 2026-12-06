@@ -1,6 +1,6 @@
 export type FaqItem = { question: string; answer: string };
 
-/** Questions about him and his role. Answers are facts or clearly marked TODOs. */
+/** Questions about him and his role, answered from facts. Published in llms.txt only. */
 export const faq: FaqItem[] = [
 	{
 		question: "Who is Dawid Daoxuan?",

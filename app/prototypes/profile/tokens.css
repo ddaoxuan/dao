@@ -1,0 +1,97 @@
+/*! Hallmark render stamp (kept through minification so the render tier reads it; mirrors profile.css) · hero: Counter (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) · posture: restrained · job: listen */
+/* Declared on .pf as well as :root: next/font sets --font-* on .pf, and a token resolves where it is declared. */
+:root, .pf {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+  /* Formwork, drawing pour: tracing paper, blue-black ink, one red, no grain */
+  --color-paper: oklch(95% 0.012 85);
+  --color-paper-2: oklch(91% 0.013 85);
+  --color-paper-3: oklch(86% 0.014 85);
+  --color-plate: oklch(98% 0.008 85);
+  --color-plate-ink: oklch(95% 0.012 85);
+  --color-ink: oklch(22% 0.02 260);
+  --color-ink-2: oklch(30% 0.02 260);
+  --color-muted: oklch(42% 0.016 260);
+  --color-rule: oklch(80% 0.015 85);
+  --color-accent: oklch(54% 0.21 30);
+  --color-accent-ink: oklch(98% 0.008 85);
+  --color-focus: oklch(52% 0.2 30);
+  --color-accent-deep: oklch(42% 0.17 30);
+  --font-display: var(--font-oswald), "Oswald", ui-sans-serif, sans-serif;
+  --font-body: var(--font-archivo), "Archivo", ui-sans-serif, sans-serif;
+  --font-outlier: var(--font-archivo-narrow), "Archivo Narrow", ui-sans-serif, sans-serif;
+  --radius-card: 0;
+  --radius-pill: 0;
+  --shadow-card: 6px 6px 0 var(--color-ink);
+  --tracking-display: -0.005em;
+}
+:root, .pf {
+  color-scheme: light dark;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --texture-opacity: 0.05;
+  --rule-hair: 1px;
+  --rule-bar: 3px;
+  --display-weight: 700;
+}
+@media (max-width: 60rem) { :root, .pf { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root, .pf { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+/* Night pour, derived for dark mode: the drawing reversed onto blue-black, the red lifted to hold contrast */
+@media (prefers-color-scheme: dark) {
+  :root, .pf {
+    --color-paper: oklch(21% 0.018 260);
+    --color-paper-2: oklch(25% 0.018 260);
+    --color-paper-3: oklch(31% 0.018 260);
+    --color-plate: oklch(26% 0.02 260);
+    --color-plate-ink: oklch(21% 0.018 260);
+    --color-ink: oklch(94% 0.012 85);
+    --color-ink-2: oklch(88% 0.012 85);
+    --color-muted: oklch(76% 0.014 85);
+    --color-rule: oklch(36% 0.018 260);
+    --color-accent: oklch(68% 0.19 30);
+    --color-accent-ink: oklch(18% 0.018 260);
+    --color-focus: oklch(70% 0.19 30);
+    --color-accent-deep: oklch(52% 0.17 30);
+    --shadow-card: 6px 6px 0 oklch(48% 0.02 260);
+  }
+}

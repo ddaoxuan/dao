@@ -16,5 +16,5 @@ export default async function Image({
 	params: { slug: string } | Promise<{ slug: string }>;
 }) {
 	const post = getPost((await params).slug);
-	return renderOgImage({ eyebrow: "Writing", title: post?.title ?? "Writing" });
+	return renderOgImage({ kicker: "Writing", title: post?.title ?? "Writing" });
 }
