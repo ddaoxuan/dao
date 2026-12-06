@@ -1,0 +1,43 @@
+/* Styles that Tailwind classes can't express neatly. Imported only by the
+   zine layout and its components, so nothing leaks into the other pages. */
+
+.root {
+	background-color: #fff4d6;
+	background-image: radial-gradient(rgb(0 0 0 / 0.13) 1.5px, transparent 1.5px);
+	background-size: 18px 18px;
+	font-family: var(--font-zine-sans), "Arial Black", Arial, sans-serif;
+}
+
+.root :focus-visible {
+	outline: 4px solid #2f5bff;
+	outline-offset: 3px;
+}
+
+.marquee {
+	overflow: hidden;
+}
+
+.track {
+	display: flex;
+	width: max-content;
+	animation: marquee 24s linear infinite;
+}
+
+.marquee:hover .track {
+	animation-play-state: paused;
+}
+
+@keyframes marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.track {
+		animation: none;
+	}
+}
