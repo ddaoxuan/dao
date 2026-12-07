@@ -120,6 +120,9 @@
 .email-backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
 .sc .email-dialog,
 .email-dialog {
+	position: fixed;
+	inset: 0;
+	height: fit-content;
 	width: min(560px, calc(100% - 2 * var(--space-md)));
 	max-height: calc(100dvh - 2 * var(--space-md));
 	overflow: auto;

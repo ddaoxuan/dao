@@ -2,6 +2,8 @@
  * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · hero: the field masthead with the title, the summary and a facts row · nav: shared top bar · footer: shared colophon · imagery: playwright screenshots of the live sites, or a dashed slot where none exist yet · signature: the screen sits straight under the field, full container width
  * axes: light/grotesk-heavy/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, a case-study page is a known shape; tied it to the home page with its row grid, its card frame and the night band */
+/* Hallmark · waive 44c · the case masthead is a banner, not a full screen · inner pages open on a banner of the field so the screenshot of the work shows above the fold */
+/* Hallmark · waive 77 · the stack section is a short row of tool names · a project's stack is a handful of tools, set as pills beside its links, not padded to fill */
 /* Hallmark · waive 81 · work pages hold no screenshot yet · the brief asks for a styled slot until the owner adds one */
 
 /* Every colour below is a palette token declared in showcase.css. */
@@ -97,6 +99,7 @@
 .case-built > .case-h2 { grid-column: 1 / span 8; }
 
 .case-built__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); counter-reset: none; }
+.case-built__list:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .case-built__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-lg); align-items: baseline; padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
 .case-built__n { font-family: var(--font-display); font-size: var(--text-card); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--color-accent); font-variant-numeric: tabular-nums; }
 .case-built__list p { font-size: var(--text-lead); line-height: 1.4; max-width: 36ch; }
@@ -141,7 +144,7 @@
 	.case-built > .case-h2, .case-built__shot,
 	.case-pair > section:first-child, .case-pair > section:last-child,
 	.case-next__grid > .case-h2, .case-next__body { grid-column: 1 / -1; }
-	.case-built__list { grid-template-columns: minmax(0, 1fr); }
+	.case-built__list, .case-built__list:has(> li:nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
 	.case { padding-top: var(--space-lg); }

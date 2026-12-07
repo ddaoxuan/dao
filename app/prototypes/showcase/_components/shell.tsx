@@ -6,6 +6,7 @@ import { BASE } from "../_lib/site";
 import type { Palette } from "../palettes";
 import { EmailButton } from "./email-dialog";
 import { PaletteSwitcher } from "./palette-switcher";
+import { POPUP_ROOT_ID } from "./popup-root";
 import { type Section, SiteNav } from "./site-nav";
 import { Toasts } from "./toasts";
 
@@ -56,6 +57,7 @@ export function Shell({
 					</a>
 				</div>
 			</footer>
+			<div id={POPUP_ROOT_ID} className="popups" />
 			<Toasts />
 		</div>
 	);

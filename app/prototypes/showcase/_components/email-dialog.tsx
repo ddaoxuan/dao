@@ -19,12 +19,18 @@ import { useRef, useState } from "react";
 import { type ContactField, LIMITS } from "../_lib/contact";
 import { sendContactAction } from "../_lib/contact-action";
 import { EMAIL_TODO, composeMailto } from "../_lib/email";
+import { POPUP_ROOT_ID } from "./popup-root";
 
 type Phase =
 	| { kind: "idle" }
 	| { kind: "sending" }
 	| { kind: "error"; message: string }
 	| { kind: "fallback"; mailto: string };
+
+/** Popups render at the shell root, so the section that holds the trigger can't restyle them. */
+function popupRoot() {
+	return typeof document === "undefined" ? null : document.getElementById(POPUP_ROOT_ID);
+}
 
 export async function copyAddress() {
 	try {
@@ -54,7 +60,7 @@ export function EmailButton({ label = "Email me", className = "button" }: { labe
 		}
 		switch (result.status) {
 			case "sent":
-				toast.success("Message sent", { description: "Thanks. I reply from my own inbox." });
+				toast.success("Message delivered", { description: "I’ll reply by email." });
 				form.reset();
 				setPhase({ kind: "idle" });
 				setOpen(false);
@@ -85,6 +91,7 @@ export function EmailButton({ label = "Email me", className = "button" }: { labe
 
 	return (
 		<Dialog
+			container={popupRoot()}
 			open={open}
 			onOpenChange={(next) => {
 				setOpen(next);

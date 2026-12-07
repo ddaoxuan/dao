@@ -3,6 +3,9 @@
  * axes: light/grotesk-heavy/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, a blog layout is a known shape; the cover band and field rule tie it to the home page's poster */
 
+/* Hallmark · waive 78 · the index heads are post titles, set as an index list · on /blog the h2s name posts in a list, sized as titles, not section heads */
+/* Hallmark · waive 49b · long post titles wrap on a phone · the titles are headings set large and wrap at 375px by design, never a control */
+/* Hallmark · waive 79 · the post masthead is a banner · under it the night cover band with the title starts at once, then the post */
 /* Every colour comes from the palette tokens in showcase.css; the code face is declared here. */
 :root {
 	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -35,7 +38,7 @@
 
 /* ---------- Index ---------- */
 
-.blog-index { padding-block: var(--section-gap-s) var(--section-gap); }
+.blog-index { padding-block: var(--space-2xl) var(--section-gap); }
 
 .blog-lead {
 	display: grid;
@@ -116,16 +119,16 @@
 	align-items: start;
 	padding-block: var(--section-gap-s) var(--section-gap);
 }
-.post-toc { grid-column: 1 / span 3; position: sticky; top: var(--space-xl); display: grid; gap: var(--space-sm); font-size: var(--text-sm); }
+.post-toc { grid-column: 1 / span 4; position: sticky; top: var(--space-xl); display: grid; gap: var(--space-sm); font-size: var(--text-sm); }
 .post-toc__title { font-weight: 700; }
 .post-toc ol { display: grid; gap: var(--space-2xs); border-left: 2px solid var(--color-rule); }
 .post-toc a { display: block; padding: var(--space-xs) var(--space-md); margin-left: -2px; border-left: 2px solid transparent; color: var(--color-ink-2); text-decoration: none; line-height: 1.35; }
 .post-toc a:hover { color: var(--color-ink); border-left-color: var(--color-field); }
 
-.post-body { grid-column: 4 / span 8; min-width: 0; max-width: 68ch; font-size: var(--text-body-long); line-height: 1.7; color: var(--color-ink); }
+.post-body { grid-column: 5 / span 8; min-width: 0; max-width: 56ch; font-size: var(--text-body-long); line-height: 1.7; color: var(--color-ink); }
 .post-body > * + * { margin-top: 1.25em; }
 
-@media (max-width: 60rem) {
+@media (max-width: 72rem) {
 	.post-toc, .post-body { grid-column: 1 / -1; }
 	.post-toc { position: static; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-shot); background: var(--color-paper-2); }
 	.post-toc ol { border-left: 0; }

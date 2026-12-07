@@ -6,7 +6,7 @@
 
 /* Every colour comes from the palette tokens in showcase.css. */
 
-.uses-desk { padding-block: var(--section-gap-s) var(--space-3xl); }
+.uses-desk { padding-block: var(--section-gap-s); }
 .uses-tools { padding-bottom: var(--section-gap); }
 .uses-head { font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; margin-bottom: var(--space-xl); }
 
