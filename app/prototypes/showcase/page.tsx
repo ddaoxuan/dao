@@ -2,16 +2,13 @@ import { Button } from "@ui-sdk/react/button";
 import Image from "next/image";
 import Link from "next/link";
 
-import { EmailButton } from "./_components/email-dialog";
 import { JsonLd, Shell, TopBar } from "./_components/shell";
-import { POSTS } from "./_data/posts";
+import { formatShortDate } from "./_article/format";
+import { DUMP, KIND_LABEL } from "./_data/dump";
 import { PROFILE, SOCIAL } from "./_data/profile";
 import { PROJECTS } from "./_data/projects";
-import { WORK } from "./_data/work";
 import portrait from "./_images/portrait.jpg";
 import { SITE_URL, type SearchParams, href, paletteFrom } from "./_lib/site";
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 const PILLARS = [
 	{
@@ -22,8 +19,8 @@ const PILLARS = [
 			{ title: "Agents", line: "Built with customer teams, in their own code." },
 			{ title: "Practice", line: "How teams spec, test and review agent work." },
 		],
-		action: { label: "The work at Vercel", path: "/work/vercel" },
-		read: { label: "Read: what a software factory is", path: "/blog/what-a-software-factory-is" },
+		action: { label: "The work at Vercel", path: "/projects/vercel" },
+		read: { label: "Read: what a software factory is", path: "/dump/what-a-software-factory-is" },
 	},
 	{
 		id: "commerce",
@@ -34,7 +31,7 @@ const PILLARS = [
 			{ title: "Moving to Vercel", line: "Migrations, and ISR for large catalogues." },
 		],
 		action: { label: "enterprise-commerce", path: "/projects/enterprise-commerce" },
-		read: { label: "Read: caching a catalogue with ISR", path: "/blog/caching-a-large-catalogue-with-isr" },
+		read: { label: "Read: caching a catalogue with ISR", path: "/dump/caching-a-large-catalogue-with-isr" },
 	},
 ];
 
@@ -63,7 +60,7 @@ const personLd = {
 
 export default async function ShowcasePage({ searchParams }: { searchParams: SearchParams }) {
 	const palette = await paletteFrom(searchParams);
-	const latest = POSTS.slice(0, 3);
+	const latest = DUMP.slice(0, 4);
 
 	return (
 		<Shell palette={palette} path="">
@@ -90,8 +87,10 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 						</span>
 					</h1>
 					<div className="hero__foot">
-						<p className="hero__tagline">{PROFILE.tagline}</p>
-						<p className="hero__lead">{PROFILE.lead}</p>
+						<p className="hero__lead">
+							<strong className="hero__tagline">{PROFILE.tagline}</strong>
+							<span className="hero__role">{PROFILE.lead}</span>
+						</p>
 						<ul className="hero__links">
 							{SOCIAL.map((link) => (
 								<li key={link.label}>
@@ -100,9 +99,6 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 									</a>
 								</li>
 							))}
-							<li>
-								<EmailButton label="Email" className="hero__email" />
-							</li>
 						</ul>
 					</div>
 				</div>
@@ -200,71 +196,35 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 					</div>
 				</section>
 
-				<section className="work" id="work" aria-labelledby="work-head">
-					<div className="container work__grid">
-						<h2 id="work-head">Work</h2>
-						<ol className="work__rows">
-							{WORK.map((entry) => (
+				<section className="latest" id="dump" aria-labelledby="dump-head">
+					<div className="container">
+						<div className="latest__head">
+							<h2 id="dump-head">From the dump</h2>
+							<p>Short notes, things I learned, links and snippets. Samples for now.</p>
+						</div>
+						<ol className="list">
+							{latest.map((entry) => (
 								<li key={entry.slug}>
-									<Link className="work__row" href={href(palette, `/work/${entry.slug}`)}>
-										<span className="work__role">
-											{entry.role ?? <span className="fill">Role to come</span>}
-											<span className="work__company">
-												{entry.company ?? entry.title}
-											</span>
+									<Link
+										className="list-row list-row--compact"
+										href={href(palette, entry.permalink ? `/dump/${entry.slug}` : `/dump#${entry.slug}`)}
+									>
+										<span className="list-row__when">
+											<time dateTime={entry.date}>{formatShortDate(entry.date)}</time>
 										</span>
-										<span className="work__years">
-											{entry.current ? "Now" : (entry.period ?? <span className="fill">Dates to come</span>)}
+										<span className="list-row__main">
+											<span className="list-row__title">{entry.title}</span>
+											<span className="list-row__sub">{KIND_LABEL[entry.kind]}</span>
 										</span>
 									</Link>
 								</li>
 							))}
 						</ol>
-					</div>
-				</section>
-
-				<section className="writing" id="writing" aria-labelledby="writing-head">
-					<div className="container">
-						<div className="writing__head">
-							<h2 id="writing-head">Writing</h2>
-							<p>Sample posts for now, while the first real ones are written.</p>
-						</div>
-						<ol className="posts">
-							{latest.map((post) => (
-								<li key={post.slug} className="post">
-									<h3>
-										<Link href={href(palette, `/blog/${post.slug}`)}>{post.title}</Link>
-									</h3>
-									<p>{post.summary}</p>
-									<p className="post__meta">
-										<time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
-										<span className="post__sample">Sample</span>
-									</p>
-								</li>
-							))}
-						</ol>
-						<p className="writing__more">
-							<Button className="button button--quiet" render={<Link href={href(palette, "/blog")} />}>
-								All writing
+						<p className="latest__more">
+							<Button className="button button--quiet" render={<Link href={href(palette, "/dump")} />}>
+								The whole dump
 							</Button>
 						</p>
-					</div>
-				</section>
-
-				<section className="setup" id="setup" aria-labelledby="setup-head">
-					<div className="container setup__grid">
-						<div className="setup__slot" data-slot="desk" data-alt="A photo of the desk, from above or the side">
-							<p>Desk photo to come</p>
-						</div>
-						<div className="setup__text">
-							<h2 id="setup-head">Desk and tools</h2>
-							<p>Neovim, tmux and zsh, and the rest of the setup.</p>
-							<p>
-								<Button className="button" render={<Link href={href(palette, "/uses")} />}>
-									What I use
-								</Button>
-							</p>
-						</div>
 					</div>
 				</section>
 
@@ -273,8 +233,13 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 						<h2 id="about-head">About</h2>
 						<div className="about__body">
 							<p>
-								I work with customer teams at Vercel on AI agents, software factories and Next.js e-commerce.
-								Before Vercel I was a senior frontend developer at Virgin Experience Days.
+								I work with customer teams at Vercel on AI agents, software factories and Next.js e-commerce, from
+								London.
+							</p>
+							<p className="about__more">
+								<Button className="button" render={<Link href={href(palette, "/about")} />}>
+									More about me
+								</Button>
 							</p>
 							<ul className="about__links">
 								{SOCIAL.map((link) => (
@@ -284,9 +249,6 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 										</a>
 									</li>
 								))}
-								<li>
-									<EmailButton label="Email" className="about__email" />
-								</li>
 							</ul>
 						</div>
 					</div>

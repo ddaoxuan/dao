@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 
 import "./ui.css";
 import "./showcase.css";
+import "./lists.css";
+import "./_article/article.css";
 
 const title = "Dawid Daoxuan";
 const description =

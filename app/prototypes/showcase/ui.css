@@ -38,8 +38,8 @@
 :where(.sc) .textlink:hover { text-decoration-thickness: 2px; }
 
 /* On field-coloured surfaces the button inverts so it keeps its contrast. */
-.sc :is(.hero, .masthead, .about, .footer, .card--field) .button:not(.button--quiet) { background: var(--color-name); color: var(--color-field); }
-.sc :is(.hero, .masthead, .about, .footer, .card--field) .button:not(.button--quiet):hover { background: var(--color-field-ink); }
+.sc :is(.hero, .pagebar, .about, .footer, .card--field) .button:not(.button--quiet) { background: var(--color-name); color: var(--color-field); }
+.sc :is(.hero, .pagebar, .about, .footer, .card--field) .button:not(.button--quiet):hover { background: var(--color-field-ink); }
 
 /* ---------- Top bar and site nav (ui-sdk NavigationMenu) ---------- */
 
@@ -50,25 +50,18 @@
 .site-nav [data-slot="navigation-menu-link"][data-current] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-signal); text-underline-offset: 0.3em; }
 .site-nav__home [data-slot="navigation-menu-link"] { font-weight: 700; }
 @media (max-width: 40rem) {
-	.sc .topbar__email { display: none; }
 	.site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) var(--space-md); }
 }
 
-/* ---------- Masthead: the field head of every inner page ---------- */
+/* ---------- Page bar and page head: every page but home ---------- */
 
-.masthead { background: var(--color-field); color: var(--color-field-ink); }
-.masthead :focus-visible { outline-color: var(--color-field-ink); }
-.masthead__body { display: grid; gap: var(--space-lg); padding-block: var(--space-3xl) var(--space-2xl); }
-.masthead__title {
-	font-size: clamp(3rem, 8vw, 7.5rem);
-	line-height: 0.9;
-	letter-spacing: -0.045em;
-	color: var(--color-name);
-	max-width: 14ch;
-}
-.masthead__lead { font-size: var(--text-lead); line-height: 1.4; max-width: 46ch; }
+.pagebar { background: var(--color-field); color: var(--color-field-ink); }
+.pagebar :focus-visible { outline-color: var(--color-field-ink); }
+.pagehead { display: grid; gap: var(--space-md); padding-block: var(--space-3xl) var(--space-2xl); }
+.pagehead__title { font-size: clamp(2.75rem, 4vw + 1rem, 4.5rem); line-height: 0.95; letter-spacing: -0.04em; }
+.pagehead__lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 46ch; }
 @media (max-width: 40rem) {
-	.masthead__body { padding-block: var(--space-2xl) var(--space-xl); }
+	.pagehead { padding-block: var(--space-2xl) var(--space-xl); }
 }
 
 /* ---------- Footer ---------- */
@@ -86,8 +79,7 @@
 }
 .footer__name { grid-column: 1 / span 3; }
 .footer__links { grid-column: 4 / span 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
-.footer__links a, .footer__email { padding-block: var(--space-xs); }
-:where(.sc) .footer__email { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.footer__links a { padding-block: var(--space-xs); }
 .footer__top { grid-column: 12 / -1; justify-self: end; padding-block: var(--space-xs); white-space: nowrap; }
 .palettes { grid-column: 8 / span 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
 .palettes ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); }
@@ -113,65 +105,6 @@
 	transition: opacity var(--dur-micro) var(--ease-out);
 }
 .tooltip:is([data-starting-style], [data-ending-style]) { opacity: 0; }
-
-/* ---------- Email dialog (ui-sdk Dialog, Field, Input, Textarea) ---------- */
-
-.email-backdrop { position: fixed; inset: 0; background: color-mix(in oklab, var(--color-night) 55%, transparent); transition: opacity var(--dur-short) var(--ease-out); }
-.email-backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
-.sc .email-dialog,
-.email-dialog {
-	position: fixed;
-	inset: 0;
-	height: fit-content;
-	width: min(560px, calc(100% - 2 * var(--space-md)));
-	max-height: calc(100dvh - 2 * var(--space-md));
-	overflow: auto;
-	margin: auto;
-	padding: var(--space-xl);
-	border: 0;
-	border-radius: var(--radius-card);
-	background: var(--color-paper);
-	color: var(--color-ink);
-	font-family: var(--font-body);
-	display: grid;
-	gap: var(--space-lg);
-	transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-long) var(--ease-out);
-}
-.email-dialog:is([data-starting-style], [data-ending-style]) { opacity: 0; transform: translateY(16px) scale(0.98); }
-.email-dialog[data-ending-style] { transition-duration: var(--dur-micro); }
-.email-dialog :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.email-dialog__head { display: grid; gap: var(--space-xs); }
-.email-dialog [data-slot="dialog-title"] { margin: 0; font-family: var(--font-display); font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
-.email-dialog [data-slot="dialog-description"] { margin: 0; color: var(--color-ink-2); }
-.email-form { display: grid; gap: var(--space-lg); }
-.email-form__fields { display: grid; gap: var(--space-md); margin: 0; padding: 0; border: 0; min-width: 0; }
-.email-form [data-slot="field"] { display: grid; gap: var(--space-xs); }
-.email-form [data-slot="field-label"] { font-weight: 700; font-size: var(--text-sm); }
-.email-form :is([data-slot="input"], [data-slot="textarea"]) {
-	width: 100%;
-	min-height: 48px;
-	padding: var(--space-sm) var(--space-md);
-	border: 1.5px solid var(--color-rule);
-	border-radius: 12px;
-	background: var(--color-paper);
-	color: var(--color-ink);
-	font: inherit;
-	font-size: max(16px, var(--text-md));
-}
-.email-form [data-slot="textarea"] { min-height: 132px; resize: vertical; }
-.email-form :is([data-slot="input"], [data-slot="textarea"]):hover { border-color: var(--color-quiet); }
-.email-form :is([data-slot="input"], [data-slot="textarea"]):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; border-color: var(--color-focus); }
-.email-form :is([data-slot="input"], [data-slot="textarea"])[data-invalid] { border-color: var(--color-error-edge); }
-.email-form [data-slot="field-error"] { color: var(--color-error-ink); font-size: var(--text-sm); }
-.email-form [data-slot="field"][data-disabled] { opacity: 0.55; }
-.email-form__error { padding: var(--space-sm) var(--space-md); border-radius: 12px; background: var(--color-paper-2); color: var(--color-error-ink); }
-.email-form__trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.email-dialog__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
-.email-dialog__fallback { display: grid; gap: var(--space-lg); }
-.email-dialog__fallback p { color: var(--color-ink-2); max-width: 46ch; }
-@media (max-width: 40rem) {
-	.sc .email-dialog, .email-dialog { padding: var(--space-lg); }
-}
 
 /* ---------- Toasts (ui-sdk ToastRegion) ---------- */
 
@@ -210,7 +143,7 @@
 .toast__close { padding: var(--space-2xs) 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--text-sm); text-decoration: underline; cursor: pointer; }
 .toast :focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
 
-/* ---------- Tabs (ui-sdk Tabs, shared by project and uses pages) ---------- */
+/* ---------- Tabs (ui-sdk Tabs, project screenshots) ---------- */
 
 .tabs [data-slot="tabs-list"] { display: inline-flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--radius-pill); background: var(--color-paper-2); }
 .tabs [data-slot="tabs-tab"] { min-height: 40px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; }
@@ -219,5 +152,5 @@
 .tabs [data-slot="tabs-panel"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
-	.sc :is(.button, .button--quiet), .tooltip, .email-backdrop, .email-dialog, .toast { transition: none; }
+	.sc :is(.button, .button--quiet), .tooltip, .toast { transition: none; }
 }

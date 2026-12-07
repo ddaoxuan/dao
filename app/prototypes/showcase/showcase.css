@@ -2,11 +2,9 @@
  * paper: oklch(97.5% 0.006 80) · accent: oklch(50% 0.1 255) · palettes: ink (default), moss, sand, graphite, clay · display: Geist 700 · body: Geist 400 · hero: the name set across the viewport on the palette's field, the portrait in duotone behind the second line · nav: anchor row on the field, no wordmark (the name is the hero) · footer: colophon line on the field · imagery: screenshots 3 (playwright capture), portrait 1 (GitHub avatar) · signature: the giant name crossing the portrait
  * axes: light/grotesk-heavy/cool · posture: committed (the palette's field carries the hero and the close) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, a big-name hero fits anyone; tied it to him with the portrait crossing the name and his three real screens stacking under it */
-/* Hallmark · waive 81 · the desk slot holds no photo yet · the desk photo is to come, and the slot says so on the page */
 /* Hallmark · answered F8 · the hero lines part as the field leaves and the project cards stack; the brief asks for both, and the hero one only moves the name */
 /* Hallmark · answered F4 · one button recipe, inverted on the field-coloured card so it keeps its contrast there */
-/* Hallmark · dismissed F18 · ui-sdk marks its parts with data-slot (navigation-menu, field, dialog-content); those are controls, not picture slots */
-/* Hallmark · dismissed 25 · the setup line is a one-sentence lede, set from 28ch */
+/* Hallmark · dismissed F18 · ui-sdk marks its parts with data-slot (navigation-menu, tabs-panel); those are controls, not picture slots */
 /* Hallmark · dismissed 58 · the hero sentence is the owner's own two-sentence line, kept verbatim from the brief */
 
 /* Palettes: every colour on the page comes from these tokens. The page sets data-theme on its wrapper from ?palette=; :root carries the default, so the page scrollbar keeps ink. */
@@ -33,6 +31,8 @@
 	--color-focus: oklch(62% 0.16 250);
 	--color-error-ink: oklch(48% 0.16 27);
 	--color-error-edge: oklch(56% 0.17 27);
+	--color-select-bg: var(--color-field);
+	--color-select-ink: var(--color-name);
 }
 
 [data-theme="moss"] {
@@ -55,6 +55,8 @@
 	--color-night-rule: oklch(33% 0.03 140);
 	--color-accent: oklch(48% 0.09 140);
 	--color-focus: oklch(62% 0.16 140);
+	--color-select-bg: var(--color-field);
+	--color-select-ink: var(--color-name);
 }
 
 [data-theme="sand"] {
@@ -80,6 +82,8 @@
 	--color-night-rule: oklch(38% 0.015 60);
 	--color-accent: oklch(50% 0.08 50);
 	--color-focus: oklch(58% 0.16 50);
+	--color-select-bg: var(--color-ink);
+	--color-select-ink: var(--color-paper);
 }
 
 [data-theme="graphite"] {
@@ -102,6 +106,8 @@
 	--color-night-rule: oklch(33% 0.006 260);
 	--color-accent: oklch(52% 0.09 70);
 	--color-focus: oklch(66% 0.16 70);
+	--color-select-bg: var(--color-field);
+	--color-select-ink: var(--color-name);
 }
 
 [data-theme="clay"] {
@@ -124,6 +130,8 @@
 	--color-night-rule: oklch(36% 0.025 40);
 	--color-accent: oklch(52% 0.09 42);
 	--color-focus: oklch(64% 0.15 42);
+	--color-select-bg: var(--color-field);
+	--color-select-ink: var(--color-name);
 }
 
 :root {
@@ -200,7 +208,12 @@ html:has(.sc) { scroll-behavior: smooth; }
 	-webkit-font-smoothing: antialiased;
 }
 :where(.sc) *, :where(.sc) *::before, :where(.sc) *::after { box-sizing: border-box; }
-:where(.sc) ::selection { background: var(--color-field); color: var(--color-field-ink); }
+:where(.sc) ::selection { background: var(--color-select-bg); color: var(--color-select-ink); }
+/* Selection per surface: on the field the name colour carries it, on the night band the night ink. */
+.sc :is(.hero, .pagebar, .about, .footer, .card--field) ::selection { background: var(--color-name); color: var(--color-field); }
+.sc .projects ::selection { background: var(--color-night-ink); color: var(--color-night); }
+.sc .projects :is(.card--paper, .card--night) ::selection { background: var(--color-select-bg); color: var(--color-select-ink); }
+.sc .projects .card--field ::selection { background: var(--color-name); color: var(--color-field); }
 :where(.sc) :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 2px; }
 :where(.sc) :is(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-weight: 700; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 :where(.sc) p { margin: 0; text-wrap: pretty; }
@@ -277,13 +290,13 @@ html:has(.sc) { scroll-behavior: smooth; }
 	max-width: 40rem;
 	margin-top: var(--space-xl);
 }
-.hero__tagline { font-size: clamp(1.375rem, 1.1vw + 1rem, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--color-name); max-width: 26ch; }
+.hero__lead { display: grid; gap: var(--space-sm); }
+.hero__role { display: block; }
+.hero__tagline { display: block; font-size: clamp(1.375rem, 1.1vw + 1rem, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--color-name); max-width: 26ch; }
 .hero__lead { font-size: var(--text-lead); line-height: 1.4; max-width: 34ch; }
 .hero__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-lead); }
 .hero__links a { font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .hero__links a:hover { text-decoration-thickness: 4px; }
-:where(.sc) .hero__email { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em; cursor: pointer; }
-.hero__email:hover { text-decoration-thickness: 4px; }
 
 @media (min-width: 40.01rem) and (max-width: 60rem) {
 	.hero__portrait { width: 34%; }
@@ -430,78 +443,13 @@ html:has(.sc) { scroll-behavior: smooth; }
 	.card__shot { border-radius: 8px; }
 }
 
-/* ---------- Work ---------- */
+/* ---------- Latest from the dump ---------- */
 
-.work { padding-block: var(--section-gap) var(--section-gap-s); }
-.work__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
-.work h2 { grid-column: 1 / span 4; font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; }
-.work__rows { grid-column: 5 / -1; border-top: 2px solid var(--color-ink); }
-.work__rows li { border-bottom: 1px solid var(--color-rule); }
-.work__row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); min-height: 112px; padding-block: var(--space-md); text-decoration: none; transition: transform var(--dur-short) var(--ease-out); }
-.work__row:hover { transform: translateX(var(--space-xs)); }
-.work__row:hover .work__role { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-.work__role { display: grid; gap: var(--space-2xs); font-size: var(--text-post); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-.work__company { font-size: var(--text-lead); font-weight: 400; letter-spacing: 0; color: var(--color-ink-2); }
-.work__years { flex-shrink: 0; font-size: var(--text-lead); color: var(--color-quiet); font-variant-numeric: tabular-nums; }
-
-@media (max-width: 60rem) {
-	.work h2, .work__rows { grid-column: 1 / -1; }
-	.work__row { min-height: 88px; }
-}
-
-/* ---------- Writing ---------- */
-
-.writing { padding-block: var(--section-gap-s) var(--section-gap); }
-.writing__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md) var(--gap-columns); margin-bottom: var(--space-xl); }
-.writing h2 { font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; }
-.writing__head p { color: var(--color-quiet); max-width: 32ch; }
-
-.posts { border-top: 2px solid var(--color-ink); }
-.post {
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	gap: var(--space-xs) var(--gap-columns);
-	padding-block: var(--space-xl);
-	border-bottom: 1px solid var(--color-rule);
-}
-.post h3 { grid-column: 1 / span 8; font-size: var(--text-post); line-height: 1.1; letter-spacing: -0.025em; }
-.post p { grid-column: 1 / span 7; color: var(--color-ink-2); }
-.post h3 a { text-decoration: none; }
-.post h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
-.post__meta { grid-column: 10 / -1; grid-row: 1; justify-self: end; display: flex; gap: var(--space-md); color: var(--color-quiet); font-variant-numeric: tabular-nums; padding-top: var(--space-xs); }
-.post__sample { padding: 0 var(--space-xs); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); font-size: var(--text-sm); }
-.writing__more { margin-top: var(--space-xl); }
-
-@media (max-width: 60rem) {
-	.post h3, .post p, .post__meta { grid-column: 1 / -1; }
-	.post__meta { grid-row: auto; justify-self: start; padding-top: 0; }
-}
-
-/* ---------- Setup ---------- */
-
-.setup { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
-.setup__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: center; }
-.setup__slot {
-	grid-column: 1 / span 7;
-	position: relative;
-	overflow: hidden;
-	aspect-ratio: 16 / 10;
-	display: grid;
-	place-items: center;
-	border: 2px dashed var(--color-rule);
-	border-radius: var(--radius-card);
-	background: var(--color-paper);
-	color: var(--color-quiet);
-}
-.setup__slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.setup__text { grid-column: 9 / -1; display: grid; gap: var(--space-lg); }
-.setup h2 { font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; }
-.setup__text p:not(:has(.button)) { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 32ch; }
-
-@media (max-width: 60rem) {
-	.setup__slot, .setup__text { grid-column: 1 / -1; }
-	.setup__text { order: -1; }
-}
+.latest { padding-block: var(--section-gap) var(--section-gap-s); }
+.latest__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md) var(--gap-columns); margin-bottom: var(--space-xl); }
+.latest h2 { font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; }
+.latest__head p { color: var(--color-quiet); max-width: 36ch; }
+.latest__more { margin-top: var(--space-xl); }
 
 /* ---------- About and contact: back on the field ---------- */
 
@@ -509,10 +457,10 @@ html:has(.sc) { scroll-behavior: smooth; }
 .about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .about h2 { grid-column: 1 / span 4; font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; color: var(--color-name); }
 .about__body { grid-column: 5 / -1; display: grid; gap: var(--space-2xl); }
-.about__body > p { font-size: var(--text-post); font-weight: 400; line-height: 1.25; letter-spacing: -0.015em; max-width: 30ch; }
+.about__body > p:not(.about__more) { font-size: var(--text-post); font-weight: 400; line-height: 1.25; letter-spacing: -0.015em; max-width: 30ch; }
 .about__links { border-top: 2px solid var(--color-field-ink); }
 .about__links li { border-bottom: 1px solid var(--color-field-rule); }
-.about__links a, .about__links .about__email {
+.about__links a {
 	display: block;
 	padding-block: var(--space-sm);
 	font-size: var(--text-contact);
@@ -521,10 +469,8 @@ html:has(.sc) { scroll-behavior: smooth; }
 	letter-spacing: -0.04em;
 	text-decoration: none;
 }
-:where(.sc) .about__email { width: 100%; padding-inline: 0; border: 0; background: none; color: inherit; font-family: inherit; text-align: start; cursor: pointer; }
 .about__links a { transition: transform var(--dur-short) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.about__links :is(a, .about__email) { transition: transform var(--dur-short) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.about__links :is(a, .about__email):hover { transform: translateX(var(--space-lg)); color: var(--color-signal); }
+.about__links a:hover { transform: translateX(var(--space-lg)); color: var(--color-signal); }
 
 @media (max-width: 60rem) {
 	.about h2, .about__body { grid-column: 1 / -1; }

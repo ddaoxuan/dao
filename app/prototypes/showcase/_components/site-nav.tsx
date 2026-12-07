@@ -8,35 +8,30 @@ import {
 } from "@ui-sdk/react/navigation-menu";
 import Link from "next/link";
 
-import type { Palette } from "../palettes";
 import { href } from "../_lib/site";
+import type { Palette } from "../palettes";
 
-export type Section = "home" | "work" | "projects" | "blog" | "uses";
+export type Section = "home" | "projects" | "about" | "dump";
 
-const ITEMS: { key: Section | "about"; label: string; path: string }[] = [
-	{ key: "work", label: "Work", path: "#work" },
-	{ key: "projects", label: "Projects", path: "#projects" },
-	{ key: "blog", label: "Writing", path: "/blog" },
-	{ key: "uses", label: "Uses", path: "/uses" },
-	{ key: "about", label: "About", path: "#about" },
+const PAGES: { key: Exclude<Section, "home">; label: string; path: string }[] = [
+	{ key: "projects", label: "Projects", path: "/projects" },
+	{ key: "about", label: "About", path: "/about" },
+	{ key: "dump", label: "Dump", path: "/dump" },
 ];
 
 export function SiteNav({ palette, current }: { palette: Palette; current: Section }) {
 	return (
 		<NavigationMenu aria-label="Site" className="site-nav">
 			<NavigationMenuList>
-				{current !== "home" ? (
-					<NavigationMenuItem className="site-nav__home">
-						<NavigationMenuLink render={<Link href={href(palette)} />}>Dawid Daoxuan</NavigationMenuLink>
-					</NavigationMenuItem>
-				) : null}
-				{ITEMS.map((item) => (
-					<NavigationMenuItem key={item.key}>
-						<NavigationMenuLink
-							render={<Link href={href(palette, item.path)} />}
-							current={item.key === current}
-						>
-							{item.label}
+				<NavigationMenuItem className="site-nav__home">
+					<NavigationMenuLink render={<Link href={href(palette)} />} current={current === "home"}>
+						Dawid Daoxuan
+					</NavigationMenuLink>
+				</NavigationMenuItem>
+				{PAGES.map((page) => (
+					<NavigationMenuItem key={page.key}>
+						<NavigationMenuLink render={<Link href={href(palette, page.path)} />} current={page.key === current}>
+							{page.label}
 						</NavigationMenuLink>
 					</NavigationMenuItem>
 				))}

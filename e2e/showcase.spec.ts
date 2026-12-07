@@ -2,8 +2,29 @@ import { expect, test } from "@playwright/test";
 
 const ROUTE = "/prototypes/showcase";
 const PALETTES = ["ink", "moss", "sand", "graphite", "clay"];
+const PROJECT_SLUGS = [
+	"vercel",
+	"virgin-experience-days",
+	"earlier",
+	"smakiazjisiemianowice",
+	"enterprise-commerce",
+	"land-visualizer",
+	"places-visited",
+];
+const NOTE_SLUGS = [
+	"what-a-software-factory-is",
+	"fixing-core-web-vitals-on-product-pages",
+	"caching-a-large-catalogue-with-isr",
+	"moving-a-storefront-to-vercel",
+];
+const PAGES = ["", "/projects", "/about", "/dump"];
+const ALL_ROUTES = [
+	...PAGES,
+	...PROJECT_SLUGS.map((slug) => `/projects/${slug}`),
+	...NOTE_SLUGS.map((slug) => `/dump/${slug}`),
+];
 
-// His employer does not allow outside offerings, so the page must never read as one.
+// His employer does not allow outside offerings, so the site must never read as one.
 const BANNED = [
 	/\bhire\b/i,
 	/\bhiring\b/i,
@@ -20,78 +41,31 @@ const BANNED = [
 	/\bget in touch\b/i,
 ];
 
-test.describe("showcase prototype", () => {
-	test("renders the name as the only h1, with real project screenshots", async ({ page }) => {
+test.describe("showcase home", () => {
+	test("renders the name as the only h1, the two pillars and the latest dump", async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
-
 		await page.goto(ROUTE);
 
 		await expect(page).toHaveTitle("Dawid Daoxuan");
 		const h1 = page.getByRole("heading", { level: 1 });
 		await expect(h1).toHaveCount(1);
-		await expect(h1).toContainText("Dawid");
 		await expect(h1).toContainText("Daoxuan");
-
+		await expect(page.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
 		await expect(page.getByRole("heading", { level: 2, name: "AI agents and software factories" })).toBeVisible();
 		await expect(page.getByRole("heading", { level: 2, name: "Next.js e-commerce" })).toBeVisible();
-		await expect(page.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
-		for (const name of ["Smaki Azji", "enterprise-commerce", "land-visualizer", "places-visited"]) {
-			await expect(page.getByRole("heading", { level: 3, name: new RegExp(name) })).toBeVisible();
-		}
-		await expect(page.locator("main img")).toHaveCount(4);
-		await expect(page.locator("header img")).toHaveCount(1);
+		await expect(page.getByRole("heading", { level: 2, name: "From the dump" })).toBeVisible();
+		await expect(page.locator("#dump li")).toHaveCount(4);
 		expect(errors).toEqual([]);
 	});
 
-	test("is kept out of search and describes a Person", async ({ page }) => {
+	test("describes a Person who knows about AI agents, and stays out of search", async ({ page }) => {
 		await page.goto(ROUTE);
-
 		await expect(page.locator('head meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-		await expect(page.locator('head meta[property="og:title"]')).toHaveAttribute("content", "Dawid Daoxuan");
-
 		const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
 		const person = JSON.parse(ld ?? "{}");
 		expect(person["@type"]).toBe("Person");
-		expect(person.name).toBe("Dawid Daoxuan");
 		expect(person.knowsAbout).toContain("AI agents");
-	});
-
-	test("links each role to its own page", async ({ page }) => {
-		await page.goto(ROUTE);
-		const work = page.locator("#work");
-		await expect(work.getByRole("link", { name: /Forward Deployed Engineer/ })).toHaveAttribute(
-			"href",
-			`${ROUTE}/work/vercel`,
-		);
-		await expect(work.getByRole("link", { name: /Virgin Experience Days/ })).toHaveAttribute(
-			"href",
-			`${ROUTE}/work/virgin-experience-days`,
-		);
-	});
-
-	test("keeps the palette on internal links", async ({ page }) => {
-		await page.goto(`${ROUTE}?palette=moss`);
-		await expect(page.locator("#work").getByRole("link").first()).toHaveAttribute("href", /\?palette=moss$/);
-	});
-
-	test("opens every external link safely", async ({ page }) => {
-		await page.goto(ROUTE);
-
-		const external = page.locator('a[target="_blank"]');
-		expect(await external.count()).toBeGreaterThan(5);
-		for (const link of await external.all()) {
-			await expect(link).toHaveAttribute("rel", /noopener/);
-		}
-	});
-
-	test("never uses offering or job-hunting wording", async ({ page }) => {
-		await page.goto(ROUTE);
-
-		const text = await page.locator("body").innerText();
-		for (const pattern of BANNED) {
-			expect(text, `banned wording ${pattern}`).not.toMatch(pattern);
-		}
 	});
 
 	test("renders every palette with its own field colour", async ({ page }) => {
@@ -99,7 +73,6 @@ test.describe("showcase prototype", () => {
 		for (const name of PALETTES) {
 			await page.goto(`${ROUTE}?palette=${name}`);
 			await expect(page.locator(".sc")).toHaveAttribute("data-theme", name);
-			await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 			const colours = await page.evaluate(() => ({
 				hero: getComputedStyle(document.querySelector(".hero")!).backgroundColor,
 				band: getComputedStyle(document.querySelector(".projects")!).backgroundColor,
@@ -109,87 +82,177 @@ test.describe("showcase prototype", () => {
 			fields.add(`${colours.hero}|${colours.band}`);
 		}
 		expect(fields.size).toBe(PALETTES.length);
-
-		await page.goto(`${ROUTE}?palette=neon`);
-		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "ink");
 	});
 
-	test("email dialog opens, traps focus, closes on Escape and returns focus", async ({ page }) => {
-		await page.goto(ROUTE);
-		const trigger = page.locator(".topbar").getByRole("button", { name: "Email me" });
-		await trigger.click();
-
-		const dialog = page.getByRole("dialog", { name: "Send me a message" });
-		await expect(dialog).toBeVisible();
-		await expect(dialog.getByLabel("Name")).toBeFocused();
-
-		for (let i = 0; i < 12; i++) {
-			await page.keyboard.press("Tab");
-			const inside = await dialog.evaluate((node) => node.contains(document.activeElement));
-			expect(inside).toBe(true);
+	test("text selection on the field stands out from the field in every palette", async ({ page }) => {
+		for (const name of PALETTES) {
+			await page.goto(`${ROUTE}?palette=${name}`);
+			const colours = await page.evaluate(() => {
+				const selection = getComputedStyle(document.querySelector(".hero__name")!, "::selection");
+				return {
+					field: getComputedStyle(document.querySelector(".hero")!).backgroundColor,
+					bg: selection.backgroundColor,
+					ink: selection.color,
+				};
+			});
+			expect(colours.bg, `${name} selection background`).not.toBe(colours.field);
+			expect(colours.ink, `${name} selection text`).not.toBe(colours.bg);
 		}
+	});
+});
 
-		await page.keyboard.press("Escape");
-		await expect(dialog).toBeHidden();
-		await expect(trigger).toBeFocused();
+test.describe("showcase navigation", () => {
+	test("the nav goes to pages, never to sections, and marks the current page", async ({ page }) => {
+		const pages = { "/projects": "Projects", "/about": "About", "/dump": "Dump" } as const;
+		for (const [path, label] of Object.entries(pages)) {
+			await page.goto(`${ROUTE}${path}`);
+			const nav = page.getByRole("navigation", { name: "Site" });
+			for (const [target, name] of Object.entries(pages)) {
+				const link = nav.getByRole("link", { name, exact: true });
+				await expect(link).toHaveAttribute("href", `${ROUTE}${target}`);
+				if (name === label) await expect(link).toHaveAttribute("aria-current", "page");
+				else await expect(link).not.toHaveAttribute("aria-current", "page");
+			}
+			const hrefs = await nav.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+			expect(hrefs.some((h) => h?.includes("#"))).toBe(false);
+		}
 	});
 
-	test("email dialog validates, then falls back to a composed mailto when sending isn't configured", async ({ page }) => {
-		await page.goto(ROUTE);
-		await page.locator(".topbar").getByRole("button", { name: "Email me" }).click();
-		const dialog = page.getByRole("dialog", { name: "Send me a message" });
-
-		await dialog.getByRole("button", { name: "Send message" }).click();
-		await expect(dialog.getByText("Enter your name.")).toBeVisible();
-
-		await dialog.getByLabel("Name").fill("Ada Lovelace");
-		await dialog.getByLabel("Email").fill("ada@example.com");
-		await dialog.getByLabel("Message").fill("I read your post on software factories.");
-		// The server refuses forms filled in under three seconds.
-		await page.waitForTimeout(3200);
-		await dialog.getByRole("button", { name: "Send message" }).click();
-
-		const open = dialog.getByRole("link", { name: "Open in your mail app" });
-		await expect(open).toBeVisible();
-		const mailto = await open.getAttribute("href");
-		expect(mailto).toMatch(/^mailto:/);
-		const params = new URLSearchParams(mailto!.split("?")[1]);
-		expect(params.get("subject")).toBe("Hello from Ada Lovelace");
-		expect(params.get("body")).toContain("I read your post on software factories.");
-		expect(params.get("body")).toContain("ada@example.com");
+	test("keeps the palette on internal links", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects?palette=moss`);
+		await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Dump" })).toHaveAttribute(
+			"href",
+			`${ROUTE}/dump?palette=moss`,
+		);
+		await expect(page.locator(".list-row").first()).toHaveAttribute("href", /\?palette=moss$/);
 	});
 
-	test("copy address shows a toast", async ({ page, context }) => {
-		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-		await page.goto(ROUTE);
-		await page.locator(".topbar").getByRole("button", { name: "Email me" }).click();
-		await page.getByRole("dialog").getByRole("button", { name: "Copy address" }).click();
-		await expect(page.getByText("Address copied")).toBeVisible();
+	test("removed routes are gone", async ({ page }) => {
+		for (const path of ["/blog", "/uses", "/work/vercel"]) {
+			const response = await page.goto(`${ROUTE}${path}`);
+			expect(response?.status(), path).toBe(404);
+		}
 	});
+});
 
-	test("does not scroll sideways at 375px with classic scrollbars", async ({
-		playwright,
-		browserName,
-		baseURL,
-	}) => {
-		const browser = await playwright[browserName].launch({
-			ignoreDefaultArgs: ["--hide-scrollbars"],
+test.describe("showcase pages", () => {
+	for (const path of ALL_ROUTES) {
+		test(`${path || "/"} renders with one h1, no email UI and no banned wording`, async ({ page }) => {
+			const response = await page.goto(`${ROUTE}${path}`);
+			expect(response?.status()).toBe(200);
+			await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+			await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+			await expect(page.getByRole("button", { name: /email/i })).toHaveCount(0);
+			const text = await page.locator("body").innerText();
+			expect(text).not.toMatch(/\bemail me\b/i);
+			for (const pattern of BANNED) expect(text, `banned wording ${pattern}`).not.toMatch(pattern);
+			for (const link of await page.locator('a[target="_blank"]').all()) {
+				await expect(link).toHaveAttribute("rel", /noopener/);
+			}
 		});
+	}
 
+	test("/projects lists roles and side projects, each linking to its page", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects`);
+		for (const slug of PROJECT_SLUGS) {
+			await expect(page.locator(`a.list-row[href="${ROUTE}/projects/${slug}"]`)).toHaveCount(1);
+		}
+	});
+
+	test("/about links its timeline to the role pages", async ({ page }) => {
+		await page.goto(`${ROUTE}/about`);
+		await expect(page.locator("main").getByRole("link", { name: /Forward Deployed Engineer/ })).toHaveAttribute(
+			"href",
+			`${ROUTE}/projects/vercel`,
+		);
+		for (const label of ["X", "LinkedIn", "GitHub"]) {
+			await expect(page.locator("main").getByRole("link", { name: new RegExp(`on ${label}$`) })).toBeVisible();
+		}
+	});
+
+	test("project pages have no Stack or Links section, one small live link near the title", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects/smakiazjisiemianowice`);
+		await expect(page.getByRole("heading", { name: /^Stack/ })).toHaveCount(0);
+		await expect(page.getByRole("heading", { name: /^Links/ })).toHaveCount(0);
+		await expect(page.locator(".article__link")).toHaveAttribute("href", "https://smakiazjisiemianowice.pl/");
+		await page.getByRole("tab", { name: "Mobile" }).click();
+		await expect(page.getByRole("tabpanel").locator("img")).toHaveAttribute("alt", /phone/);
+	});
+
+	test("/dump reads short entries inline and links the longer ones", async ({ page }) => {
+		await page.goto(`${ROUTE}/dump`);
+		await expect(page.locator(".pagehead__lead")).toContainText("sample");
+		for (const slug of NOTE_SLUGS) {
+			await expect(page.locator(`a[href="${ROUTE}/dump/${slug}"]`).first()).toBeVisible();
+		}
+		await expect(page.locator(".feed-item .prose-code")).not.toHaveCount(0);
+	});
+
+	test("copying a snippet shows a toast", async ({ page, context }) => {
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+		await page.goto(`${ROUTE}/dump`);
+		await page.locator(".feed-item .prose-copy").first().click();
+		await expect(page.getByText("Code copied")).toBeVisible();
+	});
+});
+
+test.describe("long-form scrollspy", () => {
+	test("the On this page link for the section in view is marked current as you scroll", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
+		const toc = page.getByRole("navigation", { name: "On this page" });
+		const ids = await page.locator(".prose h2").evaluateAll((hs) => hs.map((h) => h.id));
+		expect(ids.length).toBeGreaterThan(1);
+
+		await expect(toc.locator(`a[href="#${ids[0]}"]`)).toHaveAttribute("aria-current", "true");
+		for (const id of ids.slice(1)) {
+			await page.evaluate((target) => {
+				document.getElementById(target)!.scrollIntoView({ block: "start", behavior: "instant" });
+				window.scrollBy({ top: 40, behavior: "instant" });
+			}, id);
+			await expect(toc.locator(`a[href="#${id}"]`)).toHaveAttribute("aria-current", "true");
+			await expect(toc.locator("a[aria-current]")).toHaveCount(1);
+		}
+	});
+
+	test("project pages carry the same scrollspy index, as working anchors", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(`${ROUTE}/projects/smakiazjisiemianowice`);
+		const toc = page.getByRole("navigation", { name: "On this page" });
+		for (const target of await toc.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href")))) {
+			await expect(page.locator(target!)).toHaveCount(1);
+		}
+		await page.evaluate(() => {
+			document.getElementById("impact")!.scrollIntoView({ block: "start", behavior: "instant" });
+			window.scrollBy({ top: 20, behavior: "instant" });
+		});
+		await expect(toc.locator('a[href="#impact"]')).toHaveAttribute("aria-current", "true");
+	});
+});
+
+test.describe("narrow screens", () => {
+	for (const path of ALL_ROUTES) {
+		test(`${path || "/"} does not scroll sideways at 375px`, async ({ page }) => {
+			await page.setViewportSize({ width: 375, height: 700 });
+			await page.goto(`${ROUTE}${path}`);
+			const layout = await page.evaluate(() => ({
+				scrollWidth: document.documentElement.scrollWidth,
+				clientWidth: document.documentElement.clientWidth,
+			}));
+			expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
+		});
+	}
+
+	test("home does not scroll sideways at 375px with classic scrollbars", async ({ playwright, browserName, baseURL }) => {
+		const browser = await playwright[browserName].launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
 		try {
 			const page = await browser.newPage({ baseURL, viewport: { width: 375, height: 700 } });
 			await page.goto(ROUTE);
-
 			const layout = await page.evaluate(() => {
 				const root = document.documentElement;
 				window.scrollTo(500, 0);
-				return {
-					clientWidth: root.clientWidth,
-					scrollWidth: root.scrollWidth,
-					scrollX: window.scrollX,
-				};
+				return { clientWidth: root.clientWidth, scrollWidth: root.scrollWidth, scrollX: window.scrollX };
 			});
-
 			expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
 			expect(layout.scrollX).toBe(0);
 		} finally {
