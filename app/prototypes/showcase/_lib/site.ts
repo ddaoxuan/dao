@@ -9,7 +9,7 @@ export async function paletteFrom(searchParams: SearchParams): Promise<Palette> 
 	return resolvePalette((await searchParams).palette);
 }
 
-/** A showcase path that keeps the current palette, e.g. href("moss", "/blog#latest"). */
+/** A showcase path that keeps the current palette, e.g. href("moss", "/dump#latest"). */
 export function href(palette: Palette, path = ""): string {
 	const [pathname, hash] = path.split("#");
 	const query = palette === DEFAULT_PALETTE ? "" : `?palette=${palette}`;
