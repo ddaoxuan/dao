@@ -6,7 +6,7 @@ import "./showcase.css";
 
 const title = "Dawid Daoxuan";
 const description =
-	"Forward Deployed Engineer at Vercel, based in London. 5+ years building e-commerce storefronts with Next.js.";
+	"Forward Deployed Engineer at Vercel, based in London. AI agents, software factories, Next.js e-commerce.";
 
 export const metadata: Metadata = {
 	title,

@@ -3,7 +3,8 @@ export const PROFILE = {
 	role: "Forward Deployed Engineer",
 	company: "Vercel",
 	city: "London",
-	lead: "Forward Deployed Engineer at Vercel, based in London. I build agents and software factories with customer teams, after 5+ years of Next.js commerce.",
+	tagline: "AI agents, software factories, Next.js e-commerce.",
+	lead: "Forward Deployed Engineer at Vercel, based in London.",
 	portrait: "https://github.com/ddaoxuan.png",
 };
 

@@ -24,13 +24,16 @@ export default function OpengraphImage() {
 					background: FIELD,
 				}}
 			>
-				<div style={{ fontSize: 200, fontWeight: 700, lineHeight: 0.86, letterSpacing: -8, color: PAPER }}>
+				<div style={{ fontSize: 180, fontWeight: 700, lineHeight: 0.86, letterSpacing: -8, color: PAPER }}>
 					Dawid
 				</div>
-				<div style={{ fontSize: 200, fontWeight: 700, lineHeight: 0.86, letterSpacing: -8, color: PAPER }}>
+				<div style={{ fontSize: 180, fontWeight: 700, lineHeight: 0.86, letterSpacing: -8, color: PAPER }}>
 					Daoxuan
 				</div>
-				<div style={{ marginTop: 40, fontSize: 34, color: INK }}>
+				<div style={{ marginTop: 40, fontSize: 38, fontWeight: 700, color: PAPER }}>
+					AI agents, software factories, Next.js e-commerce
+				</div>
+				<div style={{ marginTop: 12, fontSize: 30, color: INK }}>
 					Forward Deployed Engineer at Vercel, based in London
 				</div>
 			</div>

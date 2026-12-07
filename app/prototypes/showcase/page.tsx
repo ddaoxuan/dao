@@ -1,139 +1,81 @@
-import { GeistSans } from "geist/font/sans";
-import Image, { type StaticImageData } from "next/image";
+import { Button } from "@ui-sdk/react/button";
+import Image from "next/image";
+import Link from "next/link";
 
-import { resolvePalette } from "./palettes";
-
-import commerceShot from "./_images/commerce.jpg";
-import landShot from "./_images/land.jpg";
-import placesShot from "./_images/places.jpg";
+import { EmailButton } from "./_components/email-dialog";
+import { JsonLd, Shell, TopBar } from "./_components/shell";
+import { POSTS } from "./_data/posts";
+import { PROFILE, SOCIAL } from "./_data/profile";
+import { PROJECTS } from "./_data/projects";
+import { WORK } from "./_data/work";
 import portrait from "./_images/portrait.jpg";
-
-const SITE = "https://www.daoxuan.dev";
-
-const links = [
-	{ label: "X", href: "https://go.daoxuan.dev/x" },
-	{ label: "LinkedIn", href: "https://go.daoxuan.dev/linkedin" },
-	{ label: "GitHub", href: "https://go.daoxuan.dev/github" },
-];
-
-type Project = {
-	name: string;
-	owner?: string;
-	line: string;
-	facts?: { term: string; detail: string }[];
-	shot: StaticImageData;
-	alt: string;
-	live: { label: string; href: string };
-	repo: string;
-	tone: "paper" | "field" | "night";
-};
-
-const projects: Project[] = [
-	{
-		owner: "Blazity/",
-		name: "enterprise-commerce",
-		line: "A Next.js storefront with Shopify and Algolia.",
-		facts: [
-			{ term: "Stars", detail: "708" },
-			{ term: "My commits", detail: "103, second largest contributor" },
-		],
-		shot: commerceShot,
-		alt: "The enterprise-commerce demo storefront: a kayak hero, category menu and search.",
-		live: { label: "Open the demo", href: "https://next-enterprise-commerce.vercel.app" },
-		repo: "https://github.com/Blazity/enterprise-commerce",
-		tone: "paper",
-	},
-	{
-		name: "land-visualizer",
-		line: "Plan a garden over a bird’s-eye view of your land.",
-		shot: landShot,
-		alt: "land-visualizer with a 100 by 60 metre plot holding a house, terrace, vegetable patch, orchard and greenhouse.",
-		live: { label: "Open the app", href: "https://land-visualizer.vercel.app" },
-		repo: "https://github.com/ddaoxuan/land-visualizer",
-		tone: "field",
-	},
-	{
-		name: "places-visited",
-		line: "A globe of the countries we’ve been to, pinned and counted.",
-		shot: placesShot,
-		alt: "places-visited: a 3D globe turned to Europe with pins on the United Kingdom, Poland, Spain, Greece and Turkey.",
-		live: { label: "Open the app", href: "https://places-visited-olive.vercel.app" },
-		repo: "https://github.com/ddaoxuan/places-visited",
-		tone: "night",
-	},
-];
-
-const posts = [
-	{
-		title: "Fixing Core Web Vitals on product pages",
-		date: "2026-03-12",
-		summary: "Where the LCP on a product page goes, and the three changes that won it back.",
-	},
-	{
-		title: "Caching a large catalogue with ISR",
-		date: "2026-01-28",
-		summary: "Revalidating tens of thousands of product pages without hammering the commerce API.",
-	},
-	{
-		title: "Moving a storefront to Vercel",
-		date: "2025-11-04",
-		summary: "A migration checklist from the first preview deploy to the DNS switch.",
-	},
-];
+import { SITE_URL, type SearchParams, href, paletteFrom } from "./_lib/site";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+const PILLARS = [
+	{
+		id: "agents",
+		title: "AI agents and software factories",
+		lead: "With customer teams at Vercel, inside their own code and tools.",
+		rows: [
+			{
+				title: "Software factories",
+				line: "Pipelines where coding agents take well-specified work to a pull request that people review. I implement them for customers.",
+			},
+			{ title: "Agents", line: "Building AI agents together with customer teams." },
+			{ title: "Practice", line: "Keeping up with agentic engineering: how teams write specs, test and review work that agents do." },
+		],
+		action: { label: "The work at Vercel", path: "/work/vercel" },
+		read: { label: "Read: what a software factory is", path: "/blog/what-a-software-factory-is" },
+	},
+	{
+		id: "commerce",
+		title: "Next.js e-commerce",
+		lead: "Storefronts that load fast and stay fresh, on Next.js and Vercel.",
+		rows: [
+			{ title: "Storefronts", line: "Next.js storefronts on commerce backends like Shopify, including the open-source enterprise-commerce." },
+			{ title: "Performance", line: "Fast product and listing pages: Core Web Vitals, images and caching." },
+			{ title: "Moving to Vercel", line: "Bringing storefronts onto Vercel and keeping large catalogues fresh with ISR." },
+		],
+		action: { label: "enterprise-commerce", path: "/projects/enterprise-commerce" },
+		read: { label: "Read: caching a large catalogue with ISR", path: "/blog/caching-a-large-catalogue-with-isr" },
+	},
+];
+
+/** Keeps hyphenated words like "e-commerce" from breaking at the hyphen in display heads. */
+function keepHyphenated(text: string) {
+	return text.split(" ").map((word, i) => (
+		<span key={`${word}-${i}`}>
+			{i > 0 ? " " : null}
+			{word.includes("-") ? <span className="nowrap">{word}</span> : word}
+		</span>
+	));
+}
 
 const personLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
-	name: "Dawid Daoxuan",
-	jobTitle: "Forward Deployed Engineer",
+	name: PROFILE.name,
+	jobTitle: PROFILE.role,
 	worksFor: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
 	address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
-	url: SITE,
-	image: "https://github.com/ddaoxuan.png",
-	sameAs: [
-		"https://go.daoxuan.dev/x",
-		"https://go.daoxuan.dev/linkedin",
-		"https://go.daoxuan.dev/github",
-	],
+	url: SITE_URL,
+	image: PROFILE.portrait,
+	knowsAbout: ["AI agents", "Software factories", "Agentic engineering", "Next.js", "E-commerce", "Web performance"],
+	sameAs: SOCIAL.map((link) => link.href),
 };
 
-function External({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-	return (
-		<a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-			{children}
-		</a>
-	);
-}
-
-export default async function ShowcasePage({
-	searchParams,
-}: {
-	searchParams: Promise<{ palette?: string | string[] }>;
-}) {
-	const palette = resolvePalette((await searchParams).palette);
+export default async function ShowcasePage({ searchParams }: { searchParams: SearchParams }) {
+	const palette = await paletteFrom(searchParams);
+	const latest = POSTS.slice(0, 3);
 
 	return (
-		<div className={`sc ${GeistSans.variable}`} data-theme={palette}>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }}
-			/>
-			<a className="skip" href="#main">
-				Skip to content
-			</a>
+		<Shell palette={palette} path="">
+			<JsonLd data={personLd} />
 
 			<header className="hero" id="top">
-				<nav className="container nav" aria-label="Sections">
-					<ul>
-						<li><a href="#projects">Projects</a></li>
-						<li><a href="#work">Work</a></li>
-						<li><a href="#writing">Writing</a></li>
-						<li><a href="#setup">Setup</a></li>
-						<li><a href="#about">About</a></li>
-					</ul>
-				</nav>
+				<TopBar palette={palette} current="home" />
 
 				<div className="container hero__stage">
 					<figure className="hero__portrait">
@@ -153,20 +95,18 @@ export default async function ShowcasePage({
 						</span>
 					</h1>
 					<div className="hero__foot">
-						<p className="hero__lead">
-							Forward Deployed Engineer at Vercel, based in London. I’ve spent 5+ years building
-							e-commerce storefronts with Next.js.
-						</p>
+						<p className="hero__tagline">{PROFILE.tagline}</p>
+						<p className="hero__lead">{PROFILE.lead}</p>
 						<ul className="hero__links">
-							{links.map((link) => (
+							{SOCIAL.map((link) => (
 								<li key={link.label}>
-									<External href={link.href}>{link.label}</External>
+									<a href={link.href} target="_blank" rel="noopener noreferrer">
+										{link.label}
+									</a>
 								</li>
 							))}
 							<li>
-								<span className="fill" data-fill="email" title="Email address to come">
-									Email
-								</span>
+								<EmailButton label="Email" className="hero__email" />
 							</li>
 						</ul>
 					</div>
@@ -174,56 +114,94 @@ export default async function ShowcasePage({
 			</header>
 
 			<main id="main">
+				<section className="pillars" id="focus" aria-label="What I work on">
+					<div className="container pillars__grid">
+						{PILLARS.map((pillar) => (
+							<article key={pillar.id} className="pillar" aria-labelledby={`${pillar.id}-head`}>
+								<h2 id={`${pillar.id}-head`}>{keepHyphenated(pillar.title)}</h2>
+								<p className="pillar__lead">{pillar.lead}</p>
+								<ol className="pillar__rows">
+									{pillar.rows.map((row) => (
+										<li key={row.title}>
+											<h3>{row.title}</h3>
+											<p>{row.line}</p>
+										</li>
+									))}
+								</ol>
+								<p className="pillar__actions">
+									<Button className="button" render={<Link href={href(palette, pillar.action.path)} />}>
+										{pillar.action.label}
+									</Button>
+									<Link className="textlink" href={href(palette, pillar.read.path)}>
+										{pillar.read.label}
+									</Link>
+								</p>
+							</article>
+						))}
+					</div>
+				</section>
+
 				<section className="projects" id="projects" aria-labelledby="projects-head">
 					<div className="container">
 						<div className="projects__head">
-							<h2 id="projects-head">Open source and side projects</h2>
-							<p>A storefront I help maintain, and two apps I built for home.</p>
+							<h2 id="projects-head">Things I’ve built</h2>
+							<p>A restaurant site I run, a storefront I help maintain, and two apps for home.</p>
 						</div>
-						<ol className="stack" style={{ "--n": projects.length } as React.CSSProperties}>
-							{projects.map((project, i) => (
-								<li
-									key={project.name}
-									className={`card card--${project.tone}`}
-									style={{ "--i": i } as React.CSSProperties}
-								>
-									<article className="card__inner">
-										<div className="card__text">
-											<h3>
-												{project.owner ? <span className="card__owner">{project.owner}</span> : null}
-												{project.name}
-											</h3>
-											<p className="card__line">{project.line}</p>
-											{project.facts ? (
-												<dl className="card__facts">
-													{project.facts.map((fact) => (
-														<div key={fact.term}>
-															<dt>{fact.term}</dt>
-															<dd>{fact.detail}</dd>
-														</div>
-													))}
-												</dl>
+						<ol className="stack" style={{ "--n": PROJECTS.length } as React.CSSProperties}>
+							{PROJECTS.map((project, i) => {
+								const shot = project.shots.find((s) => s.kind === "desktop") ?? project.shots[0];
+								const live = project.links[0];
+								return (
+									<li
+										key={project.slug}
+										className={`card card--${project.tone}`}
+										style={{ "--i": i } as React.CSSProperties}
+									>
+										<article className="card__inner">
+											<div className="card__text">
+												<h3>
+													{project.owner ? <span className="card__owner">{project.owner}</span> : null}
+													{project.title}
+												</h3>
+												<p className="card__line">{project.summary}</p>
+												{project.facts.length > 0 ? (
+													<dl className="card__facts">
+														{project.facts.slice(0, 2).map((fact) => (
+															<div key={fact.term}>
+																<dt>{fact.term}</dt>
+																<dd>{fact.detail}</dd>
+															</div>
+														))}
+													</dl>
+												) : null}
+												<p className="card__actions">
+													<Button
+														className="button"
+														render={<Link href={href(palette, `/projects/${project.slug}`)} />}
+													>
+														How I built it
+													</Button>
+													{live ? (
+														<a className="textlink" href={live.href} target="_blank" rel="noopener noreferrer">
+															{live.label}
+														</a>
+													) : null}
+												</p>
+											</div>
+											{shot ? (
+												<figure className="card__shot" data-kind="product">
+													<Image
+														src={shot.src}
+														alt={shot.alt}
+														sizes="(max-width: 60rem) 92vw, 760px"
+														placeholder="blur"
+													/>
+												</figure>
 											) : null}
-											<p className="card__actions">
-												<External href={project.live.href} className="button">
-													{project.live.label}
-												</External>
-												<External href={project.repo} className="textlink">
-													Source on GitHub
-												</External>
-											</p>
-										</div>
-										<figure className="card__shot" data-kind="product">
-											<Image
-												src={project.shot}
-												alt={project.alt}
-												sizes="(max-width: 60rem) 92vw, 820px"
-												placeholder="blur"
-											/>
-										</figure>
-									</article>
-								</li>
-							))}
+										</article>
+									</li>
+								);
+							})}
 						</ol>
 					</div>
 				</section>
@@ -232,16 +210,22 @@ export default async function ShowcasePage({
 					<div className="container work__grid">
 						<h2 id="work-head">Work</h2>
 						<ol className="work__rows">
-							<li>
-								<span className="work__role fill" data-fill="role">Role, Company</span>
-								<span className="work__years fill" data-fill="years">Years</span>
-							</li>
-							<li>
-								<span className="work__role fill" data-fill="role">Role, Company</span>
-								<span className="work__years fill" data-fill="years">Years</span>
-							</li>
+							{WORK.map((entry) => (
+								<li key={entry.slug}>
+									<Link className="work__row" href={href(palette, `/work/${entry.slug}`)}>
+										<span className="work__role">
+											{entry.role ?? <span className="fill">Role to come</span>}
+											<span className="work__company">
+												{entry.company ?? entry.title}
+											</span>
+										</span>
+										<span className="work__years">
+											{entry.current ? "Now" : (entry.period ?? <span className="fill">Dates to come</span>)}
+										</span>
+									</Link>
+								</li>
+							))}
 						</ol>
-						<p className="work__note">Roles and dates to come.</p>
 					</div>
 				</section>
 
@@ -249,17 +233,27 @@ export default async function ShowcasePage({
 					<div className="container">
 						<div className="writing__head">
 							<h2 id="writing-head">Writing</h2>
-							<p>Sample entries, to be replaced by the first real posts.</p>
+							<p>Sample posts for now, while the first real ones are written.</p>
 						</div>
 						<ol className="posts">
-							{posts.map((post) => (
-								<li key={post.title} className="post">
-									<h3>{post.title}</h3>
+							{latest.map((post) => (
+								<li key={post.slug} className="post">
+									<h3>
+										<Link href={href(palette, `/blog/${post.slug}`)}>{post.title}</Link>
+									</h3>
 									<p>{post.summary}</p>
-									<time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+									<p className="post__meta">
+										<time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+										<span className="post__sample">Sample</span>
+									</p>
 								</li>
 							))}
 						</ol>
+						<p className="writing__more">
+							<Button className="button button--quiet" render={<Link href={href(palette, "/blog")} />}>
+								All writing
+							</Button>
+						</p>
 					</div>
 				</section>
 
@@ -270,7 +264,12 @@ export default async function ShowcasePage({
 						</div>
 						<div className="setup__text">
 							<h2 id="setup-head">Desk and tools</h2>
-							<p>A photo of the desk and the tools I use day to day, to come.</p>
+							<p>Neovim, tmux and zsh, and the rest of the setup.</p>
+							<p>
+								<Button className="button" render={<Link href={href(palette, "/uses")} />}>
+									What I use
+								</Button>
+							</p>
 						</div>
 					</div>
 				</section>
@@ -280,32 +279,25 @@ export default async function ShowcasePage({
 						<h2 id="about-head">About</h2>
 						<div className="about__body">
 							<p>
-								I work with teams moving large Next.js storefronts onto Vercel and making them fast.
-								Before Vercel I spent five years building those storefronts myself.
+								I work with customer teams at Vercel on AI agents, software factories and Next.js e-commerce.
+								Before Vercel I was a senior frontend developer at Virgin Experience Days.
 							</p>
 							<ul className="about__links">
-								{links.map((link) => (
+								{SOCIAL.map((link) => (
 									<li key={link.label}>
-										<External href={link.href}>{link.label}</External>
+										<a href={link.href} target="_blank" rel="noopener noreferrer">
+											{link.label}
+										</a>
 									</li>
 								))}
 								<li>
-									<span className="fill" data-fill="email" title="Email address to come">
-										Email
-									</span>
+									<EmailButton label="Email" className="about__email" />
 								</li>
 							</ul>
 						</div>
 					</div>
 				</section>
 			</main>
-
-			<footer className="footer">
-				<div className="container footer__row">
-					<p>Dawid Daoxuan, London</p>
-					<a href="#top">Back to the top</a>
-				</div>
-			</footer>
-		</div>
+		</Shell>
 	);
 }
