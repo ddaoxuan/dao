@@ -17,14 +17,10 @@ const PILLARS = [
 	{
 		id: "agents",
 		title: "AI agents and software factories",
-		lead: "With customer teams at Vercel, inside their own code and tools.",
 		rows: [
-			{
-				title: "Software factories",
-				line: "Pipelines where coding agents take well-specified work to a pull request that people review. I implement them for customers.",
-			},
-			{ title: "Agents", line: "Building AI agents together with customer teams." },
-			{ title: "Practice", line: "Keeping up with agentic engineering: how teams write specs, test and review work that agents do." },
+			{ title: "Software factories", line: "Agents that take a spec to a reviewed pull request." },
+			{ title: "Agents", line: "Built with customer teams, in their own code." },
+			{ title: "Practice", line: "How teams spec, test and review agent work." },
 		],
 		action: { label: "The work at Vercel", path: "/work/vercel" },
 		read: { label: "Read: what a software factory is", path: "/blog/what-a-software-factory-is" },
@@ -32,14 +28,13 @@ const PILLARS = [
 	{
 		id: "commerce",
 		title: "Next.js e-commerce",
-		lead: "Storefronts that load fast and stay fresh, on Next.js and Vercel.",
 		rows: [
-			{ title: "Storefronts", line: "Next.js storefronts on commerce backends like Shopify, including the open-source enterprise-commerce." },
-			{ title: "Performance", line: "Fast product and listing pages: Core Web Vitals, images and caching." },
-			{ title: "Moving to Vercel", line: "Bringing storefronts onto Vercel and keeping large catalogues fresh with ISR." },
+			{ title: "Storefronts", line: "Next.js on Shopify and other commerce backends." },
+			{ title: "Performance", line: "Core Web Vitals on product and listing pages." },
+			{ title: "Moving to Vercel", line: "Migrations, and ISR for large catalogues." },
 		],
 		action: { label: "enterprise-commerce", path: "/projects/enterprise-commerce" },
-		read: { label: "Read: caching a large catalogue with ISR", path: "/blog/caching-a-large-catalogue-with-isr" },
+		read: { label: "Read: caching a catalogue with ISR", path: "/blog/caching-a-large-catalogue-with-isr" },
 	},
 ];
 
@@ -119,7 +114,6 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 						{PILLARS.map((pillar) => (
 							<article key={pillar.id} className="pillar" aria-labelledby={`${pillar.id}-head`}>
 								<h2 id={`${pillar.id}-head`}>{keepHyphenated(pillar.title)}</h2>
-								<p className="pillar__lead">{pillar.lead}</p>
 								<ol className="pillar__rows">
 									{pillar.rows.map((row) => (
 										<li key={row.title}>

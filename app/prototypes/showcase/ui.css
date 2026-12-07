@@ -28,7 +28,8 @@
 .sc .button:hover { transform: translateY(-1px); background: var(--color-ink-2); }
 .sc .button:active { transform: translateY(1px); }
 .sc .button[data-pending] { cursor: progress; opacity: 0.8; }
-.sc .button[data-disabled] { opacity: 0.55; cursor: not-allowed; }
+.sc .button:is([data-disabled], :disabled) { opacity: 0.55; cursor: not-allowed; }
+:where(.sc) :is(button, input, textarea, select):disabled { opacity: 0.55; cursor: not-allowed; }
 .sc .button--quiet,
 .sc .button.button--quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
 .sc .button.button--quiet:hover { background: color-mix(in oklab, currentColor 8%, transparent); }
@@ -87,7 +88,7 @@
 .footer__links { grid-column: 4 / span 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
 .footer__links a, .footer__email { padding-block: var(--space-xs); }
 :where(.sc) .footer__email { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
-.footer__top { grid-column: 12 / -1; justify-self: end; padding-block: var(--space-xs); }
+.footer__top { grid-column: 12 / -1; justify-self: end; padding-block: var(--space-xs); white-space: nowrap; }
 .palettes { grid-column: 8 / span 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
 .palettes ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); }
 .palettes__swatch { display: inline-flex; align-items: center; gap: var(--space-xs); padding-block: var(--space-xs); text-decoration: none; }
