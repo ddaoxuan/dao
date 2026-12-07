@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
 import type { ReactNode } from "react";
 
 import "./showcase.css";
@@ -25,5 +24,6 @@ export const metadata: Metadata = {
 };
 
 export default function ShowcaseLayout({ children }: { children: ReactNode }) {
-	return <div className={`sc ${GeistSans.variable}`}>{children}</div>;
+	// The page owns the .sc wrapper so it can set data-theme from ?palette= before paint.
+	return children;
 }

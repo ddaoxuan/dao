@@ -4,10 +4,11 @@ export const alt = "Dawid Daoxuan, Forward Deployed Engineer at Vercel";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Satori takes plain colour strings; these mirror --color-field, --color-paper and --color-field-ink.
-const FIELD = "#e5482b";
-const PAPER = "#fbf6f4";
-const INK = "#2a1510";
+// Satori takes plain colour strings; these approximate the default ink palette
+// (--color-field, --color-name and --color-field-ink).
+const FIELD = "#1e2c44";
+const PAPER = "#f3ecdf";
+const INK = "#d9d1c2";
 
 export default function OpengraphImage() {
 	return new ImageResponse(

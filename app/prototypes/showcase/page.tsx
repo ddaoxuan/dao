@@ -1,4 +1,7 @@
+import { GeistSans } from "geist/font/sans";
 import Image, { type StaticImageData } from "next/image";
+
+import { resolvePalette } from "./palettes";
 
 import commerceShot from "./_images/commerce.jpg";
 import landShot from "./_images/land.jpg";
@@ -104,9 +107,15 @@ function External({ href, children, className }: { href: string; children: React
 	);
 }
 
-export default function ShowcasePage() {
+export default async function ShowcasePage({
+	searchParams,
+}: {
+	searchParams: Promise<{ palette?: string | string[] }>;
+}) {
+	const palette = resolvePalette((await searchParams).palette);
+
 	return (
-		<>
+		<div className={`sc ${GeistSans.variable}`} data-theme={palette}>
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }}
@@ -297,6 +306,6 @@ export default function ShowcasePage() {
 					<a href="#top">Back to the top</a>
 				</div>
 			</footer>
-		</>
+		</div>
 	);
 }

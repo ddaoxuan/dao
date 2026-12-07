@@ -1,30 +1,128 @@
-/* Hallmark · shape: poster then stack · genre: modern-minimal · theme: custom · job: hire · idea: "the name is a poster on one vermilion field, and the work stacks over it as you scroll" · vibe: "loud name, quiet facts, real screens"
- * paper: oklch(97% 0.006 33) · accent: oklch(63% 0.215 33) · display: Geist 700 · body: Geist 400 · hero: the name set across the viewport on a vermilion field, the portrait in duotone behind the second line · nav: anchor row on the field, no wordmark (the name is the hero) · footer: colophon line on the field · imagery: screenshots 3 (playwright capture), portrait 1 (GitHub avatar) · signature: the giant name crossing the portrait
- * axes: light/grotesk-heavy/chromatic-red · posture: committed (the vermilion field carries the hero and the close) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · shape: poster then stack · genre: modern-minimal · theme: custom · job: hire · idea: "the name is a poster on one calm colour field, and the work stacks over it as you scroll" · vibe: "loud name, quiet facts, real screens"
+ * paper: oklch(97.5% 0.006 80) · accent: oklch(50% 0.1 255) · palettes: ink (default), moss, sand, graphite, clay · display: Geist 700 · body: Geist 400 · hero: the name set across the viewport on the palette's field, the portrait in duotone behind the second line · nav: anchor row on the field, no wordmark (the name is the hero) · footer: colophon line on the field · imagery: screenshots 3 (playwright capture), portrait 1 (GitHub avatar) · signature: the giant name crossing the portrait
+ * axes: light/grotesk-heavy/cool · posture: committed (the palette's field carries the hero and the close) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, a big-name hero fits anyone; tied it to him with the portrait crossing the name and his three real screens stacking under it */
 /* Hallmark · waive 81 · the desk slot holds no photo yet · the brief asks for a styled image slot until the desk photo exists */
 /* Hallmark · answered F8 · the hero lines part as the field leaves and the project cards stack; the brief asks for both, and the hero one only moves the name */
+/* Hallmark · answered F4 · one button recipe, inverted on the field-coloured card so it keeps its contrast there */
 /* Hallmark · dismissed 58 · the hero sentence is the owner's own two-sentence line, kept verbatim from the brief */
 
-:root {
-	--color-field: oklch(63% 0.215 33);
-	--color-field-ink: oklch(19% 0.03 33);
-	--color-field-rule: oklch(48% 0.16 33);
-	--color-paper: oklch(97% 0.006 33);
-	--color-paper-2: oklch(93% 0.012 33);
-	--color-ink: oklch(19% 0.02 33);
-	--color-ink-2: oklch(36% 0.02 33);
-	--color-quiet: oklch(48% 0.02 33);
-	--color-rule: oklch(86% 0.012 33);
-	--color-night: oklch(17% 0.016 33);
-	--color-night-ink: oklch(95% 0.008 33);
-	--color-night-quiet: oklch(74% 0.014 33);
-	--color-night-rule: oklch(32% 0.016 33);
-	--color-accent: oklch(55% 0.2 33);
-	--color-accent-ink: oklch(97% 0.006 33);
-	--color-focus: oklch(55% 0.2 33);
-	--color-shade: oklch(17% 0.016 33 / 0.5);
+/* Palettes: every colour on the page comes from these tokens. The page sets data-theme on its wrapper from ?palette=; :root carries the default, so the page scrollbar keeps ink. */
 
+:root {
+	--color-field: oklch(31% 0.055 255);
+	--color-field-ink: oklch(87% 0.02 80);
+	--color-field-rule: oklch(45% 0.05 255);
+	--color-name: oklch(94% 0.018 80);
+	--color-signal: oklch(82% 0.06 75);
+	--color-duo-dark: oklch(22% 0.045 255);
+	--color-duo-light: oklch(80% 0.03 80);
+	--color-paper: oklch(97.5% 0.006 80);
+	--color-paper-2: oklch(93.5% 0.012 80);
+	--color-ink: oklch(25% 0.04 255);
+	--color-ink-2: oklch(38% 0.035 255);
+	--color-quiet: oklch(49% 0.03 255);
+	--color-rule: oklch(87% 0.012 80);
+	--color-night: oklch(22% 0.04 255);
+	--color-night-ink: oklch(94% 0.015 80);
+	--color-night-quiet: oklch(76% 0.02 250);
+	--color-night-rule: oklch(34% 0.04 255);
+	--color-accent: oklch(50% 0.1 255);
+	--color-focus: oklch(62% 0.16 250);
+}
+
+[data-theme="moss"] {
+	--color-field: oklch(35% 0.05 135);
+	--color-field-ink: oklch(88% 0.03 95);
+	--color-field-rule: oklch(48% 0.05 135);
+	--color-name: oklch(94% 0.03 95);
+	--color-signal: oklch(84% 0.08 100);
+	--color-duo-dark: oklch(24% 0.04 135);
+	--color-duo-light: oklch(82% 0.04 100);
+	--color-paper: oklch(97.5% 0.007 110);
+	--color-paper-2: oklch(93.5% 0.014 110);
+	--color-ink: oklch(23% 0.03 140);
+	--color-ink-2: oklch(37% 0.03 140);
+	--color-quiet: oklch(48% 0.03 140);
+	--color-rule: oklch(87% 0.014 110);
+	--color-night: oklch(21% 0.025 140);
+	--color-night-ink: oklch(94% 0.02 100);
+	--color-night-quiet: oklch(76% 0.025 120);
+	--color-night-rule: oklch(33% 0.03 140);
+	--color-accent: oklch(48% 0.09 140);
+	--color-focus: oklch(62% 0.16 140);
+}
+
+[data-theme="sand"] {
+	--color-field: oklch(89% 0.03 75);
+	--color-field-ink: oklch(31% 0.02 60);
+	--color-field-rule: oklch(74% 0.03 70);
+	--color-name: oklch(23% 0.02 55);
+	--color-signal: oklch(50% 0.08 50);
+	--color-duo-dark: oklch(58% 0.03 60);
+	/* A light hero needs a lighter print: lift the midtones before the duotone. */
+	--duo-brightness: 1.75;
+	--duo-contrast: 1.1;
+	--color-duo-light: oklch(96% 0.012 80);
+	--color-paper: oklch(97.5% 0.006 80);
+	--color-paper-2: oklch(93% 0.014 75);
+	--color-ink: oklch(22% 0.015 60);
+	--color-ink-2: oklch(37% 0.02 60);
+	--color-quiet: oklch(48% 0.02 60);
+	--color-rule: oklch(86% 0.015 75);
+	--color-night: oklch(27% 0.014 60);
+	--color-night-ink: oklch(94% 0.012 75);
+	--color-night-quiet: oklch(77% 0.018 70);
+	--color-night-rule: oklch(38% 0.015 60);
+	--color-accent: oklch(50% 0.08 50);
+	--color-focus: oklch(58% 0.16 50);
+}
+
+[data-theme="graphite"] {
+	--color-field: oklch(27% 0.006 260);
+	--color-field-ink: oklch(85% 0.006 80);
+	--color-field-rule: oklch(40% 0.006 260);
+	--color-name: oklch(94% 0.008 80);
+	--color-signal: oklch(76% 0.08 75);
+	--color-duo-dark: oklch(20% 0.006 260);
+	--color-duo-light: oklch(78% 0.008 80);
+	--color-paper: oklch(97.5% 0.003 80);
+	--color-paper-2: oklch(93.5% 0.005 80);
+	--color-ink: oklch(22% 0.006 260);
+	--color-ink-2: oklch(37% 0.006 260);
+	--color-quiet: oklch(48% 0.006 260);
+	--color-rule: oklch(87% 0.005 80);
+	--color-night: oklch(20% 0.006 260);
+	--color-night-ink: oklch(94% 0.006 80);
+	--color-night-quiet: oklch(76% 0.006 80);
+	--color-night-rule: oklch(33% 0.006 260);
+	--color-accent: oklch(52% 0.09 70);
+	--color-focus: oklch(66% 0.16 70);
+}
+
+[data-theme="clay"] {
+	--color-field: oklch(50% 0.075 40);
+	--color-field-ink: oklch(95% 0.012 60);
+	--color-field-rule: oklch(62% 0.06 40);
+	--color-name: oklch(96% 0.014 65);
+	--color-signal: oklch(85% 0.06 60);
+	--color-duo-dark: oklch(27% 0.03 40);
+	--color-duo-light: oklch(80% 0.04 55);
+	--color-paper: oklch(97.5% 0.006 50);
+	--color-paper-2: oklch(93.5% 0.012 45);
+	--color-ink: oklch(22% 0.02 40);
+	--color-ink-2: oklch(37% 0.02 40);
+	--color-quiet: oklch(48% 0.02 40);
+	--color-rule: oklch(87% 0.012 45);
+	--color-night: oklch(24% 0.025 40);
+	--color-night-ink: oklch(95% 0.01 50);
+	--color-night-quiet: oklch(77% 0.015 45);
+	--color-night-rule: oklch(36% 0.025 40);
+	--color-accent: oklch(52% 0.09 42);
+	--color-focus: oklch(64% 0.15 42);
+}
+
+:root {
 	--font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 	--font-body: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
@@ -83,7 +181,10 @@ html:has(.sc) { scrollbar-color: var(--color-quiet) var(--color-paper); }
 html:has(.sc) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(.sc) { scroll-behavior: auto; } }
 
+/* Derived colours are declared here, not on :root, so each palette on .sc resolves its own. */
 .sc {
+	--color-accent-ink: var(--color-paper);
+	--color-shade: color-mix(in oklab, var(--color-night) 45%, transparent);
 	position: relative;
 	isolation: isolate;
 	background: var(--color-paper);
@@ -139,7 +240,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 	font-size: var(--text-name);
 	line-height: 0.84;
 	letter-spacing: -0.045em;
-	color: var(--color-paper);
+	color: var(--color-name);
 }
 .hero__line { display: block; }
 .hero__line > span { display: inline-block; padding-right: 0.04em; }
@@ -153,14 +254,17 @@ html:has(.sc) { scroll-behavior: smooth; }
 	aspect-ratio: 4 / 5;
 	overflow: hidden;
 	border-radius: var(--radius-shot);
-	background: var(--color-field);
+	background: var(--color-duo-light);
+	isolation: isolate;
 }
+/* Duotone: multiply maps white to the light tone, lighten lifts black to the dark tone. */
+.hero__portrait::after { content: ""; position: absolute; inset: 0; background: var(--color-duo-dark); mix-blend-mode: lighten; pointer-events: none; }
 .hero__portrait img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 	object-position: 45% 30%;
-	filter: grayscale(1) contrast(1.25) brightness(1.12);
+	filter: grayscale(1) contrast(var(--duo-contrast, 1.25)) brightness(var(--duo-brightness, 1.12));
 	mix-blend-mode: multiply;
 }
 
@@ -173,7 +277,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 }
 .hero__lead { font-size: var(--text-lead); line-height: 1.4; max-width: 34ch; }
 .hero__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-lead); }
-.hero__links a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.hero__links a { font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .hero__links a:hover { text-decoration-thickness: 4px; }
 
 @media (min-width: 40.01rem) and (max-width: 60rem) {
@@ -256,6 +360,8 @@ html:has(.sc) { scroll-behavior: smooth; }
 	transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
 }
 .sc .button:hover { transform: translateY(-1px); background: var(--color-ink-2); }
+.card--field .button { background: var(--color-name); color: var(--color-field); }
+.sc .card--field .button:hover { background: var(--color-field-ink); }
 .sc .button:active { transform: translateY(1px); }
 .textlink { text-decoration: underline; padding-block: var(--space-xs); }
 .textlink:hover { text-decoration-thickness: 2px; }
@@ -387,7 +493,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 
 .about { background: var(--color-field); color: var(--color-field-ink); padding-block: var(--section-gap) var(--section-gap-s); }
 .about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
-.about h2 { grid-column: 1 / span 4; font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; color: var(--color-paper); }
+.about h2 { grid-column: 1 / span 4; font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; color: var(--color-name); }
 .about__body { grid-column: 5 / -1; display: grid; gap: var(--space-2xl); }
 .about__body > p { font-size: var(--text-post); font-weight: 400; line-height: 1.25; letter-spacing: -0.015em; max-width: 30ch; }
 .about__links { border-top: 2px solid var(--color-field-ink); }
@@ -403,7 +509,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 }
 .about__links .fill { display: inline-block; margin-block: var(--space-sm); padding: 0.16em 0.3em; border-width: 2px; border-radius: 12px; }
 .about__links a { transition: transform var(--dur-short) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.about__links a:hover { transform: translateX(var(--space-lg)); color: var(--color-paper); }
+.about__links a:hover { transform: translateX(var(--space-lg)); color: var(--color-signal); }
 
 @media (max-width: 60rem) {
 	.about h2, .about__body { grid-column: 1 / -1; }

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const ROUTE = "/prototypes/showcase";
+const PALETTES = ["ink", "moss", "sand", "graphite", "clay"];
 
 // His employer does not allow outside offerings, so the page must never read as one.
 const BANNED = [
@@ -69,6 +70,26 @@ test.describe("showcase prototype", () => {
 		for (const pattern of BANNED) {
 			expect(text, `banned wording ${pattern}`).not.toMatch(pattern);
 		}
+	});
+
+	test("renders every palette with its own field colour", async ({ page }) => {
+		const fields = new Set<string>();
+		for (const name of PALETTES) {
+			await page.goto(`${ROUTE}?palette=${name}`);
+			await expect(page.locator(".sc")).toHaveAttribute("data-theme", name);
+			await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+			const colours = await page.evaluate(() => ({
+				hero: getComputedStyle(document.querySelector(".hero")!).backgroundColor,
+				band: getComputedStyle(document.querySelector(".projects")!).backgroundColor,
+				about: getComputedStyle(document.querySelector(".about")!).backgroundColor,
+			}));
+			expect(colours.about).toBe(colours.hero);
+			fields.add(`${colours.hero}|${colours.band}`);
+		}
+		expect(fields.size).toBe(PALETTES.length);
+
+		await page.goto(`${ROUTE}?palette=neon`);
+		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "ink");
 	});
 
 	test("does not scroll sideways at 375px with classic scrollbars", async ({
