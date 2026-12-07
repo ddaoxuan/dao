@@ -29,6 +29,8 @@
 	--color-night-rule: oklch(34% 0.04 255);
 	--color-accent: oklch(50% 0.1 255);
 	--color-focus: oklch(62% 0.16 250);
+	--color-error-ink: oklch(48% 0.16 27);
+	--color-error-edge: oklch(56% 0.17 27);
 }
 
 [data-theme="moss"] {
@@ -226,9 +228,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 }
 .hero :focus-visible, .about :focus-visible, .footer :focus-visible, .card--field :focus-visible { outline-color: var(--color-field-ink); }
 
-.nav ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-lg); font-size: var(--text-sm); }
-.nav a { text-decoration: none; padding-block: var(--space-xs); }
-.nav a:hover { text-decoration: underline; }
 
 .hero__stage { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--space-2xl); }
 
@@ -347,24 +346,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 .card__facts dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 .card__actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
 
-.sc .button {
-	display: inline-flex;
-	align-items: center;
-	min-height: 48px;
-	padding: 0 var(--space-lg);
-	border-radius: var(--radius-pill);
-	background: var(--color-ink);
-	color: var(--color-paper);
-	font-weight: 700;
-	text-decoration: none;
-	transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-}
-.sc .button:hover { transform: translateY(-1px); background: var(--color-ink-2); }
-.card--field .button { background: var(--color-name); color: var(--color-field); }
-.sc .card--field .button:hover { background: var(--color-field-ink); }
-.sc .button:active { transform: translateY(1px); }
-.textlink { text-decoration: underline; padding-block: var(--space-xs); }
-.textlink:hover { text-decoration-thickness: 2px; }
 
 .card__shot {
 	grid-column: 6 / -1;
@@ -514,9 +495,3 @@ html:has(.sc) { scroll-behavior: smooth; }
 @media (max-width: 60rem) {
 	.about h2, .about__body { grid-column: 1 / -1; }
 }
-
-/* ---------- Footer ---------- */
-
-.footer { background: var(--color-field); color: var(--color-field-ink); }
-.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-lg) var(--space-xl); border-top: 1px solid var(--color-field-rule); font-size: var(--text-sm); }
-.footer a { padding-block: var(--space-2xs); }
