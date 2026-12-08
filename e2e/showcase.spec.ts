@@ -361,7 +361,7 @@ test.describe("frame and agent touches", () => {
 	test("?frame=1 sets data-frame and internal links keep it", async ({ page }) => {
 		for (const path of ["", "/projects", "/dump/what-a-software-factory-is"]) {
 			await page.goto(`${ROUTE}${path}?frame=1&palette=moss`);
-			await expect(page.locator(".sc")).toHaveAttribute("data-frame", "");
+			await expect(page.locator(".sc")).toHaveAttribute("data-frame", "1");
 			const nav = page.getByRole("navigation", { name: "Site" });
 			for (const [name, target] of [
 				["Projects", "/projects"],

@@ -10,20 +10,24 @@ export type SearchParams = Promise<{
 	frame?: string | string[];
 }>;
 
-/** What every internal link carries along: the palette and whether the frame layer is on. */
-export type View = { palette: Palette; frame: boolean };
+export const FRAME_VARIANTS = ["1", "2", "3", "4", "5", "6"] as const;
+/** A site-wide frame system, `?frame=1..6`, or null for none (the default). */
+export type Frame = (typeof FRAME_VARIANTS)[number] | null;
+
+/** What every internal link carries along: the palette and the frame system. */
+export type View = { palette: Palette; frame: Frame };
 
 export async function paletteFrom(searchParams: SearchParams): Promise<Palette> {
 	return resolvePalette((await searchParams).palette);
 }
 
-/** `?frame=1` turns on the frame layer (rails, boxed nav, section indices). Off by default. */
-export function resolveFrame(value: string | string[] | undefined): boolean {
+/** `?frame=1..6` picks a site-wide frame system. Off by default. */
+export function resolveFrame(value: string | string[] | undefined): Frame {
 	const v = Array.isArray(value) ? value[0] : value;
-	return v === "1";
+	return (FRAME_VARIANTS as readonly string[]).includes(v ?? "") ? (v as Frame) : null;
 }
 
-export async function frameFrom(searchParams: SearchParams): Promise<boolean> {
+export async function frameFrom(searchParams: SearchParams): Promise<Frame> {
 	return resolveFrame((await searchParams).frame);
 }
 
@@ -34,8 +38,8 @@ export async function viewFrom(searchParams: SearchParams): Promise<View> {
 
 /** The query that keeps a view, e.g. "?palette=moss&frame=1", or "" for the defaults. */
 export function viewQuery(view: View | Palette): string {
-	const { palette, frame } = typeof view === "string" ? { palette: view, frame: false } : view;
-	const parts = [palette === DEFAULT_PALETTE ? "" : `palette=${palette}`, frame ? "frame=1" : ""].filter(Boolean);
+	const { palette, frame } = typeof view === "string" ? { palette: view, frame: null } : view;
+	const parts = [palette === DEFAULT_PALETTE ? "" : `palette=${palette}`, frame ? `frame=${frame}` : ""].filter(Boolean);
 	return parts.length ? `?${parts.join("&")}` : "";
 }
 

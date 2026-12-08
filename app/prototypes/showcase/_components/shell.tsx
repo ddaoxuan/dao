@@ -1,7 +1,8 @@
 import { GeistSans } from "geist/font/sans";
 import type { ReactNode } from "react";
 
-import { BASE, type View } from "../_lib/site";
+import { FrameExtras } from "../_frames";
+import { BASE, type Frame, type View } from "../_lib/site";
 import type { Palette } from "../palettes";
 import { CopyMarkdown } from "./copy-markdown";
 import { PageProvider } from "./page-context";
@@ -38,7 +39,7 @@ export function Shell({
 }) {
 	const { palette, frame } = view;
 	return (
-		<div className={`sc ${GeistSans.variable}`} data-theme={palette} data-frame={frame ? "" : undefined}>
+		<div className={`sc ${GeistSans.variable}`} data-theme={palette} data-frame={frame ?? undefined}>
 			<a className="skip" href="#main">
 				Skip to content
 			</a>
@@ -48,7 +49,7 @@ export function Shell({
 					<div className="container footer__grid">
 						<p className="footer__name">Dawid Daoxuan, London</p>
 						<SocialRow className="footer__links" />
-						<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={`${keep}${frame ? "&frame=1" : ""}`} />
+						<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={`${keep}${frame ? `&frame=${frame}` : ""}`} />
 						<a className="footer__top" href="#top">
 							Back to the top
 						</a>
@@ -60,6 +61,7 @@ export function Shell({
 						</p>
 					</div>
 				</footer>
+				<FrameExtras frame={frame} palette={palette} path={path} />
 			</PageProvider>
 			<Toasts />
 		</div>
@@ -106,7 +108,7 @@ export function FrameBand({
 	label,
 	tone = "paper",
 }: {
-	frame: boolean;
+	frame: Frame;
 	index: string;
 	label: string;
 	tone?: "paper" | "night" | "field";
