@@ -1,0 +1,901 @@
+/* Hallmark · shape: Console (a bento of live cards), then writing, about, contact · genre: modern-minimal · theme: custom · redesign: full · job: listen · idea: "the site reports on itself: London time, its own last deploy, his GitHub year, all real" · vibe: "a quiet instrument panel for one engineer"
+ * paper: oklch(14.5% 0.006 255) graphite · accent: oklch(74% 0.15 38) ember, also the GitHub heat · display: Geist · body: Geist · outlier: Geist Mono for figures, times and hashes only · hero: Bento (/prototypes/profile) Banner (/prototypes/profile/about) Banner (/prototypes/profile/blog) Banner (/prototypes/profile/blog/core-web-vitals-commerce-pdp) Banner (/prototypes/profile/blog/isr-and-ppr-for-large-catalogs) Banner (/prototypes/profile/blog/moving-a-storefront-to-vercel) · nav: edge-aligned, three text links, the wordmark hidden on home where the bare name leads · footer: letter close · imagery: the GitHub avatar, generated light-band covers (deliberately unlike the real heatmap), a credited London library photo, two dashed photo slots · signature: the console, every card live and true, echoed by a live strip in every footer
+ * axes: dark/grotesk-sans/chromatic-coral · posture: restrained · scheme: dark first, light derived from the same tokens · contrast: pass · fold: pass · copy: plain facts, first person · v2.0.0 */
+/* Hallmark · waive 81 · the desk and talk frames on /about are quiet dashed frames captioned "photo to come", not a photo · only the owner has his desk and his talks, and a stock picture there would claim them as his; the London frame holds a credited library photo */
+/* Hallmark · dropped Vantage, Geologica and the corner-ticked list · the owner said the last build read as a copy of the Vantage sample and asked for a live hero; facts and essays kept */
+/* Hallmark · finish-review: subagent · 8 findings · 7 resolved 1 partial · partial: the essay column stays left-aligned under its head (the gap and stray rule are gone) · gap: none */
+/* Hallmark · dropped {href} · the ButtonLink and TextLink components from the first build; every URL they carried still renders */
+/* Hallmark · dropped headings and ids from earlier rounds (What I work on, Latest writing, Selected work, Now, FAQ, How I work, Talks, Open source, Tools I reach for) · the owner cut them; facts kept: role, city, 5+ years, the essays, the links */
+/* Hallmark · waive 77 · /about's experience is two plain rows (Vercel now, earlier roles to come) · the owner asked for plain facts only, so the section is not padded to look fuller */
+/* Hallmark · waive 78 · /blog's h2s are the essay titles in a list and the essay pages carry inline subheads in a 50ch column · both are long-document pages; home keeps h2 at section size */
+/* Hallmark · dismissed 77 · /blog and the essays are an index and one essay, not landing strips; the owner wants the pages lean below the console */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: H, the cards compete; the name stands on the bare page and leads, the data is carded in one small voice with the GitHub figure set large */
+/* Hallmark · hero-review: fix · 5 findings · 4 resolved 1 partial (the GitHub year moved onto the first row beside the name; the name taken out of its card; covers redrawn as light bands, unlike the real heatmap; the contribution total set as a figure; partial: the build card stays sparse until a Vercel deploy fills commit, branch and message) */
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+/* The prototype sits inside the root layout, whose body carries its own background:
+   the wrapper is the page here. */
+.pf {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	background: var(--color-paper);
+	color: var(--color-ink-2);
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+}
+
+.pf main {
+	flex: 1;
+}
+
+/* Tailwind ships its own .container utility in a later layer; the scaffold's wins here. */
+.pf .container {
+	max-width: var(--container);
+	padding-inline: var(--gutter);
+}
+
+.pf h1,
+.pf h2,
+.pf h3 {
+	color: var(--color-ink);
+	font-family: var(--font-display);
+	font-weight: 500;
+	letter-spacing: var(--tracking-display);
+	line-height: 1.02;
+}
+
+.pf h3 {
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.pf a {
+	color: inherit;
+	text-decoration-color: var(--color-rule-2);
+	text-underline-offset: 0.2em;
+	transition:
+		color var(--dur-short) var(--ease-out),
+		text-decoration-color var(--dur-short) var(--ease-out),
+		border-color var(--dur-short) var(--ease-out),
+		background-color var(--dur-short) var(--ease-out);
+}
+
+.pf a:hover {
+	color: var(--color-accent-text);
+	text-decoration-color: var(--color-accent-text);
+}
+
+.pf a:active {
+	color: var(--color-accent);
+}
+
+.pf a:focus-visible,
+.pf [tabindex]:focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 3px;
+	border-radius: var(--radius-inner);
+}
+
+.pf .figure {
+	font-family: var(--font-outlier);
+	font-variant-numeric: tabular-nums;
+}
+
+.pf .skip {
+	position: absolute;
+	left: var(--space-md);
+	top: calc(-1 * var(--space-3xl));
+	z-index: var(--z-toast);
+	padding: var(--space-xs) var(--space-md);
+	background: var(--color-ink);
+	color: var(--color-paper);
+}
+
+.pf .skip:focus-visible {
+	top: var(--space-md);
+}
+
+/* Nav. */
+.nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-xs) var(--space-lg);
+	min-height: 72px;
+	padding-block: var(--space-sm);
+}
+
+.pf .wordmark {
+	color: var(--color-ink);
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.pf:has(.console) .wordmark {
+	visibility: hidden;
+}
+
+.nav ul {
+	display: flex;
+	gap: var(--space-lg);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nav li a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: var(--text-sm);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+/* The console: a bento of live cards. */
+.console {
+	padding-block: var(--space-lg) var(--space-2xl);
+}
+
+.console__grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-md);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	min-width: 0;
+	padding: var(--space-lg);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-card);
+	background: var(--color-paper-2);
+}
+
+.pf .card__label {
+	color: var(--color-muted);
+	font-family: var(--font-body);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	letter-spacing: 0;
+}
+
+.card__foot {
+	margin-top: auto;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+/* The identity sits on the bare page; only the data is carded. */
+.id {
+	grid-column: 1 / span 5;
+	grid-row: span 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--space-xl);
+	min-width: 0;
+	padding-block: var(--space-md);
+}
+
+.id__avatar {
+	width: 88px;
+	height: 88px;
+	border-radius: 50%;
+	outline: 1px solid var(--color-rule-2);
+	outline-offset: -1px;
+}
+
+.id h1 {
+	max-width: 9ch;
+	font-size: clamp(3rem, 6.4vw, 6.5rem);
+	line-height: 0.92;
+}
+
+.id .lead {
+	max-width: 40ch;
+	margin-top: var(--space-lg);
+	color: var(--color-ink-2);
+}
+
+.id__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-lg);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.id__links li:has(.fill) {
+	display: inline-flex;
+	align-items: center;
+}
+
+.id__links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--color-ink);
+	text-decoration: underline;
+}
+
+.card--time {
+	grid-column: 6 / span 3;
+}
+
+.card--time .card__foot {
+	margin-top: 0;
+}
+
+.clock__time {
+	color: var(--color-ink);
+	font-family: var(--font-outlier);
+	font-size: clamp(2.5rem, 4vw, 3.5rem);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.clock__sep,
+.clock__sec {
+	color: var(--color-muted);
+}
+
+.clock__day {
+	margin-top: var(--space-xs);
+	color: var(--color-ink-2);
+	font-size: var(--text-sm);
+}
+
+.card--deploy {
+	grid-column: 9 / span 4;
+}
+
+/* Environment and commit share a row; the longer branch and the build time take their own. */
+.deploy {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-sm);
+	margin: 0;
+}
+
+.deploy__wide {
+	grid-column: 1 / -1;
+}
+
+.deploy dt {
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+}
+
+.deploy dd {
+	margin: var(--space-2xs) 0 0;
+	overflow: hidden;
+	color: var(--color-ink);
+	font-size: var(--text-sm);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.deploy__message {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.card--github {
+	grid-column: 6 / span 7;
+}
+
+.github__total {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2xs) var(--space-sm);
+	color: var(--color-ink-2);
+	font-size: var(--text-sm);
+}
+
+.github__figure {
+	color: var(--color-ink);
+	font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.heatmap {
+	display: grid;
+	grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+	gap: var(--space-2xs);
+}
+
+.heatmap__week {
+	display: grid;
+	grid-template-rows: repeat(7, auto);
+	gap: var(--space-2xs);
+}
+
+.heatmap__day {
+	aspect-ratio: 1;
+	border-radius: 2px;
+	background: var(--heat-0);
+}
+
+.heatmap__day--none {
+	background: transparent;
+}
+
+.heatmap__day[data-level="1"] {
+	background: var(--heat-1);
+}
+
+.heatmap__day[data-level="2"] {
+	background: var(--heat-2);
+}
+
+.heatmap__day[data-level="3"] {
+	background: var(--heat-3);
+}
+
+.heatmap__day[data-level="4"] {
+	background: var(--heat-4);
+}
+
+.activity {
+	display: grid;
+	gap: var(--space-xs);
+	margin: 0;
+	padding: var(--space-md) 0 0;
+	border-top: 1px solid var(--color-rule);
+	list-style: none;
+	font-size: var(--text-sm);
+}
+
+.activity li {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-md);
+	min-width: 0;
+}
+
+.activity li > span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.activity time {
+	flex-shrink: 0;
+	color: var(--color-muted);
+}
+
+.essay__cover {
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-inner);
+	outline: 1px solid var(--color-rule);
+	outline-offset: -1px;
+}
+
+/* Sections below the console. */
+.section {
+	padding-block: var(--section-gap-s) 0;
+}
+
+.console + .section {
+	padding-top: var(--space-2xl);
+}
+
+.pf main > .section:last-child {
+	padding-bottom: var(--space-3xl);
+}
+
+.section > .container > h2,
+.about__text h2 {
+	margin-bottom: var(--space-xl);
+	font-size: var(--text-section);
+}
+
+/* Writing: each essay a row with its cover. */
+.essays {
+	display: grid;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pf .essay {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-lg) var(--gap-columns);
+	align-items: center;
+	padding-block: var(--space-md);
+	border-top: 1px solid var(--color-rule);
+	text-decoration: none;
+}
+
+.pf .essay:hover {
+	color: inherit;
+}
+
+.pf .essay:hover .essay__title {
+	color: var(--color-accent-text);
+}
+
+.essay__cover {
+	grid-column: 1 / span 4;
+}
+
+.essay__text {
+	display: grid;
+	gap: var(--space-xs);
+	grid-column: 5 / span 8;
+	min-width: 0;
+}
+
+.pf .essay__title {
+	max-width: none;
+	font-size: var(--text-title);
+}
+
+.essay__summary {
+	max-width: 60ch;
+	color: var(--color-ink-2);
+}
+
+.essay__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+/* About on home: the London photo beside two lines. */
+.pf .about {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--gap-columns);
+	align-items: start;
+}
+
+.about .photo {
+	grid-column: 1 / span 6;
+}
+
+.about__text {
+	grid-column: 8 / span 5;
+}
+
+.about__text .lead {
+	color: var(--color-ink-2);
+}
+
+.about__text p + p,
+.more {
+	margin-top: var(--space-lg);
+}
+
+.about__text a,
+.more a {
+	color: var(--color-ink);
+	text-decoration: underline;
+}
+
+/* Photo slots. */
+.photo {
+	margin: 0;
+	min-width: 0;
+}
+
+.photo__frame {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-card);
+	background: var(--color-paper-2);
+}
+
+.photo__frame img {
+	object-fit: cover;
+}
+
+/* A photo slot waiting for the owner: a quiet dashed frame, like the text blanks. */
+.photo__frame:has(.photo__standin) {
+	border-style: dashed;
+	border-color: var(--color-rule-2);
+	background: transparent;
+}
+
+.photo__standin {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+.photo figcaption {
+	margin-top: var(--space-sm);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+.photos {
+	display: grid;
+	max-width: 880px;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: var(--gap-columns);
+	align-items: end;
+}
+
+/* Contact. */
+.links {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-md);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.links li {
+	display: flex;
+	min-width: 0;
+}
+
+.pf .links a {
+	display: grid;
+	gap: var(--space-2xs);
+	width: 100%;
+	padding: var(--space-lg);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-card);
+	text-decoration: none;
+}
+
+.pf .links a:hover {
+	border-color: var(--color-accent-text);
+}
+
+.links__name {
+	color: var(--color-ink);
+	font-size: var(--text-title);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+.links__url {
+	overflow: hidden;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.links li:last-child {
+	align-items: center;
+	padding: var(--space-lg);
+	border: 1px dashed var(--color-rule-2);
+	border-radius: var(--radius-card);
+}
+
+/* A fact the owner has not given yet: a quiet blank to fill. */
+.fill {
+	color: var(--color-muted);
+	font-size: var(--text-md);
+}
+
+.cv .fill {
+	padding: 0 0.3em;
+	border: 1px dashed var(--color-rule-2);
+	border-radius: var(--radius-inner);
+}
+
+/* Banner hero for the inner pages. */
+.banner {
+	padding-block: var(--space-3xl);
+}
+
+.banner h1 {
+	max-width: 16ch;
+	font-size: clamp(3rem, 7vw + 0.5rem, 6.5rem);
+	line-height: 0.98;
+}
+
+.banner .lead {
+	max-width: 46ch;
+	margin-top: var(--space-xl);
+	color: var(--color-ink-2);
+}
+
+.banner + .section {
+	padding-top: var(--space-lg);
+}
+
+/* Experience. */
+.cv {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cv li {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--space-xs) var(--gap-columns);
+	align-items: baseline;
+	padding-block: var(--space-lg);
+	border-top: 1px solid var(--color-rule);
+}
+
+.cv__when {
+	grid-column: 1 / span 2;
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+.cv__when.is-now {
+	color: var(--color-accent-text);
+}
+
+.cv__role {
+	grid-column: 3 / span 6;
+	color: var(--color-ink);
+	font-size: var(--text-title);
+	letter-spacing: -0.02em;
+}
+
+.cv__org {
+	grid-column: 9 / span 4;
+	justify-self: end;
+	color: var(--color-ink-2);
+}
+
+/* Posts: a long document. */
+.crumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs);
+	margin: 0 0 var(--space-xl);
+	padding: 0;
+	list-style: none;
+	font-size: var(--text-sm);
+}
+
+.crumbs li + li::before {
+	content: "/";
+	margin-right: var(--space-xs);
+	color: var(--color-muted);
+}
+
+.post-head h1 {
+	max-width: 22ch;
+	font-size: var(--text-display-s);
+	line-height: 1.04;
+}
+
+.post-head .post-cover {
+	width: 100%;
+	max-width: 720px;
+	height: auto;
+	margin-top: var(--space-xl);
+	border-radius: var(--radius-card);
+	outline: 1px solid var(--color-rule);
+	outline-offset: -1px;
+}
+
+.meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	margin-top: var(--space-lg);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+.banner.post-head {
+	padding-bottom: var(--space-3xl);
+}
+
+.post-head + .section {
+	padding-top: var(--space-lg);
+}
+
+.post-head .lead {
+	max-width: 46ch;
+}
+
+/* Geist's 0 is narrow, so ch runs short: 50ch lands near 68 characters a line. */
+.prose {
+	max-width: 50ch;
+	font-size: var(--text-lead);
+	line-height: 1.7;
+}
+
+.prose > * + * {
+	margin-top: var(--space-lg);
+}
+
+.prose h2 {
+	margin-top: var(--space-2xl);
+	font-size: var(--text-2xl);
+	line-height: 1.15;
+}
+
+.prose ul {
+	padding-left: 1.1em;
+	list-style: disc;
+}
+
+.prose li::marker {
+	color: var(--color-muted);
+}
+
+.prose li + li {
+	margin-top: var(--space-xs);
+}
+
+.prose pre {
+	overflow-x: auto;
+	padding: var(--space-lg);
+	border-radius: var(--radius-inner);
+	background: var(--color-paper-2);
+	color: var(--color-ink);
+	font-family: var(--font-outlier);
+	font-size: var(--text-sm);
+	line-height: 1.6;
+}
+
+/* Footer: a letter close. */
+.close {
+	padding-block: var(--space-2xl);
+	border-top: 1px solid var(--color-rule);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+.close .container {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-xs) var(--space-lg);
+}
+
+/* The live strip: the console's idea, carried into every footer. */
+.live {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	margin-top: var(--space-xs);
+}
+
+.live .figure {
+	color: var(--color-ink-2);
+}
+
+.close ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs) var(--space-lg);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.close a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+/* The console arrives once: cards fade up in order. Visible by default; no script involved. */
+@media (prefers-reduced-motion: no-preference) {
+	.card {
+		animation: card-in var(--dur-long) var(--ease-out) both;
+	}
+
+	.card:nth-child(2) {
+		animation-delay: 60ms;
+	}
+
+	.card:nth-child(3) {
+		animation-delay: 120ms;
+	}
+
+	.card:nth-child(4) {
+		animation-delay: 180ms;
+	}
+
+
+	@keyframes card-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+}
+
+@media (max-width: 60rem) {
+	.id,
+	.card--github {
+		grid-column: 1 / -1;
+	}
+
+	.id {
+		grid-row: auto;
+	}
+
+	.card--time,
+	.card--deploy {
+		grid-column: span 6;
+	}
+
+	.links {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.about .photo,
+	.about__text {
+		grid-column: 1 / -1;
+	}
+
+	/* Half a year of the calendar on a tablet. */
+	.heatmap {
+		grid-template-columns: repeat(26, minmax(0, 1fr));
+	}
+
+	.heatmap__week--older {
+		display: none;
+	}
+}
+
+@media (max-width: 40rem) {
+	.card--time,
+	.card--deploy {
+		grid-column: 1 / -1;
+	}
+
+	.card {
+		padding: var(--space-lg);
+	}
+
+	.id__avatar {
+		width: 64px;
+		height: 64px;
+	}
+
+	.essay__cover,
+	.essay__text {
+		grid-column: 1 / -1;
+	}
+
+	.links {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.photos {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cv__when,
+	.cv__role,
+	.cv__org {
+		grid-column: 1 / -1;
+		justify-self: start;
+	}
+}
