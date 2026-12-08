@@ -30,6 +30,20 @@ test.describe("frame systems", () => {
 		});
 	}
 
+	for (const frame of ["", ...FRAMES]) {
+		test(`the dump note's On this page box stays in view while reading${frame ? ` (frame ${frame})` : ""}`, async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await page.goto(`${ROUTE}/dump/what-a-software-factory-is${frame ? `?frame=${frame}` : ""}`);
+			const toc = page.getByRole("navigation", { name: "On this page" });
+			await expect(toc).toBeVisible();
+			await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: "instant" }));
+			await expect(toc).toBeInViewport();
+			const top = await toc.evaluate((el) => el.getBoundingClientRect().top);
+			expect(top).toBeGreaterThanOrEqual(0);
+			expect(top).toBeLessThan(120);
+		});
+	}
+
 	test("frames combine with heroes, pillars and palettes, and links keep all of them", async ({ page }) => {
 		await page.goto(`${ROUTE}?frame=6&hero=4&pillars=2&palette=sand`);
 		await expect(page.locator(".sc")).toHaveAttribute("data-frame", "6");

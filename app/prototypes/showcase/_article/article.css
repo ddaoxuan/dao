@@ -53,7 +53,7 @@
 }
 .article__body { grid-column: 2; min-width: 0; }
 .article__rail { grid-column: 1; grid-row: 1; justify-self: end; width: min(100%, 15rem); }
-.toc { position: sticky; top: var(--space-xl); display: grid; gap: var(--space-sm); font-size: var(--text-sm); }
+.toc { position: sticky; top: var(--space-xl); max-height: calc(100svh - 2 * var(--space-xl)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; display: grid; gap: var(--space-sm); font-size: var(--text-sm); }
 .toc__title { font-weight: 700; }
 .toc ol { position: relative; display: grid; border-left: 1px solid var(--color-rule); }
 /* The active marker: a 1px bar moved and stretched with transform only. */
