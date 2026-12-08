@@ -1,6 +1,6 @@
 import { OG_SIZE, caseImage } from "../_lib/og";
 
-export const alt = "About Dawid Daoxuan";
+export const alt = "About Dawid Dao Xuan";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

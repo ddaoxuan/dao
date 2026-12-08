@@ -16,7 +16,7 @@ export function HeroName({ className = "" }: { className?: string }) {
 				<span>Dawid</span>
 			</span>{" "}
 			<span className="hero__line hero__line--2">
-				<span>Daoxuan</span>
+				<span>Dao Xuan</span>
 			</span>
 		</h1>
 	);
@@ -40,7 +40,7 @@ export function HeroPortrait({ className = "" }: { className?: string }) {
 		<figure className={`hero__portrait ${className}`}>
 			<Image
 				src={portrait}
-				alt="Dawid Daoxuan in a black roll-neck, in profile, in front of a green wall."
+				alt="Dawid Dao Xuan in a black roll-neck, in profile, in front of a green wall."
 				priority
 				sizes="(max-width: 40rem) 62vw, 420px"
 			/>

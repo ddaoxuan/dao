@@ -28,7 +28,7 @@ function h1(markdown: string): string {
 
 describe("page markdown", () => {
 	const pages: [string, string, string][] = [
-		["home", homeMarkdown(), "Dawid Daoxuan"],
+		["home", homeMarkdown(), "Dawid Dao Xuan"],
 		["projects", projectsMarkdown(), "Projects"],
 		["about", aboutMarkdown(), "About"],
 		["dump", dumpMarkdown(), "Dump"],

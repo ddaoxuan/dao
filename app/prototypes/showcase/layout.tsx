@@ -12,7 +12,7 @@ import "./_frames/frame-4.css";
 import "./_frames/frame-5.css";
 import "./_frames/frame-6.css";
 
-const title = "Dawid Daoxuan";
+const title = "Dawid Dao Xuan";
 const description =
 	"Forward Deployed Engineer at Vercel, based in London. AI agents, software factories, Next.js e-commerce.";
 

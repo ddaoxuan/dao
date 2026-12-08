@@ -13,7 +13,7 @@ import virginLogo from "../_images/marks/virgin-experience-days.svg";
  * the favicons served by smakiazjisiemianowice.pl, listedai.co and next-enterprise-commerce.vercel.app.
  * land-visualizer and places-visited only serve the default Next.js favicon, so they get a monogram.
  */
-export function Mark({ slug, size = "md" }: { slug: string; size?: "md" | "lg" }) {
+export function Mark({ slug, size = "md" }: { slug: string; size?: "sm" | "md" | "lg" }) {
 	const className = `mark mark--${size}`;
 	switch (slug) {
 		case "vercel":

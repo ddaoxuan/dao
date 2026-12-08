@@ -48,10 +48,10 @@ test.describe("showcase home", () => {
 		page.on("pageerror", (error) => errors.push(error.message));
 		await page.goto(ROUTE);
 
-		await expect(page).toHaveTitle("Dawid Daoxuan");
+		await expect(page).toHaveTitle("Dawid Dao Xuan");
 		const h1 = page.getByRole("heading", { level: 1 });
 		await expect(h1).toHaveCount(1);
-		await expect(h1).toContainText("Daoxuan");
+		await expect(h1).toContainText("Dao Xuan");
 		await expect(page.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
 		await expect(page.getByRole("heading", { level: 2, name: "AI agents and software factories" })).toBeVisible();
 		await expect(page.getByRole("heading", { level: 2, name: "Next.js e-commerce" })).toBeVisible();
@@ -167,7 +167,7 @@ test.describe("showcase pages", () => {
 			`${ROUTE}/projects/vercel`,
 		);
 		await expect(page.getByRole("heading", { name: "Elsewhere" })).toHaveCount(0);
-		await expect(page.getByText(/Dawid Daoxuan on (X|LinkedIn|GitHub)/)).toHaveCount(0);
+		await expect(page.getByText(/Dawid Dao ?Xuan on (X|LinkedIn|GitHub)/)).toHaveCount(0);
 		await expect(page.locator("main .mark svg, main .mark .mark__wordmark")).toHaveCount(2);
 	});
 
@@ -222,7 +222,7 @@ test.describe("showcase pages", () => {
 		const response = await request.get(`${ROUTE}/llms.txt`);
 		expect(response.status()).toBe(200);
 		const text = await response.text();
-		for (const needle of ["# Dawid Daoxuan", "ListedAI", "enterprise-commerce", "speed-insights-behind-reverse-proxy"]) {
+		for (const needle of ["# Dawid Dao Xuan", "ListedAI", "enterprise-commerce", "speed-insights-behind-reverse-proxy"]) {
 			expect(text).toContain(needle);
 		}
 	});
@@ -429,5 +429,47 @@ test.describe("frame and agent touches", () => {
 			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
 			expect(widths[0], path).toBeLessThanOrEqual(widths[1]);
 		}
+	});
+});
+
+test.describe("showcase hover and footer", () => {
+	test("hover shows accent dots beside the element: no fill, no underline", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(ROUTE);
+		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']").first();
+		const copy = page.locator(".copy-md").first();
+		const button = page.locator("#focus .button").first();
+		const row = page.locator("#dump .list-row").first();
+		for (const [hover, target] of [[nav, nav], [copy, copy], [button, button], [row, row.locator(".list-row__title")]]) {
+			await hover.scrollIntoViewIfNeeded();
+			const look = () =>
+				target.evaluate((el) => {
+					const cs = getComputedStyle(el);
+					return { size: cs.backgroundSize, color: cs.backgroundColor, line: cs.textDecorationLine };
+				});
+			const rest = await look();
+			expect(rest.size).toBe("0px 0px, 0px 0px");
+			await hover.hover();
+			const hovered = await look();
+			expect(hovered.size).not.toBe("0px 0px, 0px 0px");
+			expect(hovered.color).toBe(rest.color);
+			expect(hovered.line).toBe(rest.line);
+		}
+	});
+
+	test("the footer carries the name alone", async ({ page }) => {
+		await page.goto(ROUTE);
+		await expect(page.locator(".footer__name")).toHaveText("Dawid Dao Xuan");
+		await expect(page.locator("footer")).not.toContainText("London");
+	});
+
+	test("a role's company is one link with its mark, opening in a new tab", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects/vercel`);
+		const company = page.locator(".article__company");
+		await expect(company).toHaveText("Vercel");
+		await expect(company).toHaveAttribute("target", "_blank");
+		await expect(company).toHaveAttribute("rel", "noopener noreferrer");
+		await expect(company.locator(".mark")).toHaveCount(1);
+		await expect(page.getByRole("link", { name: "vercel.com", exact: true })).toHaveCount(0);
 	});
 });

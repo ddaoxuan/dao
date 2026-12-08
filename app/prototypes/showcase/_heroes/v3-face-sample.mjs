@@ -21,7 +21,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(createRequire(import.meta.url).resolve("next/package.json"));
 const sharp = require("sharp");
 
-export const COUNTS = { desktop: 2000, mobile: 1300 };
+export const COUNTS = { desktop: 2400, mobile: 1500 };
 
 const SIZE = 460;
 // Head and shoulders, traced by hand on the 460×460 portrait (the background is a busy hedge).
@@ -133,6 +133,13 @@ function signedDistance(x, y) {
 	return inPoly(x, y, SILHOUETTE) ? -best : best;
 }
 
+// The features (brow, eye, nose, mouth), traced on the portrait: an ellipse that eases in, where
+// the sampling runs off the sharp image and follows its edges instead of the soft tone.
+const FX = 318;
+const FY = 222;
+const FRX = 64;
+const FRY = 94;
+
 // Head centre, for the hair's radial strands.
 const HX = 232;
 const HY = 128;
@@ -152,6 +159,7 @@ async function load() {
 	const crisp = new Float32Array(SIZE * SIZE); // where the edge stays a drawn line: the face profile
 	const rim = new Float32Array(SIZE * SIZE); // a soft band just inside the ragged edge
 	const streak = new Float32Array(SIZE * SIZE); // clumps of hair, long along the radial direction
+	const feat = new Float32Array(SIZE * SIZE); // 0..1, the facial features
 	for (let y = 0; y < SIZE; y++)
 		for (let x = 0; x < SIZE; x++) {
 			const i = y * SIZE + x;
@@ -174,16 +182,17 @@ async function load() {
 			const t = sd - off;
 			mask[i] = 1 - smooth(-feather / 2, feather / 2, t);
 			hair[i] = hairZone;
+			feat[i] = smooth(1.55, 0.75, Math.hypot((px - FX) / FRX, (py - FY) / FRY));
 			streak[i] = smooth(0.22, 0.82, fbm(phi * 15 + 5, r / 13));
 			crisp[i] = profile;
 			rim[i] = Math.exp(-(((t + feather * 0.6) / (feather * 0.7 + 2)) ** 2));
 			if (t > 0 && hairZone > 0.05) strays[i] = hairZone * Math.exp(-t / 9) * smooth(0.45, 0.8, noise(phi * 40 + 7, r / 6));
 			loose[i] = hairZone * smooth(-40, -6, t) * 3.4 + shoulder * smooth(-20, 0, t) * 1.6;
 		}
-	return { lum, mask, outlineMask: blur(hard, 2), hair, strays, loose, crisp, rim, streak };
+	return { lum, mask, outlineMask: blur(hard, 2), hair, strays, loose, crisp, rim, streak, feat };
 }
 
-function densities({ lum, mask, outlineMask, hair, strays, crisp, rim, streak }) {
+function densities({ lum, mask, outlineMask, hair, strays, crisp, rim, streak, feat }) {
 	const soft = blur(lum, 1);
 	// Fine local contrast: the strands and sheen in the hair.
 	const coarse = blur(lum, 3);
@@ -209,6 +218,23 @@ function densities({ lum, mask, outlineMask, hair, strays, crisp, rim, streak })
 		}
 	const edgeHi = percentile(edge.filter((_, i) => mask[i] > 0.5), 0.97);
 	const outHi = percentile(outline.filter((v) => v > 0.01), 0.9);
+	// The features run off the unblurred image: its tone with the local contrast pushed up (the eye,
+	// the nostril and the line of the lips go dark against the skin), and its fine edges.
+	const inFeat = [];
+	for (let i = 0; i < lum.length; i++) if (feat[i] > 0.5 && mask[i] > 0.5) inFeat.push(lum[i]);
+	const flo = percentile(inFeat, 0.02);
+	const fhi = percentile(inFeat, 0.98);
+	const sharpTone = lum.map((v) => Math.min(1, Math.max(0, (v - flo) / (fhi - flo))));
+	const around = blur(sharpTone, 6);
+	const fine = new Float32Array(SIZE * SIZE);
+	for (let y = 1; y < SIZE - 1; y++)
+		for (let x = 1; x < SIZE - 1; x++) {
+			const i = y * SIZE + x;
+			const gx = sharpTone[i + 1] - sharpTone[i - 1] + 0.5 * (sharpTone[i + 1 - SIZE] - sharpTone[i - 1 - SIZE] + sharpTone[i + 1 + SIZE] - sharpTone[i - 1 + SIZE]);
+			const gy = sharpTone[i + SIZE] - sharpTone[i - SIZE] + 0.5 * (sharpTone[i + SIZE - 1] - sharpTone[i - SIZE - 1] + sharpTone[i + SIZE + 1] - sharpTone[i - SIZE + 1]);
+			fine[i] = Math.hypot(gx, gy);
+		}
+	const fineHi = percentile(fine.filter((_, i) => feat[i] > 0.5 && mask[i] > 0.5), 0.92);
 	const make = (tone) => {
 		const d = new Float32Array(SIZE * SIZE);
 		for (let y = 0; y < SIZE; y++)
@@ -229,13 +255,21 @@ function densities({ lum, mask, outlineMask, hair, strays, crisp, rim, streak })
 				// its own sparse grain from the strands and sheen, thinning toward its ragged edge.
 				const tex = Math.min(1, detail[i] / detailHi);
 				const h = hair[i] * smooth(0.45, 0.15, v);
-				const body =
+				let body =
 					tone === "light"
 						? Math.max(0.1 + 0.9 * v ** 0.9 + e * 0.45, h * (0.2 + 0.55 * streak[i] + 0.3 * tex))
 						: (0.04 + 0.6 * Math.max(0, 1 - v ** 0.6 * 1.2) ** 1.3) * (1 - h * 0.25 + h * 0.45 * streak[i]) + h * 0.15 * tex + e * 0.75;
+				// The features: crisp tone and edges, in place of the soft body.
+				const f = feat[i];
+				if (f > 0) {
+					const lv = Math.min(1, Math.max(0, sharpTone[i] + 1.3 * (sharpTone[i] - around[i])));
+					const fe = Math.min(1, fine[i] / fineHi);
+					const crispBody = 1.4 * (tone === "light" ? 0.06 + 0.8 * lv ** 1.4 + fe * 0.9 : 0.06 + 0.8 * (1 - lv) ** 1.4 + fe * 0.9);
+					body = body * (1 - f) + crispBody * f;
+				}
 				// A soft, wide band inside the edge keeps the shoulders readable on the dark field without a ruled line.
 				const band = tone === "light" ? rim[i] * 0.28 * (1 - hair[i]) * smooth(420, 400, y) : 0;
-				const want = Math.min(1.2, body * fade * m + o * 0.5 + band * m + st * (tone === "light" ? 0.45 : 0.55));
+				const want = Math.min(1.2 + feat[i] * 0.9, body * fade * m + o * 0.5 + band * m + st * (tone === "light" ? 0.45 : 0.55));
 				// Lloyd relaxation settles to a dot density of about sqrt(weight), so square it.
 				d[i] = want * want;
 			}
@@ -244,7 +278,7 @@ function densities({ lum, mask, outlineMask, hair, strays, crisp, rim, streak })
 	return { light: make("light"), dark: make("dark") };
 }
 
-function stipple(density, n, seed, loose) {
+function stipple(density, n, seed, loose, feat) {
 	const rand = mulberry32(seed);
 	let max = 0;
 	const pixels = [];
@@ -321,7 +355,8 @@ function stipple(density, n, seed, loose) {
 	const peak = Math.sqrt(max);
 	for (let k = 0; k < n; k++) {
 		const i = Math.min(SIZE - 1, Math.floor(py[k])) * SIZE + Math.min(SIZE - 1, Math.floor(px[k]));
-		const tone = Math.round((Math.sqrt(density[i]) / peak) * 9);
+		// Feature dots stay small, so the dense lines there stay lines instead of blots.
+		const tone = Math.min(feat[i] > 0.5 ? 5 : 9, Math.round((Math.sqrt(density[i]) / peak) * 9));
 		out.push(Math.round(((px[k] - CX) / UNIT) * 1000), Math.round(((py[k] - CY) / UNIT) * 1000), Math.min(9, tone));
 	}
 	return out;
@@ -330,8 +365,8 @@ function stipple(density, n, seed, loose) {
 const img = await load();
 const d = densities(img);
 const result = {
-	light: { desktop: stipple(d.light, COUNTS.desktop, 11, img.loose), mobile: stipple(d.light, COUNTS.mobile, 12, img.loose) },
-	dark: { desktop: stipple(d.dark, COUNTS.desktop, 13, img.loose), mobile: stipple(d.dark, COUNTS.mobile, 14, img.loose) },
+	light: { desktop: stipple(d.light, COUNTS.desktop, 11, img.loose, img.feat), mobile: stipple(d.light, COUNTS.mobile, 12, img.loose, img.feat) },
+	dark: { desktop: stipple(d.dark, COUNTS.desktop, 13, img.loose, img.feat), mobile: stipple(d.dark, COUNTS.mobile, 14, img.loose, img.feat) },
 };
 writeFileSync(join(here, "v3-face.json"), `${JSON.stringify(result)}\n`);
 console.log("wrote v3-face.json", COUNTS);

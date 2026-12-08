@@ -47,7 +47,7 @@ export default async function DumpEntryPage({ params, searchParams }: { params: 
 		keywords: entry.tags.join(", "),
 		url: absolute(`/dump/${entry.slug}`),
 		mainEntityOfPage: absolute(`/dump/${entry.slug}`),
-		author: { "@type": "Person", name: "Dawid Daoxuan", url: absolute("") },
+		author: { "@type": "Person", name: "Dawid Dao Xuan", url: absolute("") },
 	};
 
 	return (

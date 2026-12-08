@@ -161,7 +161,7 @@
 	font-size: 0.8125rem;
 	font-weight: 400;
 }
-.sc[data-frame="1"] .topbar .copy-md:hover { transform: none; background: color-mix(in oklab, currentColor 7%, transparent); }
+.sc[data-frame="1"] .topbar .copy-md:hover { transform: none; }
 .sc[data-frame="1"] .topbar .copy-md:focus-visible { outline-offset: -3px; }
 
 /* ---------- Dot field: a faint fade in the empty corners ---------- */

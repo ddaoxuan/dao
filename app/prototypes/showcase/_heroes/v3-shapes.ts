@@ -139,77 +139,113 @@ export function bagShape(n: number, rand: () => number): Shape {
 	return finish(pts, n, rand);
 }
 
-/**
- * An agent loop: one agent node calling three tools, an edge to each, and a looping arrow
- * over the agent (it calls, reads the result, and goes again). Four nodes, nothing more,
- * so it reads at the size of an icon.
- */
-export function graphShape(n: number, rand: () => number): Shape {
-	const agent: [number, number, number] = [0, -0.2, 0.26];
-	const tools: [number, number, number][] = [
-		[-0.72, 0.62, 0.15],
-		[0, 0.78, 0.15],
-		[0.72, 0.62, 0.15],
+/** A rounded rectangle as a closed path. */
+function roundRect(x0: number, y0: number, x1: number, y1: number, r: number): V[] {
+	return [
+		...arc(x1 - r, y0 + r, r, -Math.PI / 2, 0, 6),
+		...arc(x1 - r, y1 - r, r, 0, Math.PI / 2, 6),
+		...arc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, 6),
+		...arc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, 6),
+		[x1 - r, y0],
 	];
+}
+
+/** An open arrowhead (a chevron) at tip, pointing along (dx, dy). */
+function head(tip: V, dx: number, dy: number, size: number, k: number, rand: () => number, out: V[]) {
+	const l = Math.hypot(dx, dy);
+	const [ux, uy] = [dx / l, dy / l];
+	const back: V = [tip[0] - ux * size, tip[1] - uy * size];
+	alongPath([[back[0] - uy * size * 0.75, back[1] + ux * size * 0.75], tip, [back[0] + uy * size * 0.75, back[1] - ux * size * 0.75]], k, rand, 0.03, out);
+}
+
+/** Glyph 1. The agent loop: think, act, observe, round again. Three nodes on a ring, an arrow on each leg. */
+function loopGlyph(n: number, rand: () => number): V[] {
 	const pts: V[] = [];
-	const [ax, ay, ar] = agent;
-	// Edges, rim to rim, each with a small arrowhead at the tool end.
-	tools.forEach(([tx, ty, tr]) => {
-		const l = Math.hypot(tx - ax, ty - ay);
-		const ux = (tx - ax) / l;
-		const uy = (ty - ay) / l;
-		const a: V = [ax + ux * (ar + 0.06), ay + uy * (ar + 0.06)];
-		const b: V = [tx - ux * (tr + 0.06), ty - uy * (tr + 0.06)];
-		alongPath([a, b], Math.round(n * 0.07), rand, 0.01, pts);
-		const head = 0.11;
-		const back: V = [b[0] - ux * head, b[1] - uy * head];
-		alongPath([[back[0] - uy * head * 0.7, back[1] + ux * head * 0.7], b, [back[0] + uy * head * 0.7, back[1] - ux * head * 0.7]], Math.round(n * 0.025), rand, 0.008, pts);
+	const [cx, cy, r] = [0, 0.05, 0.66];
+	const nodes = [-Math.PI / 2, Math.PI / 6, (Math.PI * 5) / 6];
+	const gap = 0.42;
+	nodes.forEach((a0, i) => {
+		const a1 = nodes[(i + 1) % 3] + (i === 2 ? Math.PI * 2 : 0);
+		alongPath(arc(cx, cy, r, a0 + gap, a1 - gap, 24), Math.round(n * 0.13), rand, 0.045, pts);
+		const end = a1 - gap;
+		head([cx + Math.cos(end) * r, cy + Math.sin(end) * r], -Math.sin(end), Math.cos(end), 0.16, Math.round(n * 0.05), rand, pts);
 	});
-	// The loop: most of a circle above the agent, leaving and re-entering it, with an arrowhead.
-	const lr = 0.24;
-	const lcy = ay - ar - lr * 0.55;
-	const from = Math.PI * 0.72;
-	const to = Math.PI * 2.28;
-	alongPath(arc(0, lcy, lr, from, to, 40), Math.round(n * 0.13), rand, 0.01, pts);
-	const tip: V = [Math.cos(to) * lr, lcy + Math.sin(to) * lr];
-	const tan: V = [-Math.sin(to), Math.cos(to)];
-	const h = 0.1;
-	alongPath(
-		[
-			[tip[0] - tan[0] * h - tan[1] * h * 0.7, tip[1] - tan[1] * h + tan[0] * h * 0.7],
-			tip,
-			[tip[0] - tan[0] * h + tan[1] * h * 0.7, tip[1] - tan[1] * h - tan[0] * h * 0.7],
-		],
-		Math.round(n * 0.03),
-		rand,
-		0.008,
-		pts,
-	);
-	// Nodes: the agent a filled disc with a rim; the tools rounded squares, rim only plus a dot.
-	const rest = n - pts.length;
-	const agentK = Math.round(rest * 0.56);
-	alongPath(arc(ax, ay, ar, 0, Math.PI * 2, 40), Math.round(agentK * 0.42), rand, 0.01, pts);
-	fill(arc(ax, ay, ar * 0.7, 0, Math.PI * 2, 32), agentK - Math.round(agentK * 0.42), rand, pts);
 	const each = Math.floor((n - pts.length) / 3);
-	tools.forEach(([tx, ty, tr], i) => {
+	nodes.forEach((a, i) => {
 		const k = i === 2 ? n - pts.length : each;
-		const s = tr;
-		alongPath(
-			[
-				[tx - s, ty - s],
-				[tx + s, ty - s],
-				[tx + s, ty + s],
-				[tx - s, ty + s],
-				[tx - s, ty - s],
-			],
-			Math.round(k * 0.75),
-			rand,
-			0.01,
-			pts,
-		);
-		inDisc(tx, ty, s * 0.35, k - Math.round(k * 0.75), rand, pts);
+		const [x, y] = [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+		alongPath(arc(x, y, 0.2, 0, Math.PI * 2, 24), Math.round(k * 0.45), rand, 0.02, pts);
+		fill(arc(x, y, 0.15, 0, Math.PI * 2, 20), k - Math.round(k * 0.45), rand, pts);
 	});
-	return finish(pts, n, rand);
+	return pts;
+}
+
+/** Glyph 2. A terminal: a window, a prompt, a cursor, and two short lines of tool output. */
+function terminalGlyph(n: number, rand: () => number): V[] {
+	const pts: V[] = [];
+	alongPath(roundRect(-0.88, -0.66, 0.88, 0.7, 0.14), Math.round(n * 0.4), rand, 0.035, pts);
+	alongPath([[-0.86, -0.36], [0.86, -0.36]], Math.round(n * 0.1), rand, 0.02, pts);
+	// The prompt, bold, and the block cursor after it.
+	alongPath([[-0.62, -0.14], [-0.32, 0.06], [-0.62, 0.26]], Math.round(n * 0.14), rand, 0.06, pts);
+	alongPath([[-0.62, 0.46], [-0.3, 0.46]], Math.round(n * 0.07), rand, 0.06, pts);
+	alongPath([[-0.16, 0.46], [0.5, 0.46]], Math.round(n * 0.1), rand, 0.06, pts);
+	fill([[0.1, -0.12], [0.3, -0.12], [0.3, 0.24], [0.1, 0.24]], n - pts.length, rand, pts);
+	return pts;
+}
+
+/** Glyph 3. A spec becomes a pull request: a page of lines, an arrow, the pull request mark. */
+function specGlyph(n: number, rand: () => number): V[] {
+	const pts: V[] = [];
+	// The page, with a folded corner and three lines of text.
+	alongPath([[-0.92, -0.62], [-0.52, -0.62], [-0.36, -0.46], [-0.36, 0.66], [-0.92, 0.66], [-0.92, -0.62]], Math.round(n * 0.26), rand, 0.035, pts);
+	for (const y of [-0.22, 0.04, 0.3]) alongPath([[-0.8, y], [y > 0.2 ? -0.62 : -0.48, y]], Math.round(n * 0.035), rand, 0.04, pts);
+	// The arrow.
+	alongPath([[-0.24, 0.02], [0.06, 0.02]], Math.round(n * 0.06), rand, 0.04, pts);
+	head([0.08, 0.02], 1, 0, 0.14, Math.round(n * 0.04), rand, pts);
+	// The pull request mark: a branch with two commits, and a line that comes back round to it.
+	const nodeAt = (x: number, y: number, k: number) => {
+		alongPath(arc(x, y, 0.13, 0, Math.PI * 2, 20), Math.round(k * 0.6), rand, 0.025, pts);
+		inDisc(x, y, 0.07, k - Math.round(k * 0.6), rand, pts);
+	};
+	alongPath([[0.36, -0.38], [0.36, 0.4]], Math.round(n * 0.08), rand, 0.04, pts);
+	alongPath([[0.8, 0.4], [0.8, -0.2], ...arc(0.62, -0.2, 0.18, 0, -Math.PI / 2, 8), [0.56, -0.38]], Math.round(n * 0.08), rand, 0.04, pts);
+	head([0.54, -0.38], -1, 0, 0.12, Math.round(n * 0.035), rand, pts);
+	const each = Math.floor((n - pts.length) / 3);
+	nodeAt(0.36, -0.52, each);
+	nodeAt(0.36, 0.54, each);
+	nodeAt(0.8, 0.54, n - pts.length);
+	return pts;
+}
+
+/** Glyph 4. A software factory: pull requests riding a belt, one after another, all one way. */
+function beltGlyph(n: number, rand: () => number): V[] {
+	const pts: V[] = [];
+	alongPath(roundRect(-0.9, 0.3, 0.9, 0.62, 0.16), Math.round(n * 0.3), rand, 0.03, pts);
+	for (const x of [-0.6, 0, 0.6]) alongPath(arc(x, 0.46, 0.06, 0, Math.PI * 2, 10), Math.round(n * 0.03), rand, 0.02, pts);
+	alongPath([[-0.7, -0.46], [0.78, -0.46]], Math.round(n * 0.08), rand, 0.035, pts);
+	head([0.8, -0.46], 1, 0, 0.14, Math.round(n * 0.04), rand, pts);
+	// Three boxes on the belt, each a pull request: an outline and a filled mark inside.
+	const each = Math.floor((n - pts.length) / 3);
+	[-0.6, 0, 0.6].forEach((x, i) => {
+		const k = i === 2 ? n - pts.length : each;
+		const box = roundRect(x - 0.22, -0.2, x + 0.22, 0.22, 0.05);
+		alongPath(box, Math.round(k * 0.62), rand, 0.03, pts);
+		fill([[x - 0.09, -0.05], [x + 0.09, -0.05], [x + 0.09, 0.11], [x - 0.09, 0.11]], k - Math.round(k * 0.62), rand, pts);
+	});
+	return pts;
+}
+
+export const GLYPHS = [loopGlyph, terminalGlyph, specGlyph, beltGlyph] as const;
+/** ?glyph=1..4 picks the agent glyph; DEFAULT_GLYPH is the one shown without it. */
+export const DEFAULT_GLYPH = 2;
+export function resolveGlyph(value: string | null | undefined): number {
+	const g = Number(value);
+	return Number.isInteger(g) && g >= 1 && g <= GLYPHS.length ? g : DEFAULT_GLYPH;
+}
+
+/** The agents section's shape: one of the glyphs above, bold, with few parts and one direction. */
+export function graphShape(n: number, rand: () => number, glyph = DEFAULT_GLYPH): Shape {
+	return finish(GLYPHS[glyph - 1](n, rand), n, rand);
 }
 
 /** Resolve a palette token to [r, g, b] by painting it, so oklch() tokens work in every canvas. */

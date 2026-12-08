@@ -1,5 +1,5 @@
 export const PROFILE = {
-	name: "Dawid Daoxuan",
+	name: "Dawid Dao Xuan",
 	role: "Forward Deployed Engineer",
 	company: "Vercel",
 	city: "London",

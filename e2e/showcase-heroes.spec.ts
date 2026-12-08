@@ -13,7 +13,7 @@ test.describe("hero variants", () => {
 			const page = await context.newPage();
 			await page.goto(url(hero));
 			const header = page.locator("header.hero");
-			await expect(header.getByRole("heading", { level: 1 })).toContainText("Daoxuan");
+			await expect(header.getByRole("heading", { level: 1 })).toContainText("Dao Xuan");
 			await expect(header.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
 			await expect(header.getByText("Forward Deployed Engineer at Vercel, based in London.")).toBeVisible();
 			await expect(header.getByRole("link", { name: "GitHub", exact: true })).toBeVisible();
@@ -129,6 +129,39 @@ test.describe("hero variants", () => {
 		await expect(accent).toHaveAttribute("data-shape", "none");
 		await scrollTo("#projects .featured", 0);
 		await expect(accent).not.toBeInViewport();
+	});
+
+	test("on wide screens the shape sits left of the text in both sections", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(ROUTE);
+		const accent = (await page.locator("#focus .focus__stick").boundingBox())!;
+		for (const lead of ["#commerce-head + .focus__lead", "#agents-head + .focus__lead"]) {
+			const text = (await page.locator(lead).boundingBox())!;
+			expect(accent.x + accent.width).toBeLessThanOrEqual(text.x);
+		}
+	});
+
+	test("?glyph=1..4 picks the agent glyph; anything else falls back to the default", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		for (const [query, glyph] of [["", "2"], ["?glyph=1", "1"], ["?glyph=3", "3"], ["?glyph=4", "4"], ["?glyph=9", "2"]]) {
+			await page.goto(`${ROUTE}${query}`);
+			const mark = page.locator(".focus__mark[data-shape='graph']");
+			await mark.scrollIntoViewIfNeeded();
+			await expect(mark).toHaveAttribute("data-glyph", glyph);
+		}
+	});
+
+	test("the name in the hero is static: it does not move as the page scrolls", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(ROUTE);
+		const lines = page.locator("header.hero--v3 .hero__line > span");
+		await expect(lines).toHaveCount(2);
+		for (const line of await lines.all()) expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+		const at = () => lines.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY]; }));
+		const before = await at();
+		await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.6, behavior: "instant" }));
+		await page.waitForTimeout(200);
+		expect(await at()).toEqual(before);
 	});
 
 	test("on a phone the sections carry their own small shape, with nothing following", async ({ page }) => {

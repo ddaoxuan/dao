@@ -27,9 +27,7 @@
 	text-decoration: none;
 	transition: background-color var(--dur-micro) var(--ease-out);
 }
-.list-row:hover { background: var(--color-paper-2); }
 .list-row:focus-visible { outline-offset: -2px; }
-.list-row:hover .list-row__title, .list-row:focus-visible .list-row__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .list-row__when { padding-top: 0.3em; color: var(--color-quiet); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .list-row__main { display: grid; gap: var(--space-2xs); min-width: 0; }
 .list-row__title { font-family: var(--font-display); font-size: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
@@ -57,7 +55,6 @@
 .feed-item__body > * { min-width: 0; }
 .feed-item__title { font-size: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem); line-height: 1.25; letter-spacing: -0.015em; }
 .feed-item__title a { text-decoration: none; }
-.feed-item__title a:hover, .feed-item__title a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .feed-item__summary { color: var(--color-ink-2); }
 .feed-item__source { color: var(--color-quiet); font-size: var(--text-sm); }
 .feed-item__out { display: inline-block; width: 0.75em; height: 0.75em; margin-left: 0.3em; vertical-align: 0.05em; color: var(--color-quiet); }

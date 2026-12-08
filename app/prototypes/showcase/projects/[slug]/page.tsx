@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 	};
 }
 
-const AUTHOR = { "@type": "Person", name: "Dawid Daoxuan", url: absolute("") };
+const AUTHOR = { "@type": "Person", name: "Dawid Dao Xuan", url: absolute("") };
 
 function jsonLd(entry: Entry) {
 	const url = absolute(entryPath(entry));
@@ -174,7 +174,16 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
 			{entry.kind === "work" ? (
 				<>
 					<span>{when ?? "Dates to come"}</span>
-					{entry.company ? <span>{entry.company}</span> : null}
+					{entry.company ? (
+						live ? (
+							<a className="article__company" href={live.href} target="_blank" rel="noopener noreferrer">
+								<Mark slug={entry.slug} size="sm" />
+								{entry.company}
+							</a>
+						) : (
+							<span>{entry.company}</span>
+						)
+					) : null}
 				</>
 			) : (
 				<span>{when}</span>
@@ -224,7 +233,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
 				}
 				lead={entry.summary}
 				meta={meta}
-				link={live ? { label: live.label, href: live.href } : undefined}
+				link={live && entry.kind === "project" ? { label: live.label, href: live.href } : undefined}
 				figure={<Figure entry={entry} />}
 				toc={SECTIONS}
 				after={

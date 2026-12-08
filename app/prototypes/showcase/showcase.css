@@ -2,7 +2,6 @@
  * paper: oklch(97.5% 0.006 80) · accent: oklch(50% 0.1 255) · palettes: ink (default), moss, sand, graphite, clay · display: Geist 700 · body: Geist 400 · hero: the name set across the viewport on the palette's field, the portrait in duotone behind the second line · nav: anchor row on the field, no wordmark (the name is the hero) · footer: colophon line on the field · imagery: screenshots 3 (playwright capture), portrait 1 (GitHub avatar) · signature: the giant name crossing the portrait
  * axes: light/grotesk-heavy/cool · posture: committed (the palette's field carries the hero and the close) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, a big-name hero fits anyone; tied it to him with the portrait crossing the name and his three real screens stacking under it */
-/* Hallmark · answered F8 · the hero lines part as the field leaves and the project cards stack; the brief asks for both, and the hero one only moves the name */
 /* Hallmark · answered F4 · one button recipe, inverted on the field-coloured card so it keeps its contrast there */
 /* Hallmark · dismissed F18 · ui-sdk marks its parts with data-slot (navigation-menu, tabs-panel); those are controls, not picture slots */
 /* Hallmark · dismissed 58 · the hero sentence is the owner's own two-sentence line, kept verbatim from the brief */
@@ -242,7 +241,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 	flex-direction: column;
 	background: var(--color-field);
 	color: var(--color-field-ink);
-	view-timeline: --hero block;
 }
 .hero :focus-visible, .about :focus-visible, .footer :focus-visible, .card--field :focus-visible { outline-color: var(--color-field-ink); }
 
@@ -310,27 +308,12 @@ html:has(.sc) { scroll-behavior: smooth; }
 	.hero__foot { margin-top: var(--space-lg); }
 }
 
-/* Entrance: the two lines slide in from opposite edges, once. */
+/* The name is static. Only the portrait settles in, once. */
 @media (prefers-reduced-motion: no-preference) {
-	.hero__line--1 > span { animation: from-left 700ms var(--ease-out) both; }
-	.hero__line--2 > span { animation: from-right 700ms var(--ease-out) 60ms both; }
 	.hero__portrait img { animation: settle 800ms var(--ease-out) both; }
-	@keyframes from-left { from { transform: translateX(-12%); opacity: 0; } }
-	@keyframes from-right { from { transform: translateX(12%); opacity: 0; } }
 	@keyframes settle { from { transform: scale(1.08); opacity: 0; } }
 }
 
-/* Scroll: as the field leaves, the lines pull apart and the portrait lifts. */
-@supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
-		.hero__line--1 { animation: drift-left linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
-		.hero__line--2 { animation: drift-right linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
-		.hero__portrait { animation: lift linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
-		@keyframes drift-left { to { transform: translateX(-14%); } }
-		@keyframes drift-right { to { transform: translateX(10%); } }
-		@keyframes lift { to { transform: translateY(-18%); } }
-	}
-}
 
 /* ---------- Pillars: the two current focuses, side by side and equal ---------- */
 
@@ -457,8 +440,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 .side__title { font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
 .side__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .side__tile { display: grid; gap: var(--space-sm); padding: var(--space-md); border-radius: var(--radius-card); background: color-mix(in oklab, var(--color-night-ink) 6%, var(--color-night)); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
-.side__tile:hover { background: color-mix(in oklab, var(--color-night-ink) 11%, var(--color-night)); }
-.side__tile:hover .side__label { text-decoration: underline; text-underline-offset: 0.18em; }
 .side__shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-shot); background: var(--color-night-rule); }
 .side__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .side__name { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-2xs); }

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 	title: "About",
 	description: "Forward Deployed Engineer at Vercel, based in London. AI agents, software factories, Next.js e-commerce.",
 	alternates: { canonical: `${BASE}/about` },
-	openGraph: { title: "About Dawid Daoxuan", url: `${BASE}/about`, type: "profile" },
+	openGraph: { title: "About Dawid Dao Xuan", url: `${BASE}/about`, type: "profile" },
 };
 
 export default async function AboutPage({ searchParams }: { searchParams: SearchParams }) {
@@ -52,7 +52,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Search
 						</div>
 					</PageHead>
 					<figure className="about-page__portrait">
-						<Image src={portrait} alt="Dawid Daoxuan in a black roll-neck, in profile." sizes="240px" priority />
+						<Image src={portrait} alt="Dawid Dao Xuan in a black roll-neck, in profile." sizes="240px" priority />
 					</figure>
 				</div>
 

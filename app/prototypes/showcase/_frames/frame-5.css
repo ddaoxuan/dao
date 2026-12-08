@@ -168,7 +168,6 @@
 .sc[data-frame="5"] .site-nav [data-slot="navigation-menu-link"]:hover { color: var(--color-ink); }
 .sc[data-frame="5"] .site-nav [data-slot="navigation-menu-link"][data-current] { color: var(--color-ink); text-decoration-color: var(--color-accent); }
 .sc[data-frame="5"] .topbar .copy-md { border-radius: 8px; box-shadow: inset 0 0 0 1px var(--sheet-edge), 0 1px 2px color-mix(in oklab, var(--color-ink) 6%, transparent); }
-.sc[data-frame="5"] .topbar .copy-md:hover { background: color-mix(in oklab, var(--color-ink) 5%, transparent); }
 
 /* ---------- Footer: the colophon on the sheet ---------- */
 

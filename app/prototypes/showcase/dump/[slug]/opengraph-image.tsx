@@ -1,7 +1,7 @@
 import { dumpBySlug, permalinkEntries } from "../../_data/dump";
 import { OG_SIZE, caseImage } from "../../_lib/og";
 
-export const alt = "A note by Dawid Daoxuan";
+export const alt = "A note by Dawid Dao Xuan";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -11,5 +11,5 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
 	const entry = dumpBySlug((await params).slug);
-	return caseImage(entry?.title ?? "Dump", "A note by Dawid Daoxuan");
+	return caseImage(entry?.title ?? "Dump", "A note by Dawid Dao Xuan");
 }

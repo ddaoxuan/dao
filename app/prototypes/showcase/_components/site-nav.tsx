@@ -28,7 +28,7 @@ export function SiteNav({ palette, current }: { palette: Palette; current: Secti
 			<NavigationMenuList>
 				<NavigationMenuItem className="site-nav__home">
 					<NavigationMenuLink render={<Link href={href(view)} />} current={current === "home"}>
-						Dawid Daoxuan
+						Dawid Dao Xuan
 					</NavigationMenuLink>
 				</NavigationMenuItem>
 				{PAGES.map((page) => (

@@ -80,7 +80,6 @@
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.3em;
 }
-.sc[data-frame="3"] .topbar .copy-md:hover { background: color-mix(in oklab, currentColor 10%, transparent); }
 
 /* ---------- Section heads: man-page style, bold mono at the left margin, the body indented under them ---------- */
 

@@ -47,7 +47,7 @@ export function Shell({
 				{children}
 				<footer className="footer">
 					<div className="container footer__grid">
-						<p className="footer__name">Dawid Daoxuan, London</p>
+						<p className="footer__name">Dawid Dao Xuan</p>
 						<SocialRow className="footer__links" />
 						<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={`${keep}${frame ? `&frame=${frame}` : ""}`} />
 						<a className="footer__top" href="#top">

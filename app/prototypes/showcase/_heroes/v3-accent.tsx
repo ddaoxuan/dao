@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
-import { bagShape, clamp01, ease, type FaceData, faceShape, graphShape, mulberry32, type Shape, tokenRgb } from "./v3-shapes";
+import { bagShape, clamp01, ease, type FaceData, faceShape, graphShape, mulberry32, resolveGlyph, type Shape, tokenRgb } from "./v3-shapes";
+
+const glyphParam = () => resolveGlyph(new URLSearchParams(window.location.search).get("glyph"));
 
 /*
  * The small dot accents beside the two sections after hero 3.
@@ -220,7 +222,9 @@ export function FocusFollower() {
 		loadFace().then((face) => {
 			if (cancelled) return;
 			const rand = mulberry32(7);
-			const shapes = [faceShape(face.dark.mobile, rand, DOTS), bagShape(DOTS, rand), graphShape(DOTS, rand)];
+			const glyph = glyphParam();
+			box.dataset.glyph = String(glyph);
+			const shapes = [faceShape(face.dark.mobile, rand, DOTS), bagShape(DOTS, rand), graphShape(DOTS, rand, glyph)];
 			const markers = Array.from(wrap.querySelectorAll<HTMLElement>("[data-accent-at]"));
 			const end = wrap.querySelector<HTMLElement>("[data-accent-end]");
 			const above = (el: Element, at: number) => el.getBoundingClientRect().top < window.innerHeight * at;
@@ -272,7 +276,9 @@ export function FocusMark({ shape }: { shape: Exclude<AccentShape, "face"> }) {
 		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const rand = mulberry32(shape === "bag" ? 3 : 5);
 		const n = 300;
-		const target = shape === "bag" ? bagShape(n, rand) : graphShape(n, rand);
+		const glyph = glyphParam();
+		if (shape === "graph") box.dataset.glyph = String(glyph);
+		const target = shape === "bag" ? bagShape(n, rand) : graphShape(n, rand, glyph);
 		const dots = runDots(box, canvas, [scatter(n, rand), target], reduce ? 1 : 0, reduce);
 		const io = new IntersectionObserver(
 			([entry]) => {

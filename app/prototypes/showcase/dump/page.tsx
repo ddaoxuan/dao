@@ -90,7 +90,7 @@ export default async function DumpPage({ searchParams }: { searchParams: SearchP
 				description: entry.summary,
 				datePublished: entry.date,
 				url: entry.external?.href,
-				author: { "@type": "Person", name: "Dawid Daoxuan", url: absolute("") },
+				author: { "@type": "Person", name: "Dawid Dao Xuan", url: absolute("") },
 				publisher: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
 			})),
 			...DUMP.filter((entry) => entry.permalink).map((entry) => ({
