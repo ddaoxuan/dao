@@ -2,28 +2,35 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
-import { answerShape, bagShape, gaugeShape, graphShape, mulberry32, resolveGlyph, searchShape, type Shape, tokenRgb } from "./v3-shapes";
+import { bagShape, clamp01, ease, gaugeShape, graphShape, mulberry32, resolveGlyph, searchShape, type Shape, tokenRgb } from "./v3-shapes";
 
 /*
  * The small dot shapes beside the home sections after the hero.
  * Wide screens with motion: one cloud in a sticky side column follows the reader down the
- * sections. It only ever shows a finished shape: when the reader crosses into the next section
- * it fades out, takes that section's shape while unseen, and fades back in. It never shows the
- * face or a half-way morph. After the last section it fades and stays behind.
+ * sections. When the next section's top comes up past three quarters of the screen, the dots flow
+ * from this section's finished shape into the next one's: a timed, eased morph of about a second
+ * and a half, not tied to the scroll position, so it has landed before the heading is read.
+ * A new section mid-flow re-aims every dot from where it is. Only section shapes, never the face.
+ * Before the first section, nothing; after the last, it fades and stays behind.
  * Narrow screens, or reduced motion: no following; each section shows its own small, still shape.
  */
 
-export type AccentShape = "graph" | "bag" | "search" | "answer" | "gauge";
+export type AccentShape = "graph" | "bag" | "search" | "gauge";
 
 const DOTS = 420;
 const FOLLOW = "(min-width: 40.01rem) and (prefers-reduced-motion: no-preference)";
-/** A section takes over once its top passes this far down the screen: the middle, where the follower sits. */
-const LINE = 0.5;
-/** Fade out, then in: seconds. */
-const OUT = 0.14;
-const IN = 0.24;
+/** A section takes over once its top passes this far down the screen, early enough for the morph to land before its heading is read. */
+const LINE = 0.75;
+/** The morph between two shapes, seconds; the share of it spent staggering the dots' starts; fades from and to nothing, seconds. */
+const MORPH = 1.45;
+const STAGGER = 0.32;
+const OUT = 0.3;
+const IN = 0.4;
+/** How far a dot bows off the straight line mid-flight, as a share of its trip. */
+const BEND = 0.22;
 
 const glyphParam = () => resolveGlyph(new URLSearchParams(window.location.search).get("glyph"));
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 function useMedia(query: string) {
 	return useSyncExternalStore(
@@ -44,8 +51,6 @@ function shapeOf(name: AccentShape, n: number, seed: number, glyph: number): Sha
 			return bagShape(n, rand);
 		case "search":
 			return searchShape(n, rand);
-		case "answer":
-			return answerShape(n, rand);
 		case "gauge":
 			return gaugeShape(n, rand);
 		default:
@@ -53,11 +58,35 @@ function shapeOf(name: AccentShape, n: number, seed: number, glyph: number): Sha
 	}
 }
 
+/** A shape's dots reordered by angle around its centre, so dot i sits at much the same bearing in every shape and the flow sweeps instead of scattering. */
+function byAngle(shape: Shape, n: number): Float32Array {
+	let mx = 0;
+	let my = 0;
+	for (let i = 0; i < n; i++) {
+		mx += shape.xy[i * 2];
+		my += shape.xy[i * 2 + 1];
+	}
+	mx /= n;
+	my /= n;
+	const order = Array.from({ length: n }, (_, i) => i);
+	const angle = order.map((i) => Math.atan2(shape.xy[i * 2 + 1] - my, shape.xy[i * 2] - mx));
+	order.sort((a, b) => angle[a] - angle[b]);
+	const out = new Float32Array(n * 2);
+	order.forEach((from, to) => {
+		out[to * 2] = shape.xy[from * 2];
+		out[to * 2 + 1] = shape.xy[from * 2 + 1];
+	});
+	return out;
+}
+
 type Dots = { show: (name: AccentShape | "none") => void; destroy: () => void };
 
 /**
- * Draws n dots as one finished shape at a time. show() fades the current shape out, swaps in the
- * next while nothing is visible, and fades it in. The box's data-drawn and data-alpha say what is on the canvas, and how strongly.
+ * Draws n dots that are always one finished shape or flowing between two. show() fades in from
+ * nothing, morphs from shape to shape, or fades out to nothing. On the box: data-drawn is the shape
+ * shown or being flowed into, data-from the one being left, data-progress the morph's 0..1,
+ * data-alpha how strongly it is drawn, data-step the furthest any dot moved last frame, and
+ * data-settled "true" once the wanted shape is complete and still.
  * Pauses off screen; with `still`, draws once and never animates.
  */
 function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<AccentShape, Shape>, still: boolean): Dots {
@@ -65,6 +94,7 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 	if (!ctx) return { show: () => {}, destroy: () => {} };
 	const n = DOTS;
 	const rand = mulberry32(19);
+	const targets = new Map(Array.from(shapes, ([name, shape]) => [name, byAngle(shape, n)] as const));
 	// Lower contrast than the hero: body ink at half strength, a few accent dots.
 	const ink = tokenRgb(box, "--color-ink");
 	const accent = tokenRgb(box, "--color-accent");
@@ -72,15 +102,30 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 	const alphas = [0.5, 0.75];
 	const group = new Uint8Array(n);
 	const drift = new Float32Array(n * 2);
+	// Each dot's start within the stagger: a sweep round the shape, loosened a little, and which way it bows.
+	const delay = new Float32Array(n);
+	const bow = new Float32Array(n);
 	for (let i = 0; i < n; i++) {
 		group[i] = rand() < 0.08 ? 1 : 0;
 		drift[i * 2] = rand() * Math.PI * 2;
 		drift[i * 2 + 1] = 0.5 + rand() * 0.6;
+		delay[i] = clamp01((i / n) * 0.7 + rand() * 0.3);
+		bow[i] = (rand() < 0.5 ? -1 : 1) * (0.5 + rand() * 0.5);
 	}
 
+	const pos = new Float32Array(n * 2);
+	const from = new Float32Array(n * 2);
+	let to: Float32Array | null = null;
 	let drawn: AccentShape | "none" = "none";
+	let left: AccentShape | "none" = "none";
 	let want: AccentShape | "none" = "none";
+	let morphing = false;
+	let start = 0;
+	let curve = ease;
+	let stagger = STAGGER;
+	let progress = 1;
 	let alpha = 0;
+	let moved = 0;
 	let w = 0;
 	let h = 0;
 	let dpr = 1;
@@ -90,22 +135,34 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 
 	const mark = () => {
 		box.dataset.drawn = drawn;
+		box.dataset.from = morphing ? left : "";
+		box.dataset.progress = progress.toFixed(3);
 		box.dataset.alpha = alpha.toFixed(2);
-		box.dataset.settled = drawn === want && (drawn === "none" ? alpha === 0 : alpha === 1) ? "true" : "false";
+		box.dataset.step = moved.toFixed(3);
+		box.dataset.settled = !morphing && drawn === want && (drawn === "none" ? alpha === 0 : alpha === 1) ? "true" : "false";
+	};
+
+	const snap = (name: AccentShape) => {
+		const target = targets.get(name);
+		if (!target) return;
+		pos.set(target);
+		to = target;
+		drawn = name;
+		morphing = false;
+		progress = 1;
 	};
 
 	const draw = (time: number) => {
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
 		ctx.clearRect(0, 0, canvas.width, canvas.height);
-		const shape = drawn === "none" ? null : shapes.get(drawn);
-		if (!shape || alpha <= 0) return;
+		if (drawn === "none" || alpha <= 0) return;
 		const scale = (Math.min(w, h) / 2) * 0.9;
 		const s = scale * dpr;
 		const cx = (w / 2) * dpr;
 		const cy = (h / 2) * dpr;
 		const r = Math.min(1.4, Math.max(0.85, scale / 95)) * dpr;
 		const t = still ? 0 : time / 1000;
-		// A slight settle as it arrives: the finished shape at 96% that grows to full size.
+		// A slight settle as it first arrives from nothing: 96% that grows to full size.
 		const grow = 0.96 + 0.04 * alpha;
 		for (let g = 0; g < 2; g++) {
 			ctx.fillStyle = colours[g];
@@ -113,11 +170,9 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 			ctx.beginPath();
 			for (let i = 0; i < n; i++) {
 				if (group[i] !== g) continue;
-				let x = shape.xy[i * 2];
-				let y = shape.xy[i * 2 + 1];
 				// A slow, tiny wander per dot: alive, never busy, never far from its place.
-				x += 0.006 * Math.sin(t * drift[i * 2 + 1] + drift[i * 2]);
-				y += 0.006 * Math.cos(t * drift[i * 2 + 1] * 0.8 + drift[i * 2]);
+				const x = pos[i * 2] + 0.006 * Math.sin(t * drift[i * 2 + 1] + drift[i * 2]);
+				const y = pos[i * 2 + 1] + 0.006 * Math.cos(t * drift[i * 2 + 1] * 0.8 + drift[i * 2]);
 				const px = cx + x * s * grow;
 				const py = cy + y * s * grow;
 				ctx.moveTo(px + r, py);
@@ -128,20 +183,49 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 		ctx.globalAlpha = 1;
 	};
 
-	const step = (dt: number) => {
-		if (drawn !== want) {
-			// Fade the old shape out; once unseen, swap in the new one.
+	const step = (time: number, dt: number) => {
+		moved = 0;
+		if (want === "none") {
 			alpha = Math.max(0, alpha - dt / OUT);
-			if (alpha === 0) drawn = want;
-		} else if (drawn !== "none") alpha = Math.min(1, alpha + dt / IN);
+			if (alpha === 0) {
+				drawn = "none";
+				morphing = false;
+				progress = 1;
+			}
+		} else alpha = Math.min(1, alpha + dt / IN);
+		if (!morphing || !to) return;
+		const k = (time - start) / 1000 / MORPH;
+		progress = clamp01(k);
+		const span = 1 - stagger;
+		for (let i = 0; i < n; i++) {
+			const e = k >= 1 ? 1 : curve(clamp01((k - delay[i] * stagger) / span));
+			const fx = from[i * 2];
+			const fy = from[i * 2 + 1];
+			const dx = to[i * 2] - fx;
+			const dy = to[i * 2 + 1] - fy;
+			// Along the straight line, bowed sideways at mid-flight so the dots read as a flow.
+			const b = BEND * bow[i] * Math.sin(Math.PI * e);
+			const x = fx + dx * e - dy * b;
+			const y = fy + dy * e + dx * b;
+			moved = Math.max(moved, Math.hypot(x - pos[i * 2], y - pos[i * 2 + 1]));
+			pos[i * 2] = x;
+			pos[i * 2 + 1] = y;
+		}
+		if (k >= 1) morphing = false;
 	};
 
-	const running = () => visible && !document.hidden;
+	// Measured, not only taken from the observer: its first report can come a few frames late, and a
+	// section change in that gap must still flow rather than land unseen.
+	const onScreen = () => {
+		const r = box.getBoundingClientRect();
+		return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+	};
+	const running = () => !document.hidden && (visible || onScreen());
 	const frame = (time: number) => {
 		raf = 0;
 		const dt = prev ? Math.min(0.05, (time - prev) / 1000) : 1 / 60;
 		prev = time;
-		step(dt);
+		step(time, dt);
 		draw(time);
 		mark();
 		if (running() && (drawn !== "none" || want !== "none")) raf = requestAnimationFrame(frame);
@@ -150,6 +234,19 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 	const kick = () => {
 		if (still) return;
 		if (!raf && running()) raf = requestAnimationFrame(frame);
+	};
+	/** Lands where it is heading at once: nobody is watching. */
+	const finish = () => {
+		if (want === "none") {
+			drawn = "none";
+			alpha = 0;
+			morphing = false;
+			progress = 1;
+		} else {
+			snap(want);
+			alpha = 1;
+		}
+		moved = 0;
 	};
 
 	const resize = () => {
@@ -172,9 +269,8 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 			cancelAnimationFrame(raf);
 			raf = 0;
 			prev = 0;
-			// Off screen: finish any swap at once, so it never resumes half-faded.
-			drawn = want;
-			alpha = want === "none" ? 0 : 1;
+			// Off screen: land at once, so it never resumes half-way.
+			finish();
 			draw(performance.now());
 			mark();
 		}
@@ -188,16 +284,35 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 
 	return {
 		show(name) {
+			if (name === want && !still) return;
 			want = name;
 			if (still) {
-				drawn = name;
-				alpha = name === "none" ? 0 : 1;
+				finish();
 				draw(0);
 				mark();
-			} else {
-				mark();
-				kick();
+				return;
 			}
+			if (name !== "none") {
+				if (drawn === "none" || alpha === 0) {
+					// Nothing on screen: start from the finished shape and fade it in.
+					snap(name);
+				} else if (name !== drawn) {
+					// Flow from wherever every dot is now. From rest: ease in and out, starts staggered round
+					// the shape. Mid-flow: every dot turns at once and keeps its speed (ease out), so none stalls.
+					from.set(pos);
+					to = targets.get(name) ?? null;
+					left = drawn;
+					curve = morphing ? easeOut : ease;
+					stagger = morphing ? 0 : STAGGER;
+					drawn = name;
+					morphing = to !== null;
+					start = performance.now();
+					progress = 0;
+				}
+			}
+			if (!running()) finish();
+			mark();
+			kick();
 		},
 		destroy() {
 			cancelAnimationFrame(raf);
@@ -210,7 +325,7 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 
 /**
  * The follower: a sticky box in the side column of `.focus`. Each section carries a
- * `[data-accent-at="<shape>"]` marker at its top; the last one above the middle of the screen
+ * `[data-accent-at="<shape>"]` marker at its top; the last one above three quarters down the screen
  * names the shape. Before the first, and once `[data-accent-end]` is well up the screen, nothing.
  */
 export function FocusFollower() {

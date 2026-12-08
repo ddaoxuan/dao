@@ -1,63 +1,77 @@
 import { expect, type Page, test } from "@playwright/test";
 
 /*
- * The follower beside the home sections must only ever show a finished shape: the shape of the
- * section beside it, or nothing. Never the face, never a half-way morph. data-drawn on the box is
- * what is on its canvas; data-settled is "true" once that shape is fully faded in and is the one wanted.
+ * The follower beside the home sections shows one finished shape per section and flows between
+ * them: when a section takes over, every dot travels from the shape it is leaving to the next one
+ * over a timed, eased morph (about 1.45s), not tied to the scroll position. It never shows the face,
+ * never jumps a dot, and re-aims mid-flow from where the dots are.
+ * On the box: data-drawn is the shape shown or being flowed into, data-from the one being left,
+ * data-progress the morph's 0..1, data-alpha how strongly it is drawn, data-step the furthest any
+ * dot moved in the last frame, data-settled "true" once the wanted shape is complete and still.
  */
 
 const ROUTE = "/prototypes/showcase";
+/** Each heading and the shape beside it. AEO is a text-only row: the magnifier stays. */
 const SECTIONS = [
 	["#agents-head", "graph"],
 	["#commerce-head", "bag"],
 	["#web-head", "search"],
 	["#seo-head", "search"],
-	["#aeo-head", "answer"],
+	["#aeo-head", "search"],
 	["#perf-head", "gauge"],
 ] as const;
-const ALLOWED = new Set(["none", "graph", "bag", "search", "answer", "gauge"]);
+const ALLOWED = new Set(["none", "graph", "bag", "search", "gauge"]);
+/** The furthest a dot may move in one frame, in shape units (the shape spans -1..1): anything more is a jump. */
+const MAX_STEP = 0.35;
 
-/** Records what the follower drew on every frame, from before the page's own scripts run. */
+/** Records the follower's state on every frame, from before the page's own scripts run. */
 async function recordFrames(page: Page) {
 	await page.addInitScript(() => {
-		const w = window as unknown as { __drawn: string[] };
-		w.__drawn = [];
-		const tick = () => {
+		const w = window as unknown as { __frames: string[] };
+		w.__frames = [];
+		const tick = (time: number) => {
 			const box = document.querySelector<HTMLElement>(".focus__stick");
 			if (box?.dataset.drawn) {
 				const r = box.getBoundingClientRect();
 				const seen = r.bottom > 0 && r.top < innerHeight ? 1 : 0;
-				w.__drawn.push(`${box.dataset.drawn}@${box.dataset.alpha ?? "0"}@${seen}`);
+				const d = box.dataset;
+				w.__frames.push([d.drawn, d.alpha ?? "0", seen, d.from ?? "", d.progress ?? "1", d.step ?? "0", time.toFixed(1)].join("@"));
 			}
 			requestAnimationFrame(tick);
 		};
 		requestAnimationFrame(tick);
 	});
 }
-type Sample = { drawn: string; alpha: number; seen: boolean };
+type Sample = { drawn: string; alpha: number; seen: boolean; from: string; progress: number; step: number; time: number };
 const samples = async (page: Page): Promise<Sample[]> =>
-	(await page.evaluate(() => (window as unknown as { __drawn: string[] }).__drawn)).map((s) => {
-		const [drawn, alpha, seen] = s.split("@");
-		return { drawn, alpha: Number(alpha), seen: seen === "1" };
+	(await page.evaluate(() => (window as unknown as { __frames: string[] }).__frames)).map((s) => {
+		const [drawn, alpha, seen, from, progress, step, time] = s.split("@");
+		return { drawn, alpha: Number(alpha), seen: seen === "1", from, progress: Number(progress), step: Number(step), time: Number(time) };
 	});
-const drawnSoFar = async (page: Page) => (await samples(page)).map((s) => s.drawn);
 const distinct = (seq: string[]) => seq.filter((v, i) => i === 0 || seq[i - 1] !== v);
 
-/**
- * Every change of shape on screen happens unseen: the old one fades out, the new one starts from
- * nothing. Off screen it may swap at once, since nobody sees it. Returns the number of swaps seen.
- */
-async function expectUnseenSwaps(page: Page) {
-	const seq = await samples(page);
-	let swaps = 0;
-	for (let i = 0; i < seq.length; i++) {
-		expect(ALLOWED.has(seq[i].drawn)).toBe(true);
-		if (i === 0 || seq[i].drawn === seq[i - 1].drawn || !seq[i].seen || !seq[i - 1].seen) continue;
-		swaps++;
-		expect(seq[i - 1].alpha).toBeLessThanOrEqual(0.25);
-		expect(seq[i].alpha).toBeLessThanOrEqual(0.25);
+/** Only section shapes, and no dot ever jumps while it can be seen. */
+function expectNoJumps(seq: Sample[]) {
+	for (const s of seq) {
+		expect(ALLOWED.has(s.drawn)).toBe(true);
+		if (s.seen && s.alpha > 0) expect(s.step).toBeLessThanOrEqual(MAX_STEP);
 	}
-	return swaps;
+}
+
+/** The morphs seen on screen: each run of frames flowing from one shape into another, with how long it took. */
+function morphs(seq: Sample[]) {
+	const out: { from: string; to: string; ms: number; mid: boolean }[] = [];
+	let cur: { from: string; to: string; t0: number; mid: boolean } | null = null;
+	for (const s of seq) {
+		const flowing = s.from !== "" && s.seen && s.alpha > 0;
+		if (flowing && (!cur || cur.from !== s.from || cur.to !== s.drawn)) cur = { from: s.from, to: s.drawn, t0: s.time, mid: false };
+		if (flowing && cur && s.progress > 0.35 && s.progress < 0.65) cur.mid = true;
+		if (!flowing && cur) {
+			out.push({ from: cur.from, to: cur.to, ms: s.time - cur.t0, mid: cur.mid });
+			cur = null;
+		}
+	}
+	return out;
 }
 
 /** Waits for wheel scrolling to come to rest. */
@@ -78,25 +92,75 @@ const centre = (page: Page, selector: string) =>
 		window.scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight / 2, behavior: "instant" });
 	}, selector);
 
+/** The wanted shape, complete and still once the morph has landed. */
 async function expectFinished(page: Page, shape: string) {
 	const box = page.locator("#focus .focus__stick");
 	await expect(box).toHaveAttribute("data-shape", shape);
-	await expect(box).toHaveAttribute("data-drawn", shape, { timeout: 1500 });
-	await expect(box).toHaveAttribute("data-settled", "true", { timeout: 1500 });
+	await expect(box).toHaveAttribute("data-settled", "true", { timeout: 3000 });
+	await expect(box).toHaveAttribute("data-drawn", shape);
+	await expect(box).toHaveAttribute("data-progress", "1.000");
 	await expect(box).toBeInViewport();
 }
 
 test.describe("the follower at 1440", () => {
 	test.use({ viewport: { width: 1440, height: 900 } });
 
-	test("beside each section's heading it shows that section's finished shape", async ({ page }) => {
+	test("beside each section's heading it settles on that section's finished shape", async ({ page }) => {
 		await recordFrames(page);
 		await page.goto(ROUTE);
 		for (const [head, shape] of SECTIONS) {
 			await centre(page, head);
 			await expectFinished(page, shape);
 		}
-		await expectUnseenSwaps(page);
+		expectNoJumps(await samples(page));
+	});
+
+	test("the AEO row is text only: no shape of its own, no marker", async ({ page }) => {
+		await page.goto(ROUTE);
+		const row = page.locator(".focus__sec:has(#aeo-head)");
+		await expect(row.locator(".focus__mark")).toHaveCount(0);
+		await expect(row.locator("[data-accent-at]")).toHaveCount(0);
+		const order = await page.locator("#focus [data-accent-at]").evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.accentAt));
+		expect(order).toEqual(["graph", "bag", "search", "gauge"]);
+	});
+
+	test("each section change is a visible, timed morph that flows from one finished shape to the next", async ({ page }) => {
+		await recordFrames(page);
+		await page.goto(ROUTE);
+		await centre(page, "#agents-head");
+		await expectFinished(page, "graph");
+		for (const [head, shape] of [["#commerce-head", "bag"], ["#seo-head", "search"], ["#perf-head", "gauge"]] as const) {
+			await centre(page, head);
+			// Not scrubbed: with the page still, the dots are mid-flow, then land on their own.
+			await expect.poll(async () => Number(await page.locator("#focus .focus__stick").getAttribute("data-progress"))).toBeGreaterThan(0.2);
+			await expectFinished(page, shape);
+		}
+		const seq = await samples(page);
+		expectNoJumps(seq);
+		const seen = morphs(seq);
+		expect(seen.map((m) => `${m.from}>${m.to}`)).toEqual(["graph>bag", "bag>search", "search>gauge"]);
+		for (const m of seen) {
+			expect(m.mid).toBe(true);
+			expect(m.ms).toBeGreaterThan(1200);
+			expect(m.ms).toBeLessThan(2200);
+		}
+	});
+
+	test("it lands before the heading reaches reading position on an ordinary scroll", async ({ page }) => {
+		await page.goto(ROUTE);
+		await centre(page, "#agents-head");
+		await expectFinished(page, "graph");
+		await page.mouse.move(700, 450);
+		const box = page.locator("#focus .focus__stick");
+		// Scroll at a reading pace until the commerce heading is a third of the way down the screen.
+		for (let i = 0; i < 80; i++) {
+			const top = await page.locator("#commerce-head").evaluate((el) => el.getBoundingClientRect().top / innerHeight);
+			if (top < 0.34) break;
+			await page.mouse.wheel(0, 60);
+			await page.waitForTimeout(110);
+		}
+		await expect(box).toHaveAttribute("data-drawn", "bag");
+		await expect(box).toHaveAttribute("data-settled", "true");
 	});
 
 	test("at the 01 / Focus band it shows nothing or the first section's shape, never the face", async ({ page }) => {
@@ -108,11 +172,10 @@ test.describe("the follower at 1440", () => {
 		await page.waitForTimeout(600);
 		const box = page.locator("#focus .focus__stick");
 		expect(["none", "graph"]).toContain(await box.getAttribute("data-drawn"));
-		expect(await box.getAttribute("data-settled")).toBe("true");
-		for (const drawn of await drawnSoFar(page)) expect(["none", "graph"]).toContain(drawn);
+		for (const s of await samples(page)) expect(["none", "graph"]).toContain(s.drawn);
 	});
 
-	test("a fast scroll never shows anything but a finished shape, and lands on the right one", async ({ page }) => {
+	test("fast scrolls re-aim the dots from where they are, never jump, and land on the right shape", async ({ page }) => {
 		await recordFrames(page);
 		await page.goto(ROUTE);
 		await page.mouse.move(700, 450);
@@ -120,45 +183,79 @@ test.describe("the follower at 1440", () => {
 		for (let i = 0; i < 30; i++) await page.mouse.wheel(0, 220);
 		for (let i = 0; i < 30; i++) await page.mouse.wheel(0, -160);
 		await settleScroll(page);
-		// Jumps straight between distant sections.
-		for (const [head] of [SECTIONS[5], SECTIONS[0], SECTIONS[4], SECTIONS[1]]) await centre(page, head);
+		// Jumps straight between distant sections, faster than a morph.
+		for (const [head] of [SECTIONS[5], SECTIONS[0], SECTIONS[3], SECTIONS[1]]) {
+			await centre(page, head);
+			await page.waitForTimeout(250);
+		}
 		await expectFinished(page, "bag");
-		expect(await expectUnseenSwaps(page)).toBeGreaterThan(2);
+		const seq = await samples(page);
+		expectNoJumps(seq);
+		// At least one morph was re-aimed mid-flow (a new target while the last had not landed).
+		const retargets = seq.filter((s, i) => i > 0 && s.seen && s.from !== "" && seq[i - 1].from !== "" && s.drawn !== seq[i - 1].drawn).length;
+		expect(retargets).toBeGreaterThan(0);
 	});
 
 	test("loading mid-page shows the shape for where you are, straight away", async ({ page }) => {
 		await page.goto(ROUTE);
-		await centre(page, "#aeo-head");
-		await expectFinished(page, "answer");
+		await centre(page, "#perf-head");
+		await expectFinished(page, "gauge");
 		await recordFrames(page);
 		await page.reload();
 		await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
-		await expectFinished(page, "answer");
-		expect(new Set(distinct(await drawnSoFar(page)))).toEqual(new Set(["none", "answer"]));
+		await expectFinished(page, "gauge");
+		const seq = await samples(page);
+		expect(new Set(distinct(seq.map((s) => s.drawn)))).toEqual(new Set(["none", "gauge"]));
+		expectNoJumps(seq);
 	});
 
-	test("a deep link to a section opens on that section's shape", async ({ page }) => {
-		await recordFrames(page);
-		await page.goto(`${ROUTE}#aeo-head`);
-		await expectFinished(page, "answer");
-		await expectUnseenSwaps(page);
+	for (const [head, shape] of [["#commerce-head", "bag"], ["#seo-head", "search"], ["#perf-head", "gauge"]] as const) {
+		test(`a deep link to ${head} lands the heading at reading height beside its own shape`, async ({ page }) => {
+			await recordFrames(page);
+			await page.goto(`${ROUTE}${head}`);
+			await settleScroll(page);
+			await expectFinished(page, shape);
+			const top = await page.locator(head).evaluate((el) => el.getBoundingClientRect().top / innerHeight);
+			expect(top).toBeGreaterThan(0.25);
+			expect(top).toBeLessThan(0.6);
+			expectNoJumps(await samples(page));
+		});
+	}
+
+	test("past the last section it fades to nothing", async ({ page }) => {
+		await page.goto(ROUTE);
+		await centre(page, "#perf-head");
+		await expectFinished(page, "gauge");
+		await page.evaluate(() => {
+			const end = document.querySelector("[data-accent-end]")!;
+			window.scrollTo({ top: end.getBoundingClientRect().top + scrollY - innerHeight * 0.2, behavior: "instant" });
+		});
+		const box = page.locator("#focus .focus__stick");
+		await expect(box).toHaveAttribute("data-shape", "none");
+		await expect(box).toHaveAttribute("data-drawn", "none");
+		await expect(box).toHaveAttribute("data-settled", "true");
 	});
 });
 
 test.describe("the section shapes at 390", () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 
-	test("each heading in view sits under its own finished, still shape", async ({ page }) => {
+	test("each heading in view sits under its own finished, still shape; AEO has none", async ({ page }) => {
 		await page.goto(ROUTE);
 		await expect(page.locator(".focus__rail")).toBeHidden();
 		for (const [head, shape] of SECTIONS) {
 			if (head === "#web-head") continue;
 			await centre(page, head);
 			const mark = page.locator(`.focus__sec:has(${head}) .focus__mark`);
+			if (head === "#aeo-head") {
+				await expect(mark).toHaveCount(0);
+				continue;
+			}
 			await expect(mark).toBeInViewport();
 			await expect(mark).toHaveAttribute("data-shape", shape);
 			await expect(mark).toHaveAttribute("data-drawn", shape);
 			await expect(mark).toHaveAttribute("data-settled", "true");
+			await expect(mark).toHaveAttribute("data-progress", "1.000");
 		}
 	});
 
@@ -166,11 +263,21 @@ test.describe("the section shapes at 390", () => {
 		await page.goto(ROUTE);
 		for (let i = 0; i < 25; i++) await page.mouse.wheel(0, 300);
 		await settleScroll(page);
+		for (const mark of await page.locator(".focus__mark").all()) {
+			await expect(mark).toHaveAttribute("data-settled", "true");
+			expect(await mark.getAttribute("data-drawn")).toBe(await mark.getAttribute("data-shape"));
+		}
 		await centre(page, "#perf-head");
 		await page.reload();
 		const mark = page.locator(".focus__sec:has(#perf-head) .focus__mark");
 		await expect(mark).toBeInViewport();
 		await expect(mark).toHaveAttribute("data-drawn", "gauge");
 		await expect(mark).toHaveAttribute("data-settled", "true");
+	});
+
+	test("no horizontal scroll at 375", async ({ page }) => {
+		await page.setViewportSize({ width: 375, height: 812 });
+		await page.goto(ROUTE);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 	});
 });

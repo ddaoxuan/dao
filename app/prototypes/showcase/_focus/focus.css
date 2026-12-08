@@ -1,5 +1,5 @@
 /* Hallmark · shape: the home sections after the hero (agents, commerce, then SEO, AEO and web performance) · genre: modern-minimal · theme: custom · job: hire · idea: "each section beside its own shape in dots, the hero's dots following down the left column" · vibe: "quiet, exact, one thing moving"
- * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · hero: n/a, see showcase.css · nav: n/a · footer: n/a · imagery: none · signature: the follower, a finished dot shape per section, swapped only while unseen
+ * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · hero: n/a, see showcase.css · nav: n/a · footer: n/a · imagery: none · signature: the follower, a finished dot shape per section, the dots flowing from one to the next
  * axes: light/grotesk-heavy/cool · posture: restrained (one cloud moves; still under reduced motion) · contrast: pass · fold: n/a · v2.0.0 */
 /* Hallmark · states: links and buttons here take their hover dots and focus ring from showcase.css and ui.css; nothing here is a form control, so there is no :active or :disabled of its own */
 /* The home sections after the hero: agents, commerce, then SEO, AEO and web performance. On wide
@@ -9,6 +9,9 @@
 .focus { position: relative; padding-block: var(--section-gap-s) var(--section-gap); }
 
 .focus__sec { position: relative; }
+/* A deep link puts the heading at reading height, not the very top: there, the next section's
+ * top is still below the follower's trigger line, so the shape beside it is its own. */
+.focus :is(h2, h3)[id] { scroll-margin-top: 40svh; }
 .focus__sec + .focus__sec { margin-top: var(--space-3xl); }
 /* The marker the follower counts: a section's top. */
 .focus__at { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
@@ -59,7 +62,7 @@
 .focus__aside { font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; color: var(--color-quiet); white-space: nowrap; }
 .focus__line { color: var(--color-ink-2); max-width: 44ch; }
 
-/* One heading for the run, then a compact row per topic, each with its own shape. */
+/* One heading for the run, then a compact row per topic; SEO and web performance have their own shape, AEO is text only. */
 .focus__run { position: relative; margin-top: var(--space-3xl); }
 .focus__runhead { padding-bottom: var(--space-sm); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 var(--gap-columns); }
 .focus__runhead h2 { text-wrap: balance; grid-column: 2; font-size: var(--text-section); line-height: 0.96; letter-spacing: -0.045em; max-width: 14ch; }
@@ -86,5 +89,7 @@
 	.focus__sec--compact .focus__mark { width: 4rem; }
 	.focus__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); min-height: 0; }
 	.focus__text { grid-column: 1; grid-row: 2; }
+	/* A text-only row (AEO): no empty shape row above its heading. */
+	.focus__grid:not(:has(.focus__mark)) .focus__text { grid-row: 1; }
 	.focus__mark { grid-column: 1; grid-row: 1; justify-self: start; width: 5.5rem; margin-left: calc(var(--space-xs) * -1); visibility: visible; }
 }

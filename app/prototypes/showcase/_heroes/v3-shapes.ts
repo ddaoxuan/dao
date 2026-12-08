@@ -263,28 +263,6 @@ export function searchShape(n: number, rand: () => number): Shape {
 	return finish(pts, n, rand);
 }
 
-/** AEO: an answer in a chat bubble, its tail at the lower left, three lines of text inside. */
-export function answerShape(n: number, rand: () => number): Shape {
-	const pts: V[] = [];
-	const r = 0.16;
-	const [x0, y0, x1, y1] = [-0.86, -0.66, 0.86, 0.42];
-	const outline: V[] = [
-		...arc(x1 - r, y0 + r, r, -Math.PI / 2, 0, 6),
-		...arc(x1 - r, y1 - r, r, 0, Math.PI / 2, 6),
-		[-0.3, y1],
-		[-0.62, 0.78],
-		[-0.56, y1],
-		...arc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, 6),
-		...arc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, 6),
-		[x1 - r, y0],
-	];
-	alongPath(outline, Math.round(n * 0.48), rand, 0.035, pts);
-	alongPath([[-0.6, -0.36], [0.6, -0.36]], Math.round(n * 0.16), rand, 0.06, pts);
-	alongPath([[-0.6, -0.12], [0.44, -0.12]], Math.round(n * 0.14), rand, 0.06, pts);
-	alongPath([[-0.6, 0.12], [0.1, 0.12]], n - pts.length, rand, 0.06, pts);
-	return finish(pts, n, rand);
-}
-
 /** Web performance: a gauge, a strong rim, the fast end of the dial filled, the needle well into it. */
 export function gaugeShape(n: number, rand: () => number): Shape {
 	const pts: V[] = [];

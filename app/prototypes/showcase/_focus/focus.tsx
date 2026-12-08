@@ -24,7 +24,7 @@ function TopicLink({ link }: { link: NonNullable<WebTopic["link"]> }) {
 	);
 }
 
-/** A section with the follower's marker at its top and its own still shape for narrow screens. */
+/** A section with the follower's marker (when it has a shape) at its top and its own still shape for narrow screens. */
 function Sec({
 	shape,
 	labelledBy,
@@ -32,12 +32,12 @@ function Sec({
 	end,
 	compact,
 	marker = true,
-}: { shape: AccentShape; labelledBy: string; children: ReactNode; end?: boolean; compact?: boolean; marker?: boolean }) {
+}: { shape?: AccentShape; labelledBy: string; children: ReactNode; end?: boolean; compact?: boolean; marker?: boolean }) {
 	return (
 		<section className={`focus__sec${compact ? " focus__sec--compact" : ""}`} aria-labelledby={labelledBy} data-topic={shape}>
-			{marker ? <span className="focus__at" data-accent-at={shape} /> : null}
+			{marker && shape ? <span className="focus__at" data-accent-at={shape} /> : null}
 			<div className="container focus__grid">
-				<FocusMark shape={shape} />
+				{shape ? <FocusMark shape={shape} /> : null}
 				<div className="focus__text">{children}</div>
 			</div>
 			{end ? <span className="focus__at focus__at--end" data-accent-end="" /> : null}

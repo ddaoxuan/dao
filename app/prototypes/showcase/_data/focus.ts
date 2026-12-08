@@ -14,7 +14,8 @@ export const FOCUS = {
 
 export type WebTopic = {
 	id: string;
-	shape: AccentShape;
+	/** The row's dot shape. None: the row is text only, and the follower keeps the shape before it. */
+	shape?: AccentShape;
 	title: string;
 	aside?: string;
 	line: string;
@@ -30,7 +31,6 @@ export const WEB_TOPICS: WebTopic[] = [
 	},
 	{
 		id: "aeo",
-		shape: "answer",
 		title: "AEO",
 		aside: "answer-engine optimisation",
 		line: "This site serves an llms.txt, and every page can be copied as Markdown, built from the same data as the page.",
