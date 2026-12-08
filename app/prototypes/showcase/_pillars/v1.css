@@ -1,0 +1,94 @@
+/* Hallmark · shape: two unequal columns, picture-led · genre: modern-minimal · theme: custom · job: hire · idea: "each focus is shown, not listed: the factory as a diagram, the storefront as a labelled screen" · vibe: "a diagram and a screen, a line each"
+ * paper: palette tokens · accent: --color-field · display: Geist 700 · body: Geist 400 · imagery: screenshot 1 (enterprise-commerce), diagram 1 · signature: two callouts pinned to the real search field and category menu · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, captions are plain; kept to one line each so the pictures carry the section */
+
+.pv1 { padding-block: var(--section-gap-s) var(--section-gap); }
+
+/* Rows are shared through subgrid, so the two headings, pictures, captions and links line up. */
+.pv1-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	grid-template-rows: repeat(4, auto);
+	column-gap: var(--gap-columns);
+}
+.pv1-pillar {
+	display: grid;
+	grid-row: span 4;
+	grid-template-rows: subgrid;
+	row-gap: var(--space-md);
+	min-width: 0;
+}
+.pv1-pillar--agents { grid-column: 1 / span 7; }
+.pv1-pillar--commerce { grid-column: 8 / -1; }
+
+.pv1-pillar h2 { align-self: end; text-wrap: balance; font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; max-width: 16ch; }
+
+.pv1-visual { min-width: 0; margin-top: var(--space-xs); }
+.pv1-visual--flow {
+	display: grid;
+	place-items: center;
+	padding: var(--space-xl) var(--space-lg);
+	border-radius: var(--radius-shot);
+	background: var(--color-paper-2);
+}
+
+.pv1-shot {
+	position: relative;
+	align-self: start;
+	aspect-ratio: 16 / 10;
+	border-radius: var(--radius-shot);
+	outline: 1px solid var(--color-shade);
+	outline-offset: -1px;
+	background: var(--color-paper-2);
+}
+.pv1-shot img { width: 100%; height: 100%; border-radius: inherit; }
+
+/* A callout: a ring on the target, a hairline down to a small label. */
+.pv1-callout {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: 0;
+	height: var(--len);
+	border-left: 1.5px solid var(--color-ink);
+}
+.pv1-callout::before {
+	content: "";
+	position: absolute;
+	top: -5px;
+	left: -5.75px;
+	width: 10px;
+	height: 10px;
+	border: 1.5px solid var(--color-ink);
+	border-radius: 50%;
+	background: var(--color-paper);
+}
+.pv1-callout__label {
+	position: absolute;
+	top: 100%;
+	padding: var(--space-2xs) var(--space-xs);
+	border-radius: 6px;
+	background: var(--color-ink);
+	color: var(--color-paper);
+	font-size: var(--text-sm);
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+.pv1-callout--start .pv1-callout__label { left: -1.5px; }
+.pv1-callout--end .pv1-callout__label { right: 0; }
+
+.pv1-caption { color: var(--color-ink-2); max-width: 62ch; }
+.pv1-link { font-weight: 700; }
+.pv1-link a { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.pv1-link a:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 60rem) {
+	.pv1-grid { grid-template-rows: none; row-gap: var(--space-3xl); }
+	.pv1-pillar { grid-column: 1 / -1; grid-row: auto; grid-template-rows: none; }
+	.pv1-pillar h2 { align-self: start; }
+}
+@media (max-width: 40rem) {
+	.pv1-visual--flow { padding: var(--space-lg) var(--space-xs); }
+	.pv1-callout__label { font-size: 0.75rem; }
+}

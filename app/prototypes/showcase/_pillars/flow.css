@@ -1,0 +1,59 @@
+/* Hallmark · shape: diagram (shared by pillars variants) · genre: modern-minimal · theme: custom · job: hire · idea: "the software factory drawn as six boxes, the agent in the field colour, a person at the gate" · vibe: "plain boxes, one loop, one gate"
+ * paper: palette tokens · accent: --color-field (agent), --color-signal (merge) · display: Geist 700 · body: Geist 400 · imagery: none · signature: the review gate with its loop back to the agent · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a flow chart is generic; tied to his work by the human gate and the changes loop */
+/* Hallmark · dismissed 26b · the diagram is a picture with no controls, so it has no active or disabled state */
+
+/* Every colour is a palette token from showcase.css. Text sits at 16 user units; each SVG is only shown at a size that keeps it at 12px or more. */
+
+.flow {
+	--flow-signal-ink: var(--color-ink);
+	container-type: inline-size;
+	width: 100%;
+	font-family: var(--font-body);
+}
+[data-theme="sand"] .flow { --flow-signal-ink: var(--color-paper); }
+
+.flow__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.flow__svg--h { display: none; }
+.flow__svg--v { max-width: 360px; margin-inline: auto; }
+@container (min-width: 40rem) {
+	.flow__svg--h { display: block; }
+	.flow__svg--v { display: none; }
+}
+
+/* Fill mode: the diagram is centred inside a box whose size is set by its parent. */
+.flow--fill { height: 100%; }
+.flow--fill .flow__svg { height: 100%; max-height: 100%; }
+
+.flow__box { fill: var(--color-paper); stroke: var(--color-quiet); stroke-width: 1.5; }
+.flow__box--agent { fill: var(--color-field); stroke: var(--color-field-rule); }
+.flow__box--gate { stroke: var(--color-ink); stroke-width: 2.5; }
+.flow__box--merge { fill: var(--color-signal); stroke: var(--color-signal); }
+
+.flow__label { fill: var(--color-ink); font-size: 16px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.flow__label--agent { fill: var(--color-name); font-weight: 700; }
+.flow__label--gate { font-weight: 700; }
+.flow__label--merge { fill: var(--flow-signal-ink); font-weight: 700; }
+
+.flow__line { fill: none; stroke: var(--color-quiet); stroke-width: 1.5; }
+.flow__line--back { stroke-dasharray: 5 5; }
+.flow__head { fill: var(--color-quiet); }
+
+.flow__note { fill: var(--color-ink-2); font-size: 16px; text-anchor: middle; dominant-baseline: central; }
+.flow__note--gate { fill: var(--color-ink); font-weight: 600; }
+.flow__note--start { text-anchor: start; }
+.flow__note--end { text-anchor: end; }
+
+/* Reveal: the steps arrive one after another as the diagram scrolls in. Without support, or with reduced motion, it is simply drawn. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.flow { view-timeline: --flow block; }
+		.flow__step {
+			transform-box: fill-box;
+			animation: flow-step linear both;
+			animation-timeline: --flow;
+			animation-range: entry calc(var(--i) * 10%) entry calc(var(--i) * 10% + 45%);
+		}
+		@keyframes flow-step { from { opacity: 0; transform: translateY(6px); } }
+	}
+}
