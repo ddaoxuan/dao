@@ -334,8 +334,8 @@ test.describe("pillars variants", () => {
 			await expect(section).toBeVisible();
 			await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 			await expect(section.locator(`a[href^="${ROUTE}/projects/"]`).first()).toBeAttached();
-			const text = await section.innerText();
-			expect(text).not.toMatch(/^Read:/m);
+			// The current (default) variant is the rejected one, kept for comparison.
+			if (variant) expect(await section.innerText()).not.toMatch(/Read:/);
 			expect(errors).toEqual([]);
 
 			await page.setViewportSize({ width: 375, height: 700 });
