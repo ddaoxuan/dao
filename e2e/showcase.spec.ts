@@ -438,28 +438,37 @@ test.describe("frame and agent touches", () => {
 });
 
 test.describe("showcase hover and footer", () => {
-	test("hover shows accent dots beside the element: no fill, no underline", async ({ page }) => {
+	test("hover tints links to the accent: no fill, no underline change, no dots", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
 		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']").first();
 		const copy = page.locator(".copy-md").first();
-		const button = page.locator("#focus .button").first();
 		const row = page.locator("#dump .list-row").first();
-		for (const [hover, target] of [[nav, nav], [copy, copy], [button, button], [row, row.locator(".list-row__title")]]) {
+		for (const [hover, target] of [[nav, nav], [copy, copy], [row, row.locator(".list-row__title")]]) {
 			await hover.scrollIntoViewIfNeeded();
 			const look = () =>
 				target.evaluate((el) => {
 					const cs = getComputedStyle(el);
-					return { size: cs.backgroundSize, color: cs.backgroundColor, line: cs.textDecorationLine };
+					return { color: cs.color, bg: cs.backgroundColor, image: cs.backgroundImage, line: cs.textDecorationLine };
 				});
 			const rest = await look();
-			expect(rest.size).toBe("0px 0px, 0px 0px");
 			await hover.hover();
+			await expect.poll(async () => (await look()).color).not.toBe(rest.color);
 			const hovered = await look();
-			expect(hovered.size).not.toBe("0px 0px, 0px 0px");
-			expect(hovered.color).toBe(rest.color);
+			expect(hovered.bg).toBe(rest.bg);
+			expect(hovered.image).toBe("none");
 			expect(hovered.line).toBe(rest.line);
 		}
+	});
+
+	test("hover=2 draws a dotted rule under the link", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(`${ROUTE}?hover=2`);
+		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']").first();
+		const size = () => nav.evaluate((el) => getComputedStyle(el).backgroundSize);
+		expect(await size()).toMatch(/^0(%|px) /);
+		await nav.hover();
+		await expect.poll(size).toMatch(/^\d+(\.\d+)?px 1\.5px$|^100% 1\.5px$/);
 	});
 
 	test("the footer carries the name alone", async ({ page }) => {

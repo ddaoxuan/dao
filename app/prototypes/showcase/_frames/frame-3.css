@@ -75,9 +75,6 @@
 	box-shadow: none;
 	/* No box, so it lines up with the prompt's left edge when it wraps under it. */
 	padding-inline: 0;
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.3em;
 }
 
 /* ---------- Section heads: man-page style, bold mono at the left margin, the body indented under them ---------- */

@@ -182,10 +182,10 @@
 .sc :is(.hero, .pagebar, .about, .footer, .projects, .card--field, .prose-code) { --dot: var(--color-signal); }
 .sc .projects :is(.featured, .card--paper, .card--night) { --dot: var(--dot-on-paper); }
 
-/* Drawn as background layers, so no pseudo-element is taken from the frames; nothing moves or reflows. */
+/* Hover: no dots, no fills. Default (hover=1) tints the text to the face's warm accent.
+   hover=2 adds a fine dotted rule that draws in under the text. Switched with ?hover= via html[data-hover]. */
 .sc :is(
 	.site-nav [data-slot="navigation-menu-link"],
-	.button,
 	.textlink,
 	.social a,
 	.footer__grid a,
@@ -196,18 +196,13 @@
 	.list-row__title,
 	.side__label,
 	.feed-item__title a,
-	.pager__title
+	.pager__title,
+	.copy-md
 ) {
-	background-image:
-		radial-gradient(circle, var(--dot) 0 2.2px, transparent 2.8px),
-		radial-gradient(circle, var(--dot) 0 1.3px, transparent 1.9px);
-	background-repeat: no-repeat;
-	background-size: 0 0, 0 0;
-	background-position: 50% calc(100% - 1px), calc(50% + 7px) calc(100% - 4px);
+	transition: color 180ms ease, background-size 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sc :is(
 	.site-nav [data-slot="navigation-menu-link"],
-	.button,
 	.textlink,
 	.social a,
 	.footer__grid a,
@@ -215,20 +210,51 @@
 	.article__company,
 	.article__link,
 	.article__back,
-	.feed-item__title a
+	.feed-item__title a,
+	.copy-md
 ):is(:hover, :focus-visible),
 .sc :is(.list-row, .side__tile):is(:hover, :focus-visible) :is(.list-row__title, .side__label),
 .sc .pager__link:is(:hover, :focus-visible) .pager__title {
-	background-size: 6px 6px, 4px 4px;
+	color: var(--dot);
 }
+.sc .button { transition: opacity 180ms ease; }
+.sc .button:not(.copy-md):is(:hover, :focus-visible) { opacity: 0.86; }
 
-/* Titles in rows carry the dots after the text, not under it. */
-.sc :is(.list-row__title, .side__label, .pager__title) {
-	justify-self: start;
-	padding-right: 0.75em;
-	background-position: 100% 50%, calc(100% - 2px) calc(50% - 7px);
+html[data-hover="2"] .sc :is(
+	.site-nav [data-slot="navigation-menu-link"],
+	.textlink,
+	.social a,
+	.footer__grid a,
+	.article__company,
+	.article__link,
+	.article__back,
+	.list-row__title,
+	.side__label,
+	.feed-item__title a,
+	.pager__title,
+	.copy-md
+) {
+	background-image: repeating-linear-gradient(90deg, var(--dot) 0 1.5px, transparent 1.5px 4px);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0% 1.5px;
+}
+html[data-hover="2"] .sc :is(
+	.site-nav [data-slot="navigation-menu-link"],
+	.textlink,
+	.social a,
+	.footer__grid a,
+	.article__company,
+	.article__link,
+	.article__back,
+	.feed-item__title a,
+	.copy-md
+):is(:hover, :focus-visible),
+html[data-hover="2"] .sc :is(.list-row, .side__tile):is(:hover, :focus-visible) :is(.list-row__title, .side__label),
+html[data-hover="2"] .sc .pager__link:is(:hover, :focus-visible) .pager__title {
+	background-size: 100% 1.5px;
 }
 .sc .pager__link--next .pager__title { justify-self: end; }
-/* Inline links under a pill-free button get room for the dots below the text. */
-.sc :is(.footer__grid a, .palettes__swatch) { padding-bottom: var(--space-xs); }
-.sc .article__company { padding-block: var(--space-xs); margin-block: calc(var(--space-xs) * -1); }
+@media (prefers-reduced-motion: reduce) {
+	.sc * { transition-duration: 0s !important; }
+}
