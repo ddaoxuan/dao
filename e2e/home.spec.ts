@@ -32,9 +32,7 @@ test.describe("home page", () => {
 	test("renders without client-side errors", async ({ page }) => {
 		const errors: string[] = [];
 
-		// Vercel Analytics and Speed Insights have no endpoint outside a Vercel
-		// deployment, so their 404s are expected noise here. Everything else --
-		// hydration mismatches, thrown errors, real broken assets -- must fail.
+		// Analytics and Speed Insights 404 on /_vercel/ outside a Vercel deployment.
 		const isDeploymentOnlyNoise = (message: {
 			text(): string;
 			location(): { url: string };
@@ -58,24 +56,21 @@ test.describe("home page", () => {
 });
 
 test.describe("home page on a narrow screen with classic scrollbars", () => {
-	// Headless Chromium hides scrollbars by default, which hides the bug: a
-	// background sized to the viewport width (100vw) overflows the page once a
-	// vertical scrollbar takes layout width, as it does on Windows, Linux and
-	// macOS with "always show scrollbars". 400px tall makes the page scroll.
-	// Launch options can't change inside a describe group, so this test starts
-	// its own browser.
 	test("does not scroll sideways", async ({
 		playwright,
 		browserName,
 		baseURL,
 	}) => {
+		// Launch options can't change inside a describe group, so this test starts its own browser.
 		const browser = await playwright[browserName].launch({
+			// Headless Chromium hides scrollbars, and a classic scrollbar is what makes a 100vw background overflow.
 			ignoreDefaultArgs: ["--hide-scrollbars"],
 		});
 
 		try {
 			const page = await browser.newPage({
 				baseURL,
+				// A height of 400px makes the page scroll.
 				viewport: { width: 375, height: 400 },
 			});
 			await page.goto("/");
@@ -93,8 +88,10 @@ test.describe("home page on a narrow screen with classic scrollbars", () => {
 				};
 			});
 
-			// Without a scrollbar taking width this test proves nothing.
-			expect(layout.scrollbarWidth).toBeGreaterThan(0);
+			expect(
+				layout.scrollbarWidth,
+				"No classic scrollbar took layout width, so this test can't see sideways overflow. Run it where scrollbars take width, as CI's Linux runner does.",
+			).toBeGreaterThan(0);
 			expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
 			expect(layout.scrollX).toBe(0);
 		} finally {

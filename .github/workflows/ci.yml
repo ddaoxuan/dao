@@ -12,13 +12,6 @@ concurrency:
 env:
   NEXT_TELEMETRY_DISABLED: "1"
 
-# pnpm is pinned to 10.x deliberately. pnpm 11 turns a skipped dependency build
-# script into a hard error, and under CI=true it re-checks on every `pnpm run`,
-# so each job fails before reaching its gate. esbuild, sharp and
-# @vercel/speed-insights do not need their build scripts here, and the setting
-# that would allowlist them lives only in pnpm-workspace.yaml -- a file that
-# makes Vercel read this repo as a monorepo and fail the deployment.
-
 jobs:
   lint:
     name: lint
