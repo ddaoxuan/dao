@@ -3,7 +3,12 @@ import { DEFAULT_PALETTE, type Palette, resolvePalette } from "../palettes";
 export const BASE = "/prototypes/showcase";
 export const SITE_URL = "https://www.daoxuan.dev";
 
-export type SearchParams = Promise<{ palette?: string | string[]; pillars?: string | string[] }>;
+export type SearchParams = Promise<{
+	palette?: string | string[];
+	pillars?: string | string[];
+	hero?: string | string[];
+	frame?: string | string[];
+}>;
 
 export async function paletteFrom(searchParams: SearchParams): Promise<Palette> {
 	return resolvePalette((await searchParams).palette);

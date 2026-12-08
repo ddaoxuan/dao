@@ -2,15 +2,14 @@ import { Button } from "@ui-sdk/react/button";
 import Image from "next/image";
 import Link from "next/link";
 
-import { JsonLd, Shell, TopBar } from "./_components/shell";
+import { JsonLd, Shell } from "./_components/shell";
+import { Hero, resolveHero } from "./_heroes";
 import { Pillars, resolvePillars } from "./_pillars";
 import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
 import { PROFILE, SAME_AS } from "./_data/profile";
-import { SocialRow } from "./_components/social-row";
 import { OPEN_SOURCE, SIDE_PROJECTS } from "./_data/projects";
 import { Mark } from "./_components/mark";
-import portrait from "./_images/portrait.jpg";
 import { SITE_URL, type SearchParams, href, paletteFrom } from "./_lib/site";
 
 const personLd = {
@@ -29,41 +28,14 @@ const personLd = {
 export default async function ShowcasePage({ searchParams }: { searchParams: SearchParams }) {
 	const palette = await paletteFrom(searchParams);
 	const pillars = resolvePillars((await searchParams).pillars);
+	const hero = resolveHero((await searchParams).hero);
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell palette={palette} path="" keep={pillars === "current" ? "" : `&pillars=${pillars}`}>
+		<Shell palette={palette} path="" keep={`${pillars === "current" ? "" : `&pillars=${pillars}`}${hero === "current" ? "" : `&hero=${hero}`}`}>
 			<JsonLd data={personLd} />
 
-			<header className="hero" id="top">
-				<TopBar palette={palette} current="home" />
-
-				<div className="container hero__stage">
-					<figure className="hero__portrait">
-						<Image
-							src={portrait}
-							alt="Dawid Daoxuan in a black roll-neck, in profile, in front of a green wall."
-							priority
-							sizes="(max-width: 40rem) 62vw, 420px"
-						/>
-					</figure>
-					<h1 className="hero__name">
-						<span className="hero__line hero__line--1">
-							<span>Dawid</span>
-						</span>{" "}
-						<span className="hero__line hero__line--2">
-							<span>Daoxuan</span>
-						</span>
-					</h1>
-					<div className="hero__foot">
-						<p className="hero__lead">
-							<strong className="hero__tagline">{PROFILE.tagline}</strong>
-							<span className="hero__role">{PROFILE.lead}</span>
-						</p>
-						<SocialRow className="hero__social" />
-					</div>
-				</div>
-			</header>
+			<Hero variant={hero} palette={palette} />
 
 			<main id="main">
 				<Pillars variant={pillars} palette={palette} />
