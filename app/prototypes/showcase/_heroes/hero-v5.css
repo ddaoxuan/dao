@@ -1,0 +1,134 @@
+/* Hallmark · shape: poster with one object · genre: modern-minimal · theme: custom (showcase palettes) · job: hire · idea: "the Vercel triangle given depth: a glass prism turning slowly beside the name, its light on the floor" · vibe: "one object, a lot of room"
+ * paper: palette tokens · accent: --color-signal (the refracted light) · display: Geist 700 · body: Geist 400 · imagery: CSS 3D object 1 (decorative) · signature: face-on it is the triangle; turning, it is a prism · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a glass object is a common hero; tied to him by it being the triangle he works under, and kept small and quiet */
+
+.hero--v5 .topbar { position: relative; z-index: var(--z-raised); }
+
+.hero5__art {
+	--s: clamp(10rem, 14.5vw, 15.5rem); /* triangle side */
+	--h: calc(var(--s) * 0.866); /* triangle height */
+	--d: calc(var(--s) * 0.62); /* depth */
+	--spin: 48s;
+	--cy: 44%; /* the prism's centre, down the box */
+	position: absolute;
+	right: var(--gutter);
+	top: var(--space-xl);
+	width: min(42%, 36rem);
+	height: min(58svh, 32rem);
+	pointer-events: none;
+}
+
+/* Light: a faint halo behind, a soft pool on the floor, and the bent accent beside it. */
+.hero5__halo,
+.hero5__floor,
+.hero5__caustic { position: absolute; left: 50%; transform: translate(-50%, -50%); }
+.hero5__halo {
+	top: var(--cy);
+	width: calc(var(--s) * 2.4);
+	aspect-ratio: 1;
+	background: radial-gradient(closest-side, color-mix(in oklab, var(--color-name) 7%, transparent), transparent);
+}
+.hero5__floor {
+	top: calc(var(--cy) + var(--h) / 3 + var(--s) * 0.08);
+	width: calc(var(--s) * 2.6);
+	height: calc(var(--s) * 0.42);
+	background: radial-gradient(closest-side, color-mix(in oklab, var(--color-name) 16%, transparent), transparent);
+}
+.hero5__caustic {
+	top: calc(var(--cy) + var(--h) / 3 + var(--s) * 0.1);
+	left: calc(50% + var(--s) * 0.62);
+	width: calc(var(--s) * 1.1);
+	height: calc(var(--s) * 0.16);
+	background: radial-gradient(closest-side, color-mix(in oklab, var(--color-signal) 42%, transparent), transparent);
+	opacity: 0.8;
+}
+
+.hero5__view { position: absolute; inset: 0; perspective: 1200px; perspective-origin: 50% 20%; }
+.hero5__tilt { position: absolute; left: 50%; top: var(--cy); transform-style: preserve-3d; transform: rotateX(-7deg); }
+.hero5__prism { position: absolute; transform-style: preserve-3d; transform: rotateY(-24deg); }
+
+.hero5__face { position: absolute; }
+.hero5__cap { width: var(--s); height: var(--h); left: calc(var(--s) / -2); top: calc(var(--h) * -2 / 3); }
+.hero5__cap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hero5__cap--front { transform: translateZ(calc(var(--d) / 2)); }
+.hero5__cap--back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.hero5__sheen { fill: var(--color-name); opacity: 0.1; }
+.hero5__edge { fill: none; stroke: color-mix(in oklab, var(--color-name) 55%, transparent); stroke-width: 1; }
+
+/* The three long faces: glass panes with a hairline edge. */
+.hero5__side {
+	width: var(--d);
+	height: var(--s);
+	left: calc(var(--d) / -2);
+	top: calc(var(--s) / -2);
+	border: 1px solid color-mix(in oklab, var(--color-name) 40%, transparent);
+	background: linear-gradient(
+		180deg,
+		color-mix(in oklab, var(--color-name) 12%, transparent),
+		color-mix(in oklab, var(--color-name) 3%, transparent) 60%,
+		color-mix(in oklab, var(--color-signal) 12%, transparent)
+	);
+}
+.hero5__side::after { content: ""; position: absolute; inset: 0; background: var(--color-name); opacity: 0.06; }
+.hero5__side--left { transform: translate(calc(var(--s) / -4), calc(var(--h) / -6)) rotateZ(30deg) rotateY(90deg); }
+.hero5__side--right { transform: translate(calc(var(--s) / 4), calc(var(--h) / -6)) rotateZ(-30deg) rotateY(90deg); }
+.hero5__side--base {
+	width: var(--s);
+	height: var(--d);
+	left: calc(var(--s) / -2);
+	top: calc(var(--d) / -2);
+	transform: translateY(calc(var(--h) / 3)) rotateX(90deg);
+	background: color-mix(in oklab, var(--color-signal) 10%, transparent);
+}
+
+/* Light inside the glass: a thin band of the accent, bent across the middle. */
+.hero5__beam {
+	width: var(--s);
+	height: var(--h);
+	left: calc(var(--s) / -2);
+	top: calc(var(--h) * -2 / 3);
+	clip-path: polygon(50% 0, 100% 100%, 0 100%);
+	background: linear-gradient(
+		166deg,
+		transparent 50%,
+		color-mix(in oklab, var(--color-signal) 38%, transparent) 56%,
+		color-mix(in oklab, var(--color-name) 26%, transparent) 59%,
+		transparent 66%
+	);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero5__prism { animation: hero5-turn var(--spin) linear infinite both; animation-delay: calc(var(--spin) / -16); }
+	/* Each face catches the light as it turns toward the front; phases follow the faces' angles. */
+	.hero5__sheen,
+	.hero5__side::after { animation: hero5-catch var(--spin) ease-in-out infinite both; }
+	.hero5__cap--front .hero5__sheen { animation-delay: calc(var(--spin) / -16); }
+	.hero5__side--right::after { animation-delay: calc(var(--spin) / -16 - var(--spin) * 0.75); }
+	.hero5__cap--back .hero5__sheen { animation-delay: calc(var(--spin) / -16 - var(--spin) * 0.5); }
+	.hero5__side--left::after { animation-delay: calc(var(--spin) / -16 - var(--spin) * 0.25); }
+	.hero5__side--base::after { animation: none; }
+	.hero5__caustic { animation: hero5-pulse calc(var(--spin) / 2) ease-in-out infinite both; animation-delay: calc(var(--spin) / -16); }
+	.hero5__art[data-paused] :is(.hero5__prism, .hero5__sheen, .hero5__caustic),
+	.hero5__art[data-paused] .hero5__side::after { animation-play-state: paused; }
+
+	@keyframes hero5-turn { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
+	@keyframes hero5-catch {
+		0%, 100% { opacity: 0.16; }
+		25% { opacity: 0.05; }
+		50% { opacity: 0; }
+		75% { opacity: 0.05; }
+	}
+	@keyframes hero5-pulse {
+		0%, 100% { opacity: 0.85; }
+		50% { opacity: 0.35; }
+	}
+}
+
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+	.hero5__art { width: 46%; height: min(44svh, 24rem); --s: 8.5rem; }
+}
+
+/* Narrow: a smaller prism above the name, in the flow so nothing shifts. */
+@media (max-width: 40rem) {
+	.hero5__art { position: relative; right: auto; top: auto; width: 100%; height: 15rem; margin-bottom: calc(var(--text-name) * -0.3); --s: 7.5rem; --cy: 46%; }
+}

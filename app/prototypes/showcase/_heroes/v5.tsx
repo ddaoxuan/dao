@@ -1,7 +1,18 @@
 import type { Palette } from "../palettes";
-import { HeroCurrent } from "./current";
+import { HeroFoot, HeroName, HeroNav } from "./shared";
+import { Prism } from "./v5-prism";
+import "./hero-v5.css";
 
-/** Hero variant 5: placeholder until built. */
+/** Hero variant 5: one glass prism turning slowly beside the name, lit from below. */
 export function HeroV5({ palette }: { palette: Palette }) {
-	return <HeroCurrent palette={palette} />;
+	return (
+		<header className="hero hero--v5" id="top">
+			<HeroNav palette={palette} />
+			<Prism />
+			<div className="container hero__stage">
+				<HeroName />
+				<HeroFoot />
+			</div>
+		</header>
+	);
 }
