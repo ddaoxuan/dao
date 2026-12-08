@@ -92,7 +92,7 @@ test.describe("hero variants", () => {
 	});
 
 
-	test("the default hero is one screen tall; its dots follow beside the next two sections, then stay behind", async ({ page }) => {
+	test("the default hero is one screen tall; its dots follow beside the sections, then stay behind", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
 		const height = await page.locator("header.hero--v3").evaluate((el) => el.getBoundingClientRect().height);
@@ -114,28 +114,31 @@ test.describe("hero variants", () => {
 			return a.x < t.x + t.width && t.x < a.x + a.width && a.y < t.y + t.height && t.y < a.y + a.height;
 		};
 
-		await scrollTo("#commerce-head");
-		await expect(accent).toHaveAttribute("data-shape", "bag");
-		await expect(accent).toBeInViewport();
-		expect(await overlaps("#commerce-head + .focus__lead")).toBe(false);
+		for (const [head, shape, text] of [
+			["#agents-head", "graph", "#agents-head + .focus__lead"],
+			["#commerce-head", "bag", "#commerce-head + .focus__lead"],
+			["#seo-head", "search", "#seo-head + .focus__line"],
+			["#aeo-head", "answer", "#aeo-head + .focus__line"],
+			["#perf-head", "gauge", "#perf-head + .focus__line"],
+		]) {
+			await scrollTo(head, 0.45);
+			await expect(accent).toHaveAttribute("data-shape", shape);
+			await expect(accent).toBeInViewport();
+			expect(await overlaps(text)).toBe(false);
+		}
 
-		await scrollTo("#agents-head");
-		await expect(accent).toHaveAttribute("data-shape", "graph");
-		await expect(accent).toBeInViewport();
-		expect(await overlaps("#agents-head + .focus__lead")).toBe(false);
-
-		// Past the agents section it fades and scrolls away with it.
+		// Past the last section it fades and scrolls away with it.
 		await scrollTo("#projects-head", 0.2);
 		await expect(accent).toHaveAttribute("data-shape", "none");
 		await scrollTo("#projects .featured", 0);
 		await expect(accent).not.toBeInViewport();
 	});
 
-	test("on wide screens the shape sits left of the text in both sections", async ({ page }) => {
+	test("on wide screens the shape sits left of the text in every section", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
 		const accent = (await page.locator("#focus .focus__stick").boundingBox())!;
-		for (const lead of ["#commerce-head + .focus__lead", "#agents-head + .focus__lead"]) {
+		for (const lead of ["#agents-head + .focus__lead", "#commerce-head + .focus__lead", "#seo-head + .focus__line", "#perf-head + .focus__line"]) {
 			const text = (await page.locator(lead).boundingBox())!;
 			expect(accent.x + accent.width).toBeLessThanOrEqual(text.x);
 		}
@@ -143,7 +146,7 @@ test.describe("hero variants", () => {
 
 	test("?glyph=1..4 picks the agent glyph; anything else falls back to the default", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
-		for (const [query, glyph] of [["", "2"], ["?glyph=1", "1"], ["?glyph=3", "3"], ["?glyph=4", "4"], ["?glyph=9", "2"]]) {
+		for (const [query, glyph] of [["", "4"], ["?glyph=1", "1"], ["?glyph=2", "2"], ["?glyph=3", "3"], ["?glyph=9", "4"]]) {
 			await page.goto(`${ROUTE}${query}`);
 			const mark = page.locator(".focus__mark[data-shape='graph']");
 			await mark.scrollIntoViewIfNeeded();
@@ -169,12 +172,18 @@ test.describe("hero variants", () => {
 		await page.goto(ROUTE);
 		await expect(page.locator(".focus__rail")).toBeHidden();
 		for (const [shape, head] of [
-			["bag", "#commerce-head"],
 			["graph", "#agents-head"],
+			["bag", "#commerce-head"],
+			["search", "#seo-head"],
+			["answer", "#aeo-head"],
+			["gauge", "#perf-head"],
 		]) {
 			const mark = page.locator(`.focus__mark[data-shape='${shape}']`);
 			await mark.scrollIntoViewIfNeeded();
 			await expect(mark).toBeVisible();
+			// Still and finished: the full shape, drawn once.
+			await expect(mark).toHaveAttribute("data-drawn", shape);
+			await expect(mark).toHaveAttribute("data-settled", "true");
 			const m = (await mark.boundingBox())!;
 			const h = (await page.locator(head).boundingBox())!;
 			expect(m.y + m.height).toBeLessThanOrEqual(h.y + 1);

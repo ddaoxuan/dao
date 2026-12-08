@@ -110,7 +110,7 @@
 	letter-spacing: 0;
 	font-variant-numeric: tabular-nums;
 }
-.sc[data-frame="5"] .frame-band + :is(section, .focus, .pillars, .pv1, .pv2, .pv3, .pv4, .pv5) { padding-top: var(--section-gap-s); }
+.sc[data-frame="5"] .frame-band + :is(section, .focus) { padding-top: var(--section-gap-s); }
 .sc[data-frame="5"] .frame-band + .latest { padding-top: var(--section-gap-s); }
 
 /* ---------- Panels: the field hero, the night band and About, set into the sheet ---------- */

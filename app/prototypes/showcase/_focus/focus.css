@@ -1,0 +1,90 @@
+/* Hallmark · shape: the home sections after the hero (agents, commerce, then SEO, AEO and web performance) · genre: modern-minimal · theme: custom · job: hire · idea: "each section beside its own shape in dots, the hero's dots following down the left column" · vibe: "quiet, exact, one thing moving"
+ * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · hero: n/a, see showcase.css · nav: n/a · footer: n/a · imagery: none · signature: the follower, a finished dot shape per section, swapped only while unseen
+ * axes: light/grotesk-heavy/cool · posture: restrained (one cloud moves; still under reduced motion) · contrast: pass · fold: n/a · v2.0.0 */
+/* Hallmark · states: links and buttons here take their hover dots and focus ring from showcase.css and ui.css; nothing here is a form control, so there is no :active or :disabled of its own */
+/* The home sections after the hero: agents, commerce, then SEO, AEO and web performance. On wide
+ * screens a side column on the left holds the hero's dots, small and quiet, as each section's own
+ * shape; the text sits on the right. The side column is reserved throughout, so the dots never sit over text. */
+
+.focus { position: relative; padding-block: var(--section-gap-s) var(--section-gap); }
+
+.focus__sec { position: relative; }
+.focus__sec + .focus__sec { margin-top: var(--space-3xl); }
+/* The marker the follower counts: a section's top. */
+.focus__at { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.focus__at--end { top: auto; bottom: 0; }
+
+.focus__grid,
+.focus__railgrid {
+	display: grid;
+	grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+	gap: var(--space-xl) var(--gap-columns);
+}
+.focus__grid { align-items: start; min-height: 22rem; }
+.focus__text { grid-column: 2; grid-row: 1; display: grid; gap: var(--space-lg); align-content: start; min-width: 0; }
+.focus__text h2 { text-wrap: balance; font-size: var(--text-section); line-height: 0.96; letter-spacing: -0.045em; max-width: 13ch; }
+.focus__lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 38ch; }
+.focus__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	padding-top: var(--space-sm);
+	border-top: 1px solid var(--color-rule);
+	max-width: 38rem;
+	font-size: var(--text-sm);
+	color: var(--color-quiet);
+	font-variant-numeric: tabular-nums;
+}
+/* The page-wide ring, drawn in ink here so it holds on the paper. */
+.focus :focus-visible { outline-color: var(--color-ink); }
+.focus__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+
+/* The follower: spans both sections, its box sticks in the side column. */
+.focus__rail { position: absolute; inset: 0; pointer-events: none; }
+.focus__railgrid { height: 100%; }
+.focus__stick {
+	grid-column: 1;
+	position: sticky;
+	top: calc(50svh - 8rem);
+	justify-self: center;
+	width: min(100%, 16rem);
+	aspect-ratio: 1;
+}
+.focus__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Each section's own shape, used when nothing follows (narrow screens, reduced motion). */
+.focus__mark { position: relative; grid-column: 1; grid-row: 1; justify-self: center; width: min(100%, 13rem); aspect-ratio: 1; visibility: hidden; }
+
+/* SEO, AEO and web performance. */
+.focus__aside { font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; color: var(--color-quiet); white-space: nowrap; }
+.focus__line { color: var(--color-ink-2); max-width: 44ch; }
+
+/* One heading for the run, then a compact row per topic, each with its own shape. */
+.focus__run { position: relative; margin-top: var(--space-3xl); }
+.focus__runhead { padding-bottom: var(--space-sm); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 var(--gap-columns); }
+.focus__runhead h2 { text-wrap: balance; grid-column: 2; font-size: var(--text-section); line-height: 0.96; letter-spacing: -0.045em; max-width: 14ch; }
+.focus__sec--compact + .focus__sec--compact,
+.focus__runhead + .focus__sec--compact { margin-top: 0; }
+.focus__sec--compact .focus__grid { min-height: 13rem; align-items: center; }
+.focus__sec--compact .focus__text { gap: var(--space-sm); padding-block: var(--space-xl); border-bottom: 1px solid var(--color-rule); }
+.focus__sec--compact:last-of-type .focus__text { border-bottom: 0; }
+.focus__sec--compact h3 { font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.02em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+	.focus__rail { display: none; }
+	.focus__mark { visibility: visible; }
+}
+
+/* Narrow: no side column. A small shape sits above each heading, always in view, never over text. */
+@media (max-width: 40rem) {
+	.focus__rail { display: none; }
+	.focus__sec + .focus__sec, .focus__run { margin-top: var(--space-2xl); }
+	.focus__runhead { grid-template-columns: minmax(0, 1fr); }
+	.focus__runhead h2 { grid-column: 1; }
+	.focus__sec--compact .focus__grid { min-height: 0; }
+	.focus__sec--compact .focus__text { padding-block: 0 var(--space-lg); }
+	.focus__sec--compact .focus__mark { width: 4rem; }
+	.focus__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); min-height: 0; }
+	.focus__text { grid-column: 1; grid-row: 2; }
+	.focus__mark { grid-column: 1; grid-row: 1; justify-self: start; width: 5.5rem; margin-left: calc(var(--space-xs) * -1); visibility: visible; }
+}

@@ -43,7 +43,7 @@ const BANNED = [
 ];
 
 test.describe("showcase home", () => {
-	test("renders the name as the only h1, the two pillars and the latest dump", async ({ page }) => {
+	test("renders the name as the only h1, the focus sections in order and the latest dump", async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		await page.goto(ROUTE);
@@ -55,6 +55,11 @@ test.describe("showcase home", () => {
 		await expect(page.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
 		await expect(page.getByRole("heading", { level: 2, name: "AI agents and software factories" })).toBeVisible();
 		await expect(page.getByRole("heading", { level: 2, name: "Next.js e-commerce" })).toBeVisible();
+		await expect(page.getByRole("heading", { level: 2, name: "SEO, AEO and web performance" })).toBeVisible();
+		for (const name of ["SEO", "AEO", "Web performance"]) await expect(page.getByRole("heading", { level: 3, name, exact: false }).first()).toBeVisible();
+		// Agents first, then commerce, then the web run.
+		const order = await page.locator("#focus h2").allTextContents();
+		expect(order.map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["AI agents and software factories", "Next.js e-commerce", "SEO, AEO and web performance"]);
 		await expect(page.getByRole("heading", { level: 2, name: "From the dump" })).toBeVisible();
 		await expect(page.locator("#dump li")).toHaveCount(4);
 		expect(errors).toEqual([]);
@@ -321,39 +326,43 @@ test.describe("narrow screens", () => {
 	});
 });
 
-test.describe("pillars variants", () => {
-	for (const variant of ["", "0", "1", "2", "3", "4", "5"]) {
-		const query = variant ? `?pillars=${variant}` : "";
-		test(`pillars ${variant || "default"} renders without overflow or errors`, async ({ page }) => {
-			const errors: string[] = [];
-			page.on("pageerror", (error) => errors.push(error.message));
-			await page.goto(`${ROUTE}${query}`);
-			const section = page.locator("#focus");
-			await expect(section).toHaveCount(1);
-			await section.scrollIntoViewIfNeeded();
-			await expect(section).toBeVisible();
-			await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-			await expect(section.locator(`a[href^="${ROUTE}/projects/"]`).first()).toBeAttached();
-			// 0 is the earlier, rejected default, kept for comparison.
-			if (variant !== "0") expect(await section.innerText()).not.toMatch(/Read:/);
-			expect(errors).toEqual([]);
+test.describe("defaults", () => {
+	test("a bare URL gets the pager frame, the conveyor glyph and graphite", async ({ page }) => {
+		await page.goto(ROUTE);
+		await expect(page.locator(".sc")).toHaveAttribute("data-frame", "3");
+		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "graphite");
+		await expect(page.locator(".frame-band").first()).toBeAttached();
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "4");
+	});
 
-			await page.setViewportSize({ width: 375, height: 700 });
-			await page.goto(`${ROUTE}${query}`);
-			const widths = await page.evaluate(() => ({
-				scroll: document.documentElement.scrollWidth,
-				client: document.documentElement.clientWidth,
-			}));
-			expect(widths.scroll).toBeLessThanOrEqual(widths.client);
-		});
-	}
-
-	test("the palette switcher keeps the pillars variant", async ({ page }) => {
-		await page.goto(`${ROUTE}?pillars=3`);
-		await expect(page.locator(".palettes a").filter({ hasText: "moss" })).toHaveAttribute(
+	test("params still override the defaults, and ?frame=0 is no frame", async ({ page }) => {
+		await page.goto(`${ROUTE}?frame=1&palette=moss&glyph=2`);
+		await expect(page.locator(".sc")).toHaveAttribute("data-frame", "1");
+		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "moss");
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "2");
+		await page.goto(`${ROUTE}?frame=0`);
+		await expect(page.locator(".sc")).not.toHaveAttribute("data-frame");
+		await expect(page.locator(".frame-band")).toHaveCount(0);
+		await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Projects", exact: true })).toHaveAttribute(
 			"href",
-			`${ROUTE}?palette=moss&pillars=3`,
+			`${ROUTE}/projects?frame=0`,
 		);
+	});
+
+	test("the pillars param is gone: it changes nothing", async ({ page }) => {
+		await page.goto(`${ROUTE}?pillars=3`);
+		await expect(page.locator("#focus h2").first()).toHaveText("AI agents and software factories");
+		await expect(page.locator(".palettes a").filter({ hasText: "moss" })).toHaveAttribute("href", `${ROUTE}?palette=moss`);
+	});
+
+	test("the focus sections do not scroll sideways at 375px", async ({ page }) => {
+		await page.setViewportSize({ width: 375, height: 700 });
+		await page.goto(ROUTE);
+		await page.locator("#focus").scrollIntoViewIfNeeded();
+		const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+		expect(widths[0]).toBeLessThanOrEqual(widths[1]);
 	});
 });
 
@@ -379,18 +388,14 @@ test.describe("frame and agent touches", () => {
 		await expect(page.locator(".list-row").first()).toHaveAttribute("href", /\?frame=1$/);
 	});
 
-	test("the palette switcher keeps pillars, hero and frame together", async ({ page }) => {
-		await page.goto(`${ROUTE}?pillars=3&hero=2&frame=1`);
-		await expect(page.locator(".palettes a").filter({ hasText: "moss" })).toHaveAttribute(
-			"href",
-			`${ROUTE}?palette=moss&pillars=3&hero=2&frame=1`,
-		);
+	test("the palette switcher keeps hero and frame together", async ({ page }) => {
+		await page.goto(`${ROUTE}?hero=2&frame=1`);
+		await expect(page.locator(".palettes a").filter({ hasText: "moss" })).toHaveAttribute("href", `${ROUTE}?palette=moss&hero=2&frame=1`);
 	});
 
-	test("without ?frame there is no data-frame and links stay clean", async ({ page }) => {
+	test("without ?frame the default frame is on and links stay clean", async ({ page }) => {
 		await page.goto(`${ROUTE}/projects`);
-		await expect(page.locator(".sc")).not.toHaveAttribute("data-frame");
-		await expect(page.locator(".frame-band")).toHaveCount(0);
+		await expect(page.locator(".sc")).toHaveAttribute("data-frame", "3");
 		const hrefs = await page
 			.locator('a[href^="/prototypes/showcase"]')
 			.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
@@ -404,7 +409,7 @@ test.describe("frame and agent touches", () => {
 				await page.goto(`${ROUTE}${path}${frame ? "?frame=1" : ""}`);
 				const h1 = ((await page.getByRole("heading", { level: 1 }).textContent()) ?? "").replace(/\s+/g, " ").trim();
 				await page.getByRole("button", { name: "Copy as Markdown" }).click();
-				await expect(page.getByText("Copied as Markdown")).toBeVisible();
+				await expect(page.getByText("Copied as Markdown", { exact: true })).toBeVisible();
 				const markdown = await page.evaluate(() => navigator.clipboard.readText());
 				expect(markdown.length).toBeGreaterThan(100);
 				expect(markdown.startsWith("# ")).toBe(true);

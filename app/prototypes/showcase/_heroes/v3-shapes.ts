@@ -237,7 +237,7 @@ function beltGlyph(n: number, rand: () => number): V[] {
 
 export const GLYPHS = [loopGlyph, terminalGlyph, specGlyph, beltGlyph] as const;
 /** ?glyph=1..4 picks the agent glyph; DEFAULT_GLYPH is the one shown without it. */
-export const DEFAULT_GLYPH = 2;
+export const DEFAULT_GLYPH = 4;
 export function resolveGlyph(value: string | null | undefined): number {
 	const g = Number(value);
 	return Number.isInteger(g) && g >= 1 && g <= GLYPHS.length ? g : DEFAULT_GLYPH;
@@ -246,6 +246,64 @@ export function resolveGlyph(value: string | null | undefined): number {
 /** The agents section's shape: one of the glyphs above, bold, with few parts and one direction. */
 export function graphShape(n: number, rand: () => number, glyph = DEFAULT_GLYPH): Shape {
 	return finish(GLYPHS[glyph - 1](n, rand), n, rand);
+}
+
+/** SEO: a magnifier over three lines of results, the first one longer and bolder. */
+export function searchShape(n: number, rand: () => number): Shape {
+	const pts: V[] = [];
+	const [cx, cy, r] = [-0.12, -0.14, 0.5];
+	alongPath(arc(cx, cy, r, 0, Math.PI * 2, 48), Math.round(n * 0.34), rand, 0.035, pts);
+	alongPath(arc(cx, cy, r - 0.1, 0, Math.PI * 2, 40), Math.round(n * 0.12), rand, 0.02, pts);
+	// The handle: thick, out to the lower right.
+	for (const o of [-0.05, 0, 0.05]) alongPath([[cx + 0.38 + o, cy + 0.38 - o], [0.78 + o, 0.8 - o]], Math.round(n * 0.07), rand, 0.025, pts);
+	// Result lines inside the lens.
+	alongPath([[-0.42, -0.26], [0.16, -0.26]], Math.round(n * 0.08), rand, 0.05, pts);
+	alongPath([[-0.42, -0.08], [0.06, -0.08]], Math.round(n * 0.05), rand, 0.03, pts);
+	alongPath([[-0.42, 0.08], [-0.04, 0.08]], n - pts.length, rand, 0.03, pts);
+	return finish(pts, n, rand);
+}
+
+/** AEO: an answer in a chat bubble, its tail at the lower left, three lines of text inside. */
+export function answerShape(n: number, rand: () => number): Shape {
+	const pts: V[] = [];
+	const r = 0.16;
+	const [x0, y0, x1, y1] = [-0.86, -0.66, 0.86, 0.42];
+	const outline: V[] = [
+		...arc(x1 - r, y0 + r, r, -Math.PI / 2, 0, 6),
+		...arc(x1 - r, y1 - r, r, 0, Math.PI / 2, 6),
+		[-0.3, y1],
+		[-0.62, 0.78],
+		[-0.56, y1],
+		...arc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, 6),
+		...arc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, 6),
+		[x1 - r, y0],
+	];
+	alongPath(outline, Math.round(n * 0.48), rand, 0.035, pts);
+	alongPath([[-0.6, -0.36], [0.6, -0.36]], Math.round(n * 0.16), rand, 0.06, pts);
+	alongPath([[-0.6, -0.12], [0.44, -0.12]], Math.round(n * 0.14), rand, 0.06, pts);
+	alongPath([[-0.6, 0.12], [0.1, 0.12]], n - pts.length, rand, 0.06, pts);
+	return finish(pts, n, rand);
+}
+
+/** Web performance: a gauge, a strong rim, the fast end of the dial filled, the needle well into it. */
+export function gaugeShape(n: number, rand: () => number): Shape {
+	const pts: V[] = [];
+	const [cx, cy, r] = [0, 0.34, 0.86];
+	alongPath(arc(cx, cy, r, Math.PI, Math.PI * 2, 48), Math.round(n * 0.28), rand, 0.03, pts);
+	alongPath(arc(cx, cy, r - 0.1, Math.PI, Math.PI * 2, 40), Math.round(n * 0.14), rand, 0.02, pts);
+	// The fast end of the dial, filled in as a band.
+	fill([...arc(cx, cy, r - 0.16, Math.PI * 1.66, Math.PI * 2, 16), ...arc(cx, cy, r - 0.34, Math.PI * 2, Math.PI * 1.66, 16)], Math.round(n * 0.16), rand, pts);
+	// Three ticks on the slow side.
+	for (const f of [0, 0.22, 0.44]) {
+		const a = Math.PI * (1 + f);
+		alongPath([[cx + Math.cos(a) * (r - 0.18), cy + Math.sin(a) * (r - 0.18)], [cx + Math.cos(a) * (r - 0.32), cy + Math.sin(a) * (r - 0.32)]], Math.round(n * 0.025), rand, 0.025, pts);
+	}
+	// The needle, the base line and the hub.
+	const na = Math.PI * 1.8;
+	for (const o of [-0.025, 0.025]) alongPath([[cx - Math.sin(na) * o, cy + Math.cos(na) * o], [cx + Math.cos(na) * (r - 0.24), cy + Math.sin(na) * (r - 0.24)]], Math.round(n * 0.06), rand, 0.02, pts);
+	alongPath([[-0.86, cy + 0.04], [0.86, cy + 0.04]], Math.round(n * 0.07), rand, 0.02, pts);
+	alongPath(arc(cx, cy, 0.09, 0, Math.PI * 2, 16), n - pts.length, rand, 0.02, pts);
+	return finish(pts, n, rand);
 }
 
 /** Resolve a palette token to [r, g, b] by painting it, so oklch() tokens work in every canvas. */

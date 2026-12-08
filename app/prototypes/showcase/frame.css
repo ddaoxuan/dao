@@ -98,7 +98,7 @@
 .frame-label { font-family: var(--font-code); font-size: 0.75rem; line-height: 1.3; letter-spacing: 0; color: var(--frame-mark); font-variant-numeric: tabular-nums; }
 
 /* A section under a band does not need its full top gap: the band already separates it. */
-.sc[data-frame="1"] .frame-band + :is(section, .focus, .pillars, .pv1, .pv2, .pv3, .pv4, .pv5) { padding-top: var(--section-gap-s); }
+.sc[data-frame="1"] .frame-band + :is(section, .focus) { padding-top: var(--section-gap-s); }
 .sc[data-frame="1"] .frame-band + .latest { padding-top: var(--section-gap-s); }
 
 /* Inner pages: list groups and article sections get a small numeral above their heading. Generated, and silent to screen readers. */

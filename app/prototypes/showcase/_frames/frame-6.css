@@ -89,13 +89,12 @@
 /* ---------- Dotted rules: every hairline becomes a row of square dots ---------- */
 
 /* border-image swaps how a border is drawn without changing its width, so nothing shifts. */
-.sc[data-frame="6"] :is(.list > li, .feed-item, .pillar__rows li, .article__note, .footer__grid, .card__facts) {
+.sc[data-frame="6"] :is(.list > li, .feed-item, .article__note, .footer__grid, .card__facts) {
 	border-image: repeating-linear-gradient(to right, var(--d-rule) 0 1px, transparent 1px 3px) 1;
 }
-.sc[data-frame="6"] :is(.list, .feed, .pillar__rows) {
+.sc[data-frame="6"] :is(.list, .feed) {
 	border-image: repeating-linear-gradient(to right, var(--d-lit) 0 2px, transparent 2px 4px) 2;
 }
-.sc[data-frame="6"] .pillar + .pillar,
 .sc[data-frame="6"] .toc ol {
 	border-image: repeating-linear-gradient(to bottom, var(--d-rule) 0 1px, transparent 1px 3px) 1;
 }

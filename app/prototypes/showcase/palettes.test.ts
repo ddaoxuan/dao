@@ -8,6 +8,7 @@ describe("resolvePalette", () => {
 	});
 
 	it("falls back to the default for missing or unknown names", () => {
+		expect(DEFAULT_PALETTE).toBe("graphite");
 		expect(resolvePalette(undefined)).toBe(DEFAULT_PALETTE);
 		expect(resolvePalette("neon")).toBe(DEFAULT_PALETTE);
 		expect(resolvePalette(["moss", "sand"])).toBe("moss");

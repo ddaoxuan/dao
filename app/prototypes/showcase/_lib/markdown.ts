@@ -3,11 +3,12 @@
 import { KIND_LABEL, feedOrder } from "../_data/dump";
 import type { Block, DumpEntry } from "../_data/dump-types";
 import { type Entry, entryPath, entryTitle, entryWhen } from "../_data/entries";
+import { FOCUS, WEB_TOPICS } from "../_data/focus";
 import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages";
 import { PROFILE, SOCIAL } from "../_data/profile";
 import { OPEN_SOURCE, SIDE_PROJECTS } from "../_data/projects";
 import { WORK } from "../_data/work";
-import { absolute } from "./site";
+import { BASE, absolute } from "./site";
 
 /** Joins sections with one blank line between them and a trailing newline. */
 function doc(parts: (string | null | false | undefined)[]): string {
@@ -58,6 +59,16 @@ export function homeMarkdown(): string {
 	return doc([
 		`# ${PROFILE.name}`,
 		`${PROFILE.tagline}\n\n${PROFILE.lead}`,
+		`## ${FOCUS.agentsTitle}`,
+		FOCUS.agentsLead,
+		`## ${FOCUS.commerceTitle}`,
+		OPEN_SOURCE.map((entry) => entry.summary).join(" "),
+		`## ${FOCUS.webTitle}`,
+		list(
+			WEB_TOPICS.map(
+				(topic) => `${topic.title}${topic.aside ? ` (${topic.aside})` : ""}: ${topic.line}${topic.link ? ` ${topic.link.external ? topic.link.href : absolute(topic.link.href.replace(BASE, ""))}` : ""}`,
+			),
+		),
 		`## ${HOME_PAGE.builtTitle}`,
 		HOME_PAGE.builtLead,
 		list([...OPEN_SOURCE, ...SIDE_PROJECTS].map(entryLine)),

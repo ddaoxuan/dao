@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { FrameBand, JsonLd, Shell } from "./_components/shell";
 import { Hero, heroKeep, resolveHero } from "./_heroes";
-import { Pillars, pillarsKeep, resolvePillars } from "./_pillars";
+import { Focus } from "./_focus/focus";
 import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
 import { PROFILE, SAME_AS } from "./_data/profile";
@@ -24,25 +24,24 @@ const personLd = {
 	address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
 	url: SITE_URL,
 	image: PROFILE.portrait,
-	knowsAbout: ["AI agents", "Software factories", "Agentic engineering", "Next.js", "E-commerce", "Web performance"],
+	knowsAbout: ["AI agents", "Software factories", "Agentic engineering", "Next.js", "E-commerce", "SEO", "Answer engine optimisation", "Web performance"],
 	sameAs: SAME_AS,
 };
 
 export default async function ShowcasePage({ searchParams }: { searchParams: SearchParams }) {
 	const view = await viewFrom(searchParams);
-	const pillars = resolvePillars((await searchParams).pillars);
 	const hero = resolveHero((await searchParams).hero);
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell view={view} path="" keep={`${pillarsKeep(pillars)}${heroKeep(hero)}`} markdown={homeMarkdown()}>
+		<Shell view={view} path="" keep={heroKeep(hero)} markdown={homeMarkdown()}>
 			<JsonLd data={personLd} />
 
 			<Hero variant={hero} palette={view.palette} />
 
 			<main id="main">
 				<FrameBand frame={view.frame} index="01" label="Focus" />
-				<Pillars variant={pillars} view={view} />
+				<Focus view={view} />
 
 				<FrameBand frame={view.frame} index="02" label="Projects" tone="night" />
 

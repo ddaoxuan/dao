@@ -44,7 +44,6 @@
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
-.sc[data-frame="3"] .site-nav__home [data-slot="navigation-menu-link"]:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 
 /* The cursor sits at the end of the prompt, where the next command would go. A block one mono cell wide. */
 .sc[data-frame="3"] .site-nav__home::after {

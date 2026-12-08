@@ -24,8 +24,7 @@
 }
 
 /* Each surface brings its own line tone: rule on paper, field rule on the field, night rule on the night band. */
-.sc[data-frame="4"] :is(.hero, .pagebar, .about, .footer, .pv4, .frame-band--field),
-.sc[data-frame="4"] .frame-band:has(+ .pv4) {
+.sc[data-frame="4"] :is(.hero, .pagebar, .about, .footer, .frame-band--field) {
 	--f4-line: var(--color-field-rule);
 	--f4-grid: color-mix(in oklab, var(--color-field-rule) 55%, transparent);
 	--f4-base: color-mix(in oklab, var(--color-field-rule) 40%, transparent);
@@ -120,7 +119,6 @@
 }
 .sc[data-frame="4"] .frame-band__row { display: contents; }
 .sc[data-frame="4"] .frame-band:has(+ :is(.latest, .about)) { --f4-top: var(--section-gap); }
-.sc[data-frame="4"] .frame-band:has(+ .pv4) { --f4-top: var(--space-xl); }
 
 /* The number: Geist 700 drawn as an outline in the surface's line tone. Silent to screen readers. */
 .sc[data-frame="4"] .frame-band::before,
@@ -264,8 +262,3 @@
 	.sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout)::after { transition: none; }
 }
 
-/* The ticker pillars start right under the band: a smaller number with its head beside it, clear of the moving words. */
-@media (min-width: 72rem) {
-	.sc[data-frame="4"] .frame-band:has(+ .pv4) { --f4-num: 2.5rem; }
-	.sc[data-frame="4"] .frame-band:has(+ .pv4) .frame-label { top: var(--f4-top); left: calc(var(--f4-edge) + 3.25rem); width: auto; }
-}

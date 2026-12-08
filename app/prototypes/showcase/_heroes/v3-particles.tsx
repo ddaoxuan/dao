@@ -6,8 +6,8 @@ import { type FaceData, faceShape, mulberry32, tokenRgb } from "./v3-shapes";
 
 /*
  * The hero's stippled portrait: dots gather into the face on load, then drift a little and
- * part around a mouse cursor. The same cloud reappears, small, beside the next two sections
- * (v3-accent.tsx), where it becomes a bag and an agent graph.
+ * part around a mouse cursor. Small dot shapes follow beside the sections after it
+ * (v3-accent.tsx): each section's own finished shape, never the face.
  */
 export function ParticleFace() {
 	const boxRef = useRef<HTMLDivElement>(null);

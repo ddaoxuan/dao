@@ -2,7 +2,7 @@ import { GeistSans } from "geist/font/sans";
 import type { ReactNode } from "react";
 
 import { FrameExtras } from "../_frames";
-import { BASE, type Frame, type View } from "../_lib/site";
+import { BASE, type Frame, frameParam, type View } from "../_lib/site";
 import type { Palette } from "../palettes";
 import { CopyMarkdown } from "./copy-markdown";
 import { PageProvider } from "./page-context";
@@ -31,7 +31,7 @@ export function Shell({
 	view: View;
 	/** The route below BASE, used by the palette switcher, e.g. "/dump". */
 	path: string;
-	/** Extra query kept by the palette switcher, e.g. "&pillars=2". */
+	/** Extra query kept by the palette switcher, e.g. "&hero=1". */
 	keep?: string;
 	/** The page as Markdown, for the Copy as Markdown button in the top bar. */
 	markdown: string;
@@ -49,7 +49,7 @@ export function Shell({
 					<div className="container footer__grid">
 						<p className="footer__name">Dawid Dao Xuan</p>
 						<SocialRow className="footer__links" />
-						<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={`${keep}${frame ? `&frame=${frame}` : ""}`} />
+						<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={`${keep}${frameParam(frame) ? `&${frameParam(frame)}` : ""}`} />
 						<a className="footer__top" href="#top">
 							Back to the top
 						</a>
