@@ -1,26 +1,31 @@
 import type { Palette } from "../palettes";
-import { StatusSection } from "./v3-status";
 
-/** The window name for a route below BASE: "" is home, "/projects/vercel" is projects/vercel. */
-function windowName(path: string) {
-	const trimmed = path.replace(/^\/+|\/+$/g, "");
-	return trimmed ? `~/${trimmed}` : "~";
+/** Keeps a route to the characters a slug can hold, so it is safe inside a CSS string. */
+function clean(path: string) {
+	return path
+		.replace(/[^a-z0-9/_-]/gi, "")
+		.replace(/\/{2,}/g, "/")
+		.replace(/^\/+|\/+$/g, "");
 }
 
 /**
- * Frame 3 extras: a tmux-like status bar fixed to the bottom on desktop (hidden on narrow screens by frame-3.css).
- * Every field is real state: the palette, the page, the section in view, the city. It only repeats what the page
- * already says, so it is hidden from assistive tech.
+ * The prompt's working directory for a route below BASE, in the two forms a shell prompt uses:
+ * the full path (bash `\w`, "~/projects/vercel") and its last segment (bash `\W`, "vercel").
+ */
+export function promptPaths(path: string) {
+	const trimmed = clean(path);
+	if (!trimmed) return { full: "~", base: "~" };
+	return { full: `~/${trimmed}`, base: trimmed.split("/").pop() ?? trimmed };
+}
+
+/**
+ * Frame 3 extras (Pager): the working directory for the prompt line in the nav. The nav is shared, so the frame
+ * hands it the route as two CSS custom properties, rendered on the server: no script, no layout shift. The prompt
+ * text it feeds is generated content with empty alt text, since the links already name the page.
  */
 export function FrameV3({ palette, path }: { palette: Palette; path: string }) {
-	return (
-		<div className="t-status" aria-hidden="true">
-			<span className="t-status__window" data-text={`0:${windowName(path)}*`} />
-			<StatusSection />
-			<span className="t-status__right">
-				<b data-text={palette} />
-				<b data-text="London" />
-			</span>
-		</div>
-	);
+	void palette;
+	const { full, base } = promptPaths(path);
+	const css = `.sc[data-frame="3"]{--t-cwd:":${full}";--t-cwd-short:":${base}";}`;
+	return <style>{css}</style>;
 }
