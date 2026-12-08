@@ -1,5 +1,8 @@
 import commerceShot from "../_images/commerce.jpg";
 import landShot from "../_images/land.jpg";
+import listedDesktop from "../_images/listed-desktop.jpg";
+import listedDetail from "../_images/listed-detail.jpg";
+import listedMobile from "../_images/listed-mobile.jpg";
 import placesShot from "../_images/places.jpg";
 import smakiDesktop from "../_images/smaki-desktop.jpg";
 import smakiDetail from "../_images/smaki-detail.jpg";
@@ -10,7 +13,62 @@ import type { ProjectEntry } from "./types";
 export const PROJECTS: ProjectEntry[] = [
 	{
 		kind: "project",
+		slug: "enterprise-commerce",
+		group: "open-source",
+		label: "Open source",
+		title: "enterprise-commerce",
+		owner: "Blazity/",
+		summary: "An open-source Next.js storefront with Shopify and Algolia. I’m its second largest contributor.",
+		period: null,
+		tone: "paper",
+		facts: [
+			{ term: "Stars", detail: "708" },
+			{ term: "My commits", detail: "103, second largest contributor" },
+		],
+		context: ["An open-source starter from Blazity for large Next.js storefronts, with Shopify as the commerce backend and Algolia for search."],
+		owned: null,
+		built: null,
+		impact: null,
+		stack: ["Next.js", "Shopify", "Algolia"],
+		links: [
+			{ label: "Open the demo", href: "https://next-enterprise-commerce.vercel.app" },
+			{ label: "Source on GitHub", href: "https://github.com/Blazity/enterprise-commerce" },
+		],
+		shots: [{ src: commerceShot, alt: "The enterprise-commerce demo storefront: a kayak hero, category menu and search.", kind: "desktop" }],
+	},
+	{
+		kind: "project",
+		slug: "listedai",
+		group: "side",
+		label: "Startup",
+		title: "ListedAI",
+		summary: "A directory of AI tools you can search and filter by category, pricing and features. A startup I built.",
+		period: null,
+		tone: "paper",
+		facts: [{ term: "Listings", detail: "5,618 in 158 categories (as the site showed in December 2026)" }],
+		context: [
+			"ListedAI is a directory of AI tools: each tool gets a card with a screenshot, sorted into categories and subcategories, with new listings added daily.",
+		],
+		owned: null,
+		built: [
+			"Category and subcategory pages with tool counts, search and sorting.",
+			"Filters for pricing (free, freemium, free trial, paid) and features such as an API, a browser extension or open source.",
+			"Favourites, a page of tools added today, and forms to submit or sponsor a tool.",
+		],
+		impact: null,
+		stack: ["Next.js", "Vercel"],
+		links: [{ label: "listedai.co", href: "https://www.listedai.co/" }],
+		shots: [
+			{ src: listedDesktop, alt: "ListedAI home page on desktop: the category sidebar, filters and a grid of AI tool cards.", kind: "desktop" },
+			{ src: listedDetail, alt: "ListedAI image and design category page with subcategory cards and their tool counts.", kind: "desktop" },
+			{ src: listedMobile, alt: "ListedAI home page on a phone.", kind: "mobile" },
+		],
+	},
+	{
+		kind: "project",
 		slug: "smakiazjisiemianowice",
+		group: "side",
+		label: "Side project",
 		title: "Smaki Azji",
 		summary: "The website for my cousin’s Thai and Vietnamese restaurant in Siemianowice Śląskie. I built it and run it.",
 		period: null,
@@ -42,30 +100,9 @@ export const PROJECTS: ProjectEntry[] = [
 	},
 	{
 		kind: "project",
-		slug: "enterprise-commerce",
-		title: "enterprise-commerce",
-		owner: "Blazity/",
-		summary: "An open-source Next.js storefront with Shopify and Algolia. I’m its second largest contributor.",
-		period: null,
-		tone: "paper",
-		facts: [
-			{ term: "Stars", detail: "708" },
-			{ term: "My commits", detail: "103, second largest contributor" },
-		],
-		context: ["An open-source starter from Blazity for large Next.js storefronts, with Shopify as the commerce backend and Algolia for search."],
-		owned: null,
-		built: null,
-		impact: null,
-		stack: ["Next.js", "Shopify", "Algolia"],
-		links: [
-			{ label: "Open the demo", href: "https://next-enterprise-commerce.vercel.app" },
-			{ label: "Source on GitHub", href: "https://github.com/Blazity/enterprise-commerce" },
-		],
-		shots: [{ src: commerceShot, alt: "The enterprise-commerce demo storefront: a kayak hero, category menu and search.", kind: "desktop" }],
-	},
-	{
-		kind: "project",
 		slug: "land-visualizer",
+		group: "side",
+		label: "Side project",
 		title: "land-visualizer",
 		summary: "Plan a garden over a bird’s-eye view of your land.",
 		period: null,
@@ -89,6 +126,8 @@ export const PROJECTS: ProjectEntry[] = [
 	{
 		kind: "project",
 		slug: "places-visited",
+		group: "side",
+		label: "Side project",
 		title: "places-visited",
 		summary: "A globe of the countries we’ve been to, pinned and counted.",
 		period: null,
@@ -106,6 +145,9 @@ export const PROJECTS: ProjectEntry[] = [
 		shots: [{ src: placesShot, alt: "places-visited: a 3D globe turned to Europe with pins on the United Kingdom, Poland, Spain, Greece and Turkey.", kind: "desktop" }],
 	},
 ];
+
+export const OPEN_SOURCE = PROJECTS.filter((entry) => entry.group === "open-source");
+export const SIDE_PROJECTS = PROJECTS.filter((entry) => entry.group === "side");
 
 export function projectBySlug(slug: string) {
 	return PROJECTS.find((entry) => entry.slug === slug);

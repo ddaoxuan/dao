@@ -294,9 +294,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 .hero__role { display: block; }
 .hero__tagline { display: block; font-size: clamp(1.375rem, 1.1vw + 1rem, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--color-name); max-width: 26ch; }
 .hero__lead { font-size: var(--text-lead); line-height: 1.4; max-width: 34ch; }
-.hero__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-lead); }
-.hero__links a { font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.hero__links a:hover { text-decoration-thickness: 4px; }
+.hero__social { font-size: var(--text-sm); }
 
 @media (min-width: 40.01rem) and (max-width: 60rem) {
 	.hero__portrait { width: 34%; }
@@ -443,6 +441,37 @@ html:has(.sc) { scroll-behavior: smooth; }
 	.card__shot { border-radius: 8px; }
 }
 
+/* ---------- Projects: one featured card, then the side projects ---------- */
+
+.featured { --pad: var(--space-xl); }
+.featured .card__inner { animation: none; }
+@media (max-width: 60rem) { .featured { --pad: var(--space-lg); } }
+@media (max-width: 40rem) { .featured { --pad: var(--space-md); } }
+.featured .card__inner::after { display: none; }
+.featured h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); }
+.featured h3 .mark { flex-basis: 100%; justify-content: flex-start; margin-bottom: var(--space-sm); }
+.featured h3 .card__owner { flex-basis: 100%; margin-bottom: 0; }
+.side { margin-top: var(--space-3xl); display: grid; gap: var(--space-lg); }
+.side__title { font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
+.side__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.side__tile { display: grid; gap: var(--space-sm); padding: var(--space-md); border-radius: var(--radius-card); background: color-mix(in oklab, var(--color-night-ink) 6%, var(--color-night)); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
+.side__tile:hover { background: color-mix(in oklab, var(--color-night-ink) 11%, var(--color-night)); }
+.side__tile:hover .side__label { text-decoration: underline; text-underline-offset: 0.18em; }
+.side__shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-shot); background: var(--color-night-rule); }
+.side__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.side__name { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-2xs); }
+.side__name .mark { width: auto; color: var(--color-night-ink); }
+.side__label { font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; letter-spacing: -0.015em; }
+.side__line { color: var(--color-night-quiet); max-width: 52ch; }
+.projects :focus-visible { outline-color: var(--color-night-ink); }
+@media (max-width: 40rem) {
+	.side__grid { grid-template-columns: minmax(0, 1fr); }
+	.side__tile { padding: var(--space-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.side__tile { transition: none; }
+}
+
 /* ---------- Latest from the dump ---------- */
 
 .latest { padding-block: var(--section-gap) var(--section-gap-s); }
@@ -458,19 +487,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 .about h2 { grid-column: 1 / span 4; font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; color: var(--color-name); }
 .about__body { grid-column: 5 / -1; display: grid; gap: var(--space-2xl); }
 .about__body > p:not(.about__more) { font-size: var(--text-post); font-weight: 400; line-height: 1.25; letter-spacing: -0.015em; max-width: 30ch; }
-.about__links { border-top: 2px solid var(--color-field-ink); }
-.about__links li { border-bottom: 1px solid var(--color-field-rule); }
-.about__links a {
-	display: block;
-	padding-block: var(--space-sm);
-	font-size: var(--text-contact);
-	font-weight: 700;
-	line-height: 1;
-	letter-spacing: -0.04em;
-	text-decoration: none;
-}
-.about__links a { transition: transform var(--dur-short) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.about__links a:hover { transform: translateX(var(--space-lg)); color: var(--color-signal); }
 
 @media (max-width: 60rem) {
 	.about h2, .about__body { grid-column: 1 / -1; }

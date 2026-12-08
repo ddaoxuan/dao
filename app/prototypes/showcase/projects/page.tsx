@@ -2,27 +2,32 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
 import { type Entry, entryName, entryPath, entryTitle, entryWhen } from "../_data/entries";
-import { PROJECTS } from "../_data/projects";
+import { OPEN_SOURCE, PROJECTS, SIDE_PROJECTS } from "../_data/projects";
 import { WORK } from "../_data/work";
 import { BASE, type SearchParams, absolute, href, paletteFrom } from "../_lib/site";
 import type { Palette } from "../palettes";
 
 export const metadata: Metadata = {
 	title: "Projects",
-	description: "Roles at Vercel and Virgin Experience Days, and things I built: Smaki Azji, enterprise-commerce, land-visualizer and places-visited.",
+	description:
+		"Roles at Vercel and Virgin Experience Days, the open-source enterprise-commerce storefront, and side projects: ListedAI, Smaki Azji, land-visualizer and places-visited.",
 	alternates: { canonical: `${BASE}/projects` },
 	openGraph: { title: "Projects", url: `${BASE}/projects` },
 };
 
-function Row({ entry, palette }: { entry: Entry; palette: Palette }) {
+function Row({ entry, palette, when, featured }: { entry: Entry; palette: Palette; when: boolean; featured?: boolean }) {
 	const shot = entry.shots.find((s) => s.kind === "desktop");
-	const when = entryWhen(entry);
+	const classes = ["list-row", "list-row--marked", when ? "" : "list-row--nowhen", featured ? "list-row--featured" : ""]
+		.filter(Boolean)
+		.join(" ");
 	return (
 		<li>
-			<Link className="list-row" href={href(palette, entryPath(entry))}>
-				<span className="list-row__when">{when ?? "Dates to come"}</span>
+			<Link className={classes} href={href(palette, entryPath(entry))}>
+				{when ? <span className="list-row__when">{entryWhen(entry) ?? "Dates to come"}</span> : null}
+				<Mark slug={entry.slug} />
 				<span className="list-row__main">
 					<span className="list-row__title">
 						{entry.kind === "project" && entry.owner ? <span className="list-row__owner">{entry.owner}</span> : null}
@@ -30,10 +35,19 @@ function Row({ entry, palette }: { entry: Entry; palette: Palette }) {
 					</span>
 					{entry.kind === "work" && entry.company ? <span className="list-row__sub">{entry.company}</span> : null}
 					<span className="list-row__summary">{entry.summary}</span>
+					{featured && entry.facts.length > 0 ? (
+						<span className="list-row__facts">
+							{entry.facts.map((fact) => (
+								<span key={fact.term}>
+									{fact.term}: {fact.detail}
+								</span>
+							))}
+						</span>
+					) : null}
 				</span>
 				{shot ? (
 					<span className="list-row__thumb">
-						<Image src={shot.src} alt="" sizes="224px" placeholder="blur" />
+						<Image src={shot.src} alt="" sizes={featured ? "400px" : "224px"} placeholder="blur" />
 					</span>
 				) : null}
 			</Link>
@@ -55,21 +69,29 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
 			<JsonLd data={ld} />
 			<PageBar palette={palette} current="projects" />
 			<main id="main">
-				<PageHead title="Projects" lead="Where I’ve worked, and things I’ve built on the side." />
+				<PageHead title="Projects" lead="Where I’ve worked, the open-source storefront I help build, and things I’ve built on the side." />
 				<div className="container lists">
 					<section className="list-group" aria-labelledby="work-head">
 						<h2 id="work-head" className="list-group__title">Work</h2>
 						<ol className="list">
 							{WORK.map((entry) => (
-								<Row key={entry.slug} entry={entry} palette={palette} />
+								<Row key={entry.slug} entry={entry} palette={palette} when />
 							))}
 						</ol>
 					</section>
-					<section className="list-group" aria-labelledby="built-head">
-						<h2 id="built-head" className="list-group__title">Built</h2>
+					<section className="list-group" aria-labelledby="oss-head">
+						<h2 id="oss-head" className="list-group__title">Open source</h2>
 						<ol className="list">
-							{PROJECTS.map((entry) => (
-								<Row key={entry.slug} entry={entry} palette={palette} />
+							{OPEN_SOURCE.map((entry) => (
+								<Row key={entry.slug} entry={entry} palette={palette} when={false} featured />
+							))}
+						</ol>
+					</section>
+					<section className="list-group" aria-labelledby="side-head">
+						<h2 id="side-head" className="list-group__title">Side projects</h2>
+						<ol className="list">
+							{SIDE_PROJECTS.map((entry) => (
+								<Row key={entry.slug} entry={entry} palette={palette} when={false} />
 							))}
 						</ol>
 					</section>

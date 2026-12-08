@@ -79,7 +79,6 @@
 }
 .footer__name { grid-column: 1 / span 3; }
 .footer__links { grid-column: 4 / span 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
-.footer__links a { padding-block: var(--space-xs); }
 .footer__top { grid-column: 12 / -1; justify-self: end; padding-block: var(--space-xs); white-space: nowrap; }
 .palettes { grid-column: 8 / span 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
 .palettes ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); }
@@ -154,3 +153,20 @@
 @media (prefers-reduced-motion: reduce) {
 	.sc :is(.button, .button--quiet), .tooltip, .toast { transition: none; }
 }
+
+/* ---------- Marks: company logos and project favicons beside titles ---------- */
+
+.mark { --mark-h: 28px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 64px; height: var(--mark-h); color: var(--color-ink); }
+.mark--lg { --mark-h: 36px; width: 84px; }
+.mark__vercel { width: auto; height: 78%; }
+.mark__wordmark { display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask: var(--mark-url) center / contain no-repeat; mask: var(--mark-url) center / contain no-repeat; }
+.mark__icon { width: var(--mark-h); height: var(--mark-h); border-radius: 6px; object-fit: cover; }
+.mark__monogram { display: grid; place-items: center; width: var(--mark-h); height: var(--mark-h); border-radius: 6px; background: var(--color-field); color: var(--color-name); font-family: var(--font-display); font-size: calc(var(--mark-h) * 0.4); font-weight: 700; letter-spacing: -0.02em; }
+.mark:is(:not(:has(*))) { visibility: hidden; }
+
+/* ---------- Social row: icon + handle, once in the hero and once in the footer ---------- */
+
+.social { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); }
+.social a { display: inline-flex; align-items: center; gap: var(--space-xs); padding-block: var(--space-xs); text-decoration: none; }
+.social a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+.social__icon { width: 1em; height: 1em; flex-shrink: 0; }

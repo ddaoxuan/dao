@@ -9,6 +9,8 @@ import { type TocItem, Toc } from "./toc";
  */
 export function Article({
 	back,
+	mark,
+	note,
 	title,
 	lead,
 	meta,
@@ -19,6 +21,10 @@ export function Article({
 	after,
 }: {
 	back: { label: string; href: string };
+	/** A logo or favicon shown above the title. */
+	mark?: ReactNode;
+	/** A short line under the meta, e.g. what was published from this role. */
+	note?: ReactNode;
 	title: ReactNode;
 	lead?: ReactNode;
 	/** One quiet line: date, reading time, role. Pass spans; they are spaced, not dotted. */
@@ -38,6 +44,7 @@ export function Article({
 					<Link className="article__back" href={back.href}>
 						{back.label}
 					</Link>
+					{mark ? <div className="article__mark">{mark}</div> : null}
 					<h1 className="article__title">{title}</h1>
 					{lead ? <p className="article__lead">{lead}</p> : null}
 					{meta || link ? (
@@ -50,6 +57,7 @@ export function Article({
 							) : null}
 						</p>
 					) : null}
+					{note ? <div className="article__note">{note}</div> : null}
 				</header>
 
 				{figure ? <div className="article__figure">{figure}</div> : null}

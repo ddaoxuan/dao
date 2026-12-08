@@ -1,5 +1,5 @@
-// The dump: short notes, TILs, links and snippets. All entries are samples for now;
-// the page intro says so once. Plain TS, no MDX.
+// The dump: short notes, TILs, links and snippets. One entry is real (published on vercel.com);
+// the rest are samples, and the page intro says so once. Plain TS, no MDX.
 // Short entries (`permalink: false`) read in full inline in the feed; the longer ones get a page.
 
 import type { Block, DumpEntry, DumpKind } from "./dump-types";
@@ -140,6 +140,22 @@ export const task: TaskSpec = {
 				text: "The agent opens the pull request. A person decides whether it merges.",
 			},
 		],
+	},
+	{
+		slug: "speed-insights-behind-reverse-proxy",
+		date: "2026-11-19",
+		kind: "note",
+		title: "Set up Speed Insights behind a reverse proxy with multiple Vercel projects",
+		summary:
+			"How to run Speed Insights and Web Analytics when a reverse proxy (Akamai, Cloudflare) routes paths on one domain to different Vercel projects.",
+		tags: ["Vercel", "Speed Insights", "Web Analytics"],
+		permalink: false,
+		body: [],
+		external: {
+			href: "https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
+			site: "vercel.com",
+			series: "FDE Field Notes",
+		},
 	},
 	{
 		slug: "link-nextjs-isr-guide",
@@ -387,6 +403,11 @@ export default config;`,
 		],
 	},
 ];
+
+/** The feed's order: real, published entries first, then the samples, each newest first. */
+export function feedOrder(): DumpEntry[] {
+	return [...DUMP.filter((entry) => entry.external), ...DUMP.filter((entry) => !entry.external)];
+}
 
 export function dumpBySlug(slug: string): DumpEntry | undefined {
 	return DUMP.find((entry) => entry.slug === slug);

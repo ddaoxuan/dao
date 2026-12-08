@@ -25,6 +25,15 @@ export const WORK: WorkEntry[] = [
 		impact: null,
 		stack: ["Vercel", "Next.js"],
 		links: [{ label: "vercel.com", href: "https://vercel.com" }],
+		published: [
+			{
+				title: "Set up Speed Insights behind a reverse proxy with multiple Vercel projects",
+				href: "https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
+				site: "vercel.com",
+				series: "FDE Field Notes",
+				date: "2026-11-19",
+			},
+		],
 		shots: [],
 	},
 	{

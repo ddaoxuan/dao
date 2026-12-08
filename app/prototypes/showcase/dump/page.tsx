@@ -4,7 +4,9 @@ import Link from "next/link";
 import { Blocks } from "../_article/blocks";
 import { formatShortDate, readingLabel } from "../_article/format";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
-import { DUMP, KIND_LABEL, readingMinutes } from "../_data/dump";
+import { ExternalLink } from "lucide-react";
+
+import { DUMP, KIND_LABEL, feedOrder, readingMinutes } from "../_data/dump";
 import type { DumpEntry } from "../_data/dump-types";
 import { BASE, type SearchParams, absolute, href, paletteFrom } from "../_lib/site";
 import type { Palette } from "../palettes";
@@ -22,13 +24,30 @@ function Entry({ entry, palette }: { entry: DumpEntry; palette: Palette }) {
 		<li className="feed-item" id={entry.slug}>
 			<p className="feed-item__when">
 				<time dateTime={entry.date}>{formatShortDate(entry.date)}</time>
-				<span className="feed-item__kind">{KIND_LABEL[entry.kind]}</span>
+				<span className="feed-item__kind">{entry.external ? entry.external.site : KIND_LABEL[entry.kind]}</span>
 			</p>
 			<article className="feed-item__body" aria-labelledby={`${entry.slug}-title`}>
 				<h2 id={`${entry.slug}-title`} className="feed-item__title">
-					{entry.permalink ? <Link href={permalink}>{entry.title}</Link> : entry.title}
+					{entry.external ? (
+						<a href={entry.external.href} target="_blank" rel="noopener noreferrer">
+							{entry.title}
+							<ExternalLink className="feed-item__out" aria-label="(opens vercel.com)" strokeWidth={2} />
+						</a>
+					) : entry.permalink ? (
+						<Link href={permalink}>{entry.title}</Link>
+					) : (
+						entry.title
+					)}
 				</h2>
-				{entry.permalink ? (
+				{entry.external ? (
+					<>
+						<p className="feed-item__summary">{entry.summary}</p>
+						<p className="feed-item__source">
+							Published on {entry.external.site}
+							{entry.external.series ? `, in ${entry.external.series}` : ""}
+						</p>
+					</>
+				) : entry.permalink ? (
 					<>
 						<p className="feed-item__summary">{entry.summary}</p>
 						<p className="feed-item__more">
@@ -61,12 +80,23 @@ export default async function DumpPage({ searchParams }: { searchParams: SearchP
 		"@type": "CollectionPage",
 		name: "Dump",
 		url: absolute("/dump"),
-		hasPart: DUMP.filter((entry) => entry.permalink).map((entry) => ({
-			"@type": "BlogPosting",
-			headline: entry.title,
-			datePublished: entry.date,
-			url: absolute(`/dump/${entry.slug}`),
-		})),
+		hasPart: [
+			...DUMP.filter((entry) => entry.external).map((entry) => ({
+				"@type": "Article",
+				headline: entry.title,
+				description: entry.summary,
+				datePublished: entry.date,
+				url: entry.external?.href,
+				author: { "@type": "Person", name: "Dawid Daoxuan", url: absolute("") },
+				publisher: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
+			})),
+			...DUMP.filter((entry) => entry.permalink).map((entry) => ({
+				"@type": "BlogPosting",
+				headline: entry.title,
+				datePublished: entry.date,
+				url: absolute(`/dump/${entry.slug}`),
+			})),
+		],
 	};
 	return (
 		<Shell palette={palette} path="/dump">
@@ -75,11 +105,11 @@ export default async function DumpPage({ searchParams }: { searchParams: SearchP
 			<main id="main">
 				<PageHead
 					title="Dump"
-					lead="Short notes, things I learned, links and snippets. Not essays. Everything here is a sample for now, while the real entries get written."
+					lead="Short notes, things I learned, links and snippets. Not essays. The first entry is real and lives on vercel.com; the rest are samples for now, while the real ones get written."
 				/>
 				<div className="container lists">
 					<ol className="feed">
-						{DUMP.map((entry) => (
+						{feedOrder().map((entry) => (
 							<Entry key={entry.slug} entry={entry} palette={palette} />
 						))}
 					</ol>

@@ -5,6 +5,7 @@ import {
 	DUMP,
 	dumpBySlug,
 	KIND_LABEL,
+	feedOrder,
 	permalinkEntries,
 	readingMinutes,
 	wordCount,
@@ -44,7 +45,7 @@ describe("DUMP", () => {
 	});
 
 	it("keeps short entries short enough to read inline", () => {
-		for (const entry of DUMP.filter((e) => !e.permalink)) {
+		for (const entry of DUMP.filter((e) => !e.permalink && !e.external)) {
 			const words = wordCount(entry);
 			expect(words, entry.slug).toBeGreaterThanOrEqual(40);
 			expect(words, entry.slug).toBeLessThanOrEqual(110);
@@ -76,6 +77,13 @@ describe("helpers", () => {
 	it("finds entries by slug", () => {
 		expect(dumpBySlug(DUMP[0].slug)).toBe(DUMP[0]);
 		expect(dumpBySlug("nope")).toBeUndefined();
+	});
+
+	it("puts the real, published entry first in the feed and links it out", () => {
+		const [first] = feedOrder();
+		expect(first.external?.href).toMatch(/^https:\/\/vercel\.com\//);
+		expect(first.permalink).toBe(false);
+		expect(feedOrder()).toHaveLength(DUMP.length);
 	});
 
 	it("lists only permalink entries, newest first", () => {

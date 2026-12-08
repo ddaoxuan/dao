@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import { PALETTES, PALETTE_NOTES, type Palette } from "../palettes";
 
-export function PaletteSwitcher({ palette, path }: { palette: Palette; path: string }) {
+export function PaletteSwitcher({ palette, path, keep = "" }: { palette: Palette; path: string; keep?: string }) {
 	return (
 		<nav className="palettes" aria-label="Palette">
 			<p className="palettes__label">Palette</p>
@@ -14,7 +14,7 @@ export function PaletteSwitcher({ palette, path }: { palette: Palette; path: str
 					<li key={name}>
 						<Tooltip type="description" delay={300}>
 							<TooltipTrigger
-								render={<Link href={`${path}?palette=${name}`} aria-current={name === palette ? "true" : undefined} />}
+								render={<Link href={`${path}?palette=${name}${keep}`} aria-current={name === palette ? "true" : undefined} />}
 								className="palettes__swatch"
 							>
 								<span className="palettes__dot" data-theme={name} aria-hidden="true" />

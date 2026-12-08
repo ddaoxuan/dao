@@ -1,0 +1,69 @@
+import Image from "next/image";
+import type { CSSProperties } from "react";
+
+import enterpriseCommerceIcon from "../_images/marks/enterprise-commerce.png";
+import listedIcon from "../_images/marks/listedai.png";
+import smakiIcon from "../_images/marks/smaki-azji.png";
+import virginLogo from "../_images/marks/virgin-experience-days.svg";
+
+/**
+ * The small logo or favicon beside a role or project title. Every mark sits in the
+ * same fixed slot so titles line up, and is decorative: the name is always next to it.
+ * Sources: Vercel's triangle mark; Virgin Experience Days' monochrome site logo;
+ * the favicons served by smakiazjisiemianowice.pl, listedai.co and next-enterprise-commerce.vercel.app.
+ * land-visualizer and places-visited only serve the default Next.js favicon, so they get a monogram.
+ */
+export function Mark({ slug, size = "md" }: { slug: string; size?: "md" | "lg" }) {
+	const className = `mark mark--${size}`;
+	switch (slug) {
+		case "vercel":
+			return (
+				<span className={className} aria-hidden="true">
+					<svg className="mark__vercel" viewBox="0 0 76 65" focusable="false">
+						<path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="currentColor" />
+					</svg>
+				</span>
+			);
+		case "virgin-experience-days":
+			return (
+				<span className={className} aria-hidden="true">
+					<span
+						className="mark__wordmark"
+						style={{ "--mark-url": `url(${virginLogo.src})` } as CSSProperties}
+					/>
+				</span>
+			);
+		case "smakiazjisiemianowice":
+			return (
+				<span className={className} aria-hidden="true">
+					<Image className="mark__icon" src={smakiIcon} alt="" sizes="28px" />
+				</span>
+			);
+		case "enterprise-commerce":
+			return (
+				<span className={className} aria-hidden="true">
+					<Image className="mark__icon" src={enterpriseCommerceIcon} alt="" sizes="28px" />
+				</span>
+			);
+		case "listedai":
+			return (
+				<span className={className} aria-hidden="true">
+					<Image className="mark__icon" src={listedIcon} alt="" sizes="28px" />
+				</span>
+			);
+		case "land-visualizer":
+			return (
+				<span className={className} aria-hidden="true">
+					<span className="mark__monogram">LV</span>
+				</span>
+			);
+		case "places-visited":
+			return (
+				<span className={className} aria-hidden="true">
+					<span className="mark__monogram">PV</span>
+				</span>
+			);
+		default:
+			return <span className={className} aria-hidden="true" />;
+	}
+}

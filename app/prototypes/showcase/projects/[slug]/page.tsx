@@ -7,6 +7,8 @@ import type { ReactNode } from "react";
 
 import { Article } from "../../_article/article";
 import type { TocItem } from "../../_article/toc";
+import { formatDate } from "../../_article/format";
+import { Mark } from "../../_components/mark";
 import { JsonLd, PageBar, Shell } from "../../_components/shell";
 import {
 	ENTRIES,
@@ -65,6 +67,18 @@ function jsonLd(entry: Entry) {
 		url,
 		...(entry.company ? { about: { "@type": "Organization", name: entry.company } } : {}),
 		author: AUTHOR,
+		...(entry.published?.length
+			? {
+					hasPart: entry.published.map((piece) => ({
+						"@type": "Article",
+						headline: piece.title,
+						url: piece.href,
+						datePublished: piece.date,
+						author: AUTHOR,
+						publisher: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
+					})),
+				}
+			: {}),
 	};
 }
 
@@ -182,6 +196,25 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
 			<PageBar palette={palette} current="projects" />
 			<Article
 				back={{ label: "All projects", href: href(palette, "/projects") }}
+				mark={<Mark slug={entry.slug} size="lg" />}
+				note={
+					entry.kind === "work" && entry.published?.length ? (
+						<>
+							{entry.published.map((piece) => (
+								<p key={piece.href}>
+									Published:{" "}
+									<a href={piece.href} target="_blank" rel="noopener noreferrer">
+										{piece.title}
+									</a>{" "}
+									<span className="article__note-meta">
+										({piece.series ? `${piece.series}, ` : ""}
+										{piece.site}, {formatDate(piece.date)})
+									</span>
+								</p>
+							))}
+						</>
+					) : undefined
+				}
 				title={
 					<>
 						{entry.kind === "project" && entry.owner ? <span className="article__owner">{entry.owner}</span> : null}
@@ -221,7 +254,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
 					{entry.owned ? (
 						<List items={entry.owned} />
 					) : (
-						<ToCome label="Scope to come" line="Scope, the decisions I made, and who I worked with." />
+						<ToCome label="Role and scope to come" line="My role, the decisions I made, and who I worked with." />
 					)}
 				</Section>
 				<Section id="built" title="What I built">

@@ -31,7 +31,7 @@ export function entryPath(entry: Entry): string {
 /** What goes in a listing's left column: when, for a role; what kind, for a project. */
 export function entryWhen(entry: Entry): string | null {
 	if (entry.kind === "work") return entry.current ? "Now" : entry.period;
-	return entry.owner ? "Open source" : "Side project";
+	return entry.label;
 }
 
 export function adjacentEntries(slug: string): { prev: Entry | null; next: Entry | null } {

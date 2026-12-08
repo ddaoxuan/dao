@@ -1,10 +1,10 @@
 import { GeistSans } from "geist/font/sans";
 import type { ReactNode } from "react";
 
-import { SOCIAL } from "../_data/profile";
 import { BASE } from "../_lib/site";
 import type { Palette } from "../palettes";
 import { PaletteSwitcher } from "./palette-switcher";
+import { SocialRow } from "./social-row";
 import { type Section, SiteNav } from "./site-nav";
 import { Toasts } from "./toasts";
 
@@ -21,11 +21,14 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 export function Shell({
 	palette,
 	path,
+	keep,
 	children,
 }: {
 	palette: Palette;
 	/** The route below BASE, used by the palette switcher, e.g. "/dump". */
 	path: string;
+	/** Extra query kept by the palette switcher, e.g. "&pillars=2". */
+	keep?: string;
 	children: ReactNode;
 }) {
 	return (
@@ -37,16 +40,8 @@ export function Shell({
 			<footer className="footer">
 				<div className="container footer__grid">
 					<p className="footer__name">Dawid Daoxuan, London</p>
-					<ul className="footer__links">
-						{SOCIAL.map((link) => (
-							<li key={link.label}>
-								<a href={link.href} target="_blank" rel="noopener noreferrer">
-									{link.label}
-								</a>
-							</li>
-						))}
-					</ul>
-					<PaletteSwitcher palette={palette} path={`${BASE}${path}`} />
+					<SocialRow className="footer__links" />
+					<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={keep} />
 					<a className="footer__top" href="#top">
 						Back to the top
 					</a>

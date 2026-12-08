@@ -21,5 +21,21 @@ export type CaseStudy = {
 	shots: Shot[];
 };
 
-export type WorkEntry = CaseStudy & { kind: "work"; role: string | null; company: string | null; current: boolean };
-export type ProjectEntry = CaseStudy & { kind: "project"; tone: "paper" | "field" | "night" };
+export type Publication = { title: string; href: string; site: string; series?: string; date: string };
+
+export type WorkEntry = CaseStudy & {
+	kind: "work";
+	role: string | null;
+	company: string | null;
+	current: boolean;
+	/** Real pieces published from this role, linked out. */
+	published?: Publication[];
+};
+export type ProjectEntry = CaseStudy & {
+	kind: "project";
+	tone: "paper" | "field" | "night";
+	/** Open source leads and is featured; everything else reads as a side project. */
+	group: "open-source" | "side";
+	/** What it is, for the page meta: "Open source", "Startup", "Side project". */
+	label: string;
+};

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
 import { entryName, entryPath, entryWhen } from "../_data/entries";
-import { PROFILE, SOCIAL } from "../_data/profile";
+import { PROFILE, SAME_AS } from "../_data/profile";
 import { WORK } from "../_data/work";
 import portrait from "../_images/portrait.jpg";
 import { BASE, SITE_URL, type SearchParams, absolute, href, paletteFrom } from "../_lib/site";
@@ -31,7 +32,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Search
 			url: SITE_URL,
 			image: PROFILE.portrait,
 			knowsAbout: ["AI agents", "Software factories", "Agentic engineering", "Next.js", "E-commerce", "Web performance"],
-			sameAs: SOCIAL.map((link) => link.href),
+			sameAs: SAME_AS,
 		},
 	};
 
@@ -64,8 +65,9 @@ export default async function AboutPage({ searchParams }: { searchParams: Search
 						<ol className="list">
 							{WORK.map((entry) => (
 								<li key={entry.slug}>
-									<Link className="list-row list-row--compact" href={href(palette, entryPath(entry))}>
+									<Link className="list-row list-row--compact list-row--marked" href={href(palette, entryPath(entry))}>
 										<span className="list-row__when">{entryWhen(entry) ?? "Dates to come"}</span>
+										<Mark slug={entry.slug} />
 										<span className="list-row__main">
 											<span className="list-row__title">{entryName(entry)}</span>
 											{entry.company ? <span className="list-row__sub">{entry.company}</span> : null}
@@ -74,21 +76,6 @@ export default async function AboutPage({ searchParams }: { searchParams: Search
 								</li>
 							))}
 						</ol>
-					</section>
-					<section className="list-group" aria-labelledby="elsewhere-head">
-						<h2 id="elsewhere-head" className="list-group__title">Elsewhere</h2>
-						<ul className="list">
-							{SOCIAL.map((link) => (
-								<li key={link.label}>
-									<a className="list-row list-row--compact" href={link.href} target="_blank" rel="noopener noreferrer">
-										<span className="list-row__when">{link.label}</span>
-										<span className="list-row__main">
-											<span className="list-row__title">Dawid Daoxuan on {link.label}</span>
-										</span>
-									</a>
-								</li>
-							))}
-						</ul>
 					</section>
 				</div>
 			</main>
