@@ -49,8 +49,9 @@ export default async function AboutPage({ searchParams }: { searchParams: Search
 								software factories and Next.js e-commerce.
 							</p>
 							<p>
-								Before Vercel I was a senior frontend developer at Virgin Experience Days. On the side I run the website for
-								my cousin’s restaurant, Smaki Azji, and contribute to Blazity’s open-source enterprise-commerce.
+								Before Vercel I was a senior frontend developer at Virgin Experience Days. I contribute to Blazity’s
+								open-source enterprise-commerce, and on the side I built ListedAI, a directory of AI tools, and run the
+								website for my cousin’s restaurant, Smaki Azji.
 							</p>
 						</div>
 					</PageHead>

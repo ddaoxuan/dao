@@ -6,8 +6,9 @@ const PROJECT_SLUGS = [
 	"vercel",
 	"virgin-experience-days",
 	"earlier",
-	"smakiazjisiemianowice",
 	"enterprise-commerce",
+	"listedai",
+	"smakiazjisiemianowice",
 	"land-visualizer",
 	"places-visited",
 ];
@@ -159,14 +160,70 @@ test.describe("showcase pages", () => {
 		}
 	});
 
-	test("/about links its timeline to the role pages", async ({ page }) => {
+	test("/about links its timeline to the role pages, with no Elsewhere section", async ({ page }) => {
 		await page.goto(`${ROUTE}/about`);
 		await expect(page.locator("main").getByRole("link", { name: /Forward Deployed Engineer/ })).toHaveAttribute(
 			"href",
 			`${ROUTE}/projects/vercel`,
 		);
-		for (const label of ["X", "LinkedIn", "GitHub"]) {
-			await expect(page.locator("main").getByRole("link", { name: new RegExp(`on ${label}$`) })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Elsewhere" })).toHaveCount(0);
+		await expect(page.getByText(/Dawid Daoxuan on (X|LinkedIn|GitHub)/)).toHaveCount(0);
+		await expect(page.locator("main .mark svg, main .mark .mark__wordmark")).toHaveCount(2);
+	});
+
+	test("social links show handles, are named by network, and sit once in the hero and once in the footer", async ({ page }) => {
+		await page.goto(ROUTE);
+		const handles = { X: "@dawiddaoxuan", GitHub: "ddaoxuan", LinkedIn: "dawid-dao-xuan" } as const;
+		for (const [network, handle] of Object.entries(handles)) {
+			const links = page.getByRole("link", { name: network, exact: true });
+			await expect(links).toHaveCount(2);
+			await expect(links.first()).toContainText(handle);
+			await expect(links.first()).toHaveAttribute("rel", /noopener/);
+		}
+		await expect(page.locator(".hero .social")).toHaveCount(1);
+		await expect(page.locator(".footer .social")).toHaveCount(1);
+		const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
+		expect(ld.sameAs).toEqual([
+			"https://x.com/dawiddaoxuan",
+			"https://github.com/ddaoxuan",
+			"https://www.linkedin.com/in/dawid-dao-xuan",
+		]);
+	});
+
+	test("projects lead with enterprise-commerce, then side projects in order", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects`);
+		await expect(page.getByRole("heading", { level: 2, name: "Open source" })).toBeVisible();
+		const side = page.locator('section[aria-labelledby="side-head"] a.list-row');
+		const order = await side.evaluateAll((rows) => rows.map((a) => a.getAttribute("href")?.split("/").pop()));
+		expect(order).toEqual(["listedai", "smakiazjisiemianowice", "land-visualizer", "places-visited"]);
+		await expect(page.getByText(/^Side project$/)).toHaveCount(0);
+		await page.goto(ROUTE);
+		await expect(page.locator(".featured")).toContainText("enterprise-commerce");
+		await expect(page.locator(".side__tile")).toHaveCount(4);
+	});
+
+	test("ListedAI has a project page labelled Startup", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects/listedai`);
+		await expect(page.getByRole("heading", { level: 1 })).toContainText("ListedAI");
+		await expect(page.locator(".article__meta")).toContainText("Startup");
+		await expect(page.locator(".article__link")).toHaveAttribute("href", "https://www.listedai.co/");
+	});
+
+	test("the Vercel role page links the published post", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects/vercel`);
+		await expect(page.locator(".article__note").getByRole("link")).toHaveAttribute(
+			"href",
+			"https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
+		);
+		await expect(page.locator(".article__mark svg")).toHaveCount(1);
+	});
+
+	test("llms.txt lists the work, projects and the published post", async ({ request }) => {
+		const response = await request.get(`${ROUTE}/llms.txt`);
+		expect(response.status()).toBe(200);
+		const text = await response.text();
+		for (const needle of ["# Dawid Daoxuan", "ListedAI", "enterprise-commerce", "speed-insights-behind-reverse-proxy"]) {
+			expect(text).toContain(needle);
 		}
 	});
 
@@ -181,7 +238,10 @@ test.describe("showcase pages", () => {
 
 	test("/dump reads short entries inline and links the longer ones", async ({ page }) => {
 		await page.goto(`${ROUTE}/dump`);
-		await expect(page.locator(".pagehead__lead")).toContainText("sample");
+		await expect(page.locator(".pagehead__lead")).toContainText("samples");
+		const first = page.locator(".feed-item").first();
+		await expect(first.getByRole("link")).toHaveAttribute("href", "https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy");
+		await expect(first).toContainText("vercel.com");
 		for (const slug of NOTE_SLUGS) {
 			await expect(page.locator(`a[href="${ROUTE}/dump/${slug}"]`).first()).toBeVisible();
 		}
@@ -258,5 +318,41 @@ test.describe("narrow screens", () => {
 		} finally {
 			await browser.close();
 		}
+	});
+});
+
+test.describe("pillars variants", () => {
+	for (const variant of ["", "1", "2", "3", "4", "5"]) {
+		const query = variant ? `?pillars=${variant}` : "";
+		test(`pillars ${variant || "current"} renders without overflow or errors`, async ({ page }) => {
+			const errors: string[] = [];
+			page.on("pageerror", (error) => errors.push(error.message));
+			await page.goto(`${ROUTE}${query}`);
+			const section = page.locator("#focus");
+			await expect(section).toHaveCount(1);
+			await section.scrollIntoViewIfNeeded();
+			await expect(section).toBeVisible();
+			await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+			await expect(section.locator(`a[href^="${ROUTE}/projects/"]`).first()).toBeAttached();
+			const text = await section.innerText();
+			expect(text).not.toMatch(/^Read:/m);
+			expect(errors).toEqual([]);
+
+			await page.setViewportSize({ width: 375, height: 700 });
+			await page.goto(`${ROUTE}${query}`);
+			const widths = await page.evaluate(() => ({
+				scroll: document.documentElement.scrollWidth,
+				client: document.documentElement.clientWidth,
+			}));
+			expect(widths.scroll).toBeLessThanOrEqual(widths.client);
+		});
+	}
+
+	test("the palette switcher keeps the pillars variant", async ({ page }) => {
+		await page.goto(`${ROUTE}?pillars=3`);
+		await expect(page.locator(".palettes a").filter({ hasText: "moss" })).toHaveAttribute(
+			"href",
+			`${ROUTE}?palette=moss&pillars=3`,
+		);
 	});
 });

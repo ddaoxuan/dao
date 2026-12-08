@@ -448,7 +448,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 @media (max-width: 60rem) { .featured { --pad: var(--space-lg); } }
 @media (max-width: 40rem) { .featured { --pad: var(--space-md); } }
 .featured .card__inner::after { display: none; }
-.featured h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); }
+.featured h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
 .featured h3 .mark { flex-basis: 100%; justify-content: flex-start; margin-bottom: var(--space-sm); }
 .featured h3 .card__owner { flex-basis: 100%; margin-bottom: 0; }
 .side { margin-top: var(--space-3xl); display: grid; gap: var(--space-lg); }
