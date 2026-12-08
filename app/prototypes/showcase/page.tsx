@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FrameBand, JsonLd, Shell } from "./_components/shell";
-import { Hero, resolveHero } from "./_heroes";
+import { Hero, heroKeep, resolveHero } from "./_heroes";
 import { Pillars, resolvePillars } from "./_pillars";
 import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
@@ -35,7 +35,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell view={view} path="" keep={`${pillars === "current" ? "" : `&pillars=${pillars}`}${hero === "current" ? "" : `&hero=${hero}`}`} markdown={homeMarkdown()}>
+		<Shell view={view} path="" keep={`${pillars === "current" ? "" : `&pillars=${pillars}`}${heroKeep(hero)}`} markdown={homeMarkdown()}>
 			<JsonLd data={personLd} />
 
 			<Hero variant={hero} palette={view.palette} />
