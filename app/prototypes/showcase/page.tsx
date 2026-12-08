@@ -11,6 +11,7 @@ import { PROFILE, SAME_AS } from "./_data/profile";
 import { OPEN_SOURCE, SIDE_PROJECTS } from "./_data/projects";
 import { Mark } from "./_components/mark";
 import { HOME_PAGE } from "./_data/pages";
+import { SourceMarginNote } from "./_frames/v4-notes";
 import { homeMarkdown } from "./_lib/markdown";
 import { SITE_URL, type SearchParams, href, viewFrom } from "./_lib/site";
 
@@ -156,6 +157,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 												{inner}
 											</Link>
 										)}
+										<SourceMarginNote frame={view.frame} entry={entry} />
 									</li>
 								);
 							})}

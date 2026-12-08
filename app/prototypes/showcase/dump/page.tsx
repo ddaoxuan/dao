@@ -11,6 +11,7 @@ import type { DumpEntry } from "../_data/dump-types";
 import { BASE, type SearchParams, type View, absolute, href, viewFrom } from "../_lib/site";
 import { dumpMarkdown } from "../_lib/markdown";
 import { DUMP_PAGE } from "../_data/pages";
+import { SourceMarginNote } from "../_frames/v4-notes";
 
 export const metadata: Metadata = {
 	title: "Dump",
@@ -70,6 +71,7 @@ function Entry({ entry, view }: { entry: DumpEntry; view: View }) {
 					</div>
 				)}
 			</article>
+			<SourceMarginNote frame={view.frame} entry={entry} />
 		</li>
 	);
 }

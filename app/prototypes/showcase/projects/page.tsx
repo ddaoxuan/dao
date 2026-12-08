@@ -10,6 +10,7 @@ import { WORK } from "../_data/work";
 import { BASE, type SearchParams, type View, absolute, href, viewFrom } from "../_lib/site";
 import { projectsMarkdown } from "../_lib/markdown";
 import { PROJECTS_PAGE } from "../_data/pages";
+import { ProjectMarginNote } from "../_frames/v4-notes";
 
 export const metadata: Metadata = {
 	title: "Projects",
@@ -52,6 +53,7 @@ function Row({ entry, view, when, featured }: { entry: Entry; view: View; when: 
 					</span>
 				) : null}
 			</Link>
+			{entry.kind === "project" ? <ProjectMarginNote frame={view.frame} slug={entry.slug} /> : null}
 		</li>
 	);
 }
