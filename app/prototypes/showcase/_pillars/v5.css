@@ -50,7 +50,7 @@
 .pv5-text { display: grid; gap: var(--space-xs); justify-items: start; align-content: start; }
 .pv5-text h2 { font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.02em; }
 .pv5-text p { color: var(--color-ink-2); max-width: 52ch; }
-.pv5-text a { margin-top: var(--space-2xs); font-weight: 700; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.pv5-text a { margin-top: var(--space-2xs); font-weight: 700; text-decoration-line: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .pv5-text a:hover { text-decoration-color: currentColor; }
 
 /* The log types in line by line as the tile scrolls in; without support or with reduced motion it is all there. */

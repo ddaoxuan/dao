@@ -2,6 +2,7 @@
  * paper: palette tokens · accent: --color-field (agent), --color-signal (merge) · display: Geist 700 · body: Geist 400 · imagery: none · signature: the review gate with its loop back to the agent · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a flow chart is generic; tied to his work by the human gate and the changes loop */
 /* Hallmark · dismissed 26b · the diagram is a picture with no controls, so it has no active or disabled state */
+/* Hallmark · answered F8 · each pillars variant is its own ?pillars= page, so only one scroll pattern ever renders with the hero lines */
 
 /* Every colour is a palette token from showcase.css. Text sits at 16 user units; each SVG is only shown at a size that keeps it at 12px or more. */
 

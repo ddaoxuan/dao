@@ -80,7 +80,7 @@
 
 .pv1-caption { color: var(--color-ink-2); max-width: 62ch; }
 .pv1-link { font-weight: 700; }
-.pv1-link a { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.pv1-link a { text-decoration-line: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .pv1-link a:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 60rem) {

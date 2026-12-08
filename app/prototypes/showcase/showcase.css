@@ -464,6 +464,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 .side__label { font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; letter-spacing: -0.015em; }
 .side__line { color: var(--color-night-quiet); max-width: 52ch; }
 .projects :focus-visible { outline-color: var(--color-night-ink); }
+.projects .featured :focus-visible { outline-color: var(--color-ink); }
 @media (max-width: 40rem) {
 	.side__grid { grid-template-columns: minmax(0, 1fr); }
 	.side__tile { padding: var(--space-sm); }

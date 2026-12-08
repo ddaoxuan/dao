@@ -91,7 +91,7 @@
 
 .pv4__pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .pv4__pillars li { display: grid; gap: var(--space-md); align-content: start; padding-top: var(--space-md); border-top: 2px solid var(--color-field-ink); }
-.pv4__pillars p { font-size: var(--text-post); line-height: 1.2; letter-spacing: -0.02em; color: var(--color-name); max-width: 22ch; }
+.pv4__pillars p { font-size: var(--text-post); line-height: 1.2; letter-spacing: -0.02em; color: var(--color-name); max-width: 30ch; }
 .pv4__pillars a {
 	justify-self: start;
 	padding-block: var(--space-2xs);

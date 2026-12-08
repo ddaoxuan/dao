@@ -7,7 +7,7 @@
 
 .pv3__head { grid-column: 1 / span 4; display: grid; gap: var(--space-md); align-content: start; }
 .pv3__head h2 { font-size: var(--text-section); line-height: 0.96; letter-spacing: -0.04em; max-width: 9ch; }
-.pv3__head p { font-size: var(--text-lead); line-height: 1.4; color: var(--color-ink-2); max-width: 24ch; }
+.pv3__head p { font-size: var(--text-lead); line-height: 1.4; color: var(--color-ink-2); max-width: 30ch; }
 
 .pv3__body { grid-column: 6 / -1; min-width: 0; display: grid; gap: var(--space-xl); }
 

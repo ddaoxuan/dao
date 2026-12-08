@@ -73,7 +73,7 @@
 
 .pv2-text { grid-column: 9 / -1; display: grid; gap: var(--space-md); justify-items: start; }
 .pv2-text p { font-size: var(--text-lead); line-height: 1.4; max-width: 30ch; }
-.pv2-text a { font-weight: 700; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.pv2-text a { font-weight: 700; text-decoration-line: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .pv2-text a:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 60rem) {

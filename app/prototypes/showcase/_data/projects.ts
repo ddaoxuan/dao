@@ -42,7 +42,7 @@ export const PROJECTS: ProjectEntry[] = [
 		group: "side",
 		label: "Startup",
 		title: "ListedAI",
-		summary: "A directory of AI tools you can search and filter by category, pricing and features. A startup I built.",
+		summary: "A directory of AI tools you can search and filter by category, cost and features. A startup I built.",
 		period: null,
 		tone: "paper",
 		facts: [{ term: "Listings", detail: "5,618 in 158 categories (as the site showed in December 2026)" }],
@@ -52,7 +52,7 @@ export const PROJECTS: ProjectEntry[] = [
 		owned: null,
 		built: [
 			"Category and subcategory pages with tool counts, search and sorting.",
-			"Filters for pricing (free, freemium, free trial, paid) and features such as an API, a browser extension or open source.",
+			"Filters for cost (free, freemium, free trial, paid) and features such as an API, a browser extension or open source.",
 			"Favourites, a page of tools added today, and forms to submit or sponsor a tool.",
 		],
 		impact: null,
