@@ -50,19 +50,33 @@
 .article__rail { grid-column: 1; grid-row: 1; justify-self: end; width: min(100%, 15rem); }
 .toc { position: sticky; top: var(--space-xl); display: grid; gap: var(--space-sm); font-size: var(--text-sm); }
 .toc__title { font-weight: 700; }
-.toc ol { display: grid; border-left: 1px solid var(--color-rule); }
+.toc ol { position: relative; display: grid; border-left: 1px solid var(--color-rule); }
+/* The active marker: a 1px bar moved and stretched with transform only. */
+.toc ol::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -1px;
+	width: 2px;
+	height: 1px;
+	background: var(--color-ink);
+	transform-origin: top;
+	transform: translateY(var(--toc-y, 0)) scaleY(var(--toc-h, 0));
+	opacity: var(--toc-on, 0);
+	transition: transform 280ms var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+	pointer-events: none;
+}
 .toc a {
 	display: block;
 	margin-left: -1px;
 	padding: var(--space-xs) var(--space-md);
-	border-left: 2px solid transparent;
 	color: var(--color-quiet);
 	line-height: 1.35;
 	text-decoration: none;
-	transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+	transition: color 200ms var(--ease-out);
 }
 .toc a:hover { color: var(--color-ink); }
-.toc a[aria-current] { border-left-color: var(--color-ink); color: var(--color-ink); font-weight: 700; }
+.toc a[aria-current] { color: var(--color-ink); }
 .article__after { max-width: var(--measure); margin: var(--space-3xl) auto 0; }
 
 @media (max-width: 84rem) {
@@ -154,5 +168,5 @@ ol.prose-list { list-style: decimal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.prose-anchor, .toc a { transition: none; }
+	.prose-anchor, .toc a, .toc ol::before { transition: none; }
 }

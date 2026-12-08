@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type TocItem = { id: string; text: string };
 
@@ -10,6 +10,28 @@ export type TocItem = { id: string; text: string };
  */
 export function Toc({ items }: { items: TocItem[] }) {
 	const [active, setActive] = useState<string | null>(null);
+	const listRef = useRef<HTMLOListElement>(null);
+
+	// One indicator slides between items (transform only), so marking a section never
+	// changes any item's size: no reflow, no layout shift.
+	useLayoutEffect(() => {
+		const list = listRef.current;
+		if (!list) return;
+		const place = () => {
+			const link = active ? list.querySelector<HTMLElement>(`a[href="#${CSS.escape(active)}"]`) : null;
+			if (!link) {
+				list.style.setProperty("--toc-on", "0");
+				return;
+			}
+			list.style.setProperty("--toc-y", `${link.offsetTop}px`);
+			list.style.setProperty("--toc-h", `${link.offsetHeight}`);
+			list.style.setProperty("--toc-on", "1");
+		};
+		place();
+		const ro = new ResizeObserver(place);
+		ro.observe(list);
+		return () => ro.disconnect();
+	}, [active]);
 
 	useEffect(() => {
 		const headings = items
@@ -59,7 +81,7 @@ export function Toc({ items }: { items: TocItem[] }) {
 	return (
 		<nav className="toc" aria-label="On this page">
 			<p className="toc__title">On this page</p>
-			<ol>
+			<ol ref={listRef}>
 				{items.map((item) => (
 					<li key={item.id}>
 						<a
