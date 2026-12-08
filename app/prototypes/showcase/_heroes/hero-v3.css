@@ -1,22 +1,8 @@
-/* Hallmark · shape: pinned scroll poster, the text beside a dot field · genre: modern-minimal · theme: custom (showcase palettes) · job: hire · idea: "the dots are him first, then the work: his stippled face becomes a storefront bag, then an agent graph, while the screen holds still" · vibe: "quiet dots, one shape at a time"
- * paper: palette tokens · accent: --color-signal (a few dots) · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code), small, lower case · imagery: canvas 1 (stippled portrait sampled from portrait.jpg, decorative) · signature: the face holds, then comes apart into the work · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, the sequence asks for scroll; the hold on each shape, the stage ticks and the scroll hint make the stages findable */
+/* Hallmark · shape: poster, the text beside a dot field · genre: modern-minimal · theme: custom (showcase palettes) · job: hire · idea: "the dots are him first; a small cloud of the same dots then sits beside the work, as a bag and an agent graph" · vibe: "quiet dots, one shape at a time"
+ * paper: palette tokens · accent: --color-signal (a few dots) · display: Geist 700 · body: Geist 400 · imagery: canvas 1 (stippled portrait sampled from portrait.jpg, decorative) · signature: the face, with fuzzy hair, that drifts and parts around the cursor · v3.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: P, a still face needs the drift and the cursor to feel alive; the follow-on accents carry the story */
 
-.hero--v3 {
-	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-	/* The track: the screen inside sticks while the page scrolls this far, so each shape gets a hold. */
-	display: block;
-	min-height: 360svh;
-}
 .hero--v3 .topbar { position: relative; z-index: var(--z-raised); }
-
-.hero3__pin {
-	position: sticky;
-	top: 0;
-	height: 100svh;
-	display: flex;
-	flex-direction: column;
-}
 
 .hero3__stage {
 	flex: 1;
@@ -31,59 +17,18 @@
 .hero--v3 .hero__name { font-size: clamp(4rem, 8.4vw, 9.5rem); line-height: 0.86; }
 .hero--v3 .hero__line--2 { align-self: flex-start; }
 
-.hero3__visual { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; min-height: 0; }
+.hero3__visual { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .hero3__art { position: relative; flex: 1; min-height: 16rem; }
 .hero3__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-/* Stage ticks, the caption for the shape on screen, and the scroll hint: one quiet row. */
-.hero3__meta {
-	display: grid;
-	grid-template-columns: 17rem minmax(0, 1fr) auto;
-	align-items: start;
-	gap: var(--space-md) var(--space-lg);
-	font-family: var(--font-code);
-	font-size: 0.75rem;
-	line-height: 1.4;
-	color: var(--color-field-ink);
-}
-.hero3__stages { position: relative; padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-field-rule); }
-.hero3__ticks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hero3__ticks li { opacity: 0.6; transition: opacity var(--dur-short) var(--ease-out); }
-.hero3__ticks li[data-active] { opacity: 1; color: var(--color-name); }
-/* One bar under the active stage; JS moves it with transform only, so nothing reflows. */
-.hero3__marker {
-	position: absolute;
-	left: 0;
-	bottom: -1px;
-	width: calc(100% / 3);
-	height: 2px;
-	background: var(--color-name);
-	will-change: transform;
-}
-.hero3__captions { display: grid; }
-.hero3__caption { grid-area: 1 / 1; margin: 0; max-width: 40ch; }
-.hero3__caption + .hero3__caption { opacity: 0; }
-.hero3__hint { margin: 0; opacity: 1; }
-
 @media (min-width: 40.01rem) and (max-width: 60rem) {
-	.hero--v3 { min-height: 300svh; }
 	.hero3__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
 	.hero3__text { align-self: start; order: -1; }
 	.hero--v3 .hero__name { font-size: clamp(4rem, 11vw, 7rem); }
-	.hero3__meta { grid-template-columns: 17rem minmax(0, 1fr); }
-	.hero3__hint { display: none; }
-	/* Only the face is drawn, so only its caption is shown. */
-	.hero3__caption + .hero3__caption { visibility: hidden; }
-}
-
-/* Touch screens scroll faster through a shorter track. */
-@media (pointer: coarse) {
-	.hero--v3 { min-height: 260svh; }
 }
 
 /* Narrow: the name and tagline on top, then the dots as the main picture, near full width. */
 @media (max-width: 40rem) {
-	.hero--v3 { min-height: 240svh; }
 	.hero3__stage {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto minmax(0, 1fr);
@@ -96,21 +41,5 @@
 	.hero--v3 .hero__foot { margin-top: var(--space-sm); gap: var(--space-xs); }
 	.hero--v3 .hero__lead { gap: var(--space-2xs); font-size: 1rem; }
 	.hero--v3 .hero__tagline { font-size: 1.25rem; }
-	.hero3__visual { gap: var(--space-xs); }
-	.hero3__art { min-height: 12rem; }
-	.hero3__meta { grid-template-columns: minmax(0, 1fr) auto; }
-	.hero3__stages { grid-column: 1 / -1; grid-row: 1; }
-	.hero3__captions { grid-row: 2; }
-}
-
-/* Reduced motion: no pinning, a normal-height hero with the still face. */
-@media (prefers-reduced-motion: reduce) {
-	.hero--v3 { min-height: 0; }
-	.hero3__pin { position: relative; height: auto; min-height: 100svh; }
-	.hero3__ticks li { transition: none; }
-	.hero3__hint { display: none; }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 40rem) {
-	.hero3__pin { min-height: 0; }
-	.hero3__art { flex: none; height: min(92vw, 26rem); }
+	.hero3__art { min-height: min(92vw, 24rem); }
 }

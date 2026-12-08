@@ -91,24 +91,64 @@ test.describe("hero variants", () => {
 		await expect(page.locator("header.hero canvas")).toHaveCount(0);
 	});
 
-	test("the default hero pins while the shapes play, then hands over to the page", async ({ page }) => {
+
+	test("the default hero is one screen tall; its dots follow beside the next two sections, then stay behind", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
-		const header = page.locator("header.hero--v3");
-		const height = await header.evaluate((el) => el.getBoundingClientRect().height);
-		expect(height).toBeGreaterThan(900 * 2.5);
-		// Halfway through, the name is still on screen and the bag is the active stage.
-		await page.evaluate(() => window.scrollTo(0, (document.querySelector("header.hero")!.clientHeight - innerHeight) * 0.5));
-		await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-		await expect(page.locator(".hero3__ticks li[data-active]")).toHaveText("commerce");
-		await page.evaluate(() => window.scrollTo(0, (document.querySelector("header.hero")!.clientHeight - innerHeight) * 0.95));
-		await expect(page.locator(".hero3__ticks li[data-active]")).toHaveText("agents");
-		// Past the track, the pillars follow.
-		await page.locator("#main").scrollIntoViewIfNeeded();
-		await expect(page.getByRole("heading", { level: 1 })).not.toBeInViewport();
+		const height = await page.locator("header.hero--v3").evaluate((el) => el.getBoundingClientRect().height);
+		expect(height).toBeLessThanOrEqual(900 * 1.1);
+
+		const accent = page.locator("#focus .focus__stick");
+		await expect(page.locator("#focus [aria-hidden='true'] .focus__stick canvas")).toHaveCount(1);
+		const scrollTo = (selector: string, at = 0.3) =>
+			page.evaluate(
+				([s, f]) => {
+					const el = document.querySelector(s as string)!;
+					window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * (f as number), behavior: "instant" });
+				},
+				[selector, at],
+			);
+		const overlaps = async (text: string) => {
+			const a = (await accent.boundingBox())!;
+			const t = (await page.locator(text).boundingBox())!;
+			return a.x < t.x + t.width && t.x < a.x + a.width && a.y < t.y + t.height && t.y < a.y + a.height;
+		};
+
+		await scrollTo("#commerce-head");
+		await expect(accent).toHaveAttribute("data-shape", "bag");
+		await expect(accent).toBeInViewport();
+		expect(await overlaps("#commerce-head + .focus__lead")).toBe(false);
+
+		await scrollTo("#agents-head");
+		await expect(accent).toHaveAttribute("data-shape", "graph");
+		await expect(accent).toBeInViewport();
+		expect(await overlaps("#agents-head + .focus__lead")).toBe(false);
+
+		// Past the agents section it fades and scrolls away with it.
+		await scrollTo("#projects-head", 0.2);
+		await expect(accent).toHaveAttribute("data-shape", "none");
+		await scrollTo("#projects .featured", 0);
+		await expect(accent).not.toBeInViewport();
 	});
 
-	test("the default hero with reduced motion: no pinning, a still face from the first frame", async ({ browser }) => {
+	test("on a phone the sections carry their own small shape, with nothing following", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(ROUTE);
+		await expect(page.locator(".focus__rail")).toBeHidden();
+		for (const [shape, head] of [
+			["bag", "#commerce-head"],
+			["graph", "#agents-head"],
+		]) {
+			const mark = page.locator(`.focus__mark[data-shape='${shape}']`);
+			await mark.scrollIntoViewIfNeeded();
+			await expect(mark).toBeVisible();
+			const m = (await mark.boundingBox())!;
+			const h = (await page.locator(head).boundingBox())!;
+			expect(m.y + m.height).toBeLessThanOrEqual(h.y + 1);
+		}
+	});
+
+	test("the default hero with reduced motion: a still face, still shapes per section, nothing following", async ({ browser }) => {
 		const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
 		const page = await context.newPage();
 		await page.goto(ROUTE);
@@ -121,6 +161,16 @@ test.describe("hero variants", () => {
 		await page.waitForTimeout(600);
 		const second = await header.screenshot();
 		expect(first.equals(second)).toBe(true);
+
+		await expect(page.locator(".focus__rail")).toBeHidden();
+		const marks = page.locator(".focus__mark");
+		await marks.first().scrollIntoViewIfNeeded();
+		await expect(marks.first()).toBeVisible();
+		await page.waitForTimeout(400);
+		const a = await marks.first().screenshot();
+		await page.waitForTimeout(600);
+		const b = await marks.first().screenshot();
+		expect(a.equals(b)).toBe(true);
 		await context.close();
 	});
 });

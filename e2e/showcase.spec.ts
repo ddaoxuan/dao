@@ -322,9 +322,9 @@ test.describe("narrow screens", () => {
 });
 
 test.describe("pillars variants", () => {
-	for (const variant of ["", "1", "2", "3", "4", "5"]) {
+	for (const variant of ["", "0", "1", "2", "3", "4", "5"]) {
 		const query = variant ? `?pillars=${variant}` : "";
-		test(`pillars ${variant || "current"} renders without overflow or errors`, async ({ page }) => {
+		test(`pillars ${variant || "default"} renders without overflow or errors`, async ({ page }) => {
 			const errors: string[] = [];
 			page.on("pageerror", (error) => errors.push(error.message));
 			await page.goto(`${ROUTE}${query}`);
@@ -334,8 +334,8 @@ test.describe("pillars variants", () => {
 			await expect(section).toBeVisible();
 			await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 			await expect(section.locator(`a[href^="${ROUTE}/projects/"]`).first()).toBeAttached();
-			// The current (default) variant is the rejected one, kept for comparison.
-			if (variant) expect(await section.innerText()).not.toMatch(/Read:/);
+			// 0 is the earlier, rejected default, kept for comparison.
+			if (variant !== "0") expect(await section.innerText()).not.toMatch(/Read:/);
 			expect(errors).toEqual([]);
 
 			await page.setViewportSize({ width: 375, height: 700 });

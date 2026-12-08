@@ -98,7 +98,7 @@
 /* Grid ref: one sheet zone per band, A1, B1, C1. */
 .sc[data-frame="2"] .frame-band__row::after { content: "Zone " counter(bp-band, upper-alpha) "1" / ""; }
 
-.sc[data-frame="2"] .frame-band + :is(section, .pillars, .pv1, .pv2, .pv3, .pv4, .pv5) { padding-top: var(--section-gap-s); }
+.sc[data-frame="2"] .frame-band + :is(section, .focus, .pillars, .pv1, .pv2, .pv3, .pv4, .pv5) { padding-top: var(--section-gap-s); }
 .sc[data-frame="2"] .frame-band + .latest { padding-top: var(--section-gap-s); }
 
 /* Inner pages: each list group and each article section gets its zone ref. Generated, and silent to screen readers. */

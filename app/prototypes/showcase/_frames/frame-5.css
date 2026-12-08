@@ -110,7 +110,7 @@
 	letter-spacing: 0;
 	font-variant-numeric: tabular-nums;
 }
-.sc[data-frame="5"] .frame-band + :is(section, .pillars, .pv1, .pv2, .pv3, .pv4, .pv5) { padding-top: var(--section-gap-s); }
+.sc[data-frame="5"] .frame-band + :is(section, .focus, .pillars, .pv1, .pv2, .pv3, .pv4, .pv5) { padding-top: var(--section-gap-s); }
 .sc[data-frame="5"] .frame-band + .latest { padding-top: var(--section-gap-s); }
 
 /* ---------- Panels: the field hero, the night band and About, set into the sheet ---------- */
@@ -132,12 +132,7 @@
 	border-radius: var(--sheet-r);
 }
 @media (min-width: 40.01rem) {
-	.sc[data-frame="5"] .hero:not(.hero--v3) { min-height: calc(100svh - var(--sheet-y)); }
-	/* Hero 3 keeps its tall scroll track; only its pinned screen fits inside the sheet. */
-	.sc[data-frame="5"] .hero--v3 .hero3__pin { height: calc(100svh - var(--sheet-y)); }
-}
-@media (min-width: 40.01rem) and (prefers-reduced-motion: reduce) {
-	.sc[data-frame="5"] .hero--v3 .hero3__pin { height: auto; min-height: calc(100svh - 2 * var(--sheet-y) - var(--sheet-pad)); }
+	.sc[data-frame="5"] .hero { min-height: calc(100svh - var(--sheet-y)); }
 }
 
 /* ---------- Nav: a calm bar inside the top of the sheet ---------- */

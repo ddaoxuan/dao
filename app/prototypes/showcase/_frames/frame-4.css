@@ -52,11 +52,11 @@
 
 /* ---------- The columns: hairlines at rest, faint tints on the section you are in ---------- */
 
-.sc[data-frame="4"] :is(.hero, .pagebar, main > section, .footer),
+.sc[data-frame="4"] :is(.hero, .pagebar, main > section, main > .focus, .footer),
 .sc[data-frame="4"] main:not(:has(> section)) { position: relative; isolation: isolate; }
 
 /* Column lines run the full height of each surface, across the grid box. */
-.sc[data-frame="4"] :is(.hero, .pagebar, main > section, .footer)::before,
+.sc[data-frame="4"] :is(.hero, .pagebar, main > section, main > .focus, .footer)::before,
 .sc[data-frame="4"] main:not(:has(> section))::before {
 	content: "";
 	position: absolute;
@@ -68,7 +68,7 @@
 }
 
 /* Column tints: one per column with a narrow alley between, hidden until the section is hovered or holds focus. */
-.sc[data-frame="4"] main > section::after,
+.sc[data-frame="4"] main > :is(section, .focus)::after,
 .sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout)::after {
 	content: "";
 	position: absolute;
@@ -87,17 +87,17 @@
 .sc[data-frame="4"] .list-group::after { inset: calc(-1 * var(--space-lg)) 0 calc(-1 * var(--space-lg)) calc(-1 * var(--f4-margin)); }
 
 @media (hover: hover) {
-	.sc[data-frame="4"] main > section:hover::after,
+	.sc[data-frame="4"] main > :is(section, .focus):hover::after,
 	.sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout):hover::after { opacity: 1; }
 }
-.sc[data-frame="4"] main > section:focus-within::after,
+.sc[data-frame="4"] main > :is(section, .focus):focus-within::after,
 .sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout):focus-within::after { opacity: 1; }
 /* A feed item inside a hovered page tints alone, not twice. */
 .sc[data-frame="4"] .feed-item::after { transition-duration: var(--dur-short); }
 
 /* ---------- The baseline: hairlines every line, ruled at the top of each surface and fading out ---------- */
 
-.sc[data-frame="4"] :is(main > section, main:not(:has(> section)), .footer) {
+.sc[data-frame="4"] :is(main > section, main > .focus, main:not(:has(> section)), .footer) {
 	background-image:
 		linear-gradient(to bottom, transparent, var(--f4-surface) 26rem),
 		repeating-linear-gradient(to bottom, var(--f4-base) 0 1px, transparent 1px var(--f4-lead));
@@ -216,7 +216,7 @@
 	.sc[data-frame="4"] main,
 	.sc[data-frame="4"] .topbar { --f4-margin: calc((min(100cqw, var(--container)) - 2 * var(--gutter)) / 6); }
 	/* Text sets from column 3. */
-	.sc[data-frame="4"] :is(main > section > .container, main > .container, .about-page__head .pagehead) { padding-left: calc(var(--gutter) + var(--f4-margin)); }
+	.sc[data-frame="4"] :is(main > section > .container, main > .focus .container, main > .container, .about-page__head .pagehead) { padding-left: calc(var(--gutter) + var(--f4-margin)); }
 	.sc[data-frame="4"] .site-nav__home { min-width: calc(var(--f4-margin) - var(--space-lg)); }
 	/* Each group is a section with its own number in the margin: give it a section's air. */
 	.sc[data-frame="4"] .lists { gap: var(--space-4xl); }
@@ -248,7 +248,7 @@
 	}
 	.sc[data-frame="4"] .frame-band::before { position: static; font-size: 3rem; }
 	.sc[data-frame="4"] .frame-label { position: static; width: auto; padding-bottom: var(--space-2xs); }
-	.sc[data-frame="4"] .frame-band + :is(section) { padding-top: var(--space-xl); }
+	.sc[data-frame="4"] .frame-band + :is(section, .focus) { padding-top: var(--space-xl); }
 	.sc[data-frame="4"] .list-group { padding-top: calc(3rem * 0.8 + var(--space-md)); }
 	.sc[data-frame="4"] .list-group::before { left: 0; font-size: 3rem; }
 
@@ -260,7 +260,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.sc[data-frame="4"] main > section::after,
+	.sc[data-frame="4"] main > :is(section, .focus)::after,
 	.sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout)::after { transition: none; }
 }
 

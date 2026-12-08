@@ -1,0 +1,68 @@
+/* The default home section after hero 3: commerce, then agents, text on the left and a side
+ * column that holds the hero's dots, small and quiet, as a bag and then an agent graph.
+ * The side column is reserved in both sections, so the dots never sit over text. */
+
+.focus { position: relative; padding-block: var(--section-gap-s) var(--section-gap); }
+
+.focus__sec { position: relative; }
+.focus__sec + .focus__sec { margin-top: var(--space-3xl); }
+/* The marker the follower counts: a section's top. */
+.focus__at { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.focus__at--end { top: auto; bottom: 0; }
+
+.focus__grid,
+.focus__railgrid {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	gap: var(--space-xl) var(--gap-columns);
+}
+.focus__grid { align-items: start; min-height: 22rem; }
+.focus__text { grid-column: 1; grid-row: 1; display: grid; gap: var(--space-lg); align-content: start; min-width: 0; }
+.focus__text h2 { font-size: var(--text-section); line-height: 0.96; letter-spacing: -0.045em; max-width: 13ch; }
+.focus__lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 38ch; }
+.focus__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	padding-top: var(--space-sm);
+	border-top: 1px solid var(--color-rule);
+	max-width: 38rem;
+	font-size: var(--text-sm);
+	color: var(--color-quiet);
+	font-variant-numeric: tabular-nums;
+}
+.focus__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+
+/* The follower: spans both sections, its box sticks in the side column. */
+.focus__rail { position: absolute; inset: 0; pointer-events: none; }
+.focus__railgrid { height: 100%; }
+.focus__stick {
+	grid-column: 2;
+	position: sticky;
+	top: calc(50svh - 8rem);
+	justify-self: center;
+	width: min(100%, 16rem);
+	aspect-ratio: 1;
+	transition: opacity var(--dur-long) var(--ease-out);
+}
+/* After the agents section the accent fades and stays behind. */
+.focus__stick[data-shape="none"] { opacity: 0; }
+.focus__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Each section's own shape, used when nothing follows (narrow screens, reduced motion). */
+.focus__mark { position: relative; grid-column: 2; grid-row: 1; justify-self: center; width: min(100%, 13rem); aspect-ratio: 1; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+	.focus__rail { display: none; }
+	.focus__stick { transition: none; }
+	.focus__mark { visibility: visible; }
+}
+
+/* Narrow: no side column. A small shape sits above each heading, always in view, never over text. */
+@media (max-width: 40rem) {
+	.focus__rail { display: none; }
+	.focus__sec + .focus__sec { margin-top: var(--space-2xl); }
+	.focus__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); min-height: 0; }
+	.focus__text { grid-row: 2; }
+	.focus__mark { grid-column: 1; grid-row: 1; justify-self: start; width: 5.5rem; margin-left: calc(var(--space-xs) * -1); visibility: visible; }
+}
