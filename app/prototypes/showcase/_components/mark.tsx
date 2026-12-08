@@ -19,7 +19,7 @@ export function Mark({ slug, size = "md" }: { slug: string; size?: "md" | "lg" }
 		case "vercel":
 			return (
 				<span className={className} aria-hidden="true">
-					<svg className="mark__vercel" viewBox="0 0 76 65" focusable="false">
+					<svg className="mark__vercel" viewBox="0 0 76 65" focusable="false" aria-hidden="true">
 						<path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="currentColor" />
 					</svg>
 				</span>

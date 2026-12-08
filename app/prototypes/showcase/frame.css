@@ -21,7 +21,7 @@
 .sc[data-frame] :is(.hero, .pagebar, .about, .footer, .frame-band--field) {
 	--frame-line: var(--color-field-rule);
 	--frame-grid: color-mix(in oklab, var(--color-field-rule) 45%, transparent);
-	--frame-mark: color-mix(in oklab, var(--color-field-ink) 62%, var(--color-field));
+	--frame-mark: color-mix(in oklab, var(--color-field-ink) 80%, var(--color-field));
 	--frame-dot: color-mix(in oklab, var(--color-field-ink) 22%, transparent);
 }
 .sc[data-frame] :is(.projects, .frame-band--night) {
@@ -178,15 +178,15 @@
 /* Page heads: the right half, fading out towards the title. */
 .sc[data-frame] .pagehead::before {
 	inset: 0 var(--gutter) 0 45%;
-	-webkit-mask-image: radial-gradient(ellipse 70% 80% at 85% 40%, #000 0%, transparent 75%);
-	mask-image: radial-gradient(ellipse 70% 80% at 85% 40%, #000 0%, transparent 75%);
+	-webkit-mask-image: radial-gradient(ellipse 70% 80% at 85% 40%, var(--color-mask) 0%, transparent 75%);
+	mask-image: radial-gradient(ellipse 70% 80% at 85% 40%, var(--color-mask) 0%, transparent 75%);
 }
 /* Long-form pages: both margins beside the reading column, near the top only. */
 .sc[data-frame] .article > .container::before {
 	inset: 0 var(--gutter) auto;
 	height: 30rem;
-	-webkit-mask-image: linear-gradient(to right, #000, transparent 22%, transparent 78%, #000), linear-gradient(#000, transparent);
-	mask-image: linear-gradient(to right, #000, transparent 22%, transparent 78%, #000), linear-gradient(#000, transparent);
+	-webkit-mask-image: linear-gradient(to right, var(--color-mask), transparent 22%, transparent 78%, var(--color-mask)), linear-gradient(var(--color-mask), transparent);
+	mask-image: linear-gradient(to right, var(--color-mask), transparent 22%, transparent 78%, var(--color-mask)), linear-gradient(var(--color-mask), transparent);
 	-webkit-mask-composite: source-in;
 	mask-composite: intersect;
 }
@@ -196,16 +196,16 @@
 	right: var(--rail);
 	width: 50%;
 	height: 22rem;
-	-webkit-mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, #000, transparent 70%);
-	mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, #000, transparent 70%);
+	-webkit-mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, var(--color-mask), transparent 70%);
+	mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, var(--color-mask), transparent 70%);
 }
 .sc[data-frame] .about::after {
 	left: var(--rail);
 	bottom: 0;
 	width: 40%;
 	height: 70%;
-	-webkit-mask-image: radial-gradient(ellipse 80% 80% at 0% 100%, #000, transparent 70%);
-	mask-image: radial-gradient(ellipse 80% 80% at 0% 100%, #000, transparent 70%);
+	-webkit-mask-image: radial-gradient(ellipse 80% 80% at 0% 100%, var(--color-mask), transparent 70%);
+	mask-image: radial-gradient(ellipse 80% 80% at 0% 100%, var(--color-mask), transparent 70%);
 }
 
 /* ---------- Footer: the llms line reads as a path ---------- */
@@ -233,4 +233,11 @@
 	.sc[data-frame] .site-nav__home { flex: 1; }
 	.sc[data-frame] .site-nav__home [data-slot="navigation-menu-link"] { padding-inline: calc(var(--gutter) / 2) var(--space-sm); }
 	.sc[data-frame] .topbar .copy-md { flex: 1 1 100%; margin-left: 0; justify-content: flex-start; padding-inline: calc(var(--gutter) / 2); border-left: 0; border-top: 1px solid var(--frame-line); }
+}
+
+/* The wordmark cell never wraps; on the narrowest phones the nav type steps down instead. */
+.sc[data-frame] .site-nav__home [data-slot="navigation-menu-link"] { white-space: nowrap; }
+@media (max-width: 22rem) {
+	.sc[data-frame] .site-nav [data-slot="navigation-menu-list"] { font-size: 0.75rem; }
+	.sc[data-frame] .site-nav [data-slot="navigation-menu-link"] { padding-inline: var(--space-xs); }
 }

@@ -1,6 +1,7 @@
 /* Hallmark · shape: poster with one object · genre: modern-minimal · theme: custom (showcase palettes) · job: hire · idea: "the Vercel triangle given depth: a glass prism turning slowly beside the name, its light on the floor" · vibe: "one object, a lot of room"
  * paper: palette tokens · accent: --color-signal (the refracted light) · display: Geist 700 · body: Geist 400 · imagery: CSS 3D object 1 (decorative) · signature: face-on it is the triangle; turning, it is a prism · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a glass object is a common hero; tied to him by it being the triangle he works under, and kept small and quiet */
+/* Hallmark · waive 81 · the halo is the prism's light, not a picture slot · the object is the glass prism itself; the halo is the glow around it */
 
 .hero--v5 .topbar { position: relative; z-index: var(--z-raised); }
 

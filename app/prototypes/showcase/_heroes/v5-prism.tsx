@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 function Cap({ id, side }: { id: string; side: "front" | "back" }) {
 	return (
 		<div className={`hero5__face hero5__cap hero5__cap--${side}`}>
-			<svg viewBox="0 0 100 86.6" preserveAspectRatio="none" focusable="false">
+			<svg viewBox="0 0 100 86.6" preserveAspectRatio="none" focusable="false" aria-hidden="true">
 				<defs>
 					<linearGradient id={`${id}-glass`} x1="0.2" y1="0" x2="0.8" y2="1">
 						<stop offset="0" style={{ stopColor: "var(--color-name)", stopOpacity: 0.2 }} />

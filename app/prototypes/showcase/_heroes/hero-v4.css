@@ -23,7 +23,7 @@
 	/* Level with the social row, under the print. */
 	bottom: calc(var(--space-3xl) * -1);
 	right: 0;
-	font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	font-family: var(--font-body);
 	font-size: 0.75rem;
 	color: var(--color-field-ink);
 	opacity: 0.7;
