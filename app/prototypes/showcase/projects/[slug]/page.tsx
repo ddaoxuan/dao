@@ -21,7 +21,8 @@ import {
 	entryWhen,
 } from "../../_data/entries";
 import type { Shot } from "../../_data/types";
-import { BASE, type SearchParams, absolute, href, paletteFrom } from "../../_lib/site";
+import { BASE, type SearchParams, absolute, href, viewFrom } from "../../_lib/site";
+import { entryMarkdown } from "../../_lib/markdown";
 
 type Params = Promise<{ slug: string }>;
 
@@ -162,7 +163,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
 	const { slug } = await params;
 	const entry = entryBySlug(slug);
 	if (!entry) notFound();
-	const palette = await paletteFrom(searchParams);
+	const view = await viewFrom(searchParams);
 	const { prev, next } = adjacentEntries(slug);
 	const detail = entry.shots.filter((shot) => shot.kind === "desktop")[1];
 	const when = entryWhen(entry);
@@ -191,11 +192,11 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
 	);
 
 	return (
-		<Shell palette={palette} path={entryPath(entry)}>
+		<Shell view={view} path={entryPath(entry)} markdown={entryMarkdown(entry)}>
 			<JsonLd data={jsonLd(entry)} />
-			<PageBar palette={palette} current="projects" />
+			<PageBar palette={view.palette} current="projects" />
 			<Article
-				back={{ label: "All projects", href: href(palette, "/projects") }}
+				back={{ label: "All projects", href: href(view, "/projects") }}
 				mark={<Mark slug={entry.slug} size="lg" />}
 				note={
 					entry.kind === "work" && entry.published?.length ? (
@@ -229,13 +230,13 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
 				after={
 					<nav className="pager" aria-label="More projects">
 						{prev ? (
-							<Link className="pager__link" href={href(palette, entryPath(prev))} rel="prev">
+							<Link className="pager__link" href={href(view, entryPath(prev))} rel="prev">
 								<span className="pager__label">Previous</span>
 								<span className="pager__title">{entryTitle(prev)}</span>
 							</Link>
 						) : null}
 						{next ? (
-							<Link className="pager__link pager__link--next" href={href(palette, entryPath(next))} rel="next">
+							<Link className="pager__link pager__link--next" href={href(view, entryPath(next))} rel="next">
 								<span className="pager__label">Next</span>
 								<span className="pager__title">{entryTitle(next)}</span>
 							</Link>

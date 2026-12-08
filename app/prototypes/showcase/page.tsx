@@ -2,7 +2,7 @@ import { Button } from "@ui-sdk/react/button";
 import Image from "next/image";
 import Link from "next/link";
 
-import { JsonLd, Shell } from "./_components/shell";
+import { FrameBand, JsonLd, Shell } from "./_components/shell";
 import { Hero, resolveHero } from "./_heroes";
 import { Pillars, resolvePillars } from "./_pillars";
 import { formatShortDate } from "./_article/format";
@@ -10,7 +10,9 @@ import { KIND_LABEL, feedOrder } from "./_data/dump";
 import { PROFILE, SAME_AS } from "./_data/profile";
 import { OPEN_SOURCE, SIDE_PROJECTS } from "./_data/projects";
 import { Mark } from "./_components/mark";
-import { SITE_URL, type SearchParams, href, paletteFrom } from "./_lib/site";
+import { HOME_PAGE } from "./_data/pages";
+import { homeMarkdown } from "./_lib/markdown";
+import { SITE_URL, type SearchParams, href, viewFrom } from "./_lib/site";
 
 const personLd = {
 	"@context": "https://schema.org",
@@ -26,25 +28,28 @@ const personLd = {
 };
 
 export default async function ShowcasePage({ searchParams }: { searchParams: SearchParams }) {
-	const palette = await paletteFrom(searchParams);
+	const view = await viewFrom(searchParams);
 	const pillars = resolvePillars((await searchParams).pillars);
 	const hero = resolveHero((await searchParams).hero);
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell palette={palette} path="" keep={`${pillars === "current" ? "" : `&pillars=${pillars}`}${hero === "current" ? "" : `&hero=${hero}`}`}>
+		<Shell view={view} path="" keep={`${pillars === "current" ? "" : `&pillars=${pillars}`}${hero === "current" ? "" : `&hero=${hero}`}`} markdown={homeMarkdown()}>
 			<JsonLd data={personLd} />
 
-			<Hero variant={hero} palette={palette} />
+			<Hero variant={hero} palette={view.palette} />
 
 			<main id="main">
-				<Pillars variant={pillars} palette={palette} />
+				<FrameBand frame={view.frame} index="01" label="Focus" />
+				<Pillars variant={pillars} view={view} />
+
+				<FrameBand frame={view.frame} index="02" label="Projects" tone="night" />
 
 				<section className="projects" id="projects" aria-labelledby="projects-head">
 					<div className="container">
 						<div className="projects__head">
-							<h2 id="projects-head">Things I’ve built</h2>
-							<p>An open-source storefront I help build, then a startup, a restaurant site I run and two apps for home.</p>
+							<h2 id="projects-head">{HOME_PAGE.builtTitle}</h2>
+							<p>{HOME_PAGE.builtLead}</p>
 						</div>
 						{OPEN_SOURCE.map((project) => {
 							const shot = project.shots.find((s) => s.kind === "desktop");
@@ -68,7 +73,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 												))}
 											</dl>
 											<p className="card__actions">
-												<Button className="button" render={<Link href={href(palette, `/projects/${project.slug}`)} />}>
+												<Button className="button" render={<Link href={href(view, `/projects/${project.slug}`)} />}>
 													How I built it
 												</Button>
 												{live ? (
@@ -95,7 +100,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 									const shot = project.shots.find((s) => s.kind === "desktop");
 									return (
 										<li key={project.slug}>
-											<Link className="side__tile" href={href(palette, `/projects/${project.slug}`)}>
+											<Link className="side__tile" href={href(view, `/projects/${project.slug}`)}>
 												{shot ? (
 													<span className="side__shot">
 														<Image src={shot.src} alt="" sizes="(max-width: 40rem) 92vw, (max-width: 60rem) 46vw, 640px" placeholder="blur" />
@@ -115,11 +120,12 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 					</div>
 				</section>
 
+				<FrameBand frame={view.frame} index="03" label="Dump" />
 				<section className="latest" id="dump" aria-labelledby="dump-head">
 					<div className="container">
 						<div className="latest__head">
-							<h2 id="dump-head">From the dump</h2>
-							<p>Short notes, things I learned, links and snippets. One is published on vercel.com; the rest are samples for now.</p>
+							<h2 id="dump-head">{HOME_PAGE.dumpTitle}</h2>
+							<p>{HOME_PAGE.dumpLead}</p>
 						</div>
 						<ol className="list">
 							{latest.map((entry) => {
@@ -145,7 +151,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 										) : (
 											<Link
 												className="list-row list-row--compact"
-												href={href(palette, entry.permalink ? `/dump/${entry.slug}` : `/dump#${entry.slug}`)}
+												href={href(view, entry.permalink ? `/dump/${entry.slug}` : `/dump#${entry.slug}`)}
 											>
 												{inner}
 											</Link>
@@ -155,23 +161,21 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 							})}
 						</ol>
 						<p className="latest__more">
-							<Button className="button button--quiet" render={<Link href={href(palette, "/dump")} />}>
+							<Button className="button button--quiet" render={<Link href={href(view, "/dump")} />}>
 								The whole dump
 							</Button>
 						</p>
 					</div>
 				</section>
 
+				<FrameBand frame={view.frame} index="04" label="About" tone="field" />
 				<section className="about" id="about" aria-labelledby="about-head">
 					<div className="container about__grid">
 						<h2 id="about-head">About</h2>
 						<div className="about__body">
-							<p>
-								I work with customer teams at Vercel on AI agents, software factories and Next.js e-commerce, from
-								London.
-							</p>
+							<p>{HOME_PAGE.about}</p>
 							<p className="about__more">
-								<Button className="button" render={<Link href={href(palette, "/about")} />}>
+								<Button className="button" render={<Link href={href(view, "/about")} />}>
 									More about me
 								</Button>
 							</p>

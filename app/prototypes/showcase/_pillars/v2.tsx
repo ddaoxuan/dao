@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import commerceShot from "../_images/commerce.jpg";
-import { href } from "../_lib/site";
-import type { Palette } from "../palettes";
+import { href, type View } from "../_lib/site";
 import { FactoryFlow } from "./factory-flow";
 
 import "./v2.css";
@@ -13,7 +12,7 @@ import "./v2.css";
  * Pillars variant 2, "Tabs": one stage, two views. Agents renders on the server (defaultValue),
  * and both panels share one fixed-ratio visual box and a reserved text block, so switching never shifts the page.
  */
-export function PillarsV2({ palette }: { palette: Palette }) {
+export function PillarsV2({ view }: { view: View }) {
 	return (
 		<section className="pv2" id="focus" aria-labelledby="pv2-head">
 			<div className="container">
@@ -40,7 +39,7 @@ export function PillarsV2({ palette }: { palette: Palette }) {
 								With customer teams at Vercel, I build software factories: coding agents take a spec to a pull
 								request, and a person reviews what merges.
 							</p>
-							<Link href={href(palette, "/projects/vercel")}>The work at Vercel</Link>
+							<Link href={href(view, "/projects/vercel")}>The work at Vercel</Link>
 						</div>
 					</TabsPanel>
 
@@ -58,7 +57,7 @@ export function PillarsV2({ palette }: { palette: Palette }) {
 								I help maintain <span className="nowrap">Blazity/enterprise-commerce</span>, an open-source Next.js storefront on Shopify and
 								Algolia.
 							</p>
-							<Link href={href(palette, "/projects/enterprise-commerce")}>The enterprise-commerce storefront</Link>
+							<Link href={href(view, "/projects/enterprise-commerce")}>The enterprise-commerce storefront</Link>
 						</div>
 					</TabsPanel>
 				</Tabs>

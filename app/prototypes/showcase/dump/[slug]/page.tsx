@@ -7,7 +7,8 @@ import { Blocks } from "../../_article/blocks";
 import { formatDate, readingLabel } from "../../_article/format";
 import { JsonLd, PageBar, Shell } from "../../_components/shell";
 import { adjacentPermalinks, dumpBySlug, permalinkEntries, readingMinutes } from "../../_data/dump";
-import { BASE, type SearchParams, absolute, href, paletteFrom } from "../../_lib/site";
+import { BASE, type SearchParams, absolute, href, viewFrom } from "../../_lib/site";
+import { dumpEntryMarkdown } from "../../_lib/markdown";
 
 type Params = Promise<{ slug: string }>;
 
@@ -33,7 +34,7 @@ export default async function DumpEntryPage({ params, searchParams }: { params: 
 	const { slug } = await params;
 	const entry = dumpBySlug(slug);
 	if (!entry || !entry.permalink) notFound();
-	const palette = await paletteFrom(searchParams);
+	const view = await viewFrom(searchParams);
 	const { newer, older } = adjacentPermalinks(slug);
 	const toc = entry.body.flatMap((block) => (block.type === "h2" ? [{ id: block.id, text: block.text }] : []));
 
@@ -50,11 +51,11 @@ export default async function DumpEntryPage({ params, searchParams }: { params: 
 	};
 
 	return (
-		<Shell palette={palette} path={`/dump/${entry.slug}`}>
+		<Shell view={view} path={`/dump/${entry.slug}`} markdown={dumpEntryMarkdown(entry)}>
 			<JsonLd data={ld} />
-			<PageBar palette={palette} current="dump" />
+			<PageBar palette={view.palette} current="dump" />
 			<Article
-				back={{ label: "Dump", href: href(palette, "/dump") }}
+				back={{ label: "Dump", href: href(view, "/dump") }}
 				title={entry.title}
 				lead={entry.summary}
 				meta={
@@ -67,13 +68,13 @@ export default async function DumpEntryPage({ params, searchParams }: { params: 
 				after={
 					<nav className="pager" aria-label="More notes">
 						{newer ? (
-							<Link className="pager__link" href={href(palette, `/dump/${newer.slug}`)} rel="prev">
+							<Link className="pager__link" href={href(view, `/dump/${newer.slug}`)} rel="prev">
 								<span className="pager__label">Newer</span>
 								<span className="pager__title">{newer.title}</span>
 							</Link>
 						) : null}
 						{older ? (
-							<Link className="pager__link pager__link--next" href={href(palette, `/dump/${older.slug}`)} rel="next">
+							<Link className="pager__link pager__link--next" href={href(view, `/dump/${older.slug}`)} rel="next">
 								<span className="pager__label">Older</span>
 								<span className="pager__title">{older.title}</span>
 							</Link>

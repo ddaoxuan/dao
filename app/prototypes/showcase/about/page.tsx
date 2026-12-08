@@ -8,7 +8,9 @@ import { entryName, entryPath, entryWhen } from "../_data/entries";
 import { PROFILE, SAME_AS } from "../_data/profile";
 import { WORK } from "../_data/work";
 import portrait from "../_images/portrait.jpg";
-import { BASE, SITE_URL, type SearchParams, absolute, href, paletteFrom } from "../_lib/site";
+import { BASE, SITE_URL, type SearchParams, absolute, href, viewFrom } from "../_lib/site";
+import { aboutMarkdown } from "../_lib/markdown";
+import { ABOUT_PAGE } from "../_data/pages";
 
 export const metadata: Metadata = {
 	title: "About",
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage({ searchParams }: { searchParams: SearchParams }) {
-	const palette = await paletteFrom(searchParams);
+	const view = await viewFrom(searchParams);
 	const ld = {
 		"@context": "https://schema.org",
 		"@type": "ProfilePage",
@@ -37,22 +39,16 @@ export default async function AboutPage({ searchParams }: { searchParams: Search
 	};
 
 	return (
-		<Shell palette={palette} path="/about">
+		<Shell view={view} path="/about" markdown={aboutMarkdown()}>
 			<JsonLd data={ld} />
-			<PageBar palette={palette} current="about" />
+			<PageBar palette={view.palette} current="about" />
 			<main id="main">
 				<div className="about-page__head">
-					<PageHead title="About">
+					<PageHead title={ABOUT_PAGE.title}>
 						<div className="about-page__bio">
-							<p>
-								I’m a Forward Deployed Engineer at Vercel, based in London. I work with customer teams on AI agents,
-								software factories and Next.js e-commerce.
-							</p>
-							<p>
-								Before Vercel I was a senior frontend developer at Virgin Experience Days. I contribute to Blazity’s
-								open-source enterprise-commerce, and on the side I built ListedAI, a directory of AI tools, and run the
-								website for my cousin’s restaurant, Smaki Azji.
-							</p>
+							{ABOUT_PAGE.bio.map((line) => (
+								<p key={line}>{line}</p>
+							))}
 						</div>
 					</PageHead>
 					<figure className="about-page__portrait">
@@ -66,7 +62,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Search
 						<ol className="list">
 							{WORK.map((entry) => (
 								<li key={entry.slug}>
-									<Link className="list-row list-row--compact list-row--marked" href={href(palette, entryPath(entry))}>
+									<Link className="list-row list-row--compact list-row--marked" href={href(view, entryPath(entry))}>
 										<span className="list-row__when">{entryWhen(entry) ?? "Dates to come"}</span>
 										<Mark slug={entry.slug} />
 										<span className="list-row__main">

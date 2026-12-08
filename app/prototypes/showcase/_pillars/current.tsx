@@ -1,8 +1,7 @@
 import { Button } from "@ui-sdk/react/button";
 import Link from "next/link";
 
-import { href } from "../_lib/site";
-import type { Palette } from "../palettes";
+import { href, type View } from "../_lib/site";
 
 const PILLARS = [
 	{
@@ -39,7 +38,7 @@ function keepHyphenated(text: string) {
 	));
 }
 
-export function PillarsCurrent({ palette }: { palette: Palette }) {
+export function PillarsCurrent({ view }: { view: View }) {
 	return (
 		<section className="pillars" id="focus" aria-label="What I work on">
 			<div className="container pillars__grid">
@@ -55,10 +54,10 @@ export function PillarsCurrent({ palette }: { palette: Palette }) {
 					))}
 				</ol>
 				<p className="pillar__actions">
-					<Button className="button" render={<Link href={href(palette, pillar.action.path)} />}>
+					<Button className="button" render={<Link href={href(view, pillar.action.path)} />}>
 						{pillar.action.label}
 					</Button>
-					<Link className="textlink" href={href(palette, pillar.read.path)}>
+					<Link className="textlink" href={href(view, pillar.read.path)}>
 						{pillar.read.label}
 					</Link>
 				</p>

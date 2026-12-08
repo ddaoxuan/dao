@@ -3,8 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import commerceShot from "../_images/commerce.jpg";
-import { href } from "../_lib/site";
-import type { Palette } from "../palettes";
+import { href, type View } from "../_lib/site";
 import { FactoryFlow } from "./factory-flow";
 
 import "./v1.css";
@@ -16,7 +15,7 @@ const CALLOUTS = [
 ] as const;
 
 /** Pillars variant 1, "Diagram": two unequal pillars, each carried by a picture. */
-export function PillarsV1({ palette }: { palette: Palette }) {
+export function PillarsV1({ view }: { view: View }) {
 	return (
 		<section className="pv1" id="focus" aria-label="What I work on">
 			<div className="container pv1-grid">
@@ -27,7 +26,7 @@ export function PillarsV1({ palette }: { palette: Palette }) {
 					</div>
 					<p className="pv1-caption">Coding agents take a spec to a pull request; a person decides what merges.</p>
 					<p className="pv1-link">
-						<Link href={href(palette, "/projects/vercel")}>With customer teams at Vercel</Link>
+						<Link href={href(view, "/projects/vercel")}>With customer teams at Vercel</Link>
 					</p>
 				</article>
 
@@ -52,7 +51,7 @@ export function PillarsV1({ palette }: { palette: Palette }) {
 					</figure>
 					<p className="pv1-caption">Blazity/enterprise-commerce. Second largest contributor.</p>
 					<p className="pv1-link">
-						<Link href={href(palette, "/projects/enterprise-commerce")}>The enterprise-commerce storefront</Link>
+						<Link href={href(view, "/projects/enterprise-commerce")}>The enterprise-commerce storefront</Link>
 					</p>
 				</article>
 			</div>

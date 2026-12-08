@@ -5,6 +5,7 @@ import "./ui.css";
 import "./showcase.css";
 import "./lists.css";
 import "./_article/article.css";
+import "./frame.css";
 
 const title = "Dawid Daoxuan";
 const description =

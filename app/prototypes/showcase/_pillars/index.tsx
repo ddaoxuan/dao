@@ -1,4 +1,4 @@
-import type { Palette } from "../palettes";
+import type { View } from "../_lib/site";
 import { PillarsCurrent } from "./current";
 import { PillarsV1 } from "./v1";
 import { PillarsV2 } from "./v2";
@@ -15,19 +15,19 @@ export function resolvePillars(value: string | string[] | undefined): PillarVari
 	return (PILLAR_VARIANTS as readonly string[]).includes(v ?? "") ? (v as PillarVariant) : "current";
 }
 
-export function Pillars({ variant, palette }: { variant: PillarVariant; palette: Palette }) {
+export function Pillars({ variant, view }: { variant: PillarVariant; view: View }) {
 	switch (variant) {
 		case "1":
-			return <PillarsV1 palette={palette} />;
+			return <PillarsV1 view={view} />;
 		case "2":
-			return <PillarsV2 palette={palette} />;
+			return <PillarsV2 view={view} />;
 		case "3":
-			return <PillarsV3 palette={palette} />;
+			return <PillarsV3 view={view} />;
 		case "4":
-			return <PillarsV4 palette={palette} />;
+			return <PillarsV4 view={view} />;
 		case "5":
-			return <PillarsV5 palette={palette} />;
+			return <PillarsV5 view={view} />;
 		default:
-			return <PillarsCurrent palette={palette} />;
+			return <PillarsCurrent view={view} />;
 	}
 }

@@ -356,3 +356,78 @@ test.describe("pillars variants", () => {
 		);
 	});
 });
+
+test.describe("frame and agent touches", () => {
+	test("?frame=1 sets data-frame and internal links keep it", async ({ page }) => {
+		for (const path of ["", "/projects", "/dump/what-a-software-factory-is"]) {
+			await page.goto(`${ROUTE}${path}?frame=1&palette=moss`);
+			await expect(page.locator(".sc")).toHaveAttribute("data-frame", "");
+			const nav = page.getByRole("navigation", { name: "Site" });
+			for (const [name, target] of [
+				["Projects", "/projects"],
+				["About", "/about"],
+				["Dump", "/dump"],
+			]) {
+				await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute(
+					"href",
+					`${ROUTE}${target}?palette=moss&frame=1`,
+				);
+			}
+			await expect(page.locator(".palettes a").filter({ hasText: "sand" })).toHaveAttribute("href", /palette=sand.*frame=1/);
+		}
+		await page.goto(`${ROUTE}/projects?frame=1`);
+		await expect(page.locator(".list-row").first()).toHaveAttribute("href", /\?frame=1$/);
+	});
+
+	test("the palette switcher keeps pillars, hero and frame together", async ({ page }) => {
+		await page.goto(`${ROUTE}?pillars=3&hero=2&frame=1`);
+		await expect(page.locator(".palettes a").filter({ hasText: "moss" })).toHaveAttribute(
+			"href",
+			`${ROUTE}?palette=moss&pillars=3&hero=2&frame=1`,
+		);
+	});
+
+	test("without ?frame there is no data-frame and links stay clean", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects`);
+		await expect(page.locator(".sc")).not.toHaveAttribute("data-frame");
+		await expect(page.locator(".frame-band")).toHaveCount(0);
+		const hrefs = await page
+			.locator('a[href^="/prototypes/showcase"]')
+			.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+		expect(hrefs.some((h) => h?.includes("frame"))).toBe(false);
+	});
+
+	for (const frame of [false, true]) {
+		for (const path of ["", "/projects", "/projects/smakiazjisiemianowice", "/about", "/dump", "/dump/what-a-software-factory-is"]) {
+			test(`${path || "/"}${frame ? " (frame)" : ""} copies itself as Markdown`, async ({ page, context }) => {
+				await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+				await page.goto(`${ROUTE}${path}${frame ? "?frame=1" : ""}`);
+				const h1 = ((await page.getByRole("heading", { level: 1 }).textContent()) ?? "").replace(/\s+/g, " ").trim();
+				await page.getByRole("button", { name: "Copy as Markdown" }).click();
+				await expect(page.getByText("Copied as Markdown")).toBeVisible();
+				const markdown = await page.evaluate(() => navigator.clipboard.readText());
+				expect(markdown.length).toBeGreaterThan(100);
+				expect(markdown.startsWith("# ")).toBe(true);
+				expect(markdown.replace(/\s+/g, " ")).toContain(h1);
+			});
+		}
+	}
+
+	test("the footer points agents at llms.txt", async ({ page }) => {
+		for (const path of ["", "/dump"]) {
+			await page.goto(`${ROUTE}${path}`);
+			const footer = page.locator("footer");
+			await expect(footer).toContainText("For AI agents: /llms.txt");
+			await expect(footer.getByRole("link", { name: "/llms.txt" })).toHaveAttribute("href", `${ROUTE}/llms.txt`);
+		}
+	});
+
+	test("the frame does not scroll sideways at 375px", async ({ page }) => {
+		await page.setViewportSize({ width: 375, height: 700 });
+		for (const path of ["", "/projects", "/projects/smakiazjisiemianowice", "/about", "/dump"]) {
+			await page.goto(`${ROUTE}${path}?frame=1`);
+			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+			expect(widths[0], path).toBeLessThanOrEqual(widths[1]);
+		}
+	});
+});

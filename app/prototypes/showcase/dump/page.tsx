@@ -8,8 +8,9 @@ import { ExternalLink } from "lucide-react";
 
 import { DUMP, KIND_LABEL, feedOrder, readingMinutes } from "../_data/dump";
 import type { DumpEntry } from "../_data/dump-types";
-import { BASE, type SearchParams, absolute, href, paletteFrom } from "../_lib/site";
-import type { Palette } from "../palettes";
+import { BASE, type SearchParams, type View, absolute, href, viewFrom } from "../_lib/site";
+import { dumpMarkdown } from "../_lib/markdown";
+import { DUMP_PAGE } from "../_data/pages";
 
 export const metadata: Metadata = {
 	title: "Dump",
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
 	openGraph: { title: "Dump", url: `${BASE}/dump` },
 };
 
-function Entry({ entry, palette }: { entry: DumpEntry; palette: Palette }) {
-	const permalink = href(palette, `/dump/${entry.slug}`);
+function Entry({ entry, view }: { entry: DumpEntry; view: View }) {
+	const permalink = href(view, `/dump/${entry.slug}`);
 	return (
 		<li className="feed-item" id={entry.slug}>
 			<p className="feed-item__when">
@@ -74,7 +75,7 @@ function Entry({ entry, palette }: { entry: DumpEntry; palette: Palette }) {
 }
 
 export default async function DumpPage({ searchParams }: { searchParams: SearchParams }) {
-	const palette = await paletteFrom(searchParams);
+	const view = await viewFrom(searchParams);
 	const ld = {
 		"@context": "https://schema.org",
 		"@type": "CollectionPage",
@@ -99,18 +100,15 @@ export default async function DumpPage({ searchParams }: { searchParams: SearchP
 		],
 	};
 	return (
-		<Shell palette={palette} path="/dump">
+		<Shell view={view} path="/dump" markdown={dumpMarkdown()}>
 			<JsonLd data={ld} />
-			<PageBar palette={palette} current="dump" />
+			<PageBar palette={view.palette} current="dump" />
 			<main id="main">
-				<PageHead
-					title="Dump"
-					lead="Short notes, things I learned, links and snippets. Not essays. The first entry is real and lives on vercel.com; the rest are samples for now, while the real ones get written."
-				/>
+				<PageHead title={DUMP_PAGE.title} lead={DUMP_PAGE.lead} />
 				<div className="container lists">
 					<ol className="feed">
 						{feedOrder().map((entry) => (
-							<Entry key={entry.slug} entry={entry} palette={palette} />
+							<Entry key={entry.slug} entry={entry} view={view} />
 						))}
 					</ol>
 				</div>

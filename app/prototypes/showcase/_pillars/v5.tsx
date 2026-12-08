@@ -3,8 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import commerceShot from "../_images/commerce.jpg";
-import { href } from "../_lib/site";
-import type { Palette } from "../palettes";
+import { href, type View } from "../_lib/site";
 
 import "./v5.css";
 
@@ -25,7 +24,7 @@ const LOG: { who: string; text: string; strong?: boolean }[] = [
 ];
 
 /** Pillars variant 5, "Asymmetric media": a wide storefront tile beside a tall agent run log. */
-export function PillarsV5({ palette }: { palette: Palette }) {
+export function PillarsV5({ view }: { view: View }) {
 	return (
 		<section className="pv5" id="focus" aria-label="What I work on">
 			<div className="container pv5-grid">
@@ -41,7 +40,7 @@ export function PillarsV5({ palette }: { palette: Palette }) {
 					<div className="pv5-text">
 						<h2 id="pv5-commerce">Next.js commerce</h2>
 						<p>Blazity/enterprise-commerce. Second largest contributor.</p>
-						<Link href={href(palette, "/projects/enterprise-commerce")}>The enterprise-commerce storefront</Link>
+						<Link href={href(view, "/projects/enterprise-commerce")}>The enterprise-commerce storefront</Link>
 					</div>
 				</article>
 
@@ -65,7 +64,7 @@ export function PillarsV5({ palette }: { palette: Palette }) {
 					<div className="pv5-text">
 						<h2 id="pv5-agents">Software factories</h2>
 						<p>A spec in, a reviewed pull request out.</p>
-						<Link href={href(palette, "/projects/vercel")}>With customer teams at Vercel</Link>
+						<Link href={href(view, "/projects/vercel")}>With customer teams at Vercel</Link>
 					</div>
 				</article>
 			</div>

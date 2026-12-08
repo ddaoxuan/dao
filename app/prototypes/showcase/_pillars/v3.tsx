@@ -3,8 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import commerceShot from "../_images/commerce.jpg";
-import { href } from "../_lib/site";
-import type { Palette } from "../palettes";
+import { href, type View } from "../_lib/site";
 import { StepList } from "./v3-steps";
 import "./v3.css";
 
@@ -130,7 +129,7 @@ const STEPS: { title: string; line: string; visual: ReactNode }[] = [
 ];
 
 /** Pillars variant 3: a sticky title beside five steps, one marked as you scroll. */
-export function PillarsV3({ palette }: { palette: Palette }) {
+export function PillarsV3({ view }: { view: View }) {
 	return (
 		<section className="pv3" id="focus" aria-labelledby="pv3-head">
 			<div className="container pv3__grid">
@@ -156,8 +155,8 @@ export function PillarsV3({ palette }: { palette: Palette }) {
 					</StepList>
 
 					<p className="pv3__links">
-						<Link href={href(palette, "/projects/vercel")}>The work at Vercel</Link>
-						<Link href={href(palette, "/projects/enterprise-commerce")}>The enterprise-commerce project</Link>
+						<Link href={href(view, "/projects/vercel")}>The work at Vercel</Link>
+						<Link href={href(view, "/projects/enterprise-commerce")}>The enterprise-commerce project</Link>
 					</p>
 				</div>
 			</div>
