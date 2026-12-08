@@ -36,7 +36,7 @@ export function StatusSection() {
 
 	return (
 		<span className="t-status__section">
-			section <b>{section || "top"}</b>
+			<b data-text={section || "top"} />
 		</span>
 	);
 }

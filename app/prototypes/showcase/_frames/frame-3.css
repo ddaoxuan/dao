@@ -217,3 +217,6 @@
 	.sc[data-frame="3"] :is(.list-group, .toc) { padding: 0 var(--space-sm) var(--space-sm); }
 	.sc[data-frame="3"] .featured .card__inner { outline-offset: var(--space-2xs); }
 }
+
+/* The status bar is chrome that only repeats the page (it is aria-hidden), so its values are drawn as generated content. */
+.sc[data-frame="3"] .t-status [data-text]::after { content: attr(data-text); }

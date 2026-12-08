@@ -34,7 +34,7 @@
 	--color-select-bg: var(--color-field);
 	--color-select-ink: var(--color-name);
 	/* Masks read alpha only; this is the opaque end of every mask gradient. */
-	--color-mask: #000;
+	--color-mask: oklch(25% 0.02 255);
 }
 
 [data-theme="moss"] {

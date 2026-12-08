@@ -72,6 +72,8 @@
 	.hero--v3 .hero__name { font-size: clamp(4rem, 11vw, 7rem); }
 	.hero3__meta { grid-template-columns: 17rem minmax(0, 1fr); }
 	.hero3__hint { display: none; }
+	/* Only the face is drawn, so only its caption is shown. */
+	.hero3__caption + .hero3__caption { visibility: hidden; }
 }
 
 /* Touch screens scroll faster through a shorter track. */

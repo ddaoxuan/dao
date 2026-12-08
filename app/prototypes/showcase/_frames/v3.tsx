@@ -15,14 +15,11 @@ function windowName(path: string) {
 export function FrameV3({ palette, path }: { palette: Palette; path: string }) {
 	return (
 		<div className="t-status" aria-hidden="true">
-			<span className="t-status__session">[showcase]</span>
-			<span className="t-status__window">0:{windowName(path)}*</span>
+			<span className="t-status__window" data-text={`0:${windowName(path)}*`} />
 			<StatusSection />
 			<span className="t-status__right">
-				<span>
-					palette <b>{palette}</b>
-				</span>
-				<b>London</b>
+				<b data-text={palette} />
+				<b data-text="London" />
 			</span>
 		</div>
 	);
