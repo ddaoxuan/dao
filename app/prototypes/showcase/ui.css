@@ -42,7 +42,7 @@
 .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg); padding-block: var(--space-md); }
 .site-nav [data-slot="navigation-menu-list"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
 .site-nav [data-slot="navigation-menu-link"] { display: inline-block; padding-block: var(--space-xs); color: inherit; text-decoration: none; }
-.site-nav [data-slot="navigation-menu-link"][data-current] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-signal); text-underline-offset: 0.3em; }
+.site-nav [data-slot="navigation-menu-link"][data-current] { text-decoration: none; }
 .site-nav__home [data-slot="navigation-menu-link"] { font-weight: 700; }
 @media (max-width: 40rem) {
 	.site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) var(--space-md); }
@@ -182,8 +182,8 @@
 .sc :is(.hero, .pagebar, .about, .footer, .projects, .card--field, .prose-code) { --dot: var(--color-signal); }
 .sc .projects :is(.featured, .card--paper, .card--night) { --dot: var(--dot-on-paper); }
 
-/* Hover: no dots, no fills. Default (hover=1) tints the text to the face's warm accent.
-   hover=2 adds a fine dotted rule that draws in under the text. Switched with ?hover= via html[data-hover]. */
+/* Hover: the text tints to the face's warm accent and a fine dotted rule draws in under it.
+   ?hover=1 keeps the tint only (html[data-hover="1"]). The current nav item wears the finished state. */
 .sc :is(
 	.site-nav [data-slot="navigation-menu-link"],
 	.textlink,
@@ -220,7 +220,7 @@
 .sc .button { transition: opacity 180ms ease; }
 .sc .button:not(.copy-md):is(:hover, :focus-visible) { opacity: 0.86; }
 
-html[data-hover="2"] .sc :is(
+html:not([data-hover="1"]) .sc :is(
 	.site-nav [data-slot="navigation-menu-link"],
 	.textlink,
 	.social a,
@@ -239,7 +239,7 @@ html[data-hover="2"] .sc :is(
 	background-position: 0 100%;
 	background-size: 0% 1.5px;
 }
-html[data-hover="2"] .sc :is(
+html:not([data-hover="1"]) .sc :is(
 	.site-nav [data-slot="navigation-menu-link"],
 	.textlink,
 	.social a,
@@ -250,11 +250,18 @@ html[data-hover="2"] .sc :is(
 	.feed-item__title a,
 	.copy-md
 ):is(:hover, :focus-visible),
-html[data-hover="2"] .sc :is(.list-row, .side__tile):is(:hover, :focus-visible) :is(.list-row__title, .side__label),
-html[data-hover="2"] .sc .pager__link:is(:hover, :focus-visible) .pager__title {
+html:not([data-hover="1"]) .sc :is(.list-row, .side__tile):is(:hover, :focus-visible) :is(.list-row__title, .side__label),
+html:not([data-hover="1"]) .sc .pager__link:is(:hover, :focus-visible) .pager__title {
 	background-size: 100% 1.5px;
 }
+.sc :is(.list-row__title, .side__label, .pager__title) { justify-self: start; width: fit-content; max-width: 100%; }
 .sc .pager__link--next .pager__title { justify-self: end; }
+.sc .list-row__owner { transition: color 180ms ease; }
+.sc .list-row:is(:hover, :focus-visible) .list-row__owner { color: color-mix(in oklch, var(--dot) 70%, var(--color-quiet)); }
+
+/* Current page in the nav: the settled hover, tinted with the rule drawn in. */
+.sc .site-nav [data-slot="navigation-menu-link"][data-current] { color: var(--dot); }
+html:not([data-hover="1"]) .sc .site-nav [data-slot="navigation-menu-link"][data-current] { background-size: 100% 1.5px; }
 @media (prefers-reduced-motion: reduce) {
 	.sc * { transition-duration: 0s !important; }
 }

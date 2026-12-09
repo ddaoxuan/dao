@@ -41,9 +41,9 @@ export function Shell({
 	return (
 		<div className={`sc ${GeistSans.variable}`} data-theme={palette} data-frame={frame ?? undefined}>
 			<script
-				// ?hover=2 switches the hover treatment for comparison; set before paint, no React state.
+				// ?hover=1 switches to the tint-only hover for comparison; set before paint, no React state.
 				dangerouslySetInnerHTML={{
-					__html: `(function(){var h=new URLSearchParams(location.search).get("hover");if(h==="2")document.documentElement.dataset.hover="2";else delete document.documentElement.dataset.hover;})();`,
+					__html: `(function(){var h=new URLSearchParams(location.search).get("hover");if(h==="1")document.documentElement.dataset.hover="1";else delete document.documentElement.dataset.hover;})();`,
 				}}
 			/>
 			<a className="skip" href="#main">

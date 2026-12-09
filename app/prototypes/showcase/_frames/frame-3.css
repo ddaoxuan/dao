@@ -66,7 +66,7 @@
 /* The other pages read as the directories you can cd into: lower case, a trailing slash. */
 .sc[data-frame="3"] .site-nav__home ~ [data-slot="navigation-menu-item"] [data-slot="navigation-menu-link"] { text-transform: lowercase; }
 .sc[data-frame="3"] .site-nav__home ~ [data-slot="navigation-menu-item"] [data-slot="navigation-menu-link"]::after { content: "/" / ""; }
-.sc[data-frame="3"] .site-nav [data-slot="navigation-menu-link"][data-current] { font-weight: 700; }
+
 
 /* Copy as Markdown: a plain mono command, no box of its own. */
 .sc[data-frame="3"] .topbar .copy-md {

@@ -438,10 +438,10 @@ test.describe("frame and agent touches", () => {
 });
 
 test.describe("showcase hover and footer", () => {
-	test("hover tints links to the accent: no fill, no underline change, no dots", async ({ page }) => {
+	test("hover=1 tints links to the accent: no fill, no underline change, no dots", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(ROUTE);
-		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']").first();
+		await page.goto(`${ROUTE}?hover=1`);
+		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']:not([data-current])").first();
 		const copy = page.locator(".copy-md").first();
 		const row = page.locator("#dump .list-row").first();
 		for (const [hover, target] of [[nav, nav], [copy, copy], [row, row.locator(".list-row__title")]]) {
@@ -461,10 +461,10 @@ test.describe("showcase hover and footer", () => {
 		}
 	});
 
-	test("hover=2 draws a dotted rule under the link", async ({ page }) => {
+	test("by default hover draws a dotted rule under the link", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(`${ROUTE}?hover=2`);
-		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']").first();
+		await page.goto(ROUTE);
+		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']:not([data-current])").first();
 		const size = () => nav.evaluate((el) => getComputedStyle(el).backgroundSize);
 		expect(await size()).toMatch(/^0(%|px) /);
 		await nav.hover();
