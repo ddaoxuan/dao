@@ -37,9 +37,14 @@
 .article__figure { max-width: 64rem; margin: var(--space-2xl) auto 0; }
 .article-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--radius-shot); outline: 1px solid var(--color-shade); outline-offset: -1px; background: var(--color-paper-2); }
 .article-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.article-frame--phone { aspect-ratio: 390 / 844; width: min(300px, 70%); margin-inline: auto; border-radius: 24px; }
-.article-figure-tabs { display: grid; gap: var(--space-md); }
-.article-figure-tabs [data-slot="tabs-list"] { justify-self: start; }
+.article-frame--phone { aspect-ratio: 390 / 844; border-radius: 20px; }
+/* Desktop and phone shots side by side at the same height: a 16:10 frame W wide is 0.625W tall,
+   and a 390:844 phone that tall is 0.289W wide. */
+.article-figure-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.289fr); gap: var(--space-md); align-items: start; }
+@media (max-width: 40rem) {
+	.article-figure-pair { grid-template-columns: minmax(0, 1fr); }
+	.article-figure-pair .article-frame--phone { width: 60%; justify-self: center; }
+}
 .prose .article-inline-shot { margin-block: 1.75em; }
 .prose .article-inline-shot figcaption { margin-top: var(--space-xs); color: var(--color-quiet); font-size: var(--text-sm); }
 

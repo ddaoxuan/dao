@@ -264,8 +264,11 @@ test.describe("showcase pages", () => {
 		await expect(page.getByRole("heading", { name: /^Stack/ })).toHaveCount(0);
 		await expect(page.getByRole("heading", { name: /^Links/ })).toHaveCount(0);
 		await expect(page.locator(".article__link")).toHaveAttribute("href", "https://smakiazjisiemianowice.pl/");
-		await page.getByRole("tab", { name: "Mobile" }).click();
-		await expect(page.getByRole("tabpanel").locator("img")).toHaveAttribute("alt", /phone/);
+		await expect(page.getByRole("tab")).toHaveCount(0);
+		const pair = page.locator(".article-figure-pair");
+		await expect(pair.locator("img")).toHaveCount(2);
+		await expect(pair.locator(".article-frame--phone img")).toBeVisible();
+		await expect(pair.locator(".article-frame--phone img")).toHaveAttribute("alt", /phone/);
 	});
 
 	test("/dump reads short entries inline and links the longer ones", async ({ page }) => {

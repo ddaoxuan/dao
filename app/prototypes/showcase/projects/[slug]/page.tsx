@@ -1,4 +1,3 @@
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -90,7 +89,7 @@ function Frame({ shot, priority, phone }: { shot: Shot; priority?: boolean; phon
 			<Image
 				src={shot.src}
 				alt={shot.alt}
-				sizes={phone ? "300px" : "(max-width: 64rem) 100vw, 1024px"}
+				sizes={phone ? "(max-width: 40rem) 60vw, 300px" : "(max-width: 64rem) 100vw, 1024px"}
 				priority={priority}
 				placeholder="blur"
 			/>
@@ -104,18 +103,10 @@ function Figure({ entry }: { entry: Entry }) {
 	if (!lead) return null;
 	if (!mobile) return <Frame shot={lead} priority />;
 	return (
-		<Tabs defaultValue="desktop" className="tabs article-figure-tabs">
-			<TabsList aria-label="Screenshot size">
-				<TabsTab value="desktop">Desktop</TabsTab>
-				<TabsTab value="mobile">Mobile</TabsTab>
-			</TabsList>
-			<TabsPanel value="desktop">
-				<Frame shot={lead} priority />
-			</TabsPanel>
-			<TabsPanel value="mobile">
-				<Frame shot={mobile} phone />
-			</TabsPanel>
-		</Tabs>
+		<div className="article-figure-pair">
+			<Frame shot={lead} priority />
+			<Frame shot={mobile} phone />
+		</div>
 	);
 }
 
