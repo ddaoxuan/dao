@@ -6,7 +6,9 @@ import { ENTRIES, type Entry, entryBySlug, entryPath, entryTitle, entryWhen } fr
 import { FOCUS, WEB_TOPICS } from "../_data/focus";
 import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages";
 import { PROFILE, SOCIAL } from "../_data/profile";
-import { OPEN_SOURCE, SIDE_PROJECTS } from "../_data/projects";
+import { FEATURED, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
+import type { ProjectEntry } from "../_data/types";
+import { starsPhrase } from "../_components/star-badge";
 import { WORK } from "../_data/work";
 import { BASE, absolute } from "./site";
 
@@ -20,7 +22,15 @@ function list(items: string[], ordered = false): string {
 }
 
 function entryLine(entry: Entry): string {
-	return `[${entryTitle(entry)}](${absolute(entryPath(entry))}): ${entry.summary}`;
+	const stars = entry.kind === "project" && entry.stars ? ` (${starsPhrase(entry.stars)})` : "";
+	return `[${entryTitle(entry)}](${absolute(entryPath(entry))}): ${entry.summary}${stars}`;
+}
+
+/** A project's facts for its Markdown meta list: its label, the star count, then its own facts. */
+export function projectMeta(entry: ProjectEntry): string[] {
+	return [entry.label, entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null, ...entry.facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(
+		(item): item is string => Boolean(item),
+	);
 }
 
 function dumpLine(entry: DumpEntry): string {
@@ -62,7 +72,7 @@ export function homeMarkdown(): string {
 		`## ${FOCUS.agentsTitle}`,
 		FOCUS.agentsLead,
 		`## ${FOCUS.commerceTitle}`,
-		OPEN_SOURCE.map((entry) => entry.summary).join(" "),
+		OPEN_SOURCE.map((entry) => `${entry.summary}${entry.stars ? ` ${entry.owner ?? ""}${entry.title} has ${starsPhrase(entry.stars)}.` : ""}`).join(" "),
 		`## ${FOCUS.webTitle}`,
 		list(
 			WEB_TOPICS.map(
@@ -71,7 +81,7 @@ export function homeMarkdown(): string {
 		),
 		`## ${HOME_PAGE.builtTitle}`,
 		HOME_PAGE.builtLead,
-		list([...OPEN_SOURCE, ...SIDE_PROJECTS].map(entryLine)),
+		list([...FEATURED.map((entry) => `${entryLine(entry)} (${entry.label})`), ...SIDE_PROJECTS.map(entryLine)]),
 		`## ${HOME_PAGE.dumpTitle}`,
 		HOME_PAGE.dumpLead,
 		list(latest.map(dumpLine)),
@@ -92,6 +102,8 @@ export function projectsMarkdown(): string {
 		list(WORK.map((entry) => `${entryLine(entry)} (${entryWhen(entry) ?? "dates to come"})`)),
 		"## Open source",
 		list(OPEN_SOURCE.map(entryLine)),
+		"## Startup",
+		list(STARTUPS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
 		"## Side projects",
 		list(SIDE_PROJECTS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
 	]);
@@ -105,7 +117,7 @@ export function entryMarkdown(entry: Entry): string {
 	const meta =
 		entry.kind === "work"
 			? [entryWhen(entry) ?? "Dates to come", entry.company].filter(Boolean)
-			: [entryWhen(entry), ...entry.facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(Boolean);
+			: projectMeta(entry);
 	const published =
 		entry.kind === "work" && entry.published?.length
 			? list(entry.published.map((piece) => `Published: [${piece.title}](${piece.href}) (${piece.site}, ${piece.date})`))

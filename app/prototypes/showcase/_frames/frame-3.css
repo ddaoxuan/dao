@@ -114,7 +114,7 @@
 .sc[data-frame="3"] .toc { font-family: var(--font-code); font-size: 0.8125rem; }
 
 /* Dates read as a column of the listing. */
-.sc[data-frame="3"] :is(.list-row__when, .feed-item__when, .article__meta, .list-row__facts, .card__facts dt) { font-family: var(--font-code); font-size: 0.8125rem; }
+.sc[data-frame="3"] :is(.list-row__when, .feed-item__when, .article__meta, .list-row__facts, .stars) { font-family: var(--font-code); font-size: 0.8125rem; }
 
 /* ---------- Line numbers: like less -N, one per line you read (a row, an entry, a block of the text) ---------- */
 

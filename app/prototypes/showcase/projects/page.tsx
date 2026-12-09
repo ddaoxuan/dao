@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
 import { type Entry, entryName, entryPath, entryTitle, entryWhen } from "../_data/entries";
-import { OPEN_SOURCE, PROJECTS, SIDE_PROJECTS } from "../_data/projects";
+import { OPEN_SOURCE, PROJECTS, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
+import { StarBadge } from "../_components/star-badge";
 import { WORK } from "../_data/work";
 import { BASE, type SearchParams, type View, absolute, href, viewFrom } from "../_lib/site";
 import { projectsMarkdown } from "../_lib/markdown";
@@ -15,7 +16,7 @@ import { ProjectMarginNote } from "../_frames/v4-notes";
 export const metadata: Metadata = {
 	title: "Projects",
 	description:
-		"Roles at Vercel and Virgin Experience Days, the open-source enterprise-commerce storefront, and side projects: ListedAI, Smaki Azji, land-visualizer and places-visited.",
+		"Roles at Vercel and Virgin Experience Days, the open-source enterprise-commerce storefront, ListedAI, a startup I built and exited, and side projects: Smaki Azji, land-visualizer and places-visited.",
 	alternates: { canonical: `${BASE}/projects` },
 	openGraph: { title: "Projects", url: `${BASE}/projects` },
 };
@@ -37,13 +38,9 @@ function Row({ entry, view, when, featured }: { entry: Entry; view: View; when: 
 					</span>
 					{entry.kind === "work" && entry.company ? <span className="list-row__sub">{entry.company}</span> : null}
 					<span className="list-row__summary">{entry.summary}</span>
-					{featured && entry.facts.length > 0 ? (
+					{featured && entry.kind === "project" && entry.stars ? (
 						<span className="list-row__facts">
-							{entry.facts.map((fact) => (
-								<span key={fact.term}>
-									{fact.term}: {fact.detail}
-								</span>
-							))}
+							<StarBadge stars={entry.stars} link={false} />
 						</span>
 					) : null}
 				</span>
@@ -86,6 +83,14 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
 						<h2 id="oss-head" className="list-group__title">Open source</h2>
 						<ol className="list">
 							{OPEN_SOURCE.map((entry) => (
+								<Row key={entry.slug} entry={entry} view={view} when={false} featured />
+							))}
+						</ol>
+					</section>
+					<section className="list-group" aria-labelledby="startup-head">
+						<h2 id="startup-head" className="list-group__title">Startup</h2>
+						<ol className="list">
+							{STARTUPS.map((entry) => (
 								<Row key={entry.slug} entry={entry} view={view} when={false} featured />
 							))}
 						</ol>

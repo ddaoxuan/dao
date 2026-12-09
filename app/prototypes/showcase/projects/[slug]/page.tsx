@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { Article } from "../../_article/article";
 import type { TocItem } from "../../_article/toc";
 import { formatDate } from "../../_article/format";
+import { StarBadge } from "../../_components/star-badge";
 import { Mark } from "../../_components/mark";
 import { JsonLd, PageBar, Shell } from "../../_components/shell";
 import {
@@ -188,6 +189,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pa
 			) : (
 				<span>{when}</span>
 			)}
+			{entry.kind === "project" && entry.stars ? <StarBadge stars={entry.stars} /> : null}
 			{entry.kind === "project"
 				? entry.facts
 						.filter((fact) => fact.term !== "Site")

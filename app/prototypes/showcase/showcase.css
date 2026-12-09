@@ -342,10 +342,8 @@ html:has(.sc) { scroll-behavior: smooth; }
 .card h3 { font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
 .card__owner { display: block; font-size: var(--text-title); letter-spacing: -0.01em; opacity: 0.72; margin-bottom: var(--space-xs); }
 .card__line { font-size: var(--text-lead); line-height: 1.4; max-width: 26ch; }
-.card__facts { display: grid; gap: var(--space-sm); border-top: 1px solid currentColor; padding-top: var(--space-md); }
-.card__facts div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); }
-.card__facts dt { opacity: 0.72; }
-.card__facts dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.card__kind { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); }
+.card__kind .mark { width: auto; }
 .card__actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
 
 
@@ -414,8 +412,13 @@ html:has(.sc) { scroll-behavior: smooth; }
 @media (max-width: 40rem) { .featured { --pad: var(--space-md); } }
 .featured .card__inner::after { display: none; }
 .featured h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
-.featured h3 .mark { flex-basis: 100%; justify-content: flex-start; margin-bottom: var(--space-sm); }
 .featured h3 .card__owner { flex-basis: 100%; margin-bottom: 0; }
+.featured + .featured { margin-top: var(--space-xl); }
+/* The second featured card mirrors the first: screenshot left, text right. */
+@media (min-width: 60.0625rem) {
+	.featured + .featured .card__text { grid-column: 8 / -1; grid-row: 1; }
+	.featured + .featured .card__shot { grid-column: 1 / span 7; grid-row: 1; }
+}
 .side { margin-top: var(--space-3xl); display: grid; gap: var(--space-lg); }
 .side__title { font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
 .side__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }

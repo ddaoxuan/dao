@@ -27,17 +27,6 @@
 .focus__text { grid-column: 2; grid-row: 1; display: grid; gap: var(--space-lg); align-content: start; min-width: 0; }
 .focus__text h2 { text-wrap: balance; font-size: var(--text-section); line-height: 0.96; letter-spacing: -0.045em; max-width: 13ch; }
 .focus__lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 38ch; }
-.focus__facts {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-2xs) var(--space-lg);
-	padding-top: var(--space-sm);
-	border-top: 1px solid var(--color-rule);
-	max-width: 38rem;
-	font-size: var(--text-sm);
-	color: var(--color-quiet);
-	font-variant-numeric: tabular-nums;
-}
 /* The page-wide ring, drawn in ink here so it holds on the paper. */
 .focus :focus-visible { outline-color: var(--color-ink); }
 .focus__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }

@@ -21,10 +21,8 @@ export const PROJECTS: ProjectEntry[] = [
 		summary: "An open-source Next.js storefront with Shopify and Algolia. I’m its second largest contributor.",
 		period: null,
 		tone: "paper",
-		facts: [
-			{ term: "Stars", detail: "708" },
-			{ term: "My commits", detail: "103, second largest contributor" },
-		],
+		facts: [],
+		stars: { count: 708, repo: "Blazity/enterprise-commerce", href: "https://github.com/Blazity/enterprise-commerce" },
 		context: ["An open-source starter from Blazity for large Next.js storefronts, with Shopify as the commerce backend and Algolia for search."],
 		owned: null,
 		built: null,
@@ -39,10 +37,10 @@ export const PROJECTS: ProjectEntry[] = [
 	{
 		kind: "project",
 		slug: "listedai",
-		group: "side",
-		label: "Startup",
+		group: "startup",
+		label: "Startup, exited",
 		title: "ListedAI",
-		summary: "A directory of AI tools you can search and filter by category, cost and features. A startup I built.",
+		summary: "A directory of AI tools you can search and filter by category, cost and features. I built it and exited.",
 		period: null,
 		tone: "paper",
 		facts: [{ term: "Listings", detail: "5,618 in 158 categories (as the site showed in December 2026)" }],
@@ -147,6 +145,9 @@ export const PROJECTS: ProjectEntry[] = [
 ];
 
 export const OPEN_SOURCE = PROJECTS.filter((entry) => entry.group === "open-source");
+export const STARTUPS = PROJECTS.filter((entry) => entry.group === "startup");
+/** The featured cards: the open-source storefront, then the startup. */
+export const FEATURED = [...OPEN_SOURCE, ...STARTUPS];
 export const SIDE_PROJECTS = PROJECTS.filter((entry) => entry.group === "side");
 
 export function projectBySlug(slug: string) {

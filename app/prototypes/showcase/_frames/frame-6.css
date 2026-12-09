@@ -89,7 +89,7 @@
 /* ---------- Dotted rules: every hairline becomes a row of square dots ---------- */
 
 /* border-image swaps how a border is drawn without changing its width, so nothing shifts. */
-.sc[data-frame="6"] :is(.list > li, .feed-item, .article__note, .footer__grid, .card__facts) {
+.sc[data-frame="6"] :is(.list > li, .feed-item, .article__note, .footer__grid) {
 	border-image: repeating-linear-gradient(to right, var(--d-rule) 0 1px, transparent 1px 3px) 1;
 }
 .sc[data-frame="6"] :is(.list, .feed) {
@@ -98,7 +98,6 @@
 .sc[data-frame="6"] .toc ol {
 	border-image: repeating-linear-gradient(to bottom, var(--d-rule) 0 1px, transparent 1px 3px) 1;
 }
-.sc[data-frame="6"] .card__facts { border-image: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 3px) 1; }
 
 /* ---------- Nav: the current page sits on a bar of square dots ---------- */
 

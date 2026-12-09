@@ -10,8 +10,6 @@ import type { Frame } from "../_lib/site";
 
 /** Which fact each project's margin note quotes. Projects not listed get no note. */
 const PROJECT_NOTE_TERM: Record<string, string> = {
-	"enterprise-commerce": "My commits",
-	listedai: "Listings",
 	smakiazjisiemianowice: "Ownership",
 };
 
@@ -27,6 +25,8 @@ function Note({ term, detail }: { term: string; detail?: string }) {
 /** A project's fact beside its row on /projects. */
 export function ProjectMarginNote({ frame, slug }: { frame: Frame; slug: string }) {
 	if (frame !== "4") return null;
+	const stars = projectBySlug(slug)?.stars;
+	if (stars) return <Note term="GitHub stars" detail={stars.count.toLocaleString("en-GB")} />;
 	const term = PROJECT_NOTE_TERM[slug];
 	const fact = term ? projectBySlug(slug)?.facts.find((f) => f.term === term) : undefined;
 	return fact ? <Note term={fact.term} detail={fact.detail} /> : null;

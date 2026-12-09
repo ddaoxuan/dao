@@ -1,7 +1,8 @@
 import { DUMP, permalinkEntries } from "../_data/dump";
 import { entryPath, entryTitle } from "../_data/entries";
 import { PROFILE, SOCIAL } from "../_data/profile";
-import { OPEN_SOURCE, SIDE_PROJECTS } from "../_data/projects";
+import { OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
+import { starsPhrase } from "../_components/star-badge";
 import { WORK } from "../_data/work";
 import { absolute } from "../_lib/site";
 
@@ -19,7 +20,13 @@ export function GET() {
 		...WORK.map((entry) => `- [${entryTitle(entry)}](${absolute(entryPath(entry))}): ${entry.summary}`),
 		"",
 		"## Open source",
-		...OPEN_SOURCE.map((entry) => `- [${entryTitle(entry)}](${absolute(entryPath(entry))}): ${entry.summary}`),
+		...OPEN_SOURCE.map(
+			(entry) =>
+				`- [${entryTitle(entry)}](${absolute(entryPath(entry))}): ${entry.summary}${entry.stars ? ` (${starsPhrase(entry.stars)})` : ""}`,
+		),
+		"",
+		"## Startup",
+		...STARTUPS.map((entry) => `- [${entryTitle(entry)}](${absolute(entryPath(entry))}) (${entry.label}): ${entry.summary}`),
 		"",
 		"## Side projects",
 		...SIDE_PROJECTS.map(

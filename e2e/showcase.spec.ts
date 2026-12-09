@@ -195,22 +195,49 @@ test.describe("showcase pages", () => {
 		]);
 	});
 
-	test("projects lead with enterprise-commerce, then side projects in order", async ({ page }) => {
+	test("projects lead with enterprise-commerce, then the startup, then side projects in order", async ({ page }) => {
 		await page.goto(`${ROUTE}/projects`);
 		await expect(page.getByRole("heading", { level: 2, name: "Open source" })).toBeVisible();
+		await expect(page.locator('section[aria-labelledby="startup-head"] a.list-row--featured')).toHaveAttribute("href", /\/projects\/listedai/);
 		const side = page.locator('section[aria-labelledby="side-head"] a.list-row');
 		const order = await side.evaluateAll((rows) => rows.map((a) => a.getAttribute("href")?.split("/").pop()));
-		expect(order).toEqual(["listedai", "smakiazjisiemianowice", "land-visualizer", "places-visited"]);
+		expect(order).toEqual(["smakiazjisiemianowice", "land-visualizer", "places-visited"]);
 		await expect(page.getByText(/^Side project$/)).toHaveCount(0);
 		await page.goto(ROUTE);
-		await expect(page.locator(".featured")).toContainText("enterprise-commerce");
-		await expect(page.locator(".side__tile")).toHaveCount(4);
+		await expect(page.locator(".featured")).toHaveCount(2);
+		await expect(page.locator(".featured").nth(0)).toContainText("enterprise-commerce");
+		await expect(page.locator(".featured").nth(1)).toContainText("ListedAI");
+		await expect(page.locator(".featured").nth(1)).toContainText("Startup, exited");
+		await expect(page.locator(".side__tile")).toHaveCount(3);
 	});
 
-	test("ListedAI has a project page labelled Startup", async ({ page }) => {
+	test("enterprise-commerce shows only its stars, linking to the repo", async ({ page }) => {
+		const repo = "https://github.com/Blazity/enterprise-commerce";
+		await page.goto(ROUTE);
+		for (const scope of ["#focus", ".featured"]) {
+			const badge = page.locator(scope).first().getByRole("link", { name: /^708 stars on GitHub/ });
+			await expect(badge).toHaveAttribute("href", repo);
+			await expect(badge).toHaveAttribute("target", "_blank");
+		}
+		await expect(page.locator("main")).not.toContainText("commits");
+		await expect(page.locator("main")).not.toContainText("My commits");
+		await expect(page.locator(".featured").nth(1).locator(".stars")).toHaveCount(0);
+
+		await page.goto(`${ROUTE}/projects`);
+		await expect(page.locator('section[aria-labelledby="oss-head"] .stars')).toHaveAccessibleName("708 stars on GitHub");
+		await expect(page.locator("main")).not.toContainText("My commits");
+		await expect(page.locator('section[aria-labelledby="startup-head"] .list-row__facts')).toHaveCount(0);
+
+		await page.goto(`${ROUTE}/projects/enterprise-commerce`);
+		await expect(page.locator(".article__meta").getByRole("link", { name: /^708 stars on GitHub/ })).toHaveAttribute("href", repo);
+		await expect(page.locator(".article__meta")).not.toContainText("commits");
+	});
+
+	test("ListedAI has a project page labelled Startup, exited", async ({ page }) => {
 		await page.goto(`${ROUTE}/projects/listedai`);
 		await expect(page.getByRole("heading", { level: 1 })).toContainText("ListedAI");
-		await expect(page.locator(".article__meta")).toContainText("Startup");
+		await expect(page.locator(".article__meta")).toContainText("Startup, exited");
+		await expect(page.locator(".article__meta")).toContainText("Listings: 5,618");
 		await expect(page.locator(".article__link")).toHaveAttribute("href", "https://www.listedai.co/");
 	});
 

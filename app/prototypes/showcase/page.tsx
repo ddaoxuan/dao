@@ -8,7 +8,8 @@ import { Focus } from "./_focus/focus";
 import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
 import { PROFILE, SAME_AS } from "./_data/profile";
-import { OPEN_SOURCE, SIDE_PROJECTS } from "./_data/projects";
+import { FEATURED, SIDE_PROJECTS } from "./_data/projects";
+import { StarBadge } from "./_components/star-badge";
 import { Mark } from "./_components/mark";
 import { HOME_PAGE } from "./_data/pages";
 import { SourceMarginNote } from "./_frames/v4-notes";
@@ -51,27 +52,23 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 							<h2 id="projects-head">{HOME_PAGE.builtTitle}</h2>
 							<p>{HOME_PAGE.builtLead}</p>
 						</div>
-						{OPEN_SOURCE.map((project) => {
+						{FEATURED.map((project) => {
 							const shot = project.shots.find((s) => s.kind === "desktop");
 							const live = project.links[0];
 							return (
 								<article key={project.slug} className="featured card--paper">
 									<div className="card__inner">
 										<div className="card__text">
-											<h3>
+											<p className="card__kind">
 												<Mark slug={project.slug} />
+												{project.label}
+											</p>
+											<h3>
 												{project.owner ? <span className="card__owner">{project.owner}</span> : null}
 												{project.title}
 											</h3>
 											<p className="card__line">{project.summary}</p>
-											<dl className="card__facts">
-												{project.facts.slice(0, 2).map((fact) => (
-													<div key={fact.term}>
-														<dt>{fact.term}</dt>
-														<dd>{fact.detail}</dd>
-													</div>
-												))}
-											</dl>
+											{project.stars ? <StarBadge stars={project.stars} /> : null}
 											<p className="card__actions">
 												<Button className="button" render={<Link href={href(view, `/projects/${project.slug}`)} />}>
 													How I built it

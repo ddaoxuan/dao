@@ -34,8 +34,10 @@ export type WorkEntry = CaseStudy & {
 export type ProjectEntry = CaseStudy & {
 	kind: "project";
 	tone: "paper" | "field" | "night";
-	/** Open source leads and is featured; everything else reads as a side project. */
-	group: "open-source" | "side";
-	/** What it is, for the page meta: "Open source", "Startup", "Side project". */
+	/** Open source and the startup are featured; everything else reads as a side project. */
+	group: "open-source" | "startup" | "side";
+	/** What it is, for the page meta: "Open source", "Startup, exited", "Side project". */
 	label: string;
+	/** The repo's GitHub star count, shown as the star badge. The only metric a card carries. */
+	stars?: { count: number; repo: string; href: string };
 };

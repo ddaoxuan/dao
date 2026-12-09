@@ -33,6 +33,20 @@ test.describe("content negotiation", () => {
 		expect(og.headers()["content-type"]).toContain("image/png");
 	});
 
+	test("the Markdown and llms.txt carry stars, not commits, and ListedAI as an exited startup", async ({ request }) => {
+		const home = await (await request.get(ROUTE, { headers: MARKDOWN })).text();
+		const projects = await (await request.get(`${ROUTE}/projects`, { headers: MARKDOWN })).text();
+		const detail = await (await request.get(`${ROUTE}/projects/enterprise-commerce`, { headers: MARKDOWN })).text();
+		const llms = await (await request.get(`${ROUTE}/llms.txt`)).text();
+		for (const text of [home, projects, detail, llms]) {
+			expect(text).toContain("708 stars on GitHub");
+			expect(text).not.toMatch(/commits/i);
+		}
+		for (const text of [home, projects, llms]) expect(text).toContain("I built it and exited.");
+		expect(projects).toContain("## Startup");
+		expect(llms).toContain("## Startup");
+	});
+
 	test("an unknown page is still a 404", async ({ request }) => {
 		const res = await request.get(`${ROUTE}/nope`, { headers: MARKDOWN });
 		expect(res.status()).toBe(404);

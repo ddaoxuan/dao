@@ -6,11 +6,11 @@ import type { ReactNode } from "react";
 import { type AccentShape, FocusFollower, FocusMark } from "../_heroes/v3-accent";
 import { FOCUS, WEB_TOPICS as WEB, type WebTopic } from "../_data/focus";
 import { PROJECTS } from "../_data/projects";
+import { StarBadge } from "../_components/star-badge";
 import { href, type View } from "../_lib/site";
 import "./focus.css";
 
 const commerce = PROJECTS.find((p) => p.slug === "enterprise-commerce");
-const fact = (term: string) => commerce?.facts.find((f) => f.term === term)?.detail.split(",")[0] ?? "";
 
 function TopicLink({ link }: { link: NonNullable<WebTopic["link"]> }) {
 	return link.external ? (
@@ -73,15 +73,11 @@ export function Focus({ view }: { view: View }) {
 					Next.js <span className="nowrap">e-commerce</span>
 				</h2>
 				<p className="focus__lead">{commerce?.summary}</p>
-				<p className="focus__facts">
-					<span>{commerce?.owner}enterprise-commerce</span>
-					<span>{fact("My commits")} commits</span>
-					<span>{fact("Stars")} stars</span>
-				</p>
 				<p className="focus__actions">
 					<Button className="button" render={<Link href={href(view, "/projects/enterprise-commerce")} />}>
 						enterprise-commerce
 					</Button>
+					{commerce?.stars ? <StarBadge stars={commerce.stars} /> : null}
 				</p>
 			</Sec>
 
