@@ -1,0 +1,155 @@
+import commerceShot from "../_images/commerce.jpg";
+import landShot from "../_images/land.jpg";
+import listedDesktop from "../_images/listed-desktop.jpg";
+import listedDetail from "../_images/listed-detail.jpg";
+import listedMobile from "../_images/listed-mobile.jpg";
+import placesShot from "../_images/places.jpg";
+import smakiDesktop from "../_images/smaki-desktop.jpg";
+import smakiDetail from "../_images/smaki-detail.jpg";
+import smakiMobile from "../_images/smaki-mobile.jpg";
+import type { ProjectEntry } from "./types";
+
+// Facts come from the live sites, their public repos (package.json) and the brief. Unknowns are null.
+export const PROJECTS: ProjectEntry[] = [
+	{
+		kind: "project",
+		slug: "enterprise-commerce",
+		group: "open-source",
+		label: "Open source",
+		title: "enterprise-commerce",
+		owner: "Blazity/",
+		summary: "An open-source Next.js storefront with Shopify and Algolia. I’m its second largest contributor.",
+		period: null,
+		tone: "paper",
+		facts: [],
+		stars: { count: 708, repo: "Blazity/enterprise-commerce", href: "https://github.com/Blazity/enterprise-commerce" },
+		context: ["An open-source starter from Blazity for large Next.js storefronts, with Shopify as the commerce backend and Algolia for search."],
+		owned: null,
+		built: null,
+		impact: null,
+		stack: ["Next.js", "Shopify", "Algolia"],
+		links: [
+			{ label: "Open the demo", href: "https://next-enterprise-commerce.vercel.app" },
+			{ label: "Source on GitHub", href: "https://github.com/Blazity/enterprise-commerce" },
+		],
+		shots: [{ src: commerceShot, alt: "The enterprise-commerce demo storefront: a kayak hero, category menu and search.", kind: "desktop" }],
+	},
+	{
+		kind: "project",
+		slug: "listedai",
+		group: "startup",
+		label: "Startup, exited",
+		title: "ListedAI",
+		summary: "A directory of AI tools you can search and filter by category, cost and features. I built it and exited.",
+		period: null,
+		tone: "paper",
+		facts: [{ term: "Listings", detail: "5,618 in 158 categories (as the site showed in December 2026)" }],
+		context: [
+			"ListedAI is a directory of AI tools: each tool gets a card with a screenshot, sorted into categories and subcategories, with new listings added daily.",
+		],
+		owned: null,
+		built: [
+			"Category and subcategory pages with tool counts, search and sorting.",
+			"Filters for cost (free, freemium, free trial, paid) and features such as an API, a browser extension or open source.",
+			"Favourites, a page of tools added today, and forms to submit or sponsor a tool.",
+		],
+		impact: null,
+		stack: ["Next.js", "Vercel"],
+		links: [{ label: "listedai.co", href: "https://www.listedai.co/" }],
+		shots: [
+			{ src: listedDesktop, alt: "ListedAI home page on desktop: the category sidebar, filters and a grid of AI tool cards.", kind: "desktop" },
+			{ src: listedDetail, alt: "ListedAI image and design category page with subcategory cards and their tool counts.", kind: "desktop" },
+			{ src: listedMobile, alt: "ListedAI home page on a phone.", kind: "mobile" },
+		],
+	},
+	{
+		kind: "project",
+		slug: "smakiazjisiemianowice",
+		group: "side",
+		label: "Side project",
+		title: "Smaki Azji",
+		summary: "The website for my cousin’s Thai and Vietnamese restaurant in Siemianowice Śląskie. I built it and run it.",
+		period: null,
+		tone: "field",
+		facts: [
+			{ term: "Site", detail: "smakiazjisiemianowice.pl" },
+			{ term: "Ownership", detail: "Built and run end to end" },
+			{ term: "Language", detail: "Polish" },
+		],
+		context: [
+			"Smaki Azji is a family Thai and Vietnamese restaurant on ul. Śląska in Siemianowice Śląskie, open every day for eating in and takeaway.",
+			"The site is where people read the menu, find the restaurant and order takeaway.",
+		],
+		owned: ["The whole site, end to end: design, build and keeping it running."],
+		built: [
+			"A home page with a background video and sliders of recommended dishes and categories.",
+			"A menu in 19 categories, a page for every category and a page for every dish, with its description, price and similar dishes.",
+			"Takeaway ordering through an embedded Pyszne.pl widget, with an order bar at the top of every page.",
+			"A contact page with a map, opening hours, phone and email, and answers to common questions.",
+		],
+		impact: null,
+		stack: ["Next.js (App Router)", "Vercel", "Vercel Blob"],
+		links: [{ label: "Open the site", href: "https://smakiazjisiemianowice.pl/" }],
+		shots: [
+			{ src: smakiDesktop, alt: "Smaki Azji home page on desktop: noodles lifted from a flaming wok behind the restaurant’s name, under an orange order bar.", kind: "desktop" },
+			{ src: smakiDetail, alt: "Smaki Azji menu page with the Pyszne.pl ordering box and cards for new dishes.", kind: "desktop" },
+			{ src: smakiMobile, alt: "Smaki Azji home page on a phone.", kind: "mobile" },
+		],
+	},
+	{
+		kind: "project",
+		slug: "land-visualizer",
+		group: "side",
+		label: "Side project",
+		title: "land-visualizer",
+		summary: "Plan a garden over a bird’s-eye view of your land.",
+		period: null,
+		tone: "night",
+		facts: [{ term: "Interface", detail: "Polish" }],
+		context: ["A small planner for a plot of land: set its size in metres, add what you want on it and move things around at scale."],
+		owned: ["Everything: the idea, the design and the code."],
+		built: [
+			"A plot drawn to scale from its width and length in metres.",
+			"Elements with their own sizes, dragged into place on the plot.",
+			"Saved layouts you can switch between, delete and share.",
+		],
+		impact: null,
+		stack: ["Next.js 14", "nuqs", "react-draggable", "Radix UI", "Tailwind CSS"],
+		links: [
+			{ label: "Open the app", href: "https://land-visualizer.vercel.app" },
+			{ label: "Source on GitHub", href: "https://github.com/ddaoxuan/land-visualizer" },
+		],
+		shots: [{ src: landShot, alt: "land-visualizer with a 100 by 60 metre plot holding a house, terrace, vegetable patch, orchard and greenhouse.", kind: "desktop" }],
+	},
+	{
+		kind: "project",
+		slug: "places-visited",
+		group: "side",
+		label: "Side project",
+		title: "places-visited",
+		summary: "A globe of the countries we’ve been to, pinned and counted.",
+		period: null,
+		tone: "paper",
+		facts: [],
+		context: ["A 3D globe you can turn, with a pin and a visit count on each country we’ve been to together."],
+		owned: ["Everything: the idea, the design and the code."],
+		built: ["A 3D Earth you can drag to turn.", "Pins with a label and a visit count for each country."],
+		impact: null,
+		stack: ["Next.js 14", "three.js", "React Three Fiber", "drei"],
+		links: [
+			{ label: "Open the app", href: "https://places-visited-olive.vercel.app" },
+			{ label: "Source on GitHub", href: "https://github.com/ddaoxuan/places-visited" },
+		],
+		shots: [{ src: placesShot, alt: "places-visited: a 3D globe turned to Europe with pins on the United Kingdom, Poland, Spain, Greece and Turkey.", kind: "desktop" }],
+	},
+];
+
+export const OPEN_SOURCE = PROJECTS.filter((entry) => entry.group === "open-source");
+export const STARTUPS = PROJECTS.filter((entry) => entry.group === "startup");
+/** The featured cards: the open-source storefront, then the startup. */
+export const FEATURED = [...OPEN_SOURCE, ...STARTUPS];
+export const SIDE_PROJECTS = PROJECTS.filter((entry) => entry.group === "side");
+
+export function projectBySlug(slug: string) {
+	return PROJECTS.find((entry) => entry.slug === slug);
+}

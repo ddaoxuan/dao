@@ -1,0 +1,284 @@
+/* Hallmark · shape: frame layer over every showcase page (?frame=2, Blueprint) · genre: modern-minimal · theme: custom · job: hire · idea: "every page is a drawing sheet: rulers on two edges, the page head measured in rem, registration marks at the corners, a title block to close it" · vibe: "measured, technical, quiet"
+ * paper: palette tokens · accent: palette tokens (signal marks the current sheet) · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code), 10 to 12px, numerals and sentence case · hero: untouched, measured from outside · nav: mono links, the current one underlined by a dimension line · footer: a title-block table (drawn by, sheet, scale, units, palette, plot date) · imagery: none · signature: the live dimension lines that read the page's real size in rem
+ * axes: light/grotesk-heavy/cool · posture: restrained (hairlines in each surface's rule token, nothing moves) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, drafting marks can turn into costume; every number on the sheet is measured or real (ruler px, rem sizes, the plot date), nothing is invented */
+/* Hallmark · dismissed eyebrow · ruler numerals, coordinates and grid refs are small mono figures, not tracked caps, and the overlay is hidden from assistive tech */
+
+/* Frame 2 (Blueprint). Everything here applies only under [data-frame="2"]. */
+
+.sc[data-frame="2"] {
+	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+	/* Registration marks sit half a gutter outside the content edge, on the container's own grid. */
+	--bp-rail: max(calc(var(--gutter) / 2), calc((100% - var(--container)) / 2 + var(--gutter) / 2));
+	--bp-m: 17px;
+	--bp-h: 8px;
+	--bp-r: 5.5px;
+}
+
+/* Surface tones: line (hairline ink), text (numerals, 4.5:1 on the surface), chip (the surface itself, to break a line under a label). */
+.sc[data-frame="2"],
+.sc[data-frame="2"] .bp-tone--paper {
+	--bp-line: color-mix(in oklab, var(--color-rule) 62%, var(--color-quiet));
+	--bp-text: var(--color-quiet);
+	--bp-chip: var(--color-paper);
+}
+.sc[data-frame="2"] :is(.hero, .pagebar, .about, .footer, .frame-band--field, .bp-block),
+.sc[data-frame="2"] .bp-tone--field {
+	--bp-line: var(--color-field-rule);
+	--bp-text: color-mix(in oklab, var(--color-field-ink) 82%, var(--color-field));
+	--bp-chip: var(--color-field);
+}
+.sc[data-frame="2"] :is(.projects, .frame-band--night),
+.sc[data-frame="2"] .bp-tone--night {
+	--bp-line: color-mix(in oklab, var(--color-night-rule) 70%, var(--color-night-quiet));
+	--bp-text: var(--color-night-quiet);
+	--bp-chip: var(--color-night);
+}
+
+/* ---------- Registration marks: a crosshair in a circle, drawn with gradients in the surface's line ---------- */
+
+.sc[data-frame="2"] .pagebar { position: relative; }
+.sc[data-frame="2"] :is(.hero, .pagebar)::after,
+.sc[data-frame="2"] .bp-block::after,
+.sc[data-frame="2"] .frame-band::after {
+	content: "";
+	position: absolute;
+	left: calc(var(--bp-rail) - var(--bp-h));
+	right: calc(var(--bp-rail) - var(--bp-h));
+	height: var(--bp-m);
+	z-index: var(--z-raised);
+	pointer-events: none;
+	background:
+		radial-gradient(circle, transparent calc(var(--bp-r) - 0.5px), var(--bp-line) calc(var(--bp-r) - 0.5px) calc(var(--bp-r) + 0.5px), transparent calc(var(--bp-r) + 0.5px)) left 0 top 0 / var(--bp-m) var(--bp-m) no-repeat,
+		linear-gradient(var(--bp-line), var(--bp-line)) left 0 top var(--bp-h) / var(--bp-m) 1px no-repeat,
+		linear-gradient(var(--bp-line), var(--bp-line)) left var(--bp-h) top 0 / 1px var(--bp-m) no-repeat,
+		radial-gradient(circle, transparent calc(var(--bp-r) - 0.5px), var(--bp-line) calc(var(--bp-r) - 0.5px) calc(var(--bp-r) + 0.5px), transparent calc(var(--bp-r) + 0.5px)) right 0 top 0 / var(--bp-m) var(--bp-m) no-repeat,
+		linear-gradient(var(--bp-line), var(--bp-line)) right 0 top var(--bp-h) / var(--bp-m) 1px no-repeat,
+		linear-gradient(var(--bp-line), var(--bp-line)) right var(--bp-h) top 0 / 1px var(--bp-m) no-repeat;
+}
+/* Page corners: level with the nav row at the top, under the title block at the bottom. */
+.sc[data-frame="2"] :is(.hero, .pagebar)::after { top: calc(36px - var(--bp-h)); }
+.sc[data-frame="2"] .bp-block::after { bottom: calc(var(--space-lg) - var(--bp-h)); }
+/* Section corners: on the centre line of each band. */
+.sc[data-frame="2"] .frame-band::after { top: calc(50% - var(--bp-h)); }
+
+/* ---------- Bands: a dash-dot centre line between two marks, a section index and a grid ref ---------- */
+
+.sc[data-frame="2"] main { counter-reset: bp-band; }
+.sc[data-frame="2"] .frame-band {
+	position: relative;
+	z-index: 1;
+	border: 0;
+	counter-increment: bp-band;
+}
+.sc[data-frame="2"] .frame-band::before {
+	content: "";
+	position: absolute;
+	left: calc(var(--bp-rail) + var(--bp-h) + var(--space-xs));
+	right: calc(var(--bp-rail) + var(--bp-h) + var(--space-xs));
+	top: 50%;
+	height: 1px;
+	pointer-events: none;
+	background: repeating-linear-gradient(to right, var(--bp-line) 0 40px, transparent 40px 46px, var(--bp-line) 46px 49px, transparent 49px 55px);
+}
+.sc[data-frame="2"] .frame-band__row { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+.sc[data-frame="2"] .frame-label,
+.sc[data-frame="2"] .frame-band__row::after {
+	position: relative;
+	padding-inline: var(--space-xs);
+	margin-inline: calc(-1 * var(--space-xs));
+	background: var(--bp-chip);
+	color: var(--bp-text);
+	font-family: var(--font-code);
+	font-size: 0.75rem;
+	line-height: 1.3;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+}
+/* Grid ref: one sheet zone per band, A1, B1, C1. */
+.sc[data-frame="2"] .frame-band__row::after { content: "Zone " counter(bp-band, upper-alpha) "1" / ""; }
+
+.sc[data-frame="2"] .frame-band + :is(section, .focus) { padding-top: var(--section-gap-s); }
+.sc[data-frame="2"] .frame-band + .latest { padding-top: var(--section-gap-s); }
+
+/* Inner pages: each list group and each article section gets its zone ref. Generated, and silent to screen readers. */
+.sc[data-frame="2"] .lists { counter-reset: bp-zone; }
+.sc[data-frame="2"] .article__body { counter-reset: bp-zone; }
+.sc[data-frame="2"] .list-group__title::before,
+.sc[data-frame="2"] .article__body > .prose-h2::before {
+	counter-increment: bp-zone;
+	content: "A" counter(bp-zone) / "";
+	display: block;
+	width: fit-content;
+	margin-bottom: var(--space-xs);
+	padding: 1px var(--space-2xs);
+	border: 1px solid var(--bp-line);
+	font-family: var(--font-code);
+	font-size: 0.6875rem;
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: 0;
+	color: var(--bp-text);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Nav: mono sheet names, the current one underlined by a small dimension line ---------- */
+
+.sc[data-frame="2"] .site-nav [data-slot="navigation-menu-list"] > li:not(.site-nav__home) [data-slot="navigation-menu-link"] {
+	font-family: var(--font-code);
+	font-size: 0.8125rem;
+}
+.sc[data-frame="2"] .site-nav__home { margin-right: var(--space-md); }
+.sc[data-frame="2"] .site-nav [data-slot="navigation-menu-link"] { padding-bottom: var(--space-sm); }
+.sc[data-frame="2"] .site-nav [data-slot="navigation-menu-link"] { position: relative; }
+.sc[data-frame="2"] .site-nav [data-slot="navigation-menu-link"][data-current] { text-decoration: none; }
+/* Drawn on its own layer under the text, so the label keeps a plain ground. */
+.sc[data-frame="2"] .site-nav [data-slot="navigation-menu-link"][data-current]::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 7px;
+	pointer-events: none;
+	background:
+		linear-gradient(var(--color-signal), var(--color-signal)) left 0 bottom 3px / 100% 1px no-repeat,
+		linear-gradient(var(--color-signal), var(--color-signal)) left 0 bottom 0 / 1px 7px no-repeat,
+		linear-gradient(var(--color-signal), var(--color-signal)) right 0 bottom 0 / 1px 7px no-repeat;
+}
+.sc[data-frame="2"] .topbar .copy-md {
+	border-radius: 0;
+	font-family: var(--font-code);
+	font-size: 0.75rem;
+}
+
+/* ---------- Footer: the colophon becomes the top rows of a title block ---------- */
+
+.sc[data-frame="2"] .footer__grid {
+	gap: 0;
+	align-items: stretch;
+	padding-block: var(--space-xl) 0;
+	border-top: 0;
+}
+.sc[data-frame="2"] :is(.footer__grid, .bp-block__grid) > * {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	min-height: 56px;
+	margin: 0;
+	padding: var(--space-sm) var(--space-md);
+	/* Each cell draws its left and top edges inside, its right and bottom outside, so neighbours share one hairline. */
+	box-shadow: inset 1px 0 0 var(--bp-line), inset 0 1px 0 var(--bp-line), 1px 0 0 var(--bp-line), 0 1px 0 var(--bp-line);
+}
+.sc[data-frame="2"] .footer__top { justify-self: stretch; justify-content: center; }
+.sc[data-frame="2"] .footer__name { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-3xs); }
+.sc[data-frame="2"] .footer__name::before,
+.sc[data-frame="2"] .bp-block__term {
+	font-family: var(--font-code);
+	font-size: 0.6875rem;
+	line-height: 1.3;
+	color: var(--bp-text);
+}
+.sc[data-frame="2"] .footer__name::before { content: "Drawn by" / ""; }
+.sc[data-frame="2"] .footer__agents { gap: var(--space-xs); }
+.sc[data-frame="2"] .footer__llms { font-family: var(--font-code); }
+
+.sc[data-frame="2"] .bp-block {
+	position: relative;
+	background: var(--color-field);
+	color: var(--color-field-ink);
+}
+.sc[data-frame="2"] .bp-block__grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	padding-bottom: var(--space-3xl);
+	font-size: var(--text-sm);
+}
+.sc[data-frame="2"] .bp-block__grid > * { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-3xs); }
+.sc[data-frame="2"] .bp-block__value { font-family: var(--font-code); font-size: 0.8125rem; overflow-wrap: anywhere; }
+
+/* ---------- The measured overlay (v2-overlay.tsx): rulers, coordinates, dimension lines ---------- */
+
+.sc[data-frame="2"] .bp-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	overflow: hidden;
+	pointer-events: none;
+	font-family: var(--font-code);
+	font-variant-numeric: tabular-nums;
+}
+.sc[data-frame="2"] :is(.bp-ruler, .bp-ruler-corner, .bp-num, .bp-coord, .bp-dims, .bp-dim-label) { position: absolute; }
+
+/* Left ruler: fine ticks every 8px, longer every 40px, longest every 160px, hanging from the inner edge. */
+.sc[data-frame="2"] .bp-ruler--y {
+	left: 0;
+	border-right: 1px solid var(--bp-line);
+	background-image:
+		linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px);
+	background-size: 12px 160px, 8px 40px, 4px 8px;
+	background-position-x: right;
+	background-repeat: repeat-y;
+}
+/* Top ruler: the same scale across, from the corner box to the dimension column. */
+.sc[data-frame="2"] .bp-ruler--x {
+	top: 0;
+	border-bottom: 1px solid var(--bp-line);
+	background-image:
+		linear-gradient(to right, var(--bp-line) 1px, transparent 1px),
+		linear-gradient(to right, var(--bp-line) 1px, transparent 1px),
+		linear-gradient(to right, var(--bp-line) 1px, transparent 1px);
+	background-size: 160px 10px, 40px 6px, 8px 3px;
+	/* The ruler starts 18px in, so the pattern is shifted back to read page x. */
+	background-position: -18px 100%;
+	background-repeat: repeat-x;
+}
+.sc[data-frame="2"] .bp-ruler-corner { top: 0; left: 0; border-right: 1px solid var(--bp-line); border-bottom: 1px solid var(--bp-line); }
+
+.sc[data-frame="2"] .bp-num { font-size: 0.5625rem; line-height: 1; color: var(--bp-text); white-space: nowrap; }
+.sc[data-frame="2"] .bp-num--y { left: 1px; margin-top: var(--space-2xs); writing-mode: vertical-rl; transform: rotate(180deg); }
+.sc[data-frame="2"] .bp-num--x { top: 1px; margin-left: var(--space-2xs); }
+.sc[data-frame="2"] .bp-coord {
+	left: 24px;
+	margin-top: var(--space-2xs);
+	font-size: 0.625rem;
+	line-height: 1;
+	color: var(--bp-text);
+	white-space: nowrap;
+}
+
+.sc[data-frame="2"] .bp-dims { top: 0; left: 0; overflow: visible; }
+.sc[data-frame="2"] .bp-dims g { color: var(--bp-line); }
+.sc[data-frame="2"] .bp-dims line { stroke: currentColor; stroke-width: 1; shape-rendering: crispEdges; }
+.sc[data-frame="2"] .bp-dims polygon { fill: currentColor; }
+/* Extension lines: a gap at the object, then a fine dash out to the dimension. */
+.sc[data-frame="2"] .bp-dims .bp-ext { stroke-dasharray: 2 3; }
+.sc[data-frame="2"] .bp-dim-label {
+	padding: 1px var(--space-xs);
+	background: var(--bp-chip);
+	color: var(--bp-text);
+	font-size: 0.6875rem;
+	line-height: 1.2;
+	white-space: nowrap;
+	transform: translate(-50%, -50%);
+}
+.sc[data-frame="2"] .bp-dim-label--y { transform: translate(-50%, -50%) rotate(-90deg); }
+
+/* ---------- Narrow screens: no rulers or dimensions; marks, bands and the title block stay ---------- */
+
+@media (max-width: 60rem) {
+	.sc[data-frame="2"] .bp-overlay { display: none; }
+	.sc[data-frame="2"] .footer__grid > * { min-height: 48px; }
+	.sc[data-frame="2"] .footer__top { justify-content: flex-start; }
+	.sc[data-frame="2"] .bp-block__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.sc[data-frame="2"] .bp-block__cell:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+	.sc[data-frame="2"] { --bp-m: 13px; --bp-h: 6px; --bp-r: 4px; }
+	.sc[data-frame="2"] .frame-band__row { min-height: 48px; }
+	/* The nav row is full on a phone; the page corners keep only the title block's marks. */
+	.sc[data-frame="2"] :is(.hero, .pagebar)::after { display: none; }
+	.sc[data-frame="2"] .bp-block__grid { padding-bottom: var(--space-2xl); }
+}

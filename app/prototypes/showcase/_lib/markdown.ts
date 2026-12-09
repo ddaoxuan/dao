@@ -1,0 +1,209 @@
+// Each page as Markdown, for the Copy as Markdown button. Built on the server from the same data the page renders.
+
+import { KIND_LABEL, dumpBySlug, feedOrder, permalinkEntries } from "../_data/dump";
+import type { Block, DumpEntry } from "../_data/dump-types";
+import { ENTRIES, type Entry, entryBySlug, entryPath, entryTitle, entryWhen } from "../_data/entries";
+import { FOCUS, WEB_TOPICS } from "../_data/focus";
+import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages";
+import { PROFILE, SOCIAL } from "../_data/profile";
+import { FEATURED, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
+import type { ProjectEntry } from "../_data/types";
+import { starsPhrase } from "../_components/star-badge";
+import { WORK } from "../_data/work";
+import { BASE, absolute } from "./site";
+
+/** Joins sections with one blank line between them and a trailing newline. */
+function doc(parts: (string | null | false | undefined)[]): string {
+	return `${parts.filter((part): part is string => Boolean(part)).join("\n\n").trim()}\n`;
+}
+
+function list(items: string[], ordered = false): string {
+	return items.map((item, i) => `${ordered ? `${i + 1}.` : "-"} ${item}`).join("\n");
+}
+
+function entryLine(entry: Entry): string {
+	const stars = entry.kind === "project" && entry.stars ? ` (${starsPhrase(entry.stars)})` : "";
+	return `[${entryTitle(entry)}](${absolute(entryPath(entry))}): ${entry.summary}${stars}`;
+}
+
+/** A project's facts for its Markdown meta list: its label, the star count, then its own facts. */
+export function projectMeta(entry: ProjectEntry): string[] {
+	return [entry.label, entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null, ...entry.facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(
+		(item): item is string => Boolean(item),
+	);
+}
+
+function dumpLine(entry: DumpEntry): string {
+	const target = entry.external
+		? entry.external.href
+		: absolute(entry.permalink ? `/dump/${entry.slug}` : `/dump#${entry.slug}`);
+	const kind = entry.external ? `published on ${entry.external.site}` : KIND_LABEL[entry.kind];
+	return `[${entry.title}](${target}) (${entry.date}, ${kind})`;
+}
+
+export function blocksToMarkdown(blocks: Block[]): string {
+	return blocks
+		.map((block) => {
+			switch (block.type) {
+				case "p":
+					return block.text;
+				case "h2":
+					return `## ${block.text}`;
+				case "h3":
+					return `### ${block.text}`;
+				case "ul":
+					return list(block.items);
+				case "ol":
+					return list(block.items, true);
+				case "code":
+					return `${block.filename ? `\`${block.filename}\`\n\n` : ""}\`\`\`${block.lang}\n${block.code}\n\`\`\``;
+				case "quote":
+					return `> ${block.text}`;
+			}
+		})
+		.join("\n\n");
+}
+
+export function homeMarkdown(): string {
+	const latest = feedOrder().slice(0, 4);
+	return doc([
+		`# ${PROFILE.name}`,
+		`${PROFILE.tagline}\n\n${PROFILE.lead}`,
+		`## ${FOCUS.agentsTitle}`,
+		FOCUS.agentsLead,
+		`## ${FOCUS.commerceTitle}`,
+		OPEN_SOURCE.map((entry) => `${entry.summary}${entry.stars ? ` ${entry.owner ?? ""}${entry.title} has ${starsPhrase(entry.stars)}.` : ""}`).join(" "),
+		`## ${FOCUS.webTitle}`,
+		list(
+			WEB_TOPICS.map(
+				(topic) => `${topic.title}${topic.aside ? ` (${topic.aside})` : ""}: ${topic.line}${topic.link ? ` ${topic.link.external ? topic.link.href : absolute(topic.link.href.replace(BASE, ""))}` : ""}`,
+			),
+		),
+		`## ${HOME_PAGE.builtTitle}`,
+		HOME_PAGE.builtLead,
+		list([...FEATURED.map((entry) => `${entryLine(entry)} (${entry.label})`), ...SIDE_PROJECTS.map(entryLine)]),
+		`## ${HOME_PAGE.dumpTitle}`,
+		HOME_PAGE.dumpLead,
+		list(latest.map(dumpLine)),
+		`The whole dump: ${absolute("/dump")}`,
+		"## About",
+		HOME_PAGE.about,
+		`More: ${absolute("/about")}`,
+		"## Elsewhere",
+		list(SOCIAL.map((link) => `${link.label}: ${link.canonical}`)),
+	]);
+}
+
+export function projectsMarkdown(): string {
+	return doc([
+		`# ${PROJECTS_PAGE.title}`,
+		PROJECTS_PAGE.lead,
+		"## Work",
+		list(WORK.map((entry) => `${entryLine(entry)} (${entryWhen(entry) ?? "dates to come"})`)),
+		"## Open source",
+		list(OPEN_SOURCE.map(entryLine)),
+		"## Startup",
+		list(STARTUPS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
+		"## Side projects",
+		list(SIDE_PROJECTS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
+	]);
+}
+
+function section(title: string, body: string | null): string {
+	return `## ${title}\n\n${body ?? "To come."}`;
+}
+
+export function entryMarkdown(entry: Entry): string {
+	const meta =
+		entry.kind === "work"
+			? [entryWhen(entry) ?? "Dates to come", entry.company].filter(Boolean)
+			: projectMeta(entry);
+	const published =
+		entry.kind === "work" && entry.published?.length
+			? list(entry.published.map((piece) => `Published: [${piece.title}](${piece.href}) (${piece.site}, ${piece.date})`))
+			: null;
+	return doc([
+		`# ${entryTitle(entry)}`,
+		entry.summary,
+		list(meta.filter((item): item is string => Boolean(item))),
+		entry.links.length ? list(entry.links.map((link) => `[${link.label}](${link.href})`)) : null,
+		published,
+		section("Context", entry.context ? entry.context.join("\n\n") : null),
+		section("What I owned", entry.owned ? list(entry.owned) : null),
+		section("What I built", entry.built ? list(entry.built, true) : null),
+		section("Impact", entry.impact ? list(entry.impact) : null),
+		`Source: ${absolute(entryPath(entry))}`,
+	]);
+}
+
+export function aboutMarkdown(): string {
+	return doc([
+		`# ${ABOUT_PAGE.title}`,
+		...ABOUT_PAGE.bio,
+		"## Experience",
+		list(WORK.map((entry) => `${entryLine(entry)} (${entryWhen(entry) ?? "dates to come"})`)),
+		"## Elsewhere",
+		list(SOCIAL.map((link) => `${link.label}: ${link.canonical}`)),
+	]);
+}
+
+function feedEntry(entry: DumpEntry): string {
+	const kind = entry.external ? entry.external.site : KIND_LABEL[entry.kind];
+	const head = `## ${entry.title}\n\n${entry.date}, ${kind}`;
+	if (entry.external) {
+		return `${head}\n\n${entry.summary ?? ""}\n\nPublished on ${entry.external.site}${entry.external.series ? `, in ${entry.external.series}` : ""}: ${entry.external.href}`;
+	}
+	if (entry.permalink) {
+		return `${head}\n\n${entry.summary ?? ""}\n\nRead the note: ${absolute(`/dump/${entry.slug}`)}`;
+	}
+	const link = entry.link ? `[${entry.link.label}](${entry.link.href})\n\n` : "";
+	return `${head}\n\n${link}${blocksToMarkdown(entry.body)}`;
+}
+
+export function dumpMarkdown(): string {
+	return doc([`# ${DUMP_PAGE.title}`, DUMP_PAGE.lead, ...feedOrder().map(feedEntry)]);
+}
+
+export function dumpEntryMarkdown(entry: DumpEntry): string {
+	return doc([
+		`# ${entry.title}`,
+		entry.summary,
+		`${entry.date}, by ${PROFILE.name}`,
+		blocksToMarkdown(entry.body),
+		`Source: ${absolute(`/dump/${entry.slug}`)}`,
+	]);
+}
+
+/**
+ * The Markdown for a route below BASE, as segments ([] is home, ["dump", slug] a note), or null when there is none.
+ * Serves content negotiation: the same document Copy as Markdown gives, for agents sending Accept: text/markdown.
+ */
+export function markdownFor(segments: string[]): string | null {
+	const [section, slug, ...rest] = segments;
+	if (rest.length) return null;
+	if (!section) return homeMarkdown();
+	if (section === "projects") {
+		if (!slug) return projectsMarkdown();
+		const entry = entryBySlug(slug);
+		return entry ? entryMarkdown(entry) : null;
+	}
+	if (section === "about") return slug ? null : aboutMarkdown();
+	if (section === "dump") {
+		if (!slug) return dumpMarkdown();
+		const entry = dumpBySlug(slug);
+		return entry?.permalink ? dumpEntryMarkdown(entry) : null;
+	}
+	return null;
+}
+
+/** Every route that has a Markdown form, as segments, for static generation. */
+export function markdownRoutes(): string[][] {
+	return [
+		[],
+		["projects"],
+		...ENTRIES.map((entry) => ["projects", entry.slug]),
+		["about"],
+		["dump"],
+		...permalinkEntries().map((entry) => ["dump", entry.slug]),
+	];
+}

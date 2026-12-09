@@ -1,0 +1,264 @@
+/* Hallmark · shape: frame layer over every showcase page (?frame=4) · genre: modern-minimal · theme: custom · job: hire · idea: "an editorial grid laid over the site: twelve visible columns, the first two kept as a margin for big outlined section numbers and small marginal notes, a faint baseline ruled at the top of each section" · vibe: "a magazine page, set on a grid you can see"
+ * paper: palette tokens · accent: palette tokens · display: Geist 700, outlined for the section numbers · body: Geist 400 · labels: Geist, a step smaller, sentence case, in the quiet tone · hero: untouched, the columns run behind it · nav: the wordmark fills the margin columns, the links start on column 3 with the text · footer: shared colophon over the columns · imagery: none · signature: the outlined numbers hanging in the margin beside each section
+ * axes: light/grotesk-heavy/cool · posture: restrained (lines are rule tokens; the only motion is the column tint fading in on hover, opacity only) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, big outlined numerals are a known editorial move; they sit in a real margin column the text is set against, and every margin note quotes a fact from the data */
+/* Hallmark · dismissed eyebrow · the margin heads ("Focus", "Projects") are the existing band labels set small in sentence case beside the section, hidden from assistive tech as duplicates */
+
+/* Frame 4 (editorial grid). Everything here applies only under [data-frame="4"]. */
+
+.sc[data-frame="4"] {
+	/* The grid box: the container's content box, so the columns are the page's real columns. */
+	--f4-edge: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+	--f4-cols: 12;
+	/* The margin: the first two of twelve columns. Zero until the screen is wide enough to give them up. */
+	--f4-margin: 0px;
+	--f4-lead: 24px;
+	--f4-num: clamp(4rem, 7vw, 6.5rem);
+	--f4-top: var(--section-gap-s);
+	--f4-line: var(--color-rule);
+	--f4-grid: color-mix(in oklab, var(--color-rule) 70%, transparent);
+	--f4-base: color-mix(in oklab, var(--color-rule) 55%, transparent);
+	--f4-tint: color-mix(in oklab, var(--color-rule) 24%, transparent);
+	--f4-surface: var(--color-paper);
+	--f4-mark: var(--color-quiet);
+}
+
+/* Each surface brings its own line tone: rule on paper, field rule on the field, night rule on the night band. */
+.sc[data-frame="4"] :is(.hero, .pagebar, .about, .footer, .frame-band--field) {
+	--f4-line: var(--color-field-rule);
+	--f4-grid: color-mix(in oklab, var(--color-field-rule) 55%, transparent);
+	--f4-base: color-mix(in oklab, var(--color-field-rule) 40%, transparent);
+	--f4-tint: color-mix(in oklab, var(--color-field-ink) 6%, transparent);
+	--f4-surface: var(--color-field);
+	--f4-mark: color-mix(in oklab, var(--color-field-ink) 80%, var(--color-field));
+}
+.sc[data-frame="4"] :is(.projects, .frame-band--night) {
+	--f4-line: var(--color-night-rule);
+	--f4-grid: color-mix(in oklab, var(--color-night-rule) 75%, transparent);
+	--f4-base: color-mix(in oklab, var(--color-night-rule) 55%, transparent);
+	--f4-tint: color-mix(in oklab, var(--color-night-ink) 5%, transparent);
+	--f4-surface: var(--color-night);
+	--f4-mark: var(--color-night-quiet);
+}
+
+/* The outlined numbers: the surface's line token, pulled a little towards its quiet text so the figure holds on paper. Declared where it is used, so each surface's tokens resolve. */
+.sc[data-frame="4"] :is(.frame-band, .list-group, .article__body) {
+	--f4-num-line: color-mix(in oklab, var(--f4-line) 45%, var(--f4-mark));
+	--f4-outline:
+		1px 0 0 var(--f4-num-line), -1px 0 0 var(--f4-num-line), 0 1px 0 var(--f4-num-line), 0 -1px 0 var(--f4-num-line),
+		1px 1px 0 var(--f4-num-line), -1px -1px 0 var(--f4-num-line), 1px -1px 0 var(--f4-num-line), -1px 1px 0 var(--f4-num-line);
+}
+
+/* ---------- The columns: hairlines at rest, faint tints on the section you are in ---------- */
+
+.sc[data-frame="4"] :is(.hero, .pagebar, main > section, main > .focus, .footer),
+.sc[data-frame="4"] main:not(:has(> section)) { position: relative; isolation: isolate; }
+
+/* Column lines run the full height of each surface, across the grid box. */
+.sc[data-frame="4"] :is(.hero, .pagebar, main > section, main > .focus, .footer)::before,
+.sc[data-frame="4"] main:not(:has(> section))::before {
+	content: "";
+	position: absolute;
+	inset: 0 var(--f4-edge);
+	z-index: -1;
+	pointer-events: none;
+	border-right: 1px solid var(--f4-grid);
+	background: linear-gradient(to right, var(--f4-grid) 1px, transparent 1px) 0 0 / calc(100% / var(--f4-cols)) 100% repeat-x;
+}
+
+/* Column tints: one per column with a narrow alley between, hidden until the section is hovered or holds focus. */
+.sc[data-frame="4"] main > :is(section, .focus)::after,
+.sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout)::after {
+	content: "";
+	position: absolute;
+	inset: 0 var(--f4-edge);
+	z-index: -1;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity var(--dur-long) var(--ease-out);
+	background: linear-gradient(to right, transparent 6px, var(--f4-tint) 6px, var(--f4-tint) calc(100% - 6px), transparent calc(100% - 6px)) 0 0 / calc(100% / var(--f4-cols)) 100% repeat-x;
+}
+/* Inner blocks sit inside the grid box already: the page head is a container (its gutter is the inset), groups and feed items reach back over the margin. */
+.sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout) { position: relative; isolation: isolate; }
+.sc[data-frame="4"] .pagehead::after { inset: 0 var(--gutter); }
+.sc[data-frame="4"] .article__layout::after { inset: calc(-1 * var(--space-lg)) 0; }
+.sc[data-frame="4"] :is(.list-group, .feed-item)::after { inset: 0 0 0 calc(-1 * var(--f4-margin)); }
+.sc[data-frame="4"] .list-group::after { inset: calc(-1 * var(--space-lg)) 0 calc(-1 * var(--space-lg)) calc(-1 * var(--f4-margin)); }
+
+@media (hover: hover) {
+	.sc[data-frame="4"] main > :is(section, .focus):hover::after,
+	.sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout):hover::after { opacity: 1; }
+}
+.sc[data-frame="4"] main > :is(section, .focus):focus-within::after,
+.sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout):focus-within::after { opacity: 1; }
+/* A feed item inside a hovered page tints alone, not twice. */
+.sc[data-frame="4"] .feed-item::after { transition-duration: var(--dur-short); }
+
+/* ---------- The baseline: hairlines every line, ruled at the top of each surface and fading out ---------- */
+
+.sc[data-frame="4"] :is(main > section, main > .focus, main:not(:has(> section)), .footer) {
+	background-image:
+		linear-gradient(to bottom, transparent, var(--f4-surface) 26rem),
+		repeating-linear-gradient(to bottom, var(--f4-base) 0 1px, transparent 1px var(--f4-lead));
+	background-size: 100% 26rem, 100% 26rem;
+	background-repeat: no-repeat;
+}
+/* The footer is short: the baseline runs under it without a fade. */
+.sc[data-frame="4"] .footer { background-image: repeating-linear-gradient(to bottom, var(--f4-base) 0 1px, transparent 1px var(--f4-lead)); background-size: auto; background-repeat: repeat; }
+
+/* ---------- Section heads: the band label becomes a margin head under a big outlined number ---------- */
+
+.sc[data-frame="4"] main { counter-reset: f4-section; }
+.sc[data-frame="4"] .frame-band {
+	position: relative;
+	z-index: 2;
+	height: 0;
+	border: 0;
+	background: none;
+	counter-increment: f4-section;
+}
+.sc[data-frame="4"] .frame-band__row { display: contents; }
+.sc[data-frame="4"] .frame-band:has(+ :is(.latest, .about)) { --f4-top: var(--section-gap); }
+
+/* The number: Geist 700 drawn as an outline in the surface's line tone. Silent to screen readers. */
+.sc[data-frame="4"] .frame-band::before,
+.sc[data-frame="4"] .list-group::before {
+	position: absolute;
+	font-family: var(--font-display);
+	font-size: var(--f4-num);
+	font-weight: 700;
+	line-height: 0.8;
+	letter-spacing: -0.04em;
+	font-variant-numeric: tabular-nums;
+	/* An outline from eight 1px shadows around a fill of the surface: Geist is a variable font with overlapping contours, so a text stroke would draw the joins inside each figure. The fill knocks the grid out behind the figure. */
+	color: var(--f4-surface);
+	text-shadow: var(--f4-outline);
+	pointer-events: none;
+}
+.sc[data-frame="4"] .frame-band::before {
+	content: counter(f4-section, decimal-leading-zero) / "";
+	top: var(--f4-top);
+	left: var(--f4-edge);
+}
+/* The label reads "01 / Focus": the number is already drawn above, so the first 2.18em ("01 / " in Geist's tabular figures) is clipped. */
+.sc[data-frame="4"] .frame-label {
+	position: absolute;
+	top: calc(var(--f4-top) + var(--f4-num) * 0.8 + var(--space-md));
+	left: var(--f4-edge);
+	width: calc(var(--f4-margin) - var(--space-lg));
+	overflow: hidden;
+	white-space: nowrap;
+	text-indent: -2.18em;
+	font-family: var(--font-body);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+	color: var(--f4-mark);
+}
+
+/* Inner pages: each list group gets its number in the margin beside its small title. */
+.sc[data-frame="4"] .lists { counter-reset: f4-group; }
+.sc[data-frame="4"] .list-group { counter-increment: f4-group; }
+.sc[data-frame="4"] .list-group::before {
+	content: counter(f4-group, decimal-leading-zero) / "";
+	top: 0;
+	left: calc(-1 * var(--f4-margin));
+	font-size: clamp(3rem, 5vw, 4.5rem);
+}
+
+/* Long-form pages: each section heading gets a mid-size outlined number above it. */
+.sc[data-frame="4"] .article__body { counter-reset: f4-prose; }
+.sc[data-frame="4"] .article__body > .prose-h2::before {
+	counter-increment: f4-prose;
+	content: counter(f4-prose, decimal-leading-zero) / "";
+	display: block;
+	margin-bottom: var(--space-sm);
+	font-size: 3rem;
+	font-weight: 700;
+	line-height: 0.8;
+	letter-spacing: -0.04em;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-paper);
+	text-shadow: var(--f4-outline);
+}
+
+/* ---------- Marginalia: a real fact beside its row, a step smaller, in the quiet tone ---------- */
+
+.sc[data-frame="4"] :is(.list, .feed) > li { position: relative; }
+.sc[data-frame="4"] .margin-note {
+	display: grid;
+	gap: var(--space-3xs);
+	padding-top: var(--space-xs);
+	color: var(--color-quiet);
+	font-size: var(--text-sm);
+	line-height: 1.4;
+	/* A short hairline over the note, like a rule in the margin. */
+	background: linear-gradient(var(--color-rule), var(--color-rule)) 0 0 / var(--space-lg) 1px no-repeat;
+}
+.sc[data-frame="4"] .margin-note__term { font-weight: 600; }
+.sc[data-frame="4"] .margin-note { display: none; }
+
+/* The featured card is narrower with the margin open: its screenshot keeps its width and ratio instead of stretching to the taller text. */
+.sc[data-frame="4"] .featured .card__shot { align-self: start; justify-self: stretch; }
+
+/* ---------- Nav: the wordmark takes the margin, the links start on column 3 ---------- */
+
+.sc[data-frame="4"] .topbar { container-type: inline-size; }
+
+/* ---------- Wide screens: the margin opens ---------- */
+
+@media (min-width: 72rem) {
+	.sc[data-frame="4"] main { container-type: inline-size; }
+	.sc[data-frame="4"] main,
+	.sc[data-frame="4"] .topbar { --f4-margin: calc((min(100cqw, var(--container)) - 2 * var(--gutter)) / 6); }
+	/* Text sets from column 3. */
+	.sc[data-frame="4"] :is(main > section > .container, main > .focus .container, main > .container, .about-page__head .pagehead) { padding-left: calc(var(--gutter) + var(--f4-margin)); }
+	.sc[data-frame="4"] .site-nav__home { min-width: calc(var(--f4-margin) - var(--space-lg)); }
+	/* Each group is a section with its own number in the margin: give it a section's air. */
+	.sc[data-frame="4"] .lists { gap: var(--space-4xl); }
+
+	.sc[data-frame="4"] .margin-note {
+		display: grid;
+		position: absolute;
+		left: calc(-1 * var(--f4-margin));
+		top: calc(var(--f4-row-pad, var(--space-lg)) + var(--space-2xs));
+		width: calc(var(--f4-margin) - var(--space-xl));
+	}
+	/* Each note starts level with its row's title: the row's own top padding. */
+	.sc[data-frame="4"] .list > li:has(> .list-row--compact) { --f4-row-pad: var(--space-md); }
+	.sc[data-frame="4"] .list > li:has(> .list-row--featured),
+	.sc[data-frame="4"] .feed > li { --f4-row-pad: var(--space-xl); }
+}
+
+/* ---------- Narrow screens: the margin closes, numbers sit above their section ---------- */
+
+@media (max-width: calc(72rem - 0.02px)) {
+	.sc[data-frame="4"] .frame-band {
+		display: flex;
+		align-items: flex-end;
+		gap: var(--space-sm);
+		height: auto;
+		padding: var(--section-gap-s) var(--gutter) 0;
+		background: var(--f4-surface);
+		isolation: isolate;
+	}
+	.sc[data-frame="4"] .frame-band::before { position: static; font-size: 3rem; }
+	.sc[data-frame="4"] .frame-label { position: static; width: auto; padding-bottom: var(--space-2xs); }
+	.sc[data-frame="4"] .frame-band + :is(section, .focus) { padding-top: var(--space-xl); }
+	.sc[data-frame="4"] .list-group { padding-top: calc(3rem * 0.8 + var(--space-md)); }
+	.sc[data-frame="4"] .list-group::before { left: 0; font-size: 3rem; }
+
+	.sc[data-frame="4"] .margin-note { display: grid; margin-top: calc(-1 * var(--space-xs)); padding-bottom: var(--space-md); }
+}
+@media (max-width: 40rem) {
+	.sc[data-frame="4"] { --f4-cols: 4; }
+	.sc[data-frame="4"] .frame-band { padding-top: var(--section-gap-s); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sc[data-frame="4"] main > :is(section, .focus)::after,
+	.sc[data-frame="4"] :is(.pagehead, .list-group, .feed-item, .article__layout)::after { transition: none; }
+}
+

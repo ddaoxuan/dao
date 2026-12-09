@@ -1,0 +1,51 @@
+/* Hallmark · shape: hero variant (contribution terrain) · genre: modern-minimal · theme: palette tokens · job: hire · idea: "his real GitHub year as a scan-line landscape under the name" · vibe: "quiet data, read as a horizon"
+ * paper: palette tokens · accent: --color-signal on the busiest days · display: Geist 700 · body: Geist 400 · hero: name and lead over a canvas of weekly ridges · nav: shared · footer: n/a · imagery: none, the data is the image · signature: the year's calendar as a horizon
+ * axes: light/grotesk-heavy/cool · posture: committed · contrast: pass (lines stay under 30% alpha behind text) · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, a landscape can read as decoration; the mono caption names the source so it reads as his data */
+
+.hero--v1 { isolation: isolate; }
+/* z-index -1 inside the isolated hero: above the field colour, under every line of text. */
+.hero--v1 .terrain {
+	position: absolute;
+	z-index: -1;
+	inset: auto 0 0 0;
+	height: 58%;
+	pointer-events: none;
+	/* The lines fade out toward the ridge tops and in from the edges, never a hard box. */
+	mask-image: linear-gradient(to bottom, transparent 0, var(--color-mask) 12%);
+}
+.hero--v1 .terrain__canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+}
+.hero--v1 .terrain__canvas[data-ready] { opacity: 1; }
+
+.hero--v1 .terrain__row {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-lg);
+}
+.hero--v1 .terrain__caption {
+	flex: none;
+	font-family: var(--font-body);
+	font-size: 0.75rem;
+	line-height: 1.4;
+	color: var(--color-field-ink);
+	opacity: 0.72;
+	text-decoration: none;
+	padding-block: var(--space-2xs);
+}
+.hero--v1 .terrain__caption:hover { opacity: 1; text-decoration: underline; }
+.hero--v1 .terrain__caption:focus-visible { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero--v1 .terrain__canvas { transition: opacity 900ms var(--ease-out); }
+}
+
+@media (max-width: 40rem) {
+	.hero--v1 .terrain { height: 40%; }
+	.hero--v1 .terrain__row { flex-direction: column; align-items: flex-start; }
+}

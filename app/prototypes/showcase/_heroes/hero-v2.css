@@ -1,0 +1,24 @@
+/* Hallmark · shape: hero variant (factory line) · genre: modern-minimal · theme: palette tokens · job: hire · idea: "the software factory he builds, as a quiet conveyor behind the name" · vibe: "a line that keeps moving, never shouting"
+ * paper: palette tokens · accent: --color-signal marks a CI failure and a passed change · display: Geist 700 · body: Geist 400 · hero: name and lead over a hairline conveyor with mono station labels · nav: shared · footer: n/a · imagery: none, abstract cards only · signature: cards looping back from CI to the agent
+ * axes: light/grotesk-heavy/cool · posture: committed · contrast: pass (everything under 30% alpha) · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, a diagram can feel like a slide; kept it hairline, wordless cards and only six labels */
+
+.hero--v2 { isolation: isolate; }
+/* z-index -1 inside the isolated hero: above the field colour, under every line of text. */
+.hero--v2 .factory {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	pointer-events: none;
+}
+.hero--v2 .factory__canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+}
+.hero--v2 .factory__canvas[data-ready] { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero--v2 .factory__canvas { transition: opacity 900ms var(--ease-out); }
+}

@@ -1,0 +1,190 @@
+/* Hallmark · shape: frame layer over every showcase page (?frame=5, Sheet) · genre: modern-minimal · theme: custom · job: hire · idea: "the whole site is one elevated sheet on a dotted desk: the field hero and the night band are panels set into it, sections part on notched hairlines" · vibe: "calm, precise, product-grade"
+ * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · labels: Geist, small, sentence case · hero: the field becomes a rounded panel under a calm paper nav bar · nav: a quiet bar inside the sheet top · footer: shared colophon on the sheet, under a notched hairline · imagery: none, the gutter carries a dot grid and fine grain · signature: semicircle notches where a divider meets the sheet edge
+ * axes: light/grotesk-heavy/cool · posture: restrained (one surface, one shadow stack, nothing moves) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V4 · weakest: S, an elevated sheet is a familiar product look; made it this site's own by setting its two colour bands into the sheet as concentric panels, so the palette still carries the page */
+/* Hallmark · dismissed 4 · the hero and the night band are surfaces set into the one sheet, not cards in a card; the project cards inside the night band are unchanged from the base page */
+/* Hallmark · dismissed eyebrow · the band labels are small sentence-case indices in the body face, not tracked caps, and are hidden from assistive tech as duplicates */
+
+/* Frame 5 (Sheet). Everything here applies only under [data-frame="5"]. */
+
+.sc[data-frame="5"] {
+	/* The sheet: as wide as the container plus a small margin, centred on wide screens. */
+	--sheet-x: max(var(--space-lg), calc((100% - var(--container)) / 2 - var(--space-lg)));
+	--sheet-y: var(--space-lg);
+	--sheet-pad: 8px;
+	--sheet-r: 20px;
+	/* Panels set into the sheet keep its curve: their radius is the sheet's less the inset. */
+	--panel-r: calc(var(--sheet-r) - var(--sheet-pad));
+	--notch: 7px;
+	--sheet-edge: color-mix(in oklab, var(--color-ink) 11%, transparent);
+	--sheet-rule: var(--color-rule);
+	--notch-edge: color-mix(in oklab, var(--color-ink) 20%, var(--color-paper));
+	--desk: color-mix(in oklab, var(--color-paper-2) 75%, var(--color-paper));
+	--desk-dot: color-mix(in oklab, var(--color-ink) 13%, transparent);
+	--grain: var(--color-ink);
+	--sheet-shadow:
+		0 0 0 1px var(--sheet-edge),
+		0 1px 1px color-mix(in oklab, var(--color-ink) 4%, transparent),
+		0 4px 8px -2px color-mix(in oklab, var(--color-ink) 5%, transparent),
+		0 16px 32px -8px color-mix(in oklab, var(--color-ink) 7%, transparent),
+		0 48px 96px -32px color-mix(in oklab, var(--color-ink) 12%, transparent);
+
+	padding: var(--sheet-y) var(--sheet-x);
+	background-color: var(--desk);
+	background-image: radial-gradient(circle, var(--desk-dot) 1px, transparent 1.25px);
+	background-size: 16px 16px;
+	background-position: 8px 8px;
+}
+
+/* The sheet itself: one surface behind every section, a hairline ring outside, a second hairline set in by the panel inset. */
+.sc[data-frame="5"]::before {
+	content: "";
+	position: absolute;
+	inset: var(--sheet-y) var(--sheet-x);
+	z-index: -1;
+	pointer-events: none;
+	border-radius: var(--sheet-r);
+	background: var(--color-paper);
+	box-shadow:
+		inset 0 0 0 var(--sheet-pad) var(--color-paper),
+		inset 0 0 0 calc(var(--sheet-pad) + 1px) var(--sheet-rule),
+		var(--sheet-shadow);
+}
+/* Grain on the desk only: it sits under the sheet, so the paper covers it. */
+.sc[data-frame="5"]::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	pointer-events: none;
+	background: var(--grain);
+	opacity: 0.07;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+	-webkit-mask-size: 180px 180px;
+	mask-size: 180px 180px;
+}
+
+/* ---------- Notched hairline: one recipe for every divider ---------- */
+
+/* A hairline inset from the sheet edge, with a semicircle bitten out of the edge at each end. The pseudo runs 1px past the sheet so the bite also cuts its outer ring. */
+.sc[data-frame="5"] :is(.frame-band, .pagebar, .footer) { position: relative; }
+.sc[data-frame="5"] .frame-band::before,
+.sc[data-frame="5"] .pagebar::after,
+.sc[data-frame="5"] .footer::before {
+	content: "";
+	position: absolute;
+	left: -1px;
+	right: -1px;
+	height: calc(var(--notch) * 2);
+	z-index: 1;
+	pointer-events: none;
+	background:
+		radial-gradient(circle at 1px 50%, var(--desk) calc(var(--notch) - 1px), var(--notch-edge) calc(var(--notch) - 1px) var(--notch), transparent var(--notch)) left 0 top 0 / calc(var(--notch) + 1px) 100% no-repeat,
+		radial-gradient(circle at calc(100% - 1px) 50%, var(--desk) calc(var(--notch) - 1px), var(--notch-edge) calc(var(--notch) - 1px) var(--notch), transparent var(--notch)) right 0 top 0 / calc(var(--notch) + 1px) 100% no-repeat,
+		linear-gradient(var(--sheet-rule), var(--sheet-rule)) center / calc(100% - 2 * (var(--notch) + var(--sheet-pad) + 1px)) 1px no-repeat;
+}
+.sc[data-frame="5"] .frame-band::before { top: calc(50% - var(--notch)); }
+.sc[data-frame="5"] .pagebar::after { bottom: calc(-1 * var(--notch)); }
+.sc[data-frame="5"] .footer::before { top: calc(-1 * var(--notch)); }
+/* After the About panel the panel edge already closes the page; no second line. */
+.sc[data-frame="5"] main:has(> .about:last-child) + .footer::before { display: none; }
+
+/* ---------- Bands: a notched divider with a quiet index on the sheet ---------- */
+
+.sc[data-frame="5"] .frame-band {
+	z-index: auto;
+	border: 0;
+	background: transparent;
+	color: var(--color-quiet);
+}
+.sc[data-frame="5"] .frame-band__row { position: relative; z-index: 2; display: flex; align-items: center; min-height: 72px; }
+.sc[data-frame="5"] .frame-label {
+	padding-inline: var(--space-sm);
+	margin-inline: calc(-1 * var(--space-sm));
+	background: var(--color-paper);
+	color: var(--color-quiet);
+	font-family: var(--font-body);
+	font-size: 0.8125rem;
+	line-height: 1.3;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+}
+.sc[data-frame="5"] .frame-band + :is(section, .focus) { padding-top: var(--section-gap-s); }
+.sc[data-frame="5"] .frame-band + .latest { padding-top: var(--section-gap-s); }
+
+/* ---------- Panels: the field hero, the night band and About, set into the sheet ---------- */
+
+.sc[data-frame="5"] :is(.projects, .about) {
+	margin-inline: var(--sheet-pad);
+	border-radius: var(--panel-r);
+}
+.sc[data-frame="5"] main:has(> .about:last-child) > .about { margin-bottom: var(--sheet-pad); }
+
+/* The hero: the paper bar on top, then the field as a panel. Paper borders set it in from the sheet edge, so its inner curve matches the panels below.
+ * It clips to the sheet's own outer curve instead of its padding box, so the bar can reach the sheet edge and cover the inset hairline. */
+.sc[data-frame="5"] .hero {
+	isolation: isolate;
+	overflow: visible;
+	clip-path: inset(0 round var(--sheet-r));
+	border: var(--sheet-pad) solid var(--color-paper);
+	border-top: 0;
+	border-radius: var(--sheet-r);
+}
+@media (min-width: 40.01rem) {
+	.sc[data-frame="5"] .hero { min-height: calc(100svh - var(--sheet-y)); }
+}
+
+/* ---------- Nav: a calm bar inside the top of the sheet ---------- */
+
+.sc[data-frame="5"] .pagebar { background: transparent; color: var(--color-ink); }
+.sc[data-frame="5"] .hero .topbar {
+	position: relative;
+	z-index: var(--z-raised);
+	max-width: none;
+	width: auto;
+	margin-inline: calc(-1 * var(--sheet-pad));
+	padding-inline: calc(var(--gutter) + var(--sheet-pad));
+	background: var(--color-paper);
+	color: var(--color-ink);
+}
+/* Inverse corners under the bar: the field panel's top edge curves like its other corners. */
+.sc[data-frame="5"] .hero .topbar::before,
+.sc[data-frame="5"] .hero .topbar::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	width: var(--panel-r);
+	height: var(--panel-r);
+	pointer-events: none;
+}
+.sc[data-frame="5"] .hero .topbar::before { left: var(--sheet-pad); background: radial-gradient(circle at 100% 100%, transparent calc(var(--panel-r) - 0.5px), var(--color-paper) var(--panel-r)); }
+.sc[data-frame="5"] .hero .topbar::after { right: var(--sheet-pad); background: radial-gradient(circle at 0 100%, transparent calc(var(--panel-r) - 0.5px), var(--color-paper) var(--panel-r)); }
+
+.sc[data-frame="5"] :is(.hero .topbar, .pagebar) :focus-visible { outline-color: var(--color-focus); }
+.sc[data-frame="5"] :is(.hero .topbar, .pagebar) ::selection { background: var(--color-select-bg); color: var(--color-select-ink); }
+.sc[data-frame="5"] .site-nav [data-slot="navigation-menu-link"] { color: var(--color-ink-2); }
+.sc[data-frame="5"] .site-nav__home [data-slot="navigation-menu-link"],
+.sc[data-frame="5"] .site-nav [data-slot="navigation-menu-link"]:hover { color: var(--color-ink); }
+.sc[data-frame="5"] .site-nav [data-slot="navigation-menu-link"][data-current] { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.sc[data-frame="5"] .topbar .copy-md { border-radius: 8px; box-shadow: inset 0 0 0 1px var(--sheet-edge), 0 1px 2px color-mix(in oklab, var(--color-ink) 6%, transparent); }
+
+/* ---------- Footer: the colophon on the sheet ---------- */
+
+.sc[data-frame="5"] .footer { background: transparent; color: var(--color-ink); }
+.sc[data-frame="5"] .footer :focus-visible { outline-color: var(--color-focus); }
+.sc[data-frame="5"] .footer ::selection { background: var(--color-select-bg); color: var(--color-select-ink); }
+.sc[data-frame="5"] .footer__grid { border-top: 0; }
+.sc[data-frame="5"] .footer__agents { color: var(--color-quiet); }
+.sc[data-frame="5"] .footer__llms { color: var(--color-ink); }
+.sc[data-frame="5"] .palettes__dot { box-shadow: 0 0 0 1px var(--sheet-edge); }
+
+/* ---------- Narrow screens: the sheet goes nearly edge to edge on a thin desk ---------- */
+
+@media (max-width: 60rem) {
+	.sc[data-frame="5"] { --sheet-x: var(--space-sm); --sheet-y: var(--space-sm); }
+}
+@media (max-width: 40rem) {
+	.sc[data-frame="5"] { --sheet-x: 6px; --sheet-y: 6px; --sheet-pad: 6px; --sheet-r: 16px; --notch: 5px; }
+	.sc[data-frame="5"] .frame-band__row { min-height: 56px; }
+}

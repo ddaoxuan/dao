@@ -1,0 +1,45 @@
+/* Hallmark · shape: poster, the text beside a dot field · genre: modern-minimal · theme: custom (showcase palettes) · job: hire · idea: "the dots are him first; a small cloud of the same dots then sits beside the work, as a bag and an agent graph" · vibe: "quiet dots, one shape at a time"
+ * paper: palette tokens · accent: --color-signal (a few dots) · display: Geist 700 · body: Geist 400 · imagery: canvas 1 (stippled portrait sampled from portrait.jpg, decorative) · signature: the face, with fuzzy hair, that drifts and parts around the cursor · v3.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: P, a still face needs the drift and the cursor to feel alive; the follow-on accents carry the story */
+
+.hero--v3 .topbar { position: relative; z-index: var(--z-raised); }
+
+.hero3__stage {
+	flex: 1;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	gap: var(--space-xl) var(--gap-columns, var(--space-xl));
+	padding-top: var(--space-lg);
+	padding-bottom: var(--space-2xl);
+}
+.hero3__text { align-self: end; min-width: 0; }
+.hero--v3 .hero__name { font-size: clamp(4rem, 8.4vw, 9.5rem); line-height: 0.86; }
+.hero--v3 .hero__line--2 { align-self: flex-start; }
+
+.hero3__visual { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.hero3__art { position: relative; flex: 1; min-height: 16rem; }
+.hero3__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+	.hero3__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+	.hero3__text { align-self: start; order: -1; }
+	.hero--v3 .hero__name { font-size: clamp(4rem, 11vw, 7rem); }
+}
+
+/* Narrow: the name and tagline on top, then the dots as the main picture, near full width. */
+@media (max-width: 40rem) {
+	.hero3__stage {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
+		gap: var(--space-sm);
+		padding-top: var(--space-xs);
+		padding-bottom: var(--space-md);
+	}
+	.hero3__text { align-self: start; }
+	.hero--v3 .hero__name { font-size: 15vw; }
+	.hero--v3 .hero__foot { margin-top: var(--space-sm); gap: var(--space-xs); }
+	.hero--v3 .hero__lead { gap: var(--space-2xs); font-size: 1rem; }
+	.hero--v3 .hero__tagline { font-size: 1.25rem; }
+	.hero3__art { min-height: min(92vw, 24rem); }
+}

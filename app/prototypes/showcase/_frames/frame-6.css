@@ -1,0 +1,184 @@
+/* Hallmark · shape: frame layer over every showcase page (?frame=6) · genre: modern-minimal · theme: custom · job: hire · idea: "a dot-matrix display laid over the site: stepped pixel brackets on the corners of sections and cards, rules made of square dots, LED section indices, and an ordered dither where one band meets the next" · vibe: "pixel-exact, low-res warmth, built"
+ * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code) as an LED readout, sentence case · hero: untouched, the frame only draws over it · nav: the current page underlined by a bar of square dots · footer: shared colophon, dithered in · imagery: none · signature: the 4x4 ordered dither where the paper, night and field bands meet
+ * axes: light/grotesk-heavy/cool · posture: restrained (every mark is a square on the pixel grid, nothing moves) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, pixel art is easy to overdo; kept it to corners, rules, one readout per band and the band edges, so the type and the work stay in front */
+/* Hallmark · dismissed eyebrow · the LED indices are the existing sentence-case "02 / Projects" bands, set as a readout, not tracked caps, and hidden from assistive tech as duplicates */
+
+/* Frame 6 (dot-matrix). Everything here applies only under [data-frame="6"]. */
+
+.sc[data-frame="6"] {
+	--rail: max(calc(var(--gutter) / 2), calc((100% - var(--container)) / 2 + var(--gutter) / 2));
+	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+	/* One pixel of the matrix, the gap between pixels, and the LED dot pitch. */
+	--px: 4px;
+	--px-gap: 1px;
+	--led: 3px;
+	/* Any opaque colour works as a mask; --color-mask is not declared in showcase.css, so the ink stands in. */
+	--d-mask: var(--color-ink);
+	/* Height of the dither ramp: six pixel-rows. */
+	--dither-q: 3px;
+	/* Per surface: lit dots, unlit dots, bracket and rule tones. Paper first. */
+	--d-lit: var(--color-ink);
+	--d-unlit: color-mix(in oklab, var(--color-ink) 10%, transparent);
+	--d-mark: var(--color-quiet);
+	--d-rule: color-mix(in oklab, var(--color-quiet) 70%, transparent);
+	--d-tone: var(--color-paper);
+}
+.sc[data-frame="6"] :is(.hero, .pagebar, .about, .footer, .frame-band--field) {
+	--d-lit: var(--color-name);
+	--d-unlit: color-mix(in oklab, var(--color-field-ink) 14%, transparent);
+	--d-mark: var(--color-field-ink);
+	--d-rule: color-mix(in oklab, var(--color-field-ink) 50%, transparent);
+	--d-tone: var(--color-field);
+}
+.sc[data-frame="6"] :is(.projects, .frame-band--night) {
+	--d-lit: var(--color-night-ink);
+	--d-unlit: color-mix(in oklab, var(--color-night-ink) 12%, transparent);
+	--d-mark: var(--color-night-quiet);
+	--d-rule: color-mix(in oklab, var(--color-night-quiet) 55%, transparent);
+	--d-tone: var(--color-night);
+}
+/* The featured card is paper inside the night band. */
+.sc[data-frame="6"] .projects .featured {
+	--d-mark: var(--color-quiet);
+	--d-rule: color-mix(in oklab, var(--color-quiet) 70%, transparent);
+}
+
+/* ---------- Pixel brackets: a stepped L of four squares at each corner ---------- */
+
+/* The contents box is already sticky (positioned), so it is left out here. */
+.sc[data-frame="6"] :is([id="focus"], .projects, .latest, .about, .featured .card__inner, .side__tile, .list-group, .article__head) { position: relative; }
+.sc[data-frame="6"] :is([id="focus"], .projects, .latest, .about)::after,
+.sc[data-frame="6"] :is(.featured .card__inner, .side__tile, .list-group, .article__head, .toc)::after {
+	--arm: calc(var(--px) * 4 + var(--px-gap) * 3);
+	--h: repeating-linear-gradient(to right, var(--d-mark) 0 var(--px), transparent var(--px) calc(var(--px) + var(--px-gap)));
+	--v: repeating-linear-gradient(to bottom, var(--d-mark) 0 var(--px), transparent var(--px) calc(var(--px) + var(--px-gap)));
+	--step: linear-gradient(var(--d-mark), var(--d-mark));
+	--in: calc(var(--px) + var(--px-gap));
+	content: "";
+	display: block;
+	position: absolute;
+	z-index: 1;
+	pointer-events: none;
+	background:
+		var(--h) left 0 top 0 / var(--arm) var(--px) no-repeat,
+		var(--v) left 0 top 0 / var(--px) var(--arm) no-repeat,
+		var(--step) left var(--in) top var(--in) / var(--px) var(--px) no-repeat,
+		var(--h) right 0 top 0 / var(--arm) var(--px) no-repeat,
+		var(--v) right 0 top 0 / var(--px) var(--arm) no-repeat,
+		var(--step) right var(--in) top var(--in) / var(--px) var(--px) no-repeat,
+		var(--h) left 0 bottom 0 / var(--arm) var(--px) no-repeat,
+		var(--v) left 0 bottom 0 / var(--px) var(--arm) no-repeat,
+		var(--step) left var(--in) bottom var(--in) / var(--px) var(--px) no-repeat,
+		var(--h) right 0 bottom 0 / var(--arm) var(--px) no-repeat,
+		var(--v) right 0 bottom 0 / var(--px) var(--arm) no-repeat,
+		var(--step) right var(--in) bottom var(--in) / var(--px) var(--px) no-repeat;
+}
+/* Home sections: brackets on the content box, half a gutter outside the content edge. */
+.sc[data-frame="6"] :is([id="focus"], .projects, .latest, .about)::after { inset: var(--space-xl) var(--rail) calc(var(--space-xl) + var(--dither-q) * 12); }
+/* Cards: brackets sit just outside the card's edge. */
+.sc[data-frame="6"] :is(.featured .card__inner, .side__tile, .list-group, .article__head, .toc)::after { inset: calc(var(--px) * -2); }
+.sc[data-frame="6"] .featured .card__inner::after { display: block; }
+.sc[data-frame="6"] .article .article__head::after { inset: calc(var(--space-lg) * -1); }
+
+/* Square corners everywhere the pixels sit. */
+.sc[data-frame="6"] :is(.featured .card__inner, .side__tile, .side__shot, .card__shot, .list-row__thumb, .article-frame) { border-radius: 0; }
+.sc[data-frame="6"] .list-group { padding: var(--space-md); }
+.sc[data-frame="6"] .toc { padding: var(--space-sm); }
+
+/* ---------- Dotted rules: every hairline becomes a row of square dots ---------- */
+
+/* border-image swaps how a border is drawn without changing its width, so nothing shifts. */
+.sc[data-frame="6"] :is(.list > li, .feed-item, .article__note, .footer__grid) {
+	border-image: repeating-linear-gradient(to right, var(--d-rule) 0 1px, transparent 1px 3px) 1;
+}
+.sc[data-frame="6"] :is(.list, .feed) {
+	border-image: repeating-linear-gradient(to right, var(--d-lit) 0 2px, transparent 2px 4px) 2;
+}
+.sc[data-frame="6"] .toc ol {
+	border-image: repeating-linear-gradient(to bottom, var(--d-rule) 0 1px, transparent 1px 3px) 1;
+}
+
+/* ---------- Nav: the current page sits on a bar of square dots ---------- */
+
+.sc[data-frame="6"] .site-nav [data-slot="navigation-menu-link"],
+.sc[data-frame="6"] .site-nav [data-slot="navigation-menu-link"]:hover,
+.sc[data-frame="6"] .site-nav [data-slot="navigation-menu-link"][data-current] { text-decoration: none; }
+.sc[data-frame="6"] .site-nav [data-slot="navigation-menu-link"] { padding-bottom: var(--space-sm); }
+.sc[data-frame="6"] .site-nav [data-slot="navigation-menu-link"][data-current] {
+	background: repeating-linear-gradient(to right, var(--color-signal) 0 3px, transparent 3px 5px) left bottom / 100% 3px no-repeat;
+}
+.sc[data-frame="6"] .site-nav [data-slot="navigation-menu-link"]:hover:not([data-current]) {
+	background: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 3px) left bottom / 100% 1px no-repeat;
+}
+.sc[data-frame="6"] .topbar .copy-md { border-radius: 0; }
+
+/* ---------- LED indices: the "01 / Focus" bands as a dot-matrix readout ---------- */
+
+.sc[data-frame="6"] .frame-band { position: relative; z-index: 1; background: var(--d-tone); }
+.sc[data-frame="6"] .frame-band__row { display: flex; align-items: center; min-height: 64px; padding-top: var(--space-md); }
+.sc[data-frame="6"] .frame-label {
+	display: inline-block;
+	padding: var(--space-xs) var(--space-sm);
+	font-family: var(--font-code);
+	font-size: 1.5rem;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	/* The panel: unlit dots behind, lit dots where the glyphs are. One dot mask covers both. */
+	color: var(--d-lit);
+	background: var(--d-unlit);
+	-webkit-mask-image: radial-gradient(circle at center, var(--d-mask) 1.2px, transparent 1.5px);
+	mask-image: radial-gradient(circle at center, var(--d-mask) 1.2px, transparent 1.5px);
+	-webkit-mask-size: var(--led) var(--led);
+	mask-size: var(--led) var(--led);
+}
+
+/* ---------- Ordered dither where one band meets the next ---------- */
+
+/*
+ * A 2x2 Bayer ramp in the colour of the surface below, rising into the surface above: rows of 75%, 50% and 25%
+ * coverage, two pixel-rows each. Each layer is one tile tall (repeat-x), stacked by its y position.
+ */
+.sc[data-frame="6"] :is(.frame-band, .footer)::before,
+.sc[data-frame="6"] .pagebar::after {
+	--q: var(--dither-q);
+	--t: calc(var(--q) * 2);
+	--d25: conic-gradient(var(--d-tone) 0 25%, transparent 0);
+	--d50: conic-gradient(var(--d-tone) 0 25%, transparent 0 50%, var(--d-tone) 0 75%, transparent 0);
+	--d75: conic-gradient(var(--d-tone) 0 75%, transparent 0);
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: calc(var(--t) * 6);
+	pointer-events: none;
+	background:
+		var(--d75) 0 calc(var(--t) * 5) / var(--t) var(--t) repeat-x,
+		var(--d75) 0 calc(var(--t) * 4) / var(--t) var(--t) repeat-x,
+		var(--d50) 0 calc(var(--t) * 3) / var(--t) var(--t) repeat-x,
+		var(--d50) 0 calc(var(--t) * 2) / var(--t) var(--t) repeat-x,
+		var(--d25) 0 var(--t) / var(--t) var(--t) repeat-x,
+		var(--d25) 0 0 / var(--t) var(--t) repeat-x;
+}
+.sc[data-frame="6"] :is(.frame-band, .footer)::before { bottom: 100%; }
+/* Same tone on both sides: nothing to dither. */
+.sc[data-frame="6"] .about + .footer::before,
+.sc[data-frame="6"] main:has(> .about:last-child) + .footer::before { display: none; }
+/* Inner pages: the field bar dithers down into the paper. */
+.sc[data-frame="6"] .pagebar { position: relative; z-index: 2; }
+.sc[data-frame="6"] .pagebar::after { top: 100%; transform: scaleY(-1); }
+.sc[data-frame="6"] .footer { position: relative; z-index: 1; }
+
+/* ---------- Narrow screens: brackets on sections only, a finer grid ---------- */
+
+@media (max-width: 40rem) {
+	.sc[data-frame="6"] { --px: 3px; }
+	.sc[data-frame="6"] :is(.side__tile, .list-group, .article__head, .toc)::after { display: none; }
+	.sc[data-frame="6"] .list-group { padding: 0; }
+	.sc[data-frame="6"] :is([id="focus"], .projects, .latest, .about)::after { inset: var(--space-md) calc(var(--gutter) / 2) calc(var(--space-md) + var(--dither-q) * 12); }
+	.sc[data-frame="6"] .featured .card__inner::after { inset: calc(var(--px) * -2); }
+	.sc[data-frame="6"] .frame-label { font-size: 1.25rem; }
+}
