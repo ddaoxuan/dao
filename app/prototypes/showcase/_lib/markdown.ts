@@ -1,8 +1,8 @@
 // Each page as Markdown, for the Copy as Markdown button. Built on the server from the same data the page renders.
 
-import { KIND_LABEL, feedOrder } from "../_data/dump";
+import { KIND_LABEL, dumpBySlug, feedOrder, permalinkEntries } from "../_data/dump";
 import type { Block, DumpEntry } from "../_data/dump-types";
-import { type Entry, entryPath, entryTitle, entryWhen } from "../_data/entries";
+import { ENTRIES, type Entry, entryBySlug, entryPath, entryTitle, entryWhen } from "../_data/entries";
 import { FOCUS, WEB_TOPICS } from "../_data/focus";
 import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages";
 import { PROFILE, SOCIAL } from "../_data/profile";
@@ -160,4 +160,38 @@ export function dumpEntryMarkdown(entry: DumpEntry): string {
 		blocksToMarkdown(entry.body),
 		`Source: ${absolute(`/dump/${entry.slug}`)}`,
 	]);
+}
+
+/**
+ * The Markdown for a route below BASE, as segments ([] is home, ["dump", slug] a note), or null when there is none.
+ * Serves content negotiation: the same document Copy as Markdown gives, for agents sending Accept: text/markdown.
+ */
+export function markdownFor(segments: string[]): string | null {
+	const [section, slug, ...rest] = segments;
+	if (rest.length) return null;
+	if (!section) return homeMarkdown();
+	if (section === "projects") {
+		if (!slug) return projectsMarkdown();
+		const entry = entryBySlug(slug);
+		return entry ? entryMarkdown(entry) : null;
+	}
+	if (section === "about") return slug ? null : aboutMarkdown();
+	if (section === "dump") {
+		if (!slug) return dumpMarkdown();
+		const entry = dumpBySlug(slug);
+		return entry?.permalink ? dumpEntryMarkdown(entry) : null;
+	}
+	return null;
+}
+
+/** Every route that has a Markdown form, as segments, for static generation. */
+export function markdownRoutes(): string[][] {
+	return [
+		[],
+		["projects"],
+		...ENTRIES.map((entry) => ["projects", entry.slug]),
+		["about"],
+		["dump"],
+		...permalinkEntries().map((entry) => ["dump", entry.slug]),
+	];
 }

@@ -33,7 +33,7 @@ export const WEB_TOPICS: WebTopic[] = [
 		id: "aeo",
 		title: "AEO",
 		aside: "answer-engine optimisation",
-		line: "This site serves an llms.txt, and every page can be copied as Markdown, built from the same data as the page.",
+		line: "Every page on this site answers Accept: text/markdown with Markdown built from the same data, and the site serves an llms.txt.",
 		link: { label: "/llms.txt", href: `${BASE}/llms.txt` },
 	},
 	{
