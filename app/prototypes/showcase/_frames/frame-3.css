@@ -1,5 +1,5 @@
-/* Hallmark · shape: frame layer over every showcase page (?frame=3) · genre: modern-minimal · theme: custom · job: hire · idea: "the site read in a pager: a shell prompt for the nav that knows which directory you are in, man-page sections set flush-left in bold mono with the body indented under them, line numbers down the gutter of anything you read line by line, and (END) where the page stops" · vibe: "plain, exact, at home in a shell"
- * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code), sentence case, bold for section heads · hero: untouched, the frame only draws over it · nav: a prompt line, "Dawid Daoxuan:~/projects $", with the pages as the directories you can go to · footer: shared colophon under a reverse-video (END) · imagery: none · signature: the prompt's working directory, taken from the real route
+/* Hallmark · shape: frame layer over every showcase page (?frame=3) · genre: modern-minimal · theme: custom · job: hire · idea: "the site read in a pager: a fixed shell prompt for the nav, man-page sections set flush-left in bold mono with the body indented under them, line numbers down the gutter of anything you read line by line, and (END) where the page stops" · vibe: "plain, exact, at home in a shell"
+ * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code), sentence case, bold for section heads · hero: untouched, the frame only draws over it · nav: a fixed prompt line, "Dawid Dao Xuan:~ $", with the pages as the directories you can go to; the current page is marked on its link only, so the prompt never changes width · footer: shared colophon under a reverse-video (END) · imagery: none · signature: the prompt and cursor
  * axes: light/grotesk-heavy/cool · posture: restrained (the prompt's cursor is the one thing that moves, and it is static under reduced motion) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, terminal chrome is a familiar developer costume; every piece is a real pager or shell convention (prompt cwd, man-page section layout, less -N numbering, (END)) and it carries real state only */
 /* Hallmark · dismissed eyebrow · the section heads are the existing sentence-case "02 / Projects" indices in bold mono, set flush-left like a man page section, not tracked caps; they stay hidden from assistive tech as duplicates */
@@ -29,7 +29,7 @@
 	--t-surface: var(--color-night);
 }
 
-/* ---------- Nav: a prompt line. "Dawid Daoxuan:~/projects $ ▌  projects/  about/  dump/" ---------- */
+/* ---------- Nav: a fixed prompt line. "Dawid Dao Xuan:~ $ ▌  projects/  about/  dump/" ---------- */
 
 .sc[data-frame="3"] .topbar { font-family: var(--font-code); }
 .sc[data-frame="3"] .site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) 2ch; font-size: 0.8125rem; }
@@ -39,7 +39,7 @@
 /* The home link is the user part of the prompt; the working directory and the $ follow it as generated text. */
 .sc[data-frame="3"] .site-nav__home [data-slot="navigation-menu-link"] { text-decoration: none; }
 .sc[data-frame="3"] .site-nav__home [data-slot="navigation-menu-link"]::after {
-	content: var(--t-cwd, ":~") "\00a0$" / "";
+	content: ":~\00a0$" / "";
 	font-weight: 400;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
@@ -171,7 +171,7 @@
 	.sc[data-frame="3"] { --t-hang: 0px; }
 	.sc[data-frame="3"] .site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) 2ch; font-size: 0.75rem; }
 	.sc[data-frame="3"] .site-nav__home { flex-basis: 100%; margin-right: 0; }
-	.sc[data-frame="3"] .site-nav__home [data-slot="navigation-menu-link"]::after { content: var(--t-cwd-short, ":~") "\00a0$" / ""; }
+	.sc[data-frame="3"] .site-nav__home [data-slot="navigation-menu-link"]::after { content: ":~\00a0$" / ""; }
 	.sc[data-frame="3"] .frame-band__row { min-height: var(--space-2xl); }
 	.sc[data-frame="3"] .frame-band + :is(section, #focus) { padding-top: var(--space-lg); }
 }

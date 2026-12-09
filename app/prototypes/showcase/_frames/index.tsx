@@ -1,7 +1,6 @@
 import type { Frame } from "../_lib/site";
 import type { Palette } from "../palettes";
 import { FrameV2 } from "./v2";
-import { FrameV3 } from "./v3";
 import { FrameV4 } from "./v4";
 import { FrameV5 } from "./v5";
 import { FrameV6 } from "./v6";
@@ -15,7 +14,7 @@ export function FrameExtras({ frame, palette, path }: { frame: Frame; palette: P
 		case "2":
 			return <FrameV2 palette={palette} path={path} />;
 		case "3":
-			return <FrameV3 palette={palette} path={path} />;
+			return null;
 		case "4":
 			return <FrameV4 palette={palette} path={path} />;
 		case "5":
