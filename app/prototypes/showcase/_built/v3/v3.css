@@ -1,1 +1,154 @@
 /* Layout 3. Every selector starts with .b3. */
+
+/*
+ * The screens stand in one 3D world (geometry.ts). --u is one design pixel; every length in the
+ * drawing is a plain number times --u, so the whole scene scales as one object.
+ */
+.b3 {
+	--u: calc(min(100cqw, 1440px) / 1440);
+	--edge: color-mix(in oklab, var(--color-night) 62%, var(--color-night-ink));
+	--case: color-mix(in oklab, var(--color-night) 88%, var(--color-night-ink));
+	container-type: inline-size;
+	position: relative;
+	width: 100vw;
+	margin: calc(-1 * var(--space-xl)) calc(50% - 50vw) 0;
+	overflow: clip;
+}
+.b3-floor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.b3-scene {
+	position: relative;
+	width: min(100cqw, 1440px);
+	height: calc(var(--height) * var(--u));
+	margin-inline: auto;
+	perspective: calc(var(--persp) * var(--u));
+	perspective-origin: 50% calc(var(--eye) * var(--u));
+}
+.b3-world {
+	position: absolute;
+	left: calc(var(--cx) * var(--u));
+	top: calc(var(--cy) * var(--u));
+	width: 0;
+	height: 0;
+	transform: var(--world);
+	transform-origin: 0 0;
+	transform-style: preserve-3d;
+}
+
+.b3-slab, .b3-slab span { display: block; }
+.b3-slab {
+	--h: calc(var(--shot) + var(--bar));
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: calc(var(--w) * var(--u));
+	height: calc(var(--h) * var(--u));
+	transform: translate3d(calc(var(--x) * var(--u)), calc(var(--h) * var(--u) * -1), calc(var(--z) * var(--u)));
+	transform-style: preserve-3d;
+	color: inherit;
+}
+.b3-lift { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 520ms var(--ease-out); }
+
+.b3-front { position: absolute; inset: 0; background: var(--case); overflow: hidden; }
+.b3-bar {
+	height: calc(var(--bar) * var(--u));
+	padding-left: calc(48 * var(--u));
+	font-family: var(--font-code);
+	font-size: calc(13 * var(--u));
+	line-height: calc(var(--bar) * var(--u));
+	color: var(--color-night-quiet);
+	white-space: nowrap;
+}
+.b3-shot { width: 100%; height: calc(var(--shot) * var(--u)); object-fit: cover; object-position: top; }
+
+/* Light falls off with distance and towards each screen's far edge; the slab in front shades the near one. */
+.b3-front::after {
+	--n: var(--color-night);
+	--from: calc(var(--hid) * 100%);
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(90deg, color-mix(in oklab, var(--n) 62%, transparent) var(--from), color-mix(in oklab, var(--n) 24%, transparent) calc(var(--from) + 4%), color-mix(in oklab, var(--n) 8%, transparent) calc(var(--from) + 10%), transparent calc(var(--from) + 18%)),
+		linear-gradient(90deg, transparent, color-mix(in oklab, var(--n) 5%, transparent) 40%, color-mix(in oklab, var(--n) 24%, transparent)),
+		color-mix(in oklab, var(--n) calc(6% + var(--i) * 6%), transparent);
+	transition: opacity 320ms ease;
+}
+.b3-slab[data-i="0"] .b3-front::after { background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--n) 5%, transparent) 40%, color-mix(in oklab, var(--n) 24%, transparent)), color-mix(in oklab, var(--n) 6%, transparent); }
+
+/* The slab's thickness: the near side and the top. */
+.b3-side, .b3-top { position: absolute; left: 0; top: 0; background: var(--edge); }
+.b3-side { width: calc(var(--t) * var(--u)); height: 100%; transform-origin: 0 0; transform: rotateY(90deg); background: color-mix(in oklab, var(--color-night) 48%, var(--color-night-ink)); }
+.b3-top { width: 100%; height: calc(var(--t) * var(--u)); transform-origin: 0 0; transform: rotateX(-90deg); }
+
+.b3-phone {
+	position: absolute;
+	left: calc(var(--px) * var(--u));
+	bottom: 0;
+	width: calc(var(--pw) * var(--u));
+	height: calc(var(--ph) * var(--u));
+	transform: translateZ(calc(var(--pz) * var(--u)));
+	transform-style: preserve-3d;
+}
+.b3-phone-layer, .b3-phone-front { position: absolute; inset: 0; border-radius: calc(20 * var(--u)); }
+.b3-phone-layer { background: var(--edge); transform: translateZ(calc(var(--l) * -2 * var(--u))); }
+.b3-phone-front { background: var(--case); padding: calc(5 * var(--u)); transform: translateZ(calc(1 * var(--u))); }
+.b3-phone-front img { width: 100%; height: 100%; object-fit: cover; border-radius: calc(15 * var(--u)); }
+
+/* Lit: the screen comes forward, off the floor, at full brightness; the rest step back. */
+.b3[data-lit="0"] [data-i="0"] .b3-lift,
+.b3[data-lit="1"] [data-i="1"] .b3-lift,
+.b3[data-lit="2"] [data-i="2"] .b3-lift,
+.b3[data-lit="3"] [data-i="3"] .b3-lift,
+.b3[data-lit="4"] [data-i="4"] .b3-lift { transform: translate3d(0, calc(-18 * var(--u)), calc(70 * var(--u))); }
+.b3[data-lit="0"] [data-i="0"] .b3-front::after,
+.b3[data-lit="1"] [data-i="1"] .b3-front::after,
+.b3[data-lit="2"] [data-i="2"] .b3-front::after,
+.b3[data-lit="3"] [data-i="3"] .b3-front::after,
+.b3[data-lit="4"] [data-i="4"] .b3-front::after { opacity: 0; }
+
+/* ---------- The legend: level type along the scene's front edge ---------- */
+
+.b3-legend {
+	position: relative;
+	display: grid;
+	grid-template-columns: 4fr 3.4fr 2.5fr 2.1fr 2.1fr;
+	gap: clamp(1rem, 2.2vw, 2rem);
+	width: 100%;
+	max-width: var(--container);
+	margin-inline: auto;
+	padding: var(--space-md) var(--gutter) 0;
+}
+.b3-entry { min-width: 0; }
+.b3-kind { font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.5; color: var(--color-night-quiet); }
+.b3-name { margin-top: var(--space-2xs); font-size: clamp(0.9375rem, 1.55vw, 1.375rem); line-height: 1.2; letter-spacing: -0.02em; }
+.b3-entry[data-featured] .b3-name { font-size: clamp(1.1875rem, 2.3vw, 2rem); line-height: 1.1; letter-spacing: -0.035em; }
+.b3-owner { color: var(--color-night-quiet); font-weight: 400; }
+.b3-name a { text-decoration: none; white-space: nowrap; }
+.b3-summary { margin-top: var(--space-xs); color: var(--color-night-quiet); font-size: clamp(0.875rem, 1.05vw, 0.9375rem); line-height: 1.5; max-width: 34ch; }
+.b3-entry[data-featured] .b3-summary { font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); color: var(--color-night-ink); }
+.b3-extras { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-xs); font-size: 0.9375rem; }
+
+@media (max-width: 63.99rem) {
+	.b3-legend { grid-template-columns: 3.7fr 3.1fr 2.6fr 2.4fr 2.2fr; }
+}
+
+@media (max-width: 49.99rem) {
+	.b3 { --u: calc(min(100cqw, 560px) / 780); }
+	.b3-scene { width: min(100cqw, 560px); height: calc(var(--nheight) * var(--u)); perspective: calc(var(--npersp) * var(--u)); perspective-origin: 50% calc(var(--neye) * var(--u)); }
+	.b3-world { left: calc(var(--ncx) * var(--u)); top: calc(var(--ncy) * var(--u)); transform: var(--nworld); }
+	.b3-slab { --x: var(--nx) !important; --z: var(--nz) !important; }
+	.b3-slab .b3-phone { display: none; }
+	/* Seen from the other side: the near edge is on the right. */
+	.b3-side { left: 100%; }
+	.b3-front::after, .b3-slab[data-i="0"] .b3-front::after {
+		background:
+			linear-gradient(270deg, transparent, color-mix(in oklab, var(--n) 5%, transparent) 40%, color-mix(in oklab, var(--n) 24%, transparent)),
+			color-mix(in oklab, var(--n) calc(6% + var(--i) * 6%), transparent);
+	}
+	.b3-legend { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding: var(--space-lg) var(--gutter) 0 calc(var(--gutter) + 56px); }
+	.b3-name { font-size: 1.375rem; }
+	.b3-entry[data-featured] .b3-name { font-size: 1.75rem; }
+	.b3-summary { font-size: 0.9375rem; max-width: 44ch; }
+	.b3-entry[data-featured] .b3-summary { font-size: 1.0625rem; }
+}

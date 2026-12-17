@@ -203,25 +203,18 @@ test.describe("showcase pages", () => {
 		const order = await side.evaluateAll((rows) => rows.map((a) => a.getAttribute("href")?.split("/").pop()));
 		expect(order).toEqual(["smakiazjisiemianowice", "land-visualizer", "places-visited"]);
 		await expect(page.getByText(/^Side project$/)).toHaveCount(0);
-		await page.goto(ROUTE);
-		await expect(page.locator(".featured")).toHaveCount(2);
-		await expect(page.locator(".featured").nth(0)).toContainText("enterprise-commerce");
-		await expect(page.locator(".featured").nth(1)).toContainText("ListedAI");
-		await expect(page.locator(".featured").nth(1)).toContainText("Startup, exited");
-		await expect(page.locator(".side__tile")).toHaveCount(3);
 	});
 
 	test("enterprise-commerce shows only its stars, linking to the repo", async ({ page }) => {
 		const repo = "https://github.com/Blazity/enterprise-commerce";
 		await page.goto(ROUTE);
-		for (const scope of ["#focus", ".featured"]) {
+		for (const scope of ["#focus", "#projects"]) {
 			const badge = page.locator(scope).first().getByRole("link", { name: /^708 stars on GitHub/ });
 			await expect(badge).toHaveAttribute("href", repo);
 			await expect(badge).toHaveAttribute("target", "_blank");
 		}
 		await expect(page.locator("main")).not.toContainText("commits");
 		await expect(page.locator("main")).not.toContainText("My commits");
-		await expect(page.locator(".featured").nth(1).locator(".stars")).toHaveCount(0);
 
 		await page.goto(`${ROUTE}/projects`);
 		await expect(page.locator('section[aria-labelledby="oss-head"] .stars')).toHaveAccessibleName("708 stars on GitHub");
@@ -250,33 +243,41 @@ test.describe("showcase pages", () => {
 		await expect(page.locator(".article__mark svg")).toHaveCount(1);
 	});
 
-	test("?built= switches the projects layout, and every layout links all five projects", async ({ page }) => {
-		const roots = { "": ".wall", "?built=1": ".listing", "?built=2": ".wall", "?built=3": ".poster", "?built=0": ".side__grid" };
-		for (const [query, root] of Object.entries(roots)) {
-			await page.goto(`${ROUTE}${query}`);
-			await expect(page.locator(root)).toHaveCount(1);
-			for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "land-visualizer", "places-visited"]) {
-				await expect(page.locator(`.projects a[href^="${ROUTE}/projects/${slug}"]`)).toHaveCount(1);
+	for (const built of ["1", "2", "3", "4", "5"]) {
+		test(`?built=${built}: five titled projects in order, each linked, with no errors or sideways scroll`, async ({ page }) => {
+			const errors: string[] = [];
+			page.on("pageerror", (error) => errors.push(error.message));
+			for (const width of [1440, 820, 375]) {
+				await page.setViewportSize({ width, height: 900 });
+				await page.goto(`${ROUTE}?built=${built}`);
+				const projects = page.locator(`#projects .b${built}`);
+				await expect(projects.locator("h3")).toHaveText([
+					/enterprise-\s*commerce/,
+					/ListedAI/,
+					/Smaki Azji/,
+					/land-\s*visualizer/,
+					/places-\s*visited/,
+				]);
+				for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "land-visualizer", "places-visited"]) {
+					await expect(projects.locator(`a[href^="${ROUTE}/projects/${slug}"]`).first()).toBeAttached();
+				}
+				await expect(projects.getByText("Startup, exited").first()).toBeVisible();
+				await expect(projects.locator("a.stars")).toHaveCount(1);
+				await projects.scrollIntoViewIfNeeded();
+				const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+				expect(widths[0]).toBeLessThanOrEqual(widths[1]);
 			}
-		}
-	});
-
-	test("the list layout shows the screen of the row under the pointer", async ({ page }) => {
-		await page.goto(`${ROUTE}?built=1`);
-		const slides = page.locator(".listing__slide");
-		await expect(slides.nth(0)).toHaveAttribute("data-active", "");
-		await page.locator(".listing__row").nth(2).hover();
-		await expect(slides.nth(2)).toHaveAttribute("data-active", "");
-		await expect(slides.nth(0)).not.toHaveAttribute("data-active", "");
-	});
+			expect(errors).toEqual([]);
+		});
+	}
 
 	test("the footer's preview options change one param and keep the rest", async ({ page }) => {
 		await page.goto(`${ROUTE}?palette=moss&glyph=2`);
 		const options = page.getByRole("navigation", { name: "Preview options" });
-		await options.getByRole("link", { name: "3 poster" }).click();
+		await options.getByRole("link", { name: "3 depth" }).click();
 		await expect(page).toHaveURL(/\?palette=moss&glyph=2&built=3#projects$/);
-		await expect(page.locator(".poster")).toHaveCount(1);
-		await expect(options.getByRole("link", { name: "3 poster" })).toHaveAttribute("aria-current", "true");
+		await expect(page.locator(".b3")).toHaveCount(1);
+		await expect(options.getByRole("link", { name: "3 depth" })).toHaveAttribute("aria-current", "true");
 	});
 
 	test("llms.txt lists the work, projects and the published post", async ({ request }) => {
@@ -386,28 +387,19 @@ test.describe("narrow screens", () => {
 });
 
 test.describe("defaults", () => {
-	test("a bare URL gets the pager frame, the conveyor glyph and graphite", async ({ page }) => {
+	test("a bare URL gets the section heads, the conveyor glyph and graphite", async ({ page }) => {
 		await page.goto(ROUTE);
-		await expect(page.locator(".sc")).toHaveAttribute("data-frame", "3");
 		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "graphite");
 		await expect(page.locator(".frame-band").first()).toBeAttached();
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "4");
 	});
 
-	test("params still override the defaults, and ?frame=0 is no frame", async ({ page }) => {
-		await page.goto(`${ROUTE}?frame=1&palette=moss&glyph=2`);
-		await expect(page.locator(".sc")).toHaveAttribute("data-frame", "1");
-		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "moss");
+	test("palette and glyph can be overridden together", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(`${ROUTE}?palette=moss&glyph=2`);
+		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "moss");
 		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "2");
-		await page.goto(`${ROUTE}?frame=0`);
-		await expect(page.locator(".sc")).not.toHaveAttribute("data-frame");
-		await expect(page.locator(".frame-band")).toHaveCount(0);
-		await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Projects", exact: true })).toHaveAttribute(
-			"href",
-			`${ROUTE}/projects?frame=0`,
-		);
 	});
 
 	test("the pillars param is gone: it changes nothing", async ({ page }) => {
@@ -426,55 +418,18 @@ test.describe("defaults", () => {
 });
 
 test.describe("frame and agent touches", () => {
-	test("?frame=1 sets data-frame and internal links keep it", async ({ page }) => {
-		for (const path of ["", "/projects", "/dump/what-a-software-factory-is"]) {
-			await page.goto(`${ROUTE}${path}?frame=1&palette=moss`);
-			await expect(page.locator(".sc")).toHaveAttribute("data-frame", "1");
-			const nav = page.getByRole("navigation", { name: "Site" });
-			for (const [name, target] of [
-				["Projects", "/projects"],
-				["About", "/about"],
-				["Dump", "/dump"],
-			]) {
-				await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute(
-					"href",
-					`${ROUTE}${target}?palette=moss&frame=1`,
-				);
-			}
-			await expect(page.locator(".palettes a").filter({ hasText: "sand" })).toHaveAttribute("href", /palette=sand.*frame=1/);
-		}
-		await page.goto(`${ROUTE}/projects?frame=1`);
-		await expect(page.locator(".list-row").first()).toHaveAttribute("href", /\?frame=1$/);
-	});
-
-	test("the palette switcher keeps hero and frame together", async ({ page }) => {
-		await page.goto(`${ROUTE}?hero=2&frame=1`);
-		await expect(page.locator(".palettes a").filter({ hasText: "moss" })).toHaveAttribute("href", `${ROUTE}?palette=moss&hero=2&frame=1`);
-	});
-
-	test("without ?frame the default frame is on and links stay clean", async ({ page }) => {
-		await page.goto(`${ROUTE}/projects`);
-		await expect(page.locator(".sc")).toHaveAttribute("data-frame", "3");
-		const hrefs = await page
-			.locator('a[href^="/prototypes/showcase"]:not(.preview-options a)')
-			.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-		expect(hrefs.some((h) => h?.includes("frame"))).toBe(false);
-	});
-
-	for (const frame of [false, true]) {
-		for (const path of ["", "/projects", "/projects/smakiazjisiemianowice", "/about", "/dump", "/dump/what-a-software-factory-is"]) {
-			test(`${path || "/"}${frame ? " (frame)" : ""} copies itself as Markdown`, async ({ page, context }) => {
-				await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-				await page.goto(`${ROUTE}${path}${frame ? "?frame=1" : ""}`);
-				const h1 = ((await page.getByRole("heading", { level: 1 }).textContent()) ?? "").replace(/\s+/g, " ").trim();
-				await page.getByRole("button", { name: "Copy as Markdown" }).click();
-				await expect(page.getByText("Copied as Markdown", { exact: true })).toBeVisible();
-				const markdown = await page.evaluate(() => navigator.clipboard.readText());
-				expect(markdown.length).toBeGreaterThan(100);
-				expect(markdown.startsWith("# ")).toBe(true);
-				expect(markdown.replace(/\s+/g, " ")).toContain(h1);
-			});
-		}
+	for (const path of ["", "/projects", "/projects/smakiazjisiemianowice", "/about", "/dump", "/dump/what-a-software-factory-is"]) {
+		test(`${path || "/"} copies itself as Markdown`, async ({ page, context }) => {
+			await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+			await page.goto(`${ROUTE}${path}`);
+			const h1 = ((await page.getByRole("heading", { level: 1 }).textContent()) ?? "").replace(/\s+/g, " ").trim();
+			await page.getByRole("button", { name: "Copy as Markdown" }).click();
+			await expect(page.getByText("Copied as Markdown", { exact: true })).toBeVisible();
+			const markdown = await page.evaluate(() => navigator.clipboard.readText());
+			expect(markdown.length).toBeGreaterThan(100);
+			expect(markdown.startsWith("# ")).toBe(true);
+			expect(markdown.replace(/\s+/g, " ")).toContain(h1);
+		});
 	}
 
 	test("the footer points agents at llms.txt", async ({ page }) => {
@@ -489,7 +444,7 @@ test.describe("frame and agent touches", () => {
 	test("the frame does not scroll sideways at 375px", async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 700 });
 		for (const path of ["", "/projects", "/projects/smakiazjisiemianowice", "/about", "/dump"]) {
-			await page.goto(`${ROUTE}${path}?frame=1`);
+			await page.goto(`${ROUTE}${path}`);
 			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
 			expect(widths[0], path).toBeLessThanOrEqual(widths[1]);
 		}
@@ -497,30 +452,7 @@ test.describe("frame and agent touches", () => {
 });
 
 test.describe("showcase hover and footer", () => {
-	test("hover=1 tints links to the accent: no fill, no underline change, no dots", async ({ page }) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(`${ROUTE}?hover=1`);
-		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']:not([data-current])").first();
-		const copy = page.locator(".copy-md").first();
-		const row = page.locator("#dump .list-row").first();
-		for (const [hover, target] of [[nav, nav], [copy, copy], [row, row.locator(".list-row__title")]]) {
-			await hover.scrollIntoViewIfNeeded();
-			const look = () =>
-				target.evaluate((el) => {
-					const cs = getComputedStyle(el);
-					return { color: cs.color, bg: cs.backgroundColor, image: cs.backgroundImage, line: cs.textDecorationLine };
-				});
-			const rest = await look();
-			await hover.hover();
-			await expect.poll(async () => (await look()).color).not.toBe(rest.color);
-			const hovered = await look();
-			expect(hovered.bg).toBe(rest.bg);
-			expect(hovered.image).toBe("none");
-			expect(hovered.line).toBe(rest.line);
-		}
-	});
-
-	test("by default hover draws a dotted rule under the link", async ({ page }) => {
+	test("hover draws a dotted rule under the link", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
 		const nav = page.locator(".site-nav [data-slot='navigation-menu-link']:not([data-current])").first();

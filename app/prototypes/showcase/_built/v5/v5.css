@@ -1,1 +1,228 @@
-/* Layout 5. Every selector starts with .b5. */
+/* Layout 5: one full-bleed picture, cut into five. Every selector starts with .b5. */
+
+/*
+ * How the cuts work. Each slice is a full-size sheet laid over the one before it; only its leading
+ * edge shows, so a razor edge is just the sheet's own side, leaned with a skew and undone inside.
+ * Opening a slice moves the sheets and rescales the crops: transforms only, no layout.
+ */
+
+.b5 {
+	--lean: 6deg;
+	--lean-t: 0.1051;
+	--dur: 760ms;
+	--ease: cubic-bezier(0.3, 0.9, 0.2, 1);
+	position: relative;
+	width: 100vw;
+	margin-inline: calc(50% - 50vw);
+	margin-bottom: calc(-1 * var(--section-gap));
+}
+
+.b5__stage {
+	position: relative;
+	container-type: size;
+	height: var(--stage);
+	overflow: hidden;
+	background: var(--color-night);
+}
+
+.b5__slice { position: absolute; inset: 0; overflow: hidden; background: var(--tint); transition: transform var(--dur) var(--ease); }
+.b5__pane { position: absolute; inset: 0; isolation: isolate; }
+.b5__art { position: absolute; inset: 0; z-index: -2; isolation: isolate; }
+
+/* The deep, flat colour each crop dissolves into, taken from the crop and sunk into the band. */
+.b5__slice { --tint: color-mix(in oklab, var(--color-night) 74%, var(--hue)); }
+.b5__slice[data-slug="enterprise-commerce"] { --hue: oklch(52% 0.14 48); }
+.b5__slice[data-slug="listedai"] { --hue: oklch(42% 0.19 303); }
+.b5__slice[data-slug="smakiazjisiemianowice"] { --hue: oklch(36% 0.11 40); }
+.b5__slice[data-slug="land-visualizer"] { --hue: oklch(50% 0.11 158); }
+.b5__slice[data-slug="places-visited"] { --hue: oklch(36% 0.14 262); }
+
+.b5 .b5__shot { position: absolute; left: 0; top: 0; width: calc(var(--b) * var(--k)); max-width: none; height: auto; transform-origin: 0 0; filter: brightness(var(--lift, 1)); transition: transform var(--dur) var(--ease); }
+
+.b5__slice[data-slug="smakiazjisiemianowice"] { --lift: 1.45; }
+.b5__slice[data-slug="places-visited"] { --lift: 1.3; }
+
+/* The shared print: every white in the five screens becomes the same warm paper. It lifts on the open slice. */
+.b5__grade { position: absolute; inset: 0; background: oklch(from var(--color-signal) 0.85 calc(c * 0.65) h); mix-blend-mode: multiply; transition: opacity var(--dur) var(--ease); }
+.b5__slice:is([data-active], :hover) .b5__grade { opacity: 0; }
+
+.b5__foot { position: absolute; left: 0; bottom: 0; width: 100%; background: var(--tint); color: var(--color-night-ink); }
+.b5__dots {
+	position: absolute;
+	z-index: -1;
+	left: 0;
+	bottom: calc(100% - 6px);
+	width: 100%;
+	/* Far taller than the dots, so the layer's own edge never shows in the picture. */
+	height: 100cqh;
+	background: var(--tint);
+	-webkit-mask: var(--dots-down) 0 100% / 12px 184px repeat-x;
+	mask: var(--dots-down) 0 100% / 12px 184px repeat-x;
+	transition: transform var(--dur) var(--ease);
+	pointer-events: none;
+}
+
+.b5__label { color: var(--color-night-ink); font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.4; opacity: 0.86; }
+.b5 .b5__name { font-weight: 700; letter-spacing: -0.04em; line-height: 0.94; text-wrap: wrap; overflow-wrap: normal; }
+.b5__owner { display: block; font-size: max(1.125rem, 0.38em); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; opacity: 0.8; }
+.b5 .b5__link { text-decoration: none; }
+.b5__summary { color: color-mix(in oklab, var(--color-night-ink) 90%, var(--tint)); font-size: 0.9375rem; line-height: 1.42; }
+.b5__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-md); font-size: 0.9375rem; }
+
+/* ---------- Slices ---------- */
+
+@media (min-width: 62rem) {
+	.b5 { --stage: round(clamp(740px, 88svh, 1040px), 1px); --foot: clamp(330px, 23.2vw, 490px); }
+
+	/* Widths, in hundredths of the picture. */
+	.b5__stage { --w1: 27; --w2: 23.6; --w3: 16.6; --w4: 16.2; --w5: 16.6; }
+	.b5__stage[data-before] { --w1: 40; --w2: 24; --w3: 14; --w4: 12; --w5: 10; --dur: 1300ms; }
+	.b5__stage[data-open="1"] { --w1: 45.98; --w2: 17.46; --w3: 12.28; --w4: 12; --w5: 12.28; }
+	.b5__stage[data-open="2"] { --w1: 19.98; --w2: 43.46; --w3: 12.28; --w4: 12; --w5: 12.28; }
+	.b5__stage[data-open="3"] { --w1: 19.98; --w2: 17.46; --w3: 38.28; --w4: 12; --w5: 12.28; }
+	.b5__stage[data-open="4"] { --w1: 19.98; --w2: 17.46; --w3: 12.28; --w4: 38; --w5: 12.28; }
+	.b5__stage[data-open="5"] { --w1: 19.98; --w2: 17.46; --w3: 12.28; --w4: 12; --w5: 38.28; }
+
+	.b5__slice:nth-child(1) { --x: 0; --w: var(--w1); --rest: 27; --wide: 45.98; }
+	.b5__slice:nth-child(2) { --x: var(--w1); --w: var(--w2); --rest: 23.6; --wide: 43.46; }
+	.b5__slice:nth-child(3) { --x: calc(var(--w1) + var(--w2)); --w: var(--w3); --rest: 16.6; --wide: 38.28; }
+	.b5__slice:nth-child(4) { --x: calc(var(--w1) + var(--w2) + var(--w3)); --w: var(--w4); --rest: 16.2; --wide: 38; }
+	.b5__slice:nth-child(5) { --x: calc(var(--w1) + var(--w2) + var(--w3) + var(--w4)); --w: var(--w5); --rest: 16.6; --wide: 38.28; }
+
+	.b5__slice {
+		--k: var(--sk);
+		--over: calc(var(--lean-t) * 100cqh);
+		/* The opened view: as wide as the open slice, and tall enough to reach the foot. */
+		--b: max(calc(var(--wide) * 1cqw + var(--over)), calc((100cqh - var(--foot)) * 1.6 + 8px));
+		transform: translateX(round(var(--x) * 1cqw, 1px)) skewX(calc(-1 * var(--lean)));
+		transform-origin: 0 100%;
+	}
+	.b5__pane { transform: skewX(var(--lean)); transform-origin: 0 100%; }
+	/* The first sheet starts at the edge of the window, so it has no lean of its own. */
+	.b5__slice:first-child { transform: none; }
+	.b5__slice:first-child .b5__pane { transform: none; }
+
+	.b5 .b5__shot {
+		transform:
+			translate(
+				var(--tx, calc((var(--w) * 1cqw + var(--over)) / 2 - var(--sx) * var(--sk) * var(--b))),
+				calc(var(--sy) * var(--sk) * var(--b) / -1.6)
+			)
+			scale(1);
+	}
+	/* The product card starts at 1582, 647 in the shot: keep that corner just behind the next cut. */
+	.b5__slice[data-slug="enterprise-commerce"] {
+		--px: calc(var(--sk) * var(--b) / 2160);
+		--tx: calc(var(--w) * 1cqw + (100cqh - (647 - var(--sy) * 1350) * var(--px)) * var(--lean-t) - 1582 * var(--px));
+	}
+	.b5__slice[data-active] .b5__shot { transform: translate(calc((var(--wide) * 1cqw + var(--over) - var(--b)) / 2), 0) scale(calc(1 / var(--k))); }
+
+	.b5__foot {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) var(--sum) auto;
+		row-gap: 10px;
+		height: var(--foot);
+		padding: 0 0 20px var(--pad);
+	}
+	.b5__slice { --pad: calc(var(--space-md) + 1.6cqw); --sum: 4lh; }
+	.b5__slice:first-child { --pad: var(--gutter); }
+	/* Text keeps its resting measure, so nothing rewraps while the cuts move. */
+	.b5__foot > :not(.b5__dots) { width: calc(var(--rest) * 1cqw - var(--pad) + 6px); }
+	.b5__slice:last-child .b5__foot > :not(.b5__dots) { width: calc(var(--rest) * 1cqw - var(--pad) - var(--space-md)); }
+	.b5__head { align-self: end; transform-origin: 0 100%; transition: transform var(--dur) var(--ease); }
+	.b5__label { margin-bottom: 6px; font-size: clamp(0.8125rem, 0.85cqw, 1rem); white-space: nowrap; }
+	.b5__name { width: min-content; font-size: clamp(1.75rem, 2.85cqw, 4rem); }
+	.b5__slice[data-featured] .b5__name { font-size: clamp(2.5rem, 3.9cqw, 5.75rem); }
+	.b5__summary { font-size: clamp(0.875rem, 1.04cqw, 1.3rem); }
+	.b5__summary, .b5__links { transition: opacity 260ms ease; }
+
+	.b5__slice[data-active] .b5__dots { transform: translateY(190px); }
+	.b5__stage[data-open] .b5__slice:not([data-active]) .b5__head { transform: scale(0.76); }
+	.b5__stage[data-open] .b5__slice:not([data-active]) :is(.b5__summary, .b5__links) { opacity: 0; }
+}
+
+/* ---------- Bands: the same picture cut the other way ---------- */
+
+@media (max-width: 61.99rem) {
+	.b5 { --lean: 4deg; --lean-t: 0.0699; }
+	/* Heights at rest (also read by cut.tsx), in hundredths; opening takes from the others. */
+	.b5__stage { --r1: 22.5; --r2: 21; --r3: 19.5; --r4: 18; --r5: 19; --give: 0; height: 2120px; }
+	.b5__slice { --h1: calc(var(--r1) - var(--give)); --h2: calc(var(--r2) - var(--give)); --h3: calc(var(--r3) - var(--give)); --h4: calc(var(--r4) - var(--give)); --h5: calc(var(--r5) - var(--give)); }
+	.b5__stage[data-open] { --give: 0.6; }
+	.b5__stage[data-open="1"] .b5__slice { --h1: calc(var(--r1) + 2.4); }
+	.b5__stage[data-open="2"] .b5__slice { --h2: calc(var(--r2) + 2.4); }
+	.b5__stage[data-open="3"] .b5__slice { --h3: calc(var(--r3) + 2.4); }
+	.b5__stage[data-open="4"] .b5__slice { --h4: calc(var(--r4) + 2.4); }
+	.b5__stage[data-open="5"] .b5__slice { --h5: calc(var(--r5) + 2.4); }
+
+	.b5__slice:nth-child(1) { z-index: 5; --y: var(--h1); --h: var(--h1); }
+	.b5__slice:nth-child(2) { z-index: 4; --y: calc(var(--h1) + var(--h2)); --h: var(--h2); }
+	.b5__slice:nth-child(3) { z-index: 3; --y: calc(var(--h1) + var(--h2) + var(--h3)); --h: var(--h3); }
+	.b5__slice:nth-child(4) { z-index: 2; --y: calc(100 - var(--h5)); --h: var(--h4); }
+	.b5__slice:nth-child(5) { z-index: 1; --y: 100; --h: var(--h5); }
+
+	.b5__slice {
+		--k: var(--bk);
+		--over: calc(var(--lean-t) * 100cqw);
+		--b: 100cqw;
+		transform: translateY(round((var(--y) - 100) * 1cqh, 1px)) skewY(calc(-1 * var(--lean)));
+		transform-origin: 0 100%;
+	}
+	.b5__pane { transform: skewY(var(--lean)); transform-origin: 0 100%; }
+	.b5__slice:last-child, .b5__slice:last-child .b5__pane { transform: none; }
+
+	.b5 .b5__shot {
+		top: 100%;
+		transform:
+			translate(
+				calc(50cqw - var(--bx) * var(--bk) * var(--b)),
+				calc(var(--h) * -1cqh - var(--over) - var(--by) * var(--bk) * var(--b) / 1.6)
+			)
+			scale(1);
+	}
+	/* Opened: nearly the whole screen, kept over the part it was cut from. */
+	.b5__slice[data-active] .b5__shot { transform: translate(calc(var(--bx) * var(--b) * -0.2), calc(var(--h) * -1cqh - var(--over))) scale(calc(1.2 / var(--k))); }
+
+	.b5__foot { display: grid; gap: var(--space-xs); padding: var(--space-xs) var(--gutter) calc(var(--space-lg) + var(--over) * 0.5); }
+	.b5__name { font-size: clamp(1.75rem, 9.2cqw, 4rem); }
+	.b5__slice:not([data-featured]) .b5__name { font-size: clamp(1.75rem, 8.4cqw, 3.5rem); }
+	.b5__label { margin-bottom: var(--space-2xs); }
+	.b5__summary { font-size: 1rem; max-width: 46ch; }
+	.b5__dots { -webkit-mask-size: 7px 105px; mask-size: 7px 105px; }
+	.b5__slice[data-active] .b5__dots { transform: translateY(190px); }
+}
+
+/* Wider bands: the words take the left of each, and the picture dissolves towards them. */
+@media (min-width: 44rem) and (max-width: 61.99rem) {
+	.b5__stage { --r1: 22.6; --r2: 19.6; --r3: 19.6; --r4: 19; --r5: 19.2; height: max(1500px, 180vw); }
+	.b5__slice { --k: calc(var(--bk) * 0.62); }
+	.b5 .b5__shot {
+		transform:
+			translate(
+				calc(70cqw - var(--bx) * var(--k) * var(--b)),
+				calc(var(--h) * -1cqh - var(--over) * 0.5 - var(--by) * var(--k) * var(--b) / 1.6)
+			)
+			scale(1);
+	}
+	.b5__slice[data-active] .b5__shot { transform: translate(26cqw, calc(var(--h) * -1cqh - var(--over))) scale(calc(0.74 / var(--k))); }
+	.b5__foot { width: 46cqw; height: calc(100cqh + var(--over)); align-content: end; padding-right: var(--space-md); }
+	.b5__dots { left: calc(100% - 6px); bottom: 0; width: 70cqw; height: 100%; -webkit-mask: var(--dots-left) 0 100% / 150px 10px repeat-y; mask: var(--dots-left) 0 100% / 150px 10px repeat-y; }
+	.b5__slice[data-active] .b5__dots { transform: translateX(-154px); }
+	.b5 .b5__name { width: min-content; font-size: clamp(2.5rem, 6cqw, 3.5rem); }
+	.b5 .b5__slice:not([data-featured]) .b5__name { font-size: clamp(2.25rem, 5cqw, 3rem); }
+}
+
+@media (min-width: 62rem) and (max-width: 84rem) {
+	.b5 { --foot: 366px; }
+	.b5__slice { --sum: 6lh; }
+}
+
+/* The whole slice opens the project for a mouse; on touch a tap on the picture pulls the crop back. */
+@media (hover: hover) {
+	.b5 .b5__link::after { content: ""; position: absolute; inset: 0; bottom: 0; }
+	.b5__links > * { position: relative; z-index: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.b5 *, .b5 *::before, .b5 *::after { transition: none !important; }
+}

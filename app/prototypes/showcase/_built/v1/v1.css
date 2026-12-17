@@ -1,1 +1,77 @@
-/* Layout 1. Every selector starts with .b1. */
+/* Layout 1: each project is a picture made of dots. Every selector starts with .b1.
+   A scene is the text plus a field behind it, as wide as the window; .b1__pic places the picture in the field. */
+
+/* The sand palette's signal is a dark brown made for its light field; on this band the warm dots need to glow. */
+.b1 { --dot: oklch(from var(--color-signal) max(l, 0.74) c h); --b1-bleed: calc(50% - 50vw); margin-bottom: calc(-1 * var(--section-gap)); }
+
+.b1__scene { position: relative; }
+.b1__field { position: absolute; inset: -140px var(--b1-bleed); pointer-events: none; }
+.b1__pic { position: absolute; }
+.b1__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.b1__text { position: relative; z-index: 1; display: grid; justify-items: start; gap: var(--space-lg); }
+
+.b1__name { font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; overflow-wrap: normal; }
+.b1 .b1__name a { text-decoration: none; padding-bottom: 0.06em; }
+.b1__owner { display: block; margin-bottom: 0.35em; color: var(--color-night-quiet); font-size: 0.36em; line-height: 1; letter-spacing: -0.02em; font-weight: 400; }
+.b1__summary { max-width: 30ch; font-size: var(--text-lead); line-height: 1.4; }
+.b1__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); color: var(--color-night-quiet); font-family: var(--font-code); font-size: 0.8125rem; }
+.b1__meta .textlink { color: var(--color-night-ink); }
+.b1__fact { max-width: 34ch; color: var(--color-night-quiet); font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.6; }
+
+.b1__scene:is(.b1__scene--kayak, .b1__scene--robot) .b1__name { font-size: clamp(3.25rem, 6.4vw, 6rem); }
+.b1__scene .b1__name { font-size: clamp(2.75rem, 4.6vw, 4.25rem); }
+
+/* ---------- Wide ---------- */
+
+@media (min-width: 60.01rem) {
+	/* The boat runs corner to corner; the name has the corner it leaves free. */
+	.b1__scene--kayak { --w: min(63vw, 940px); height: calc(var(--w) * 1.04); }
+	.b1__scene--kayak .b1__pic { top: 140px; right: max(2vw, calc(50vw - 690px)); width: var(--w); aspect-ratio: 590 / 640; }
+	.b1__scene--kayak .b1__text { padding-top: var(--space-lg); width: 46%; }
+
+	/* The robot faces you; the name starts under the stern. */
+	.b1__scene--robot { --w: min(50vw, 730px); display: flex; align-items: center; justify-content: flex-end; height: var(--w); margin-top: -5vw; }
+	.b1__scene--robot .b1__pic { top: 140px; left: max(1vw, calc(50vw - 710px)); width: var(--w); aspect-ratio: 1; }
+	.b1__scene--robot .b1__text { width: 40%; padding-top: 2%; }
+
+	/* The wok is as wide as the window. */
+	.b1__scene--wok { height: 61vw; margin-top: var(--space-3xl); }
+	.b1__scene--wok .b1__pic { top: calc(140px - 3.5vw); left: 0; width: 100%; aspect-ratio: 2240 / 1450; }
+	.b1__scene--wok .b1__text { width: 32%; }
+
+	.b1__scene--plot { --w: min(62vw, 900px); display: flex; align-items: flex-end; justify-content: flex-end; height: calc(var(--w) * 0.6154); margin-top: var(--space-2xl); }
+	.b1__scene--plot .b1__pic { top: 140px; left: max(1vw, calc(50vw - 690px)); width: var(--w); aspect-ratio: 780 / 480; }
+	.b1__scene--plot .b1__text { width: 30%; }
+
+	/* The globe comes up over the end of the band. */
+	.b1__scene--globe { --w: min(84vw, 1240px); height: calc(var(--w) * 0.74); margin-top: var(--space-4xl); }
+	.b1__scene--globe .b1__field { bottom: 0; }
+	.b1__scene--globe .b1__pic { top: 140px; left: calc(50% - var(--w) * 0.36); width: var(--w); aspect-ratio: 1; }
+	.b1__scene--globe .b1__text { width: 30%; }
+}
+@media (min-width: 60.01rem) and (max-width: 80rem) {
+	.b1__scene--globe { height: calc(var(--w) * 0.8); }
+	.b1__scene--globe .b1__pic { top: calc(140px + 5vw); left: calc(50% - var(--w) * 0.31); }
+	.b1__scene--globe .b1__text { width: 34%; }
+}
+
+/* ---------- Narrow: the picture under the words, still running off the edges ---------- */
+
+@media (max-width: 60rem) {
+	.b1__text { gap: var(--space-md); }
+	.b1__summary { max-width: 34ch; }
+	.b1__field { inset-block: -60px 0; }
+	.b1__scene { padding-bottom: calc(var(--h) + var(--space-2xl)); }
+	.b1__pic { bottom: var(--space-2xl); width: var(--w); }
+
+	.b1__scene--kayak { --w: min(100vw, 720px); --h: calc(var(--w) * 1.11); }
+	.b1__scene--kayak .b1__pic { right: max(-2vw, calc(50vw - 360px)); aspect-ratio: 590 / 640; }
+	.b1__scene--robot { --w: min(88vw, 560px); --h: calc(var(--w) * 1.05); }
+	.b1__scene--robot .b1__pic { left: calc(50% - var(--w) / 2); aspect-ratio: 1; }
+	.b1__scene--wok { --w: max(215vw, 840px); --h: calc(var(--w) * 0.64); padding-bottom: var(--h); }
+	.b1__scene--wok .b1__pic { bottom: 0; left: calc(50% - var(--w) * 0.53); aspect-ratio: 2240 / 1450; }
+	.b1__scene--plot { --w: min(100vw, 720px); --h: calc(var(--w) * 0.6154 + var(--space-md)); padding-bottom: calc(var(--h) + var(--space-3xl)); }
+	.b1__scene--plot .b1__pic { bottom: var(--space-3xl); left: calc(50% - var(--w) / 2); aspect-ratio: 780 / 480; }
+	.b1__scene--globe { --w: 148vw; --h: calc(var(--w) * 0.72); padding-bottom: var(--h); }
+	.b1__scene--globe .b1__pic { top: auto; bottom: calc(var(--w) * -0.28); left: calc(50% - var(--w) * 0.44); aspect-ratio: 1; }
+}

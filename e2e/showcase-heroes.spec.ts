@@ -1,17 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 const ROUTE = "/prototypes/showcase";
-// "" is the bare URL, which gets hero 3; "0" is the earlier portrait hero.
-const HEROES = ["", "0", "1", "2", "3", "4", "5"];
-const label = (hero: string) => (hero === "" ? "default" : hero === "0" ? "current (0)" : hero);
-const url = (hero: string) => `${ROUTE}${hero ? `?hero=${hero}` : ""}`;
-
-test.describe("hero variants", () => {
-	for (const hero of HEROES) {
-		test(`hero ${label(hero)}: the text is server-rendered, before any canvas`, async ({ browser }) => {
+test.describe("hero", () => {
+		test("the text is server-rendered, before any canvas", async ({ browser }) => {
 			const context = await browser.newContext({ javaScriptEnabled: false });
 			const page = await context.newPage();
-			await page.goto(url(hero));
+			await page.goto(ROUTE);
 			const header = page.locator("header.hero");
 			await expect(header.getByRole("heading", { level: 1 })).toContainText("Dao Xuan");
 			await expect(header.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
@@ -20,10 +14,10 @@ test.describe("hero variants", () => {
 			await context.close();
 		});
 
-		test(`hero ${label(hero)}: decorative layers are hidden from assistive tech, no errors, no overflow`, async ({ page }) => {
+		test("decorative layers are hidden from assistive tech, no errors, no overflow", async ({ page }) => {
 			const errors: string[] = [];
 			page.on("pageerror", (error) => errors.push(error.message));
-			await page.goto(url(hero));
+			await page.goto(ROUTE);
 			await page.waitForTimeout(800);
 			for (const canvas of await page.locator("header.hero canvas").all()) {
 				const hidden = await canvas.evaluate((el) => el.closest("[aria-hidden='true']") !== null);
@@ -33,7 +27,7 @@ test.describe("hero variants", () => {
 			expect(errors).toEqual([]);
 
 			await page.setViewportSize({ width: 375, height: 760 });
-			await page.goto(url(hero));
+			await page.goto(ROUTE);
 			await page.waitForTimeout(500);
 			const widths = await page.evaluate(() => ({
 				scroll: document.documentElement.scrollWidth,
@@ -42,10 +36,10 @@ test.describe("hero variants", () => {
 			expect(widths.scroll).toBeLessThanOrEqual(widths.client);
 		});
 
-		test(`hero ${label(hero)}: reduced motion draws one static frame`, async ({ browser }) => {
+		test("reduced motion draws one static frame", async ({ browser }) => {
 			const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
 			const page = await context.newPage();
-			await page.goto(url(hero));
+			await page.goto(ROUTE);
 			await page.mouse.move(5, 5);
 			await page.waitForTimeout(1200);
 			const header = page.locator("header.hero");
@@ -55,23 +49,11 @@ test.describe("hero variants", () => {
 			expect(first.equals(second)).toBe(true);
 			await context.close();
 		});
-	}
 
-	test("the palette switcher keeps the hero variant", async ({ page }) => {
-		await page.goto(`${ROUTE}?hero=2`);
-		await expect(page.locator(".palettes a").filter({ hasText: "sand" })).toHaveAttribute("href", /hero=2/);
-		await page.goto(`${ROUTE}?hero=0`);
-		await expect(page.locator(".palettes a").filter({ hasText: "sand" })).toHaveAttribute("href", /hero=0/);
-		// The default (3) is not spelled out.
+	test("the hero draws the dot canvas, hidden from assistive tech", async ({ page }) => {
 		await page.goto(ROUTE);
-		await expect(page.locator(".palettes a").filter({ hasText: "sand" })).not.toHaveAttribute("href", /hero=/);
-	});
-
-	test("the bare URL renders hero 3: the dot canvas, hidden from assistive tech", async ({ page }) => {
-		await page.goto(ROUTE);
-		const canvas = page.locator("header.hero--v3 .hero3__art[aria-hidden='true'] canvas");
+		const canvas = page.locator("header.hero .hero3__art[aria-hidden='true'] canvas");
 		await expect(canvas).toHaveCount(1);
-		await expect(page.locator(".hero__portrait")).toHaveCount(0);
 		// Something is drawn: the stippled face.
 		await expect
 			.poll(() =>
@@ -85,17 +67,10 @@ test.describe("hero variants", () => {
 			.toBeGreaterThan(1000);
 	});
 
-	test("hero=0 is the earlier portrait hero", async ({ page }) => {
-		await page.goto(`${ROUTE}?hero=0`);
-		await expect(page.locator(".hero__portrait")).toHaveCount(1);
-		await expect(page.locator("header.hero canvas")).toHaveCount(0);
-	});
-
-
 	test("the default hero is one screen tall; its dots follow beside the sections, then stay behind", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
-		const height = await page.locator("header.hero--v3").evaluate((el) => el.getBoundingClientRect().height);
+		const height = await page.locator("header.hero").evaluate((el) => el.getBoundingClientRect().height);
 		expect(height).toBeLessThanOrEqual(900 * 1.1);
 
 		const accent = page.locator("#focus .focus__stick");
@@ -129,7 +104,7 @@ test.describe("hero variants", () => {
 		// Past the last section it fades and scrolls away with it.
 		await scrollTo("#projects-head", 0.2);
 		await expect(accent).toHaveAttribute("data-shape", "none");
-		await scrollTo("#projects .featured", 0);
+		await scrollTo("#projects h3", 0);
 		await expect(accent).not.toBeInViewport();
 	});
 
@@ -156,7 +131,7 @@ test.describe("hero variants", () => {
 	test("the name in the hero is static: it does not move as the page scrolls", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
-		const lines = page.locator("header.hero--v3 .hero__line > span");
+		const lines = page.locator("header.hero .hero__line > span");
 		await expect(lines).toHaveCount(2);
 		for (const line of await lines.all()) expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 		const at = () => lines.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY]; }));
@@ -192,7 +167,7 @@ test.describe("hero variants", () => {
 		const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
 		const page = await context.newPage();
 		await page.goto(ROUTE);
-		const header = page.locator("header.hero--v3");
+		const header = page.locator("header.hero");
 		expect(await header.evaluate((el) => el.getBoundingClientRect().height)).toBeLessThanOrEqual(900 + 1);
 		await page.waitForTimeout(1000);
 		const first = await header.screenshot();

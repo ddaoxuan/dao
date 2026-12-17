@@ -1,1 +1,180 @@
-/* Layout 4. Every selector starts with .b4. */
+/* Layout 4: the sentence. The five projects set as one running text, their screenshots cut into
+ * small windows that sit in the lines like words. Every selector starts with .b4. */
+
+/* How far a window has opened: 0 in the line, 1 lifted clear of the text. Its place, size, crop and drift all follow from it. */
+@property --b4-o {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
+/* A length, so the script can read it in pixels. */
+@property --b4-open {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 416px;
+}
+
+.b4 {
+	/* The first two projects are set a size up; the text steps down where the side projects begin. */
+	/* Sized to the first line: the first name, its label and "An open-source" run the full measure. */
+	--lead: min((100vw - 2 * var(--gutter) - 76px) / 21.25, 3.65rem);
+	--side: calc(var(--lead) * 0.71);
+	--said: var(--color-night-quiet);
+	--dim: color-mix(in oklab, var(--color-night-quiet) 78%, var(--color-night));
+	/* Sand's signal colour is made for paper; here it also has to read as text on the night band. */
+	--dot: oklch(from var(--color-signal) max(l, 0.74) c h);
+	position: relative;
+	z-index: 1;
+	font-size: var(--side);
+	letter-spacing: -0.035em;
+	/* Geist's own content area is 1.3em, so the pointer never falls between two lines of one project. */
+	line-height: 1.34;
+	text-wrap: pretty;
+}
+
+.b4__item {
+	--size: var(--side);
+	--b4-open: min(26rem, 100vw - 2 * var(--gutter));
+	display: inline;
+	font-size: var(--size);
+	color: var(--said);
+	transition: color var(--dur-short) var(--ease-out);
+}
+.b4__item[data-lead] { --size: var(--lead); --b4-open: min(32rem, 100vw - 2 * var(--gutter)); }
+
+.b4 .b4__name { display: inline; font-size: inherit; line-height: inherit; color: var(--color-night-ink); transition: color var(--dur-short) var(--ease-out); }
+.b4__link { text-decoration: none; }
+.b4__owner { font-weight: 400; color: var(--said); transition: color var(--dur-short) var(--ease-out); }
+.b4__summary { display: inline; font-weight: 400; }
+.b4__head { display: inline; }
+/* A name never breaks inside itself; the one place it may is after the owner. */
+.b4 :is(.b4__head, .b4__name, .b4__whole, .b4__out) { white-space: nowrap; }
+
+/* What it is, as an exponent on the name: two short mono lines hung from the cap line (0.71em up in Geist). */
+.b4__kind {
+	display: inline-block;
+	width: min-content;
+	white-space: normal;
+	margin-left: 0.7ch;
+	font-family: var(--font-code);
+	font-size: 0.8125rem;
+	letter-spacing: 0;
+	line-height: 1.2;
+	position: relative;
+	bottom: calc(var(--size) * 0.71 - 1.9em);
+}
+
+/* ---------- The windows ---------- */
+
+/* The place in the line: its middle on the middle of the capitals. The dots are what is left there when the window lifts out. */
+.b4__slot {
+	position: relative;
+	display: inline-block;
+	width: var(--w);
+	height: var(--h);
+	margin-left: 0.22em;
+	vertical-align: calc(0.355em - var(--h) / 2);
+	border-radius: 0.08em;
+	background: radial-gradient(circle, var(--dot) 1px, transparent 1.5px) 0 0 / 7px 7px;
+	transition: --b4-o 560ms var(--ease-out);
+}
+.b4__slot[data-round] { border-radius: 50%; }
+
+.b4__window {
+	position: absolute;
+	left: calc(var(--dx, 0px) * var(--b4-o));
+	bottom: calc(var(--dy, -100%) * -1 * var(--b4-o));
+	width: calc(var(--w) + (var(--b4-open) - var(--w)) * var(--b4-o));
+	height: calc(var(--h) + (var(--b4-open) * 0.625 - var(--h)) * var(--b4-o));
+	overflow: hidden;
+	border-radius: 0.08em;
+	background: var(--color-night);
+	box-shadow: 0 0 0 calc(1px * var(--b4-o)) var(--color-night-rule), 0 0 0 calc(10px * var(--b4-o)) var(--color-night);
+	pointer-events: none;
+}
+.b4__slot[data-round] .b4__window { border-radius: calc(50% * (1 - var(--b4-o)) + 0.08em * var(--b4-o)); }
+
+/* The whole screenshot, scaled so the cut fills the window; opening widens the cut to all of it. */
+.b4__shot {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: calc((var(--w) + (var(--b4-open) - var(--w)) * var(--b4-o)) / (var(--r) + (1 - var(--r)) * var(--b4-o)));
+	transform: translate(calc(var(--x) * -100% * (1 - var(--b4-o))), calc(var(--y) * -100% * (1 - var(--b4-o))));
+}
+.b4 .b4__shot img { width: 100%; max-width: none; }
+
+/* ---------- The star badge and the link out, set as words ---------- */
+
+.b4 .b4__item .stars {
+	gap: 0.36em;
+	min-height: 0;
+	height: 1.95em;
+	padding: 0 0.6em 0 0.5em;
+	border-radius: 0.14em;
+	font-size: 0.4em;
+	letter-spacing: 0;
+	/* The badge's middle on the middle of the capitals, like the windows. */
+	vertical-align: calc(var(--size) * 0.355 - 0.55em);
+	color: inherit;
+}
+.b4 .b4__item .stars__icon { width: 1.1em; height: 1.1em; }
+.b4 .b4__item .stars__label { padding-top: 2px; opacity: 0.9; }
+
+.b4__out {
+	color: inherit;
+	text-decoration: none;
+	background: repeating-linear-gradient(90deg, var(--dot) 0 2px, transparent 2px 5px) 0 91% / 100% 2px no-repeat;
+	transition: color var(--dur-short) var(--ease-out);
+}
+
+/* ---------- Movement: the windows drift a little, and develop over their dots as they scroll in ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	.b4__shot { animation: b4-pan 18s ease-in-out infinite alternate paused; }
+	.b4__slot[data-round] img { animation: b4-turn 18s ease-in-out infinite alternate paused; }
+	.b4[data-live] .b4__shot, .b4[data-live] .b4__slot[data-round] img { animation-play-state: running; }
+
+	.b4[data-armed] .b4__window { clip-path: inset(-12px 100% -12px -12px); }
+	.b4[data-armed] .b4__slot[data-seen] .b4__window { clip-path: inset(-12px); transition: clip-path 900ms var(--ease-out) 150ms; }
+}
+@keyframes b4-pan {
+	0%, 6% { translate: 0 0; }
+	94%, 100% { translate: calc(var(--px) * (1 - var(--b4-o))) calc(var(--py) * (1 - var(--b4-o))); }
+}
+@keyframes b4-turn {
+	from { rotate: calc(-9deg * (1 - var(--b4-o))); }
+	to { rotate: calc(9deg * (1 - var(--b4-o))); }
+}
+
+/* ---------- Pointing at a project: its words light up, the rest step back, its window opens ---------- */
+
+.b4__item:has(:focus-visible) { color: var(--color-night-ink); }
+.b4:has(:focus-visible) .b4__item:not(:has(:focus-visible)) { --said: var(--dim); }
+.b4:has(:focus-visible) .b4__item:not(:has(:focus-visible)) .b4__name { color: var(--said); }
+.b4 :is(.b4__link, .b4__out):focus-visible { color: var(--dot); }
+
+@media (hover: hover) {
+	.b4__item:hover { color: var(--color-night-ink); }
+	.b4:has(.b4__item:hover) .b4__item:not(:hover) { --said: var(--dim); }
+	.b4:has(.b4__item:hover) .b4__item:not(:hover) .b4__name { color: var(--said); }
+	.b4__link:hover :is(.b4__title, .b4__owner), .b4__out:hover { color: var(--dot); }
+}
+
+@media (min-width: 60.01rem) {
+	.b4__item:has(:focus-visible) .b4__slot[data-opens] { --b4-o: 1; z-index: 2; }
+}
+@media (hover: hover) and (min-width: 60.01rem) {
+	.b4__item:hover .b4__slot[data-opens] { --b4-o: 1; z-index: 2; transition-delay: 110ms; }
+}
+
+/* ---------- Narrow screens: the same text, larger for the column it has ---------- */
+
+@media (max-width: 60rem) {
+	.b4 { --lead: clamp(2.5rem, 5.9vw, 3.5rem); --side: clamp(1.875rem, 4.2vw, 2.5rem); }
+}
+@media (max-width: 40rem) {
+	.b4 { --lead: 7.6vw; --side: 6.3vw; }
+	.b4__kind { margin-left: 0.5ch; font-size: 0.6875rem; line-height: 1.1; }
+}
