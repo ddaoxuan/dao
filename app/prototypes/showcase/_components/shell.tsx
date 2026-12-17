@@ -1,8 +1,7 @@
 import { GeistSans } from "geist/font/sans";
 import { type ReactNode, Suspense } from "react";
 
-import { FrameExtras } from "../_frames";
-import { BASE, type Frame, frameParam, type View } from "../_lib/site";
+import { BASE, type View } from "../_lib/site";
 import type { Palette } from "../palettes";
 import { CopyMarkdown } from "./copy-markdown";
 import { PageProvider } from "./page-context";
@@ -32,31 +31,25 @@ export function Shell({
 	view: View;
 	/** The route below BASE, used by the palette switcher, e.g. "/dump". */
 	path: string;
-	/** Extra query kept by the palette switcher, e.g. "&hero=1". */
+	/** Extra query kept by the palette switcher, e.g. "&built=1". */
 	keep?: string;
 	/** The page as Markdown, for the Copy as Markdown button in the top bar. */
 	markdown: string;
 	children: ReactNode;
 }) {
-	const { palette, frame } = view;
+	const { palette } = view;
 	return (
-		<div className={`sc ${GeistSans.variable}`} data-theme={palette} data-frame={frame ?? undefined}>
-			<script
-				// ?hover=1 switches to the tint-only hover for comparison; set before paint, no React state.
-				dangerouslySetInnerHTML={{
-					__html: `(function(){var h=new URLSearchParams(location.search).get("hover");if(h==="1")document.documentElement.dataset.hover="1";else delete document.documentElement.dataset.hover;})();`,
-				}}
-			/>
+		<div className={`sc ${GeistSans.variable}`} data-theme={palette}>
 			<a className="skip" href="#main">
 				Skip to content
 			</a>
-			<PageProvider value={{ frame, markdown }}>
+			<PageProvider value={{ markdown }}>
 				{children}
 				<footer className="footer">
 					<div className="container footer__grid">
 						<p className="footer__name">Dawid Dao Xuan</p>
 						<SocialRow className="footer__links" />
-						<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={`${keep}${frameParam(frame) ? `&${frameParam(frame)}` : ""}`} />
+						<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={keep} />
 						<a className="footer__top" href="#top">
 							Back to the top
 						</a>
@@ -71,7 +64,6 @@ export function Shell({
 						</Suspense>
 					</div>
 				</footer>
-				<FrameExtras frame={frame} palette={palette} path={path} />
 			</PageProvider>
 			<Toasts />
 		</div>
@@ -109,21 +101,18 @@ export function PageHead({ title, lead, children }: { title: ReactNode; lead?: R
 }
 
 /**
- * Frame only: a hairline band between two home sections with a small index, e.g. "02 / Projects".
+ * The head of a home section, as in a man page: a small index, e.g. "02 / Projects".
  * It takes the colour of the section under it. Decorative, so hidden from assistive tech.
  */
 export function FrameBand({
-	frame,
 	index,
 	label,
 	tone = "paper",
 }: {
-	frame: Frame;
 	index: string;
 	label: string;
 	tone?: "paper" | "night" | "field";
 }) {
-	if (!frame) return null;
 	return (
 		<div className={`frame-band frame-band--${tone}`} aria-hidden="true">
 			<div className="container frame-band__row">

@@ -2,15 +2,12 @@
 
 import { type ReactNode, createContext, useContext } from "react";
 
-import type { Frame } from "../_lib/site";
-
 /**
- * What the Shell knows about the page, for client parts rendered deep inside it (the site nav in any hero,
- * the Copy as Markdown button): whether the frame is on, and the page as Markdown.
+ * What the Shell knows about the page, for client parts rendered deep inside it (the Copy as Markdown button): the page as Markdown.
  */
-type PageContextValue = { frame: Frame; markdown: string };
+type PageContextValue = { markdown: string };
 
-const PageContext = createContext<PageContextValue>({ frame: null, markdown: "" });
+const PageContext = createContext<PageContextValue>({ markdown: "" });
 
 export function PageProvider({ value, children }: { value: PageContextValue; children: ReactNode }) {
 	return <PageContext.Provider value={value}>{children}</PageContext.Provider>;

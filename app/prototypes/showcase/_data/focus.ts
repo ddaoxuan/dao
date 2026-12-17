@@ -1,5 +1,5 @@
 // The home sections after the hero, shared by the page and its Markdown twin. Only what this repo shows.
-import type { AccentShape } from "../_heroes/v3-accent";
+import type { AccentShape } from "../_hero/accent";
 import { BASE } from "../_lib/site";
 import { DUMP } from "./dump";
 

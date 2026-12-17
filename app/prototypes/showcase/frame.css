@@ -1,243 +1,177 @@
-/* Hallmark · shape: frame layer over every showcase page (?frame=1) · genre: modern-minimal · theme: custom · job: hire · idea: "a drafting frame laid over the site: hairline rails at the container edges, a boxed nav, crosshairs where bands meet the rails, small numbered bands between sections" · vibe: "precise, quiet, built"
- * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code), small, sentence case · hero: untouched, the frame only draws over it · nav: the top bar as a row of hairline cells · footer: shared colophon inside the rails · imagery: none · signature: the crosshair where a band meets a rail
- * axes: light/grotesk-heavy/cool · posture: restrained (every line is a rule token, nothing moves) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, rails and crosshairs are a known engineering look; kept them on the site's own rule tokens and container, so the grid is the page's real grid and not a costume */
-/* Hallmark · dismissed eyebrow · the band labels are small sentence-case indices in mono ("02 / Projects"), not tracked caps, and are hidden from assistive tech as duplicates */
+/* Hallmark · shape: frame layer over every showcase page · genre: modern-minimal · theme: custom · job: hire · idea: "the site read in a pager: a fixed shell prompt for the nav, man-page sections set flush-left in bold mono with the body indented under them, line numbers down the gutter of anything you read line by line, and (END) where the page stops" · vibe: "plain, exact, at home in a shell"
+ * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code), sentence case, bold for section heads · hero: untouched, the frame only draws over it · nav: a fixed prompt line, "Dawid Dao Xuan:~ $", with the pages as the directories you can go to; the current page is marked on its link only, so the prompt never changes width · footer: shared colophon under a reverse-video (END) · imagery: none · signature: the prompt and cursor
+ * axes: light/grotesk-heavy/cool · posture: restrained (the prompt's cursor is the one thing that moves, and it is static under reduced motion) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, terminal chrome is a familiar developer costume; every piece is a real pager or shell convention (prompt cwd, man-page section layout, less -N numbering, (END)) and it carries real state only */
+/* Hallmark · dismissed eyebrow · the section heads are the existing sentence-case "02 / Projects" indices in bold mono, set flush-left like a man page section, not tracked caps; they stay hidden from assistive tech as duplicates */
 
-/* Frame 1 (rails and grid). Everything here applies only under [data-frame="1"]. */
+/* The pager frame: the prompt, the section heads, the line numbers and (END). */
 
-.sc[data-frame="1"] {
-	/* Where the rails sit: half a gutter outside the content edge, following the centred container on wide screens. */
-	--rail: max(calc(var(--gutter) / 2), calc((100% - var(--container)) / 2 + var(--gutter) / 2));
-	--frame-line: var(--color-rule);
-	--frame-grid: color-mix(in oklab, var(--color-rule) 55%, transparent);
-	--frame-mark: var(--color-quiet);
-	--frame-dot: color-mix(in oklab, var(--color-quiet) 38%, transparent);
-	--frame-cell: 56px;
+.sc {
 	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+	/* Man pages set section heads at column 0 and the body a few columns in: the heads hang this far left of the content edge. */
+	--t-hang: calc(var(--gutter) / 2);
+	/* The gutter the line numbers sit in, left of the text. */
+	--t-num: 3rem;
+	/* How far article text sits in from its section heads. */
+	--t-indent: 1.75rem;
+	--t-head: var(--color-ink);
+	--t-num-ink: var(--color-quiet);
+	--t-surface: var(--color-paper);
+}
+.sc :is(.hero, .pagebar, .about, .footer, .frame-band--field) {
+	--t-head: var(--color-name);
+	--t-num-ink: var(--color-field-ink);
+	--t-surface: var(--color-field);
+}
+.sc :is(.projects, .frame-band--night) {
+	--t-head: var(--color-night-ink);
+	--t-num-ink: var(--color-night-quiet);
+	--t-surface: var(--color-night);
 }
 
-/* Each surface brings its own line tone: rule on paper, field rule on the field, night rule on the night band. */
-.sc[data-frame="1"] :is(.hero, .pagebar, .about, .footer, .frame-band--field) {
-	--frame-line: var(--color-field-rule);
-	--frame-grid: color-mix(in oklab, var(--color-field-rule) 45%, transparent);
-	--frame-mark: color-mix(in oklab, var(--color-field-ink) 80%, var(--color-field));
-	--frame-dot: color-mix(in oklab, var(--color-field-ink) 22%, transparent);
-}
-.sc[data-frame="1"] :is(.projects, .frame-band--night) {
-	--frame-line: var(--color-night-rule);
-	--frame-grid: color-mix(in oklab, var(--color-night-rule) 55%, transparent);
-	--frame-mark: var(--color-night-quiet);
-	--frame-dot: color-mix(in oklab, var(--color-night-quiet) 24%, transparent);
-}
+/* ---------- Nav: a fixed prompt line. "Dawid Dao Xuan:~ $ ▌  projects/  about/  dump/" ---------- */
 
-/* ---------- Rails and the column grid ---------- */
+.sc .topbar { font-family: var(--font-code); }
+.sc .site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) 2ch; font-size: 0.8125rem; }
+.sc .site-nav [data-slot="navigation-menu-item"] { display: inline-flex; align-items: center; }
+.sc .site-nav__home { margin-right: 2ch; }
 
-/* Each surface draws the rails behind its own content: isolation keeps the z-index -1 layer above the surface's background. */
-.sc[data-frame="1"] :is(.hero, .pagebar, main, .frame-band, .projects, .about, .footer) { position: relative; isolation: isolate; }
-.sc[data-frame="1"] :is(.hero, .pagebar, main, .frame-band, .projects, .about, .footer)::before {
-	content: "";
-	position: absolute;
-	inset: 0 var(--rail);
-	z-index: -1;
-	pointer-events: none;
-	border-inline: 1px solid var(--frame-line);
-	/* Twelve faint columns across the content box (the rail box minus half a gutter each side). */
-	background: linear-gradient(to right, var(--frame-grid) 1px, transparent 1px) calc(var(--gutter) / 2) 0 / calc((100% - var(--gutter)) / 12) 100% repeat-x;
-}
-/* The nav row draws its own cell lines, so the columns start under it; its outer cells carry the rails across. */
-.sc[data-frame="1"] :is(.hero, .pagebar)::before { top: calc(var(--frame-cell) + 1px); }
-.sc[data-frame="1"] .pagebar::before { background: none; }
-.sc[data-frame="1"] .site-nav__home { border-left: 1px solid var(--frame-line); }
-.sc[data-frame="1"] .topbar .copy-md { border-right: 1px solid var(--frame-line); }
-/* Long reading surfaces keep the rails but drop the columns, so nothing sits behind running text. */
-.sc[data-frame="1"] main.article::before,
-.sc[data-frame="1"] main:has(.lists)::before { background: none; }
-
-/* ---------- Crosshairs where a band edge meets a rail ---------- */
-
-/* A 13px plus centred on each rail: four layers per edge (a bar and a stem, left and right). */
-.sc[data-frame="1"] :is(main, .footer)::after,
-.sc[data-frame="1"] .frame-band::after {
-	content: "";
-	position: absolute;
-	top: -6px;
-	left: calc(var(--rail) - 6px);
-	right: calc(var(--rail) - 6px);
-	height: 13px;
-	z-index: 1;
-	pointer-events: none;
-	background:
-		linear-gradient(var(--frame-mark), var(--frame-mark)) left 0 top 6px / 13px 1px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) left 6px top 0 / 1px 13px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) right 0 top 6px / 13px 1px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) right 6px top 0 / 1px 13px no-repeat;
-}
-/* Bands mark both edges. */
-.sc[data-frame="1"] .frame-band::after {
-	height: calc(100% + 12px);
-	background:
-		linear-gradient(var(--frame-mark), var(--frame-mark)) left 0 top 6px / 13px 1px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) left 6px top 0 / 1px 13px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) right 0 top 6px / 13px 1px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) right 6px top 0 / 1px 13px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) left 0 bottom 6px / 13px 1px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) left 6px bottom 0 / 1px 13px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) right 0 bottom 6px / 13px 1px no-repeat,
-		linear-gradient(var(--frame-mark), var(--frame-mark)) right 6px bottom 0 / 1px 13px no-repeat;
-}
-
-/* ---------- Bands: the hairline rhythm between home sections ---------- */
-
-.frame-band { z-index: 1; background: var(--color-paper); color: var(--color-quiet); border-block: 1px solid var(--frame-line); }
-.frame-band--night { background: var(--color-night); color: var(--color-night-quiet); }
-.frame-band--field { background: var(--color-field); color: var(--color-field-ink); }
-.frame-band__row { display: flex; align-items: center; min-height: 44px; }
-
-/* Small mono indices, sentence case, in the surface's quiet tone. */
-.frame-label { font-family: var(--font-code); font-size: 0.75rem; line-height: 1.3; letter-spacing: 0; color: var(--frame-mark); font-variant-numeric: tabular-nums; }
-
-/* A section under a band does not need its full top gap: the band already separates it. */
-.sc[data-frame="1"] .frame-band + :is(section, .focus) { padding-top: var(--section-gap-s); }
-.sc[data-frame="1"] .frame-band + .latest { padding-top: var(--section-gap-s); }
-
-/* Inner pages: list groups and article sections get a small numeral above their heading. Generated, and silent to screen readers. */
-.sc[data-frame="1"] .lists { counter-reset: frame-group; }
-.sc[data-frame="1"] .list-group__title::before,
-.sc[data-frame="1"] .article__body > .prose-h2::before {
-	display: block;
-	margin-bottom: var(--space-xs);
-	font-family: var(--font-code);
-	font-size: 0.75rem;
+/* The home link is the user part of the prompt; the working directory and the $ follow it as generated text. */
+.sc .site-nav__home [data-slot="navigation-menu-link"] { text-decoration: none; }
+.sc .site-nav__home [data-slot="navigation-menu-link"]::after {
+	content: ":~\00a0$" / "";
 	font-weight: 400;
-	line-height: 1.3;
-	letter-spacing: 0;
-	color: var(--color-quiet);
-	font-variant-numeric: tabular-nums;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
 }
-.sc[data-frame="1"] .list-group__title::before { counter-increment: frame-group; content: counter(frame-group, decimal-leading-zero) / ""; }
-.sc[data-frame="1"] .article__body { counter-reset: frame-section; }
-.sc[data-frame="1"] .article__body > .prose-h2::before { counter-increment: frame-section; content: counter(frame-section, decimal-leading-zero) / ""; }
 
-/* ---------- Boxed nav: the top bar as a row of hairline cells ---------- */
-
-.sc[data-frame="1"] .topbar {
-	position: relative;
-	flex-wrap: nowrap;
-	align-items: stretch;
-	gap: 0;
-	padding-block: 0;
-	padding-inline: var(--rail);
-	max-width: none;
-	/* The bottom rule runs edge to edge, past the container. */
-	border-bottom: 1px solid var(--frame-line);
+/* The cursor sits at the end of the prompt, where the next command would go. A block one mono cell wide. */
+.sc .site-nav__home::after {
+	content: "";
+	flex: none;
+	width: 0.62em;
+	height: 1.2em;
+	margin-left: 1ch;
+	background: currentColor;
+	opacity: 0.85;
 }
-.sc[data-frame="1"] .site-nav { display: flex; min-width: 0; }
-.sc[data-frame="1"] .site-nav > div,
-.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-list"] { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0; height: 100%; }
-.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-list"] > li { display: flex; border-right: 1px solid var(--frame-line); }
-.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-link"] {
-	display: flex;
-	align-items: center;
-	min-height: var(--frame-cell);
-	padding-inline: var(--space-lg);
-	text-decoration: none;
+@media (prefers-reduced-motion: no-preference) {
+	.sc .site-nav__home::after { animation: frame3-cursor 1.1s steps(1, end) infinite; }
 }
-/* The wordmark cell starts on the content edge, half a gutter in from the rail. */
-.sc[data-frame="1"] .site-nav__home [data-slot="navigation-menu-link"] { padding-inline: calc(var(--gutter) / 2) var(--space-2xl); }
-.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-link"]:hover { background: color-mix(in oklab, currentColor 7%, transparent); text-decoration: none; }
-.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-link"][data-current] { text-decoration: none; box-shadow: inset 0 -2px 0 var(--color-signal); }
-.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-link"]:focus-visible { outline-offset: -3px; }
+@keyframes frame3-cursor {
+	0%, 55% { opacity: 0.85; }
+	55.01%, 100% { opacity: 0; }
+}
 
-/* Copy as Markdown becomes the last cell, square and flush to the right rail. */
-.sc[data-frame="1"] .topbar .copy-md {
-	margin-left: auto;
-	min-height: var(--frame-cell);
-	padding-inline: var(--space-lg);
-	border-left: 1px solid var(--frame-line);
-	border-radius: 0;
-	box-shadow: none;
+/* The other pages read as the directories you can cd into: lower case, a trailing slash. */
+.sc .site-nav__home ~ [data-slot="navigation-menu-item"] [data-slot="navigation-menu-link"] { text-transform: lowercase; }
+.sc .site-nav__home ~ [data-slot="navigation-menu-item"] [data-slot="navigation-menu-link"]::after { content: "/" / ""; }
+
+
+/* Copy as Markdown: a plain mono command, no box of its own. */
+.sc .topbar .copy-md {
 	font-family: var(--font-code);
 	font-size: 0.8125rem;
-	font-weight: 400;
-}
-.sc[data-frame="1"] .topbar .copy-md:hover { transform: none; }
-.sc[data-frame="1"] .topbar .copy-md:focus-visible { outline-offset: -3px; }
-
-/* ---------- Dot field: a faint fade in the empty corners ---------- */
-
-.sc[data-frame="1"] :is(.pagehead, .latest, .article > .container) { position: relative; isolation: isolate; }
-.sc[data-frame="1"] :is(.pagehead, .latest, .article > .container)::before,
-.sc[data-frame="1"] .about::after {
-	content: "";
-	position: absolute;
-	z-index: -1;
-	pointer-events: none;
-	background: radial-gradient(circle, var(--frame-dot) 1px, transparent 1.25px) 0 0 / 16px 16px;
-}
-/* Page heads: the right half, fading out towards the title. */
-.sc[data-frame="1"] .pagehead::before {
-	inset: 0 var(--gutter) 0 45%;
-	-webkit-mask-image: radial-gradient(ellipse 70% 80% at 85% 40%, var(--color-mask) 0%, transparent 75%);
-	mask-image: radial-gradient(ellipse 70% 80% at 85% 40%, var(--color-mask) 0%, transparent 75%);
-}
-/* Long-form pages: both margins beside the reading column, near the top only. */
-.sc[data-frame="1"] .article > .container::before {
-	inset: 0 var(--gutter) auto;
-	height: 30rem;
-	-webkit-mask-image: linear-gradient(to right, var(--color-mask), transparent 22%, transparent 78%, var(--color-mask)), linear-gradient(var(--color-mask), transparent);
-	mask-image: linear-gradient(to right, var(--color-mask), transparent 22%, transparent 78%, var(--color-mask)), linear-gradient(var(--color-mask), transparent);
-	-webkit-mask-composite: source-in;
-	mask-composite: intersect;
-}
-/* Home: the empty corner above the dump list, and under the About heading. */
-.sc[data-frame="1"] .latest::before {
-	top: 0;
-	right: var(--rail);
-	width: 50%;
-	height: 22rem;
-	-webkit-mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, var(--color-mask), transparent 70%);
-	mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, var(--color-mask), transparent 70%);
-}
-.sc[data-frame="1"] .about::after {
-	left: var(--rail);
-	bottom: 0;
-	width: 40%;
-	height: 70%;
-	-webkit-mask-image: radial-gradient(ellipse 80% 80% at 0% 100%, var(--color-mask), transparent 70%);
-	mask-image: radial-gradient(ellipse 80% 80% at 0% 100%, var(--color-mask), transparent 70%);
+	box-shadow: none;
+	/* No box, so it lines up with the prompt's left edge when it wraps under it. */
+	padding-inline: 0;
 }
 
-/* ---------- Footer: the llms line reads as a path ---------- */
+/* ---------- Section heads: man-page style, bold mono at the left margin, the body indented under them ---------- */
 
-.sc[data-frame="1"] .footer__grid { border-top-color: transparent; }
-
-/* ---------- Narrow screens: rails stay, the columns, crosshairs and dots go ---------- */
-
-@media (max-width: 60rem) {
-	.sc[data-frame="1"] :is(.hero, .pagebar, main, .frame-band, .projects, .about, .footer)::before { top: 0; background: none; }
-	.sc[data-frame="1"] .site-nav__home [data-slot="navigation-menu-link"] { padding-inline: calc(var(--gutter) / 2) var(--space-lg); }
+.frame-band { position: relative; z-index: 1; background: var(--t-surface); }
+.sc .frame-band__row { display: flex; align-items: flex-end; min-height: var(--space-3xl); }
+.sc .frame-label {
+	margin-left: calc(-1 * var(--t-hang));
+	font-family: var(--font-code);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--t-head);
+	font-variant-numeric: tabular-nums;
 }
+/* The section starts a short step under its head, as the body does under a man-page heading. */
+.sc .frame-band + :is(section, #focus) { padding-top: var(--space-xl); }
+
+/* Inner pages: list group heads take the same hanging bold mono. */
+.sc .list-group__title {
+	margin-left: calc(-1 * var(--t-hang));
+	font-family: var(--font-code);
+	font-size: 0.9375rem;
+	letter-spacing: 0;
+}
+
+/* Article sections (notes and project pages): heads at the margin, the text a few columns in. */
+@media (min-width: 40.01rem) {
+	.sc .article__body > :not(.prose-h2) { margin-left: var(--t-indent); }
+}
+.sc .article__body > :is(.prose-h2, .prose-h3) { font-family: var(--font-code); letter-spacing: 0; }
+.sc .article__body > .prose-h2 { font-size: var(--text-prose); }
+.sc .article__body > .prose-h3 { font-size: calc(var(--text-prose) * 0.94); }
+.sc .prose :not(pre) > code { border-radius: 0; }
+
+/* The contents rail reads as the section list. Type only: the rail keeps its sticky position and its own scroll. */
+.sc .toc { font-family: var(--font-code); font-size: 0.8125rem; }
+
+/* Dates read as a column of the listing. */
+.sc :is(.list-row__when, .feed-item__when, .article__meta, .list-row__facts, .stars) { font-family: var(--font-code); font-size: 0.8125rem; }
+
+/* ---------- Line numbers: like less -N, one per line you read (a row, an entry, a block of the text) ---------- */
+
+@media (min-width: 60rem) {
+	.sc :is(.list, .feed, .article__body) { counter-reset: t-line; }
+	/* Code blocks and screenshots clip their own overflow, so they carry no number; the count skips them. */
+	.sc :is(.list > li, .feed > li, .article__body > :not(.prose-code, figure)) { position: relative; counter-increment: t-line; }
+	.sc :is(.list > li, .feed > li, .article__body > :not(.prose-code, figure))::before {
+		content: counter(t-line) / "";
+		position: absolute;
+		left: calc(-1 * var(--t-num) - var(--space-xs));
+		width: var(--t-num);
+		text-align: right;
+		font-family: var(--font-code);
+		font-size: 0.75rem;
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: 0;
+		color: var(--t-num-ink);
+		font-variant-numeric: tabular-nums;
+		pointer-events: none;
+	}
+	/* Numbers line up with the first line of text in each row. */
+	.sc .list > li::before { top: calc(var(--space-lg) + 0.45em); }
+	.sc .list > li:has(.list-row--compact)::before { top: calc(var(--space-md) + 0.45em); }
+	.sc .list > li:has(.list-row--featured)::before { top: calc(var(--space-xl) + 0.45em); }
+	.sc .feed > li::before { top: calc(var(--space-xl) + 0.45em); }
+	.sc .article__body > :not(.prose-code, figure)::before { top: 0.55em; }
+	/* Indented blocks keep their number in the same gutter column as the heads. */
+	.sc .article__body > :not(.prose-h2, .prose-code, figure)::before { left: calc(-1 * var(--t-num) - var(--space-xs) - var(--t-indent)); }
+}
+
+/* ---------- The end of the page: less marks it with (END) in reverse video ---------- */
+
+.sc .footer { padding-top: var(--space-xl); }
+.sc .footer__grid { border-top-color: transparent; }
+.sc .footer__grid::before {
+	content: "(END)" / "";
+	grid-column: 1 / -1;
+	justify-self: start;
+	margin-left: calc(-1 * var(--t-hang));
+	padding: 0.1em 0.5ch;
+	background: var(--color-field-ink);
+	color: var(--color-field);
+	font-family: var(--font-code);
+	font-size: 0.8125rem;
+	line-height: 1.4;
+}
+.sc .footer__llms { font-family: var(--font-code); }
+
+/* ---------- Narrow screens: the prompt shortens to the last directory, heads stop hanging ---------- */
+
 @media (max-width: 40rem) {
-	.sc[data-frame="1"] { --frame-cell: 48px; }
-	.sc[data-frame="1"] :is(main, .footer)::after,
-	.sc[data-frame="1"] .frame-band::after,
-	.sc[data-frame="1"] :is(.pagehead, .latest, .article > .container)::before,
-	.sc[data-frame="1"] .about::after { display: none; }
-	/* The nav cells share the row; Copy as Markdown drops to a full-width cell under them. */
-	.sc[data-frame="1"] .topbar { flex-wrap: wrap; }
-	.sc[data-frame="1"] .site-nav { flex: 1 1 100%; }
-	.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-list"] { width: 100%; }
-	.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-list"] > li:last-child { border-right: 0; }
-	.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-link"] { padding-inline: var(--space-sm); }
-	.sc[data-frame="1"] .site-nav__home { flex: 1; }
-	.sc[data-frame="1"] .site-nav__home [data-slot="navigation-menu-link"] { padding-inline: calc(var(--gutter) / 2) var(--space-sm); }
-	.sc[data-frame="1"] .topbar .copy-md { flex: 1 1 100%; margin-left: 0; justify-content: flex-start; padding-inline: calc(var(--gutter) / 2); border-left: 0; border-top: 1px solid var(--frame-line); }
-}
-
-/* The wordmark cell never wraps; on the narrowest phones the nav type steps down instead. */
-.sc[data-frame="1"] .site-nav__home [data-slot="navigation-menu-link"] { white-space: nowrap; }
-@media (max-width: 22rem) {
-	.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-list"] { font-size: 0.75rem; }
-	.sc[data-frame="1"] .site-nav [data-slot="navigation-menu-link"] { padding-inline: var(--space-xs); }
+	.sc { --t-hang: 0px; }
+	.sc .site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) 2ch; font-size: 0.75rem; }
+	.sc .site-nav__home { flex-basis: 100%; margin-right: 0; }
+	.sc .site-nav__home [data-slot="navigation-menu-link"]::after { content: ":~\00a0$" / ""; }
+	.sc .frame-band__row { min-height: var(--space-2xl); }
+	.sc .frame-band + :is(section, #focus) { padding-top: var(--space-lg); }
 }

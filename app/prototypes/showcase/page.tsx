@@ -2,7 +2,7 @@ import { Button } from "@ui-sdk/react/button";
 import Link from "next/link";
 
 import { FrameBand, JsonLd, Shell } from "./_components/shell";
-import { Hero, heroKeep, resolveHero } from "./_heroes";
+import { Hero } from "./_hero/hero";
 import { Focus } from "./_focus/focus";
 import { Built } from "./_built";
 import { builtKeep, resolveBuilt } from "./_built/variants";
@@ -10,7 +10,6 @@ import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
 import { PROFILE, SAME_AS } from "./_data/profile";
 import { HOME_PAGE } from "./_data/pages";
-import { SourceMarginNote } from "./_frames/v4-notes";
 import { homeMarkdown } from "./_lib/markdown";
 import { SITE_URL, type SearchParams, href, viewFrom } from "./_lib/site";
 
@@ -29,22 +28,20 @@ const personLd = {
 
 export default async function ShowcasePage({ searchParams }: { searchParams: SearchParams }) {
 	const view = await viewFrom(searchParams);
-	const { hero: heroValue, built: builtValue } = await searchParams;
-	const hero = resolveHero(heroValue);
-	const built = resolveBuilt(builtValue);
+	const built = resolveBuilt((await searchParams).built);
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell view={view} path="" keep={`${heroKeep(hero)}${builtKeep(built)}`} markdown={homeMarkdown()}>
+		<Shell view={view} path="" keep={builtKeep(built)} markdown={homeMarkdown()}>
 			<JsonLd data={personLd} />
 
-			<Hero variant={hero} palette={view.palette} />
+			<Hero palette={view.palette} />
 
 			<main id="main">
-				<FrameBand frame={view.frame} index="01" label="Focus" />
+				<FrameBand index="01" label="Focus" />
 				<Focus view={view} />
 
-				<FrameBand frame={view.frame} index="02" label="Projects" tone="night" />
+				<FrameBand index="02" label="Projects" tone="night" />
 
 				<section className="projects" id="projects" aria-labelledby="projects-head">
 					<div className="container">
@@ -56,7 +53,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 					</div>
 				</section>
 
-				<FrameBand frame={view.frame} index="03" label="Dump" />
+				<FrameBand index="03" label="Dump" />
 				<section className="latest" id="dump" aria-labelledby="dump-head">
 					<div className="container">
 						<div className="latest__head">
@@ -92,7 +89,6 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 												{inner}
 											</Link>
 										)}
-										<SourceMarginNote frame={view.frame} entry={entry} />
 									</li>
 								);
 							})}
@@ -105,7 +101,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 					</div>
 				</section>
 
-				<FrameBand frame={view.frame} index="04" label="About" tone="field" />
+				<FrameBand index="04" label="About" tone="field" />
 				<section className="about" id="about" aria-labelledby="about-head">
 					<div className="container about__grid">
 						<h2 id="about-head">About</h2>

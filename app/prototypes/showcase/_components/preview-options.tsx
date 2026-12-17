@@ -2,7 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 
-import { DEFAULT_BUILT } from "../_built/variants";
+import { BUILT_VARIANTS, DEFAULT_BUILT } from "../_built/variants";
 
 type Option = { param: string; label: string; anchor: string; initial: string; home?: boolean; values: [value: string, name: string][] };
 
@@ -14,15 +14,7 @@ const OPTIONS: Option[] = [
 		anchor: "projects",
 		initial: DEFAULT_BUILT,
 		home: true,
-		values: [["1", "list + screen"], ["2", "wall"], ["3", "poster"], ["0", "old cards"]],
-	},
-	{
-		param: "hero",
-		label: "Hero",
-		anchor: "top",
-		initial: "3",
-		home: true,
-		values: [["1", "1"], ["2", "2"], ["3", "particle face"], ["4", "4"], ["5", "5"], ["0", "photo"]],
+		values: BUILT_VARIANTS.map(({ id, name }) => [id, name]),
 	},
 	{
 		param: "glyph",
@@ -32,19 +24,11 @@ const OPTIONS: Option[] = [
 		home: true,
 		values: [["1", "1"], ["2", "2"], ["3", "3"], ["4", "PR conveyor"]],
 	},
-	{
-		param: "frame",
-		label: "Frame",
-		anchor: "top",
-		initial: "3",
-		values: [["0", "none"], ["1", "1"], ["2", "2"], ["3", "terminal"], ["4", "4"], ["5", "5"], ["6", "6"]],
-	},
-	{ param: "hover", label: "Hover", anchor: "top", initial: "0", values: [["0", "dotted rule"], ["1", "tint only"]] },
 ];
 
 /**
  * Prototype only: links for trying each variant, keeping the rest of the query as it is.
- * Plain links, so the page loads afresh: the particle canvas and the hover script read the URL once.
+ * Plain links, so the page loads afresh: the particle canvas reads the URL once.
  */
 export function PreviewOptions({ home }: { home: boolean }) {
 	const pathname = usePathname();

@@ -211,10 +211,8 @@ html:has(.sc) { scroll-behavior: smooth; }
 :where(.sc) *, :where(.sc) *::before, :where(.sc) *::after { box-sizing: border-box; }
 :where(.sc) ::selection { background: var(--color-select-bg); color: var(--color-select-ink); }
 /* Selection per surface: on the field the name colour carries it, on the night band the night ink. */
-.sc :is(.hero, .pagebar, .about, .footer, .card--field) ::selection { background: var(--color-name); color: var(--color-field); }
+.sc :is(.hero, .pagebar, .about, .footer) ::selection { background: var(--color-name); color: var(--color-field); }
 .sc .projects ::selection { background: var(--color-night-ink); color: var(--color-night); }
-.sc .projects :is(.card--paper, .card--night) ::selection { background: var(--color-select-bg); color: var(--color-select-ink); }
-.sc .projects .card--field ::selection { background: var(--color-name); color: var(--color-field); }
 :where(.sc) :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 2px; }
 :where(.sc) :is(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-weight: 700; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 :where(.sc) p { margin: 0; text-wrap: pretty; }
@@ -242,7 +240,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 	background: var(--color-field);
 	color: var(--color-field-ink);
 }
-.hero :focus-visible, .about :focus-visible, .footer :focus-visible, .card--field :focus-visible { outline-color: var(--color-field-ink); }
+.hero :focus-visible, .about :focus-visible, .footer :focus-visible { outline-color: var(--color-field-ink); }
 
 
 .hero__stage { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--space-2xl); }
@@ -261,28 +259,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 .hero__line > span { display: inline-block; padding-right: 0.04em; }
 .hero__line--2 { align-self: flex-end; margin-right: -0.04em; }
 
-.hero__portrait {
-	position: absolute;
-	right: var(--gutter);
-	bottom: calc(var(--space-2xl) + var(--space-4xl));
-	width: min(29%, 420px);
-	aspect-ratio: 4 / 5;
-	overflow: hidden;
-	border-radius: var(--radius-shot);
-	background: var(--color-duo-light);
-	isolation: isolate;
-}
-/* Duotone: multiply maps white to the light tone, lighten lifts black to the dark tone. */
-.hero__portrait::after { content: ""; position: absolute; inset: 0; background: var(--color-duo-dark); mix-blend-mode: lighten; pointer-events: none; }
-.hero__portrait img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	object-position: 45% 30%;
-	filter: grayscale(1) contrast(var(--duo-contrast, 1.25)) brightness(var(--duo-brightness, 1.12));
-	mix-blend-mode: multiply;
-}
-
 .hero__foot {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -297,147 +273,24 @@ html:has(.sc) { scroll-behavior: smooth; }
 .hero__social { font-size: var(--text-sm); }
 
 @media (min-width: 40.01rem) and (max-width: 60rem) {
-	.hero__portrait { width: 34%; }
 	.hero__foot { max-width: 60%; }
 }
 
 @media (max-width: 40rem) {
 	.hero { min-height: 0; }
 	.hero__stage { justify-content: flex-start; padding-top: var(--space-xs); padding-bottom: var(--space-2xl); }
-	.hero__portrait { position: relative; right: auto; bottom: auto; width: 64%; margin-left: auto; margin-bottom: calc(var(--text-name) * -0.62); }
 	.hero__foot { margin-top: var(--space-lg); }
 }
 
-/* The name is static. Only the portrait settles in, once. */
-@media (prefers-reduced-motion: no-preference) {
-	.hero__portrait img { animation: settle 800ms var(--ease-out) both; }
-	@keyframes settle { from { transform: scale(1.08); opacity: 0; } }
-}
-
-
-/* ---------- Projects: the stack ---------- */
+/* ---------- Projects: the head; each layout under it has its own styles in _built ---------- */
 
 .projects { background: var(--color-night); color: var(--color-night-ink); padding-block: var(--section-gap-s) var(--section-gap); }
 .projects__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
 .projects__head h2 { grid-column: 1 / span 8; font-size: var(--text-section); line-height: 0.98; letter-spacing: -0.035em; max-width: 14ch; }
 .projects__head p { grid-column: 9 / -1; color: var(--color-night-quiet); font-size: var(--text-lead); line-height: 1.4; max-width: 28ch; }
 
-.stack { display: grid; gap: var(--space-2xl); }
-.card { --pad: var(--space-xl); }
-.card__inner {
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	gap: var(--space-xl) var(--gap-columns);
-	align-items: stretch;
-	padding: var(--pad);
-	border-radius: var(--radius-card);
-	transform-origin: 50% 0;
-	position: relative;
-}
-.card--paper .card__inner { background: var(--color-paper); color: var(--color-ink); }
-.card--field .card__inner { background: var(--color-field); color: var(--color-field-ink); }
-.card--night .card__inner { background: var(--color-paper-2); color: var(--color-ink); }
-
-.card__text { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--space-lg); padding-block: var(--space-xs); }
-.card h3 { font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
-.card__owner { display: block; font-size: var(--text-title); letter-spacing: -0.01em; opacity: 0.72; margin-bottom: var(--space-xs); }
-.card__line { font-size: var(--text-lead); line-height: 1.4; max-width: 26ch; }
-.card__kind { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); }
-.card__kind .mark { width: auto; }
-.card__actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
-
-
-.card__shot {
-	grid-column: 6 / -1;
-	position: relative;
-	overflow: hidden;
-	aspect-ratio: 16 / 10;
-	border-radius: var(--radius-shot);
-	outline: 1px solid var(--color-shade);
-	outline-offset: -1px;
-	background: var(--color-paper-2);
-}
-.card__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-
-/* Pinned stack on wide screens: each card sticks a step lower than the last. */
-@media (min-width: 60rem) {
-	.stack { padding-bottom: var(--space-xl); }
-	.card { position: sticky; top: calc(var(--space-xl) + var(--i) * var(--space-xl)); }
-}
-
-/* Earlier cards recede as the next one slides over them. */
-@supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
-		.stack { view-timeline: --stack block; }
-		.card__inner {
-			animation: recede linear both;
-			animation-timeline: --stack;
-			animation-range: exit-crossing calc(var(--i) / var(--n) * 100%) exit-crossing calc((var(--i) + 1) / var(--n) * 100%);
-		}
-		.card__inner::after {
-			content: "";
-			position: absolute;
-			inset: 0;
-			border-radius: inherit;
-			background: var(--color-night);
-			opacity: 0;
-			pointer-events: none;
-			animation: shade linear both;
-			animation-timeline: --stack;
-			animation-range: exit-crossing calc(var(--i) / var(--n) * 100%) exit-crossing calc((var(--i) + 1) / var(--n) * 100%);
-		}
-		.card:last-child .card__inner, .card:last-child .card__inner::after { animation: none; }
-		@keyframes recede { to { transform: scale(0.93); } }
-		@keyframes shade { to { opacity: 0.6; } }
-	}
-}
-
-@media (max-width: 60rem) {
-	.projects__head h2, .projects__head p { grid-column: 1 / -1; }
-	.card { --pad: var(--space-lg); }
-	.card__text, .card__shot { grid-column: 1 / -1; }
-	.card__shot { order: -1; }
-}
-@media (max-width: 40rem) {
-	.card { --pad: var(--space-md); }
-	.card__inner { border-radius: 20px; }
-	.card__shot { border-radius: 8px; }
-}
-
-/* ---------- Projects: one featured card, then the side projects ---------- */
-
-.featured { --pad: var(--space-xl); }
-.featured .card__inner { animation: none; }
-@media (max-width: 60rem) { .featured { --pad: var(--space-lg); } }
-@media (max-width: 40rem) { .featured { --pad: var(--space-md); } }
-.featured .card__inner::after { display: none; }
-.featured h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
-.featured h3 .card__owner { flex-basis: 100%; margin-bottom: 0; }
-.featured + .featured { margin-top: var(--space-xl); }
-/* The second featured card mirrors the first: screenshot left, text right. */
-@media (min-width: 60.0625rem) {
-	.featured + .featured .card__text { grid-column: 8 / -1; grid-row: 1; }
-	.featured + .featured .card__shot { grid-column: 1 / span 7; grid-row: 1; }
-}
-.side { margin-top: var(--space-3xl); display: grid; gap: var(--space-lg); }
-.side__title { font-size: var(--text-card); line-height: 1; letter-spacing: -0.035em; }
-.side__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
-.side__tile { display: grid; gap: var(--space-sm); padding: var(--space-md); border-radius: var(--radius-card); background: color-mix(in oklab, var(--color-night-ink) 6%, var(--color-night)); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
-.side__shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-shot); background: var(--color-night-rule); }
-.side__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.side__name { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-2xs); }
-.side__name .mark { width: auto; color: var(--color-night-ink); }
-.side__label { font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; letter-spacing: -0.015em; }
-.side__line { color: var(--color-night-quiet); max-width: 52ch; }
 .projects :focus-visible { outline-color: var(--color-night-ink); }
-.projects .featured :focus-visible { outline-color: var(--color-ink); }
-@media (max-width: 40rem) {
-	.side__grid { grid-template-columns: minmax(0, 1fr); }
-	.side__tile { padding: var(--space-sm); }
-}
-@media (prefers-reduced-motion: reduce) {
-	.side__tile { transition: none; }
-}
+@media (max-width: 60rem) { .projects__head h2, .projects__head p { grid-column: 1 / -1; } }
 
 /* ---------- Latest from the dump ---------- */
 

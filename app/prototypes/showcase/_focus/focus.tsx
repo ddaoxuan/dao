@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 
-import { type AccentShape, FocusFollower, FocusMark } from "../_heroes/v3-accent";
+import { type AccentShape, FocusFollower, FocusMark } from "../_hero/accent";
 import { FOCUS, WEB_TOPICS as WEB, type WebTopic } from "../_data/focus";
 import { PROJECTS } from "../_data/projects";
 import { StarBadge } from "../_components/star-badge";

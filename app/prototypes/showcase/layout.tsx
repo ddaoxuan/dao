@@ -4,14 +4,8 @@ import type { ReactNode } from "react";
 import "./ui.css";
 import "./showcase.css";
 import "./lists.css";
-import "./_built/built.css";
 import "./_article/article.css";
 import "./frame.css";
-import "./_frames/frame-2.css";
-import "./_frames/frame-3.css";
-import "./_frames/frame-4.css";
-import "./_frames/frame-5.css";
-import "./_frames/frame-6.css";
 
 const title = "Dawid Dao Xuan";
 const description =
