@@ -195,6 +195,7 @@
 	.article__back,
 	.list-row__title,
 	.side__label,
+	.built-link,
 	.feed-item__title a,
 	.pager__title,
 	.copy-md
@@ -211,6 +212,7 @@
 	.article__link,
 	.article__back,
 	.feed-item__title a,
+	.built-link,
 	.copy-md
 ):is(:hover, :focus-visible),
 .sc :is(.list-row, .side__tile):is(:hover, :focus-visible) :is(.list-row__title, .side__label),
@@ -230,6 +232,7 @@ html:not([data-hover="1"]) .sc :is(
 	.article__back,
 	.list-row__title,
 	.side__label,
+	.built-link,
 	.feed-item__title a,
 	.pager__title,
 	.copy-md
@@ -248,6 +251,7 @@ html:not([data-hover="1"]) .sc :is(
 	.article__link,
 	.article__back,
 	.feed-item__title a,
+	.built-link,
 	.copy-md
 ):is(:hover, :focus-visible),
 html:not([data-hover="1"]) .sc :is(.list-row, .side__tile):is(:hover, :focus-visible) :is(.list-row__title, .side__label),

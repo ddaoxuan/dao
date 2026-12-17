@@ -7,6 +7,7 @@ export type SearchParams = Promise<{
 	palette?: string | string[];
 	hero?: string | string[];
 	frame?: string | string[];
+	built?: string | string[];
 }>;
 
 export const FRAME_VARIANTS = ["1", "2", "3", "4", "5", "6"] as const;

@@ -1,16 +1,14 @@
 import { Button } from "@ui-sdk/react/button";
-import Image from "next/image";
 import Link from "next/link";
 
 import { FrameBand, JsonLd, Shell } from "./_components/shell";
 import { Hero, heroKeep, resolveHero } from "./_heroes";
 import { Focus } from "./_focus/focus";
+import { Built } from "./_built";
+import { builtKeep, resolveBuilt } from "./_built/variants";
 import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
 import { PROFILE, SAME_AS } from "./_data/profile";
-import { FEATURED, SIDE_PROJECTS } from "./_data/projects";
-import { StarBadge } from "./_components/star-badge";
-import { Mark } from "./_components/mark";
 import { HOME_PAGE } from "./_data/pages";
 import { SourceMarginNote } from "./_frames/v4-notes";
 import { homeMarkdown } from "./_lib/markdown";
@@ -31,11 +29,13 @@ const personLd = {
 
 export default async function ShowcasePage({ searchParams }: { searchParams: SearchParams }) {
 	const view = await viewFrom(searchParams);
-	const hero = resolveHero((await searchParams).hero);
+	const { hero: heroValue, built: builtValue } = await searchParams;
+	const hero = resolveHero(heroValue);
+	const built = resolveBuilt(builtValue);
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell view={view} path="" keep={heroKeep(hero)} markdown={homeMarkdown()}>
+		<Shell view={view} path="" keep={`${heroKeep(hero)}${builtKeep(built)}`} markdown={homeMarkdown()}>
 			<JsonLd data={personLd} />
 
 			<Hero variant={hero} palette={view.palette} />
@@ -52,68 +52,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 							<h2 id="projects-head">{HOME_PAGE.builtTitle}</h2>
 							<p>{HOME_PAGE.builtLead}</p>
 						</div>
-						{FEATURED.map((project) => {
-							const shot = project.shots.find((s) => s.kind === "desktop");
-							const live = project.links[0];
-							return (
-								<article key={project.slug} className="featured card--paper">
-									<div className="card__inner">
-										<div className="card__text">
-											<p className="card__kind">
-												<Mark slug={project.slug} />
-												{project.label}
-											</p>
-											<h3>
-												{project.owner ? <span className="card__owner">{project.owner}</span> : null}
-												{project.title}
-											</h3>
-											<p className="card__line">{project.summary}</p>
-											{project.stars ? <StarBadge stars={project.stars} /> : null}
-											<p className="card__actions">
-												<Button className="button" render={<Link href={href(view, `/projects/${project.slug}`)} />}>
-													How I built it
-												</Button>
-												{live ? (
-													<a className="textlink" href={live.href} target="_blank" rel="noopener noreferrer">
-														{live.label}
-													</a>
-												) : null}
-											</p>
-										</div>
-										{shot ? (
-											<figure className="card__shot" data-kind="product">
-												<Image src={shot.src} alt={shot.alt} sizes="(max-width: 60rem) 92vw, 760px" placeholder="blur" />
-											</figure>
-										) : null}
-									</div>
-								</article>
-							);
-						})}
-
-						<div className="side">
-							<h3 className="side__title">Side projects</h3>
-							<ul className="side__grid">
-								{SIDE_PROJECTS.map((project) => {
-									const shot = project.shots.find((s) => s.kind === "desktop");
-									return (
-										<li key={project.slug}>
-											<Link className="side__tile" href={href(view, `/projects/${project.slug}`)}>
-												{shot ? (
-													<span className="side__shot">
-														<Image src={shot.src} alt="" sizes="(max-width: 40rem) 92vw, (max-width: 60rem) 46vw, 640px" placeholder="blur" />
-													</span>
-												) : null}
-												<span className="side__name">
-													<Mark slug={project.slug} />
-													<span className="side__label">{project.title}</span>
-												</span>
-												<span className="side__line">{project.summary}</span>
-											</Link>
-										</li>
-									);
-								})}
-							</ul>
-						</div>
+						<Built variant={built} view={view} />
 					</div>
 				</section>
 

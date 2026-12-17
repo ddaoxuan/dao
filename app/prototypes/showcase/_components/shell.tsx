@@ -1,5 +1,5 @@
 import { GeistSans } from "geist/font/sans";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 
 import { FrameExtras } from "../_frames";
 import { BASE, type Frame, frameParam, type View } from "../_lib/site";
@@ -7,6 +7,7 @@ import type { Palette } from "../palettes";
 import { CopyMarkdown } from "./copy-markdown";
 import { PageProvider } from "./page-context";
 import { PaletteSwitcher } from "./palette-switcher";
+import { PreviewOptions } from "./preview-options";
 import { SocialRow } from "./social-row";
 import { type Section, SiteNav } from "./site-nav";
 import { Toasts } from "./toasts";
@@ -65,6 +66,9 @@ export function Shell({
 								/llms.txt
 							</a>
 						</p>
+						<Suspense>
+							<PreviewOptions home={path === ""} />
+						</Suspense>
 					</div>
 				</footer>
 				<FrameExtras frame={frame} palette={palette} path={path} />

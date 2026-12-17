@@ -250,6 +250,35 @@ test.describe("showcase pages", () => {
 		await expect(page.locator(".article__mark svg")).toHaveCount(1);
 	});
 
+	test("?built= switches the projects layout, and every layout links all five projects", async ({ page }) => {
+		const roots = { "": ".wall", "?built=1": ".listing", "?built=2": ".wall", "?built=3": ".poster", "?built=0": ".side__grid" };
+		for (const [query, root] of Object.entries(roots)) {
+			await page.goto(`${ROUTE}${query}`);
+			await expect(page.locator(root)).toHaveCount(1);
+			for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "land-visualizer", "places-visited"]) {
+				await expect(page.locator(`.projects a[href^="${ROUTE}/projects/${slug}"]`)).toHaveCount(1);
+			}
+		}
+	});
+
+	test("the list layout shows the screen of the row under the pointer", async ({ page }) => {
+		await page.goto(`${ROUTE}?built=1`);
+		const slides = page.locator(".listing__slide");
+		await expect(slides.nth(0)).toHaveAttribute("data-active", "");
+		await page.locator(".listing__row").nth(2).hover();
+		await expect(slides.nth(2)).toHaveAttribute("data-active", "");
+		await expect(slides.nth(0)).not.toHaveAttribute("data-active", "");
+	});
+
+	test("the footer's preview options change one param and keep the rest", async ({ page }) => {
+		await page.goto(`${ROUTE}?palette=moss&glyph=2`);
+		const options = page.getByRole("navigation", { name: "Preview options" });
+		await options.getByRole("link", { name: "3 poster" }).click();
+		await expect(page).toHaveURL(/\?palette=moss&glyph=2&built=3#projects$/);
+		await expect(page.locator(".poster")).toHaveCount(1);
+		await expect(options.getByRole("link", { name: "3 poster" })).toHaveAttribute("aria-current", "true");
+	});
+
 	test("llms.txt lists the work, projects and the published post", async ({ request }) => {
 		const response = await request.get(`${ROUTE}/llms.txt`);
 		expect(response.status()).toBe(200);
@@ -427,7 +456,7 @@ test.describe("frame and agent touches", () => {
 		await page.goto(`${ROUTE}/projects`);
 		await expect(page.locator(".sc")).toHaveAttribute("data-frame", "3");
 		const hrefs = await page
-			.locator('a[href^="/prototypes/showcase"]')
+			.locator('a[href^="/prototypes/showcase"]:not(.preview-options a)')
 			.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
 		expect(hrefs.some((h) => h?.includes("frame"))).toBe(false);
 	});
