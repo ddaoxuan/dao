@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { mulberry32 } from "../../_hero/shapes";
+import { mulberry32 } from "../_hero/shapes";
 import { dot, reducedMotion, runStage } from "./stage";
 
 const TAU = Math.PI * 2;
@@ -194,5 +194,5 @@ export function Wok() {
 		};
 	}, []);
 
-	return <canvas className="b2-wok__canvas" ref={canvasRef} aria-hidden="true" />;
+	return <canvas className="built-wok__canvas" ref={canvasRef} aria-hidden="true" />;
 }

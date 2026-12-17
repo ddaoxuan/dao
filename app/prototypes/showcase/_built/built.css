@@ -1,0 +1,147 @@
+/* Things I’ve built, as working miniatures: every project is a small piece of itself that runs, in dots, hairlines and the signal colour. Every selector starts with .built. */
+
+.built {
+	--dot: var(--color-signal);
+	--built-bleed: calc((100vw - min(100vw, var(--container))) / 2 + var(--gutter));
+	display: grid;
+	gap: clamp(96px, 11vw, 168px);
+}
+.built article { min-width: 0; }
+.built canvas { display: block; }
+.built button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- The words: the same four lines for every project, at two sizes ---------- */
+
+.built .built-words { position: relative; display: grid; justify-items: start; gap: var(--space-md); }
+.built .built-words__kind { font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.4; color: var(--color-night-quiet); }
+.built .built-words h3 { font-size: clamp(1.75rem, 1.5vw + 1rem, 2.375rem); line-height: 1.02; letter-spacing: -0.03em; }
+.built .built-words h3 a { text-decoration: none; padding-bottom: 0.06em; }
+.built .built-words__owner { display: block; font-size: 0.5em; font-weight: 400; letter-spacing: -0.01em; line-height: 1.3; color: var(--color-night-quiet); }
+.built .built-words__summary { font-size: 1.0625rem; line-height: 1.45; max-width: 34ch; color: var(--color-night-ink); }
+.built .built-words__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); min-height: 32px; }
+.built .built-words__links .textlink { padding-block: 6px; }
+.built :is(.built-commerce, .built-dir) .built-words h3 { font-size: clamp(2.5rem, 5.6vw, 5.5rem); line-height: 0.94; letter-spacing: -0.045em; }
+.built :is(.built-commerce, .built-dir) .built-words__owner { font-size: 0.36em; letter-spacing: -0.02em; margin-bottom: 0.1em; }
+.built :is(.built-commerce, .built-dir) .built-words__summary { font-size: var(--text-lead); line-height: 1.4; max-width: 30ch; }
+
+/* ---------- enterprise-commerce: a product, and the bag it goes into ---------- */
+
+.built .built-shop { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: var(--gap-columns); min-height: clamp(560px, 53vw, 800px); }
+.built .built-shop__canvas { position: absolute; top: -80px; left: calc(-1 * var(--built-bleed)); width: 100vw; height: calc(100% + 120px); pointer-events: none; }
+.built .built-shop__text { position: relative; z-index: 1; grid-column: 1 / span 8; grid-row: 1; pointer-events: none; }
+.built .built-shop__text :is(a, p) { pointer-events: auto; }
+.built .built-shop__kayak { position: absolute; left: 13%; width: 92%; top: 4%; aspect-ratio: 1200 / 680; cursor: pointer; clip-path: polygon(8% 62%, 92% 12%, 94% 22%, 70% 55%, 12% 80%); }
+.built .built-shop__till { position: relative; grid-column: 4 / span 7; grid-row: 3; align-self: end; justify-self: end; display: flex; align-items: center; gap: var(--space-xl); padding-bottom: 34px; }
+.built .built-shop__product { font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.built .built-shop__product span { display: block; font-weight: 400; color: var(--color-night-quiet); font-variant-numeric: tabular-nums; }
+.built .built-shop__add { min-height: 48px; padding-inline: 22px; border-radius: var(--radius-pill); background: var(--color-night-ink); color: var(--color-night); font-weight: 700; white-space: nowrap; transition: background 180ms ease, transform 180ms var(--ease-out); }
+@media (hover: hover) { .built .built-shop__add:hover { background: var(--color-signal); } }
+.built .built-shop__add:active { transform: scale(0.97); }
+.built .built-shop__bag { grid-column: 11 / -1; grid-row: 3; align-self: end; justify-self: end; width: min(100%, 148px); display: grid; gap: var(--space-sm); }
+.built .built-shop__bag-art { aspect-ratio: 1 / 1.12; }
+.built .built-shop__bag p { text-align: center; font-variant-numeric: tabular-nums; color: var(--color-night-quiet); line-height: 1.4; }
+.built .built-shop__bag b { color: var(--color-night-ink); }
+
+/* ---------- ListedAI: the directory, one dot per listing ---------- */
+
+.built .built-dir { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.built .built-dir > .built-words { grid-column: 1 / span 6; align-self: end; }
+.built .built-dir__filters { grid-column: 7 / -1; align-self: end; columns: 2; column-gap: var(--gap-columns); }
+.built .built-dir__filters li { break-inside: avoid; }
+.built .built-dir__filters button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); width: 100%; min-height: 44px; text-align: left; line-height: 1.25; color: var(--color-night-quiet); border-bottom: 1px solid var(--color-night-rule); transition: color 180ms ease, border-color 180ms ease; }
+.built .built-dir__filters b { font-family: var(--font-code); font-size: 0.8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.built .built-dir__filters button:hover { color: var(--color-night-ink); border-color: var(--color-night-quiet); }
+.built .built-dir__filters button[aria-pressed="true"] { color: var(--color-signal); border-color: var(--color-signal); }
+.built .built-dir__filters button[aria-pressed="true"] span { font-weight: 700; }
+.built .built-dir__field { grid-column: 1 / -1; }
+.built .built-dir__field canvas { width: 100%; height: clamp(300px, 31vw, 460px); }
+.built .built-dir__readout { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.5; color: var(--color-night-quiet); }
+.built .built-dir__readout b { color: var(--color-signal); }
+
+/* ---------- The side projects: three smaller pieces, set loosely around each other ---------- */
+
+.built .built-home { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+
+.built .built-wok { grid-column: 1 / span 5; display: grid; gap: var(--space-xl); margin-top: calc(-1 * var(--space-3xl)); }
+.built .built-wok__canvas { width: 100%; aspect-ratio: 1 / 1.12; touch-action: pan-y; }
+
+.built .built-plot { grid-column: 6 / -1; display: grid; gap: var(--space-xl); margin-top: var(--space-3xl); }
+.built .built-plot .built-words { margin-left: 40px; }
+.built .built-plot__sheet { position: relative; padding: 28px 0 0 40px; font-size: 0.8125rem; line-height: 1.3; }
+.built .built-plot__sheet :is(.built-plot__width, .built-plot__height) { position: absolute; color: var(--color-night-quiet); font-family: var(--font-code); white-space: nowrap; }
+.built .built-plot__width { top: 0; left: calc(50% + 20px); transform: translateX(-50%); }
+.built .built-plot__height { left: 10px; top: calc(50% - 4px); transform: translate(-50%, -50%) rotate(-90deg); }
+.built .built-plot__land { position: relative; aspect-ratio: 100 / 60; border: 1px solid var(--color-night-quiet); background: radial-gradient(circle, color-mix(in oklab, var(--color-night-quiet) 42%, transparent) 0.8px, transparent 1.1px) 0 0 / 2.5% calc(100% / 24); }
+.built .built-plot__item { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) / 60 * 100%); width: calc(var(--w) * 1%); height: calc(var(--h) / 60 * 100%); background: var(--color-night) !important; box-shadow: 0 0 0 1px var(--color-night-ink); cursor: grab !important; touch-action: none; user-select: none; -webkit-user-select: none; transition: box-shadow 180ms ease, translate 220ms var(--ease-out); }
+.built .built-plot__item::before { content: ""; position: absolute; inset: -8px; }
+.built .built-plot__item svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--color-night-quiet); pointer-events: none; }
+.built .built-plot__item svg * { vector-effect: non-scaling-stroke; stroke-width: 1px; }
+.built .built-plot__item .is-dot { fill: var(--color-night-ink); stroke: none; }
+.built .built-plot__item .is-crown { stroke: var(--color-night-ink); stroke-width: 1.6px; stroke-dasharray: 0.1 4; stroke-linecap: round; }
+.built .built-plot__name { position: absolute; left: 0; top: calc(100% + 6px); white-space: nowrap; padding-inline: 2px; background: var(--color-night); color: var(--color-night-ink); pointer-events: none; }
+.built .built-plot__name[data-at="right"] { left: calc(100% + 6px); top: 0; }
+.built .built-plot__name[data-at="left"] { left: auto; right: calc(100% + 6px); top: 0; }
+.built .built-plot__name[data-at="above"] { top: auto; bottom: calc(100% + 6px); }
+.built .built-plot__name[data-end] { left: auto; right: 0; }
+.built .built-plot__item:hover { box-shadow: 0 0 0 1px var(--color-signal); }
+.built .built-plot__item[data-active] { z-index: 1; box-shadow: 0 0 0 1.5px var(--color-signal); }
+.built .built-plot__item[data-active] .is-dot { fill: var(--color-signal); }
+.built .built-plot__item[data-active] :is(.is-crown, path) { stroke: var(--color-signal); }
+.built .built-plot__item[data-active] .built-plot__name { color: var(--color-signal); }
+.built .built-plot__sheet[data-held] .built-plot__item { cursor: grabbing !important; }
+.built .built-plot__dim { position: absolute; pointer-events: none; color: var(--color-signal); }
+.built .built-plot__dim--x { left: 0; top: calc(var(--y) / 60 * 100%); width: calc(var(--x) * 1%); border-top: 1px dashed; }
+.built .built-plot__dim--y { top: 0; left: calc(var(--x) * 1%); height: calc(var(--y) / 60 * 100%); border-left: 1px dashed; }
+.built .built-plot__dim b { position: absolute; font-family: var(--font-code); font-size: 0.75rem; font-weight: 400; line-height: 1; padding: 2px; white-space: nowrap; background: var(--color-night); }
+.built .built-plot__dim--x b { left: 50%; bottom: 4px; transform: translateX(-50%); }
+.built .built-plot__dim--y b { left: 5px; top: 50%; transform: translateY(-50%); }
+
+.built .built-globe { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: var(--gap-columns); margin-top: var(--space-2xl); }
+.built .built-globe .built-words { padding-bottom: var(--space-3xl); }
+.built .built-globe__box { position: relative; aspect-ratio: 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.built .built-globe__box[data-held] { cursor: grabbing; }
+.built .built-globe__box canvas { width: 100%; height: 100%; }
+.built .built-globe__pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.built .built-globe__pin span { position: absolute; top: 0; padding: 2px 6px; font-size: 0.875rem; font-weight: 700; line-height: 1.3; white-space: nowrap; transition: color 180ms ease; }
+/* A taller, invisible target around each label. */
+.built .built-globe__pin span::before { content: ""; position: absolute; inset: -9px -8px; }
+.built .built-globe__pin[data-side="right"] span { left: 8px; transform: translateY(-50%); }
+.built .built-globe__pin[data-side="left"] span { right: 8px; transform: translateY(-50%); }
+.built .built-globe__pin[data-side="below"] span { transform: translate(-50%, 8px); }
+.built .built-globe__pin:hover { color: var(--color-signal); }
+.built .built-globe__pin:focus-visible { outline: none; }
+.built .built-globe__pin:focus-visible span { outline: 2px solid var(--color-night-ink); outline-offset: -2px; color: var(--color-signal); }
+
+@media (max-width: 75rem) {
+	.built .built-dir > .built-words { grid-column: 1 / span 5; }
+	.built .built-dir__filters { grid-column: 6 / -1; font-size: 0.875rem; }
+}
+
+/* ---------- Tablets: one column of words less, the pieces keep their size ---------- */
+
+@media (max-width: 60rem) {
+	.built .built-dir { row-gap: var(--space-xl); }
+	.built .built-dir > .built-words, .built .built-dir__filters { grid-column: 1 / -1; }
+	.built .built-wok { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; margin-top: calc(-1 * var(--space-2xl)); }
+	.built .built-plot { grid-column: 1 / -1; }
+	.built .built-globe { grid-column: 1 / -1; }
+}
+
+@media (max-width: 40rem) {
+	.built .built-shop { grid-template-rows: auto auto auto; min-height: 0; }
+	.built .built-shop__text { grid-column: 1 / -1; }
+	.built .built-shop__kayak { position: relative; grid-column: 1 / -1; grid-row: 2; left: auto; top: auto; width: calc(100% + 2 * var(--gutter) + 48px); margin: -12px calc(-1 * var(--gutter) - 24px) 0; clip-path: none; }
+	.built .built-shop__till { grid-column: 1 / span 8; grid-row: 3; justify-self: start; align-self: center; flex-direction: column; align-items: flex-start; gap: var(--space-md); padding: 0; }
+	.built .built-shop__bag { grid-column: 9 / -1; width: 112px; }
+	.built .built-dir__field canvas { height: 400px; }
+	.built .built-dir__filters { columns: 1; display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
+	.built .built-dir__filters button { width: auto; border: 0; gap: var(--space-xs); }
+	.built .built-wok { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+	.built .built-plot__sheet { padding: 26px 0 0; font-size: 0.75rem; }
+	.built .built-plot .built-words { margin-left: 0; }
+	.built .built-plot__width { left: 50%; }
+	.built .built-plot__height { display: none; }
+	.built .built-globe { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+	.built .built-globe__box { margin-inline: -8px; }
+	.built .built-globe .built-words { padding: 0; }
+}

@@ -49,7 +49,7 @@ export function Globe() {
 		if (!box || !canvas) return;
 		const still = reducedMotion();
 		const points = landPoints();
-		const labels = [...box.querySelectorAll<HTMLElement>(".b2-globe__pin")];
+		const labels = [...box.querySelectorAll<HTMLElement>(".built-globe__pin")];
 		const widths = labels.map((label) => label.firstElementChild?.getBoundingClientRect().width ?? 0);
 		const pins = PLACES.map((place) => vector(place.lat, place.lon));
 
@@ -235,14 +235,14 @@ export function Globe() {
 	}, []);
 
 	return (
-		<div className="b2-globe__box" ref={boxRef}>
+		<div className="built-globe__box" ref={boxRef}>
 			<canvas ref={canvasRef} aria-hidden="true" />
 			<ul aria-label="Countries pinned on the globe">
 				{PLACES.map((place) => (
 					<li key={place.name}>
 						<button
 							type="button"
-							className="b2-globe__pin"
+							className="built-globe__pin"
 							data-side={place.side}
 							onClick={() => faceRef.current(place)}
 							onFocus={(e) => e.currentTarget.matches(":focus-visible") && faceRef.current(place)}

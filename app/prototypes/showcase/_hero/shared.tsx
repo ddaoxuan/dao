@@ -1,7 +1,6 @@
 import { TopBar } from "../_components/shell";
 import { SocialRow } from "../_components/social-row";
 import { PROFILE } from "../_data/profile";
-import type { Palette } from "../palettes";
 
 /** The hero's single h1. Rendered as real text, before any canvas. */
 export function HeroName({ className = "" }: { className?: string }) {
@@ -30,6 +29,6 @@ export function HeroFoot({ className = "" }: { className?: string }) {
 	);
 }
 
-export function HeroNav({ palette }: { palette: Palette }) {
-	return <TopBar palette={palette} current="home" />;
+export function HeroNav() {
+	return <TopBar current="home" />;
 }

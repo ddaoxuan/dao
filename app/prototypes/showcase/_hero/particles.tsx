@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { type FaceData, faceShape, mulberry32, tokenRgb } from "./shapes";
+import { type FaceSet, faceShape, mulberry32, tokenRgb } from "./shapes";
 
 /*
  * The hero's stippled portrait: dots gather into the face on load, then drift a little and
@@ -25,21 +25,17 @@ export function ParticleFace() {
 
 		import("./face.json").then((mod) => {
 			if (cancelled) return;
-			const face = (mod.default ?? mod) as FaceData;
+			const face = (mod.default ?? mod) as FaceSet;
 			teardown = start(face);
 		});
 
-		function start(face: FaceData) {
+		function start(face: FaceSet) {
 			if (!box || !canvas || !hero || !ctx) return () => {};
 			const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 			const narrow = window.matchMedia("(max-width: 40rem)").matches;
 
-			// Light field (sand): dark dots, so density follows the dark; otherwise the light.
-			const [fr, fg, fb] = tokenRgb(hero, "--color-field");
-			const lightField = (0.2126 * fr + 0.7152 * fg + 0.0722 * fb) / 255 > 0.5;
-			const set = lightField ? face.dark : face.light;
 			const rand = mulberry32(7);
-			const portrait = faceShape(narrow ? set.mobile : set.desktop, rand);
+			const portrait = faceShape(narrow ? face.mobile : face.desktop, rand);
 			const n = portrait.xy.length / 2;
 			const target = portrait.xy;
 			const faceTone = portrait.tone ?? new Float32Array(n);
@@ -61,7 +57,7 @@ export function ParticleFace() {
 			for (let i = 0; i < n; i++) {
 				const r = rand();
 				group[i] = r < 0.05 ? 2 : r < 0.3 ? 1 : 0;
-				radius[i] = (lightField ? 0.75 : 0.65) + faceTone[i] * (lightField ? 0.9 : 0.8);
+				radius[i] = 0.65 + faceTone[i] * 0.8;
 				speed[i] = 2.2 + rand() * 2.6;
 				drift[i * 4] = 0.4 + rand() * 0.6;
 				drift[i * 4 + 1] = 0.4 + rand() * 0.6;

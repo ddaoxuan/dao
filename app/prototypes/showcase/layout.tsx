@@ -28,6 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function ShowcaseLayout({ children }: { children: ReactNode }) {
-	// The page owns the .sc wrapper so it can set data-theme from ?palette= before paint.
 	return children;
 }

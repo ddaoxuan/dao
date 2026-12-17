@@ -5,13 +5,12 @@ import { FrameBand, JsonLd, Shell } from "./_components/shell";
 import { Hero } from "./_hero/hero";
 import { Focus } from "./_focus/focus";
 import { Built } from "./_built";
-import { builtKeep, resolveBuilt } from "./_built/variants";
 import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
 import { PROFILE, SAME_AS } from "./_data/profile";
 import { HOME_PAGE } from "./_data/pages";
 import { homeMarkdown } from "./_lib/markdown";
-import { SITE_URL, type SearchParams, href, viewFrom } from "./_lib/site";
+import { SITE_URL, href } from "./_lib/site";
 
 const personLd = {
 	"@context": "https://schema.org",
@@ -26,20 +25,18 @@ const personLd = {
 	sameAs: SAME_AS,
 };
 
-export default async function ShowcasePage({ searchParams }: { searchParams: SearchParams }) {
-	const view = await viewFrom(searchParams);
-	const built = resolveBuilt((await searchParams).built);
+export default function ShowcasePage() {
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell view={view} path="" keep={builtKeep(built)} markdown={homeMarkdown()}>
+		<Shell home markdown={homeMarkdown()}>
 			<JsonLd data={personLd} />
 
-			<Hero palette={view.palette} />
+			<Hero />
 
 			<main id="main">
 				<FrameBand index="01" label="Focus" />
-				<Focus view={view} />
+				<Focus />
 
 				<FrameBand index="02" label="Projects" tone="night" />
 
@@ -49,7 +46,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 							<h2 id="projects-head">{HOME_PAGE.builtTitle}</h2>
 							<p>{HOME_PAGE.builtLead}</p>
 						</div>
-						<Built variant={built} view={view} />
+						<Built />
 					</div>
 				</section>
 
@@ -84,7 +81,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 										) : (
 											<Link
 												className="list-row list-row--compact"
-												href={href(view, entry.permalink ? `/dump/${entry.slug}` : `/dump#${entry.slug}`)}
+												href={href(entry.permalink ? `/dump/${entry.slug}` : `/dump#${entry.slug}`)}
 											>
 												{inner}
 											</Link>
@@ -94,7 +91,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 							})}
 						</ol>
 						<p className="latest__more">
-							<Button className="button button--quiet" render={<Link href={href(view, "/dump")} />}>
+							<Button className="button button--quiet" render={<Link href={href("/dump")} />}>
 								The whole dump
 							</Button>
 						</p>
@@ -108,7 +105,7 @@ export default async function ShowcasePage({ searchParams }: { searchParams: Sea
 						<div className="about__body">
 							<p>{HOME_PAGE.about}</p>
 							<p className="about__more">
-								<Button className="button" render={<Link href={href(view, "/about")} />}>
+								<Button className="button" render={<Link href={href("/about")} />}>
 									More about me
 								</Button>
 							</p>

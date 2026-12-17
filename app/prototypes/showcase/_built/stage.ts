@@ -1,4 +1,4 @@
-import { tokenRgb } from "../../_hero/shapes";
+import { tokenRgb } from "../_hero/shapes";
 
 export type Inks = { ink: string; quiet: string; rule: string; signal: string };
 
@@ -19,7 +19,7 @@ function readInks(host: Element): Inks {
 		ink: css("--color-night-ink"),
 		quiet: css("--color-night-quiet"),
 		rule: css("--color-night-rule"),
-		signal: css("--b2-warm"),
+		signal: css("--color-signal"),
 	};
 }
 

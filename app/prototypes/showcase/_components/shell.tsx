@@ -1,11 +1,9 @@
 import { GeistSans } from "geist/font/sans";
 import { type ReactNode, Suspense } from "react";
 
-import { BASE, type View } from "../_lib/site";
-import type { Palette } from "../palettes";
+import { BASE } from "../_lib/site";
 import { CopyMarkdown } from "./copy-markdown";
 import { PageProvider } from "./page-context";
-import { PaletteSwitcher } from "./palette-switcher";
 import { PreviewOptions } from "./preview-options";
 import { SocialRow } from "./social-row";
 import { type Section, SiteNav } from "./site-nav";
@@ -20,26 +18,20 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 	);
 }
 
-/** Every showcase page: the palette wrapper, the skip link, the page, the footer and the toast region. */
+/** Every showcase page: the token wrapper, the skip link, the page, the footer and the toast region. */
 export function Shell({
-	view,
-	path,
-	keep = "",
+	home = false,
 	markdown,
 	children,
 }: {
-	view: View;
-	/** The route below BASE, used by the palette switcher, e.g. "/dump". */
-	path: string;
-	/** Extra query kept by the palette switcher, e.g. "&built=1". */
-	keep?: string;
+	/** Home also shows the preview options in its footer. */
+	home?: boolean;
 	/** The page as Markdown, for the Copy as Markdown button in the top bar. */
 	markdown: string;
 	children: ReactNode;
 }) {
-	const { palette } = view;
 	return (
-		<div className={`sc ${GeistSans.variable}`} data-theme={palette}>
+		<div className={`sc ${GeistSans.variable}`}>
 			<a className="skip" href="#main">
 				Skip to content
 			</a>
@@ -49,7 +41,6 @@ export function Shell({
 					<div className="container footer__grid">
 						<p className="footer__name">Dawid Dao Xuan</p>
 						<SocialRow className="footer__links" />
-						<PaletteSwitcher palette={palette} path={`${BASE}${path}`} keep={keep} />
 						<a className="footer__top" href="#top">
 							Back to the top
 						</a>
@@ -59,9 +50,11 @@ export function Shell({
 								/llms.txt
 							</a>
 						</p>
-						<Suspense>
-							<PreviewOptions home={path === ""} />
-						</Suspense>
+						{home ? (
+							<Suspense>
+								<PreviewOptions />
+							</Suspense>
+						) : null}
 					</div>
 				</footer>
 			</PageProvider>
@@ -71,20 +64,20 @@ export function Shell({
 }
 
 /** The nav row, with Copy as Markdown at its end. On home it sits inside the hero; elsewhere it is a thin band of the field. */
-export function TopBar({ palette, current }: { palette: Palette; current: Section }) {
+export function TopBar({ current }: { current: Section }) {
 	return (
 		<div className="container topbar">
-			<SiteNav palette={palette} current={current} />
+			<SiteNav current={current} />
 			<CopyMarkdown />
 		</div>
 	);
 }
 
 /** The thin field band at the top of every page but home. */
-export function PageBar({ palette, current }: { palette: Palette; current: Section }) {
+export function PageBar({ current }: { current: Section }) {
 	return (
 		<header className="pagebar" id="top">
-			<TopBar palette={palette} current={current} />
+			<TopBar current={current} />
 		</header>
 	);
 }

@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 const ROUTE = "/prototypes/showcase";
-const PALETTES = ["ink", "moss", "sand", "graphite", "clay"];
 const PROJECT_SLUGS = [
 	"vercel",
 	"virgin-experience-days",
@@ -74,36 +73,30 @@ test.describe("showcase home", () => {
 		expect(person.knowsAbout).toContain("AI agents");
 	});
 
-	test("renders every palette with its own field colour", async ({ page }) => {
-		const fields = new Set<string>();
-		for (const name of PALETTES) {
-			await page.goto(`${ROUTE}?palette=${name}`);
-			await expect(page.locator(".sc")).toHaveAttribute("data-theme", name);
-			const colours = await page.evaluate(() => ({
-				hero: getComputedStyle(document.querySelector(".hero")!).backgroundColor,
-				band: getComputedStyle(document.querySelector(".projects")!).backgroundColor,
-				about: getComputedStyle(document.querySelector(".about")!).backgroundColor,
-			}));
-			expect(colours.about).toBe(colours.hero);
-			fields.add(`${colours.hero}|${colours.band}`);
-		}
-		expect(fields.size).toBe(PALETTES.length);
+	test("the field and the night band keep the graphite colours, whatever the query says", async ({ page }) => {
+		const colours = async (query: string) => {
+			await page.goto(`${ROUTE}${query}`);
+			return page.evaluate(() => [".hero", ".about", ".projects"].map((s) => getComputedStyle(document.querySelector(s)!).backgroundColor));
+		};
+		const [hero, about, band] = await colours("");
+		expect(about).toBe(hero);
+		expect(band).not.toBe(hero);
+		expect(await colours("?palette=moss")).toEqual([hero, about, band]);
+		await expect(page.getByRole("navigation", { name: "Palette" })).toHaveCount(0);
 	});
 
-	test("text selection on the field stands out from the field in every palette", async ({ page }) => {
-		for (const name of PALETTES) {
-			await page.goto(`${ROUTE}?palette=${name}`);
-			const colours = await page.evaluate(() => {
-				const selection = getComputedStyle(document.querySelector(".hero__name")!, "::selection");
-				return {
-					field: getComputedStyle(document.querySelector(".hero")!).backgroundColor,
-					bg: selection.backgroundColor,
-					ink: selection.color,
-				};
-			});
-			expect(colours.bg, `${name} selection background`).not.toBe(colours.field);
-			expect(colours.ink, `${name} selection text`).not.toBe(colours.bg);
-		}
+	test("text selection on the field stands out from the field", async ({ page }) => {
+		await page.goto(ROUTE);
+		const colours = await page.evaluate(() => {
+			const selection = getComputedStyle(document.querySelector(".hero__name")!, "::selection");
+			return {
+				field: getComputedStyle(document.querySelector(".hero")!).backgroundColor,
+				bg: selection.backgroundColor,
+				ink: selection.color,
+			};
+		});
+		expect(colours.bg).not.toBe(colours.field);
+		expect(colours.ink).not.toBe(colours.bg);
 	});
 });
 
@@ -122,15 +115,6 @@ test.describe("showcase navigation", () => {
 			const hrefs = await nav.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
 			expect(hrefs.some((h) => h?.includes("#"))).toBe(false);
 		}
-	});
-
-	test("keeps the palette on internal links", async ({ page }) => {
-		await page.goto(`${ROUTE}/projects?palette=moss`);
-		await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Dump" })).toHaveAttribute(
-			"href",
-			`${ROUTE}/dump?palette=moss`,
-		);
-		await expect(page.locator(".list-row").first()).toHaveAttribute("href", /\?palette=moss$/);
 	});
 
 	test("removed routes are gone", async ({ page }) => {
@@ -243,41 +227,80 @@ test.describe("showcase pages", () => {
 		await expect(page.locator(".article__mark svg")).toHaveCount(1);
 	});
 
-	for (const built of ["1", "2", "3", "4", "5"]) {
-		test(`?built=${built}: five titled projects in order, each linked, with no errors or sideways scroll`, async ({ page }) => {
-			const errors: string[] = [];
-			page.on("pageerror", (error) => errors.push(error.message));
-			for (const width of [1440, 820, 375]) {
-				await page.setViewportSize({ width, height: 900 });
-				await page.goto(`${ROUTE}?built=${built}`);
-				const projects = page.locator(`#projects .b${built}`);
-				await expect(projects.locator("h3")).toHaveText([
-					/enterprise-\s*commerce/,
-					/ListedAI/,
-					/Smaki Azji/,
-					/land-\s*visualizer/,
-					/places-\s*visited/,
-				]);
-				for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "land-visualizer", "places-visited"]) {
-					await expect(projects.locator(`a[href^="${ROUTE}/projects/${slug}"]`).first()).toBeAttached();
-				}
-				await expect(projects.getByText("Startup, exited").first()).toBeVisible();
-				await expect(projects.locator("a.stars")).toHaveCount(1);
-				await projects.scrollIntoViewIfNeeded();
-				const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-				expect(widths[0]).toBeLessThanOrEqual(widths[1]);
+	test("Things I’ve built: five titled projects in order, each linked, with no errors or sideways scroll", async ({ page }) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
+		for (const width of [1440, 820, 375]) {
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto(ROUTE);
+			const projects = page.locator("#projects .built");
+			await expect(projects.locator("h3")).toHaveText([
+				/enterprise-\s*commerce/,
+				/ListedAI/,
+				/Smaki Azji/,
+				/land-\s*visualizer/,
+				/places-\s*visited/,
+			]);
+			for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "land-visualizer", "places-visited"]) {
+				await expect(projects.locator(`a[href^="${ROUTE}/projects/${slug}"]`).first()).toBeAttached();
 			}
-			expect(errors).toEqual([]);
-		});
-	}
+			await expect(projects.getByText("Startup, exited").first()).toBeVisible();
+			await expect(projects.locator("a.stars")).toHaveCount(1);
+			await projects.scrollIntoViewIfNeeded();
+			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+			expect(widths[0]).toBeLessThanOrEqual(widths[1]);
+		}
+		expect(errors).toEqual([]);
+	});
 
-	test("the footer's preview options change one param and keep the rest", async ({ page }) => {
-		await page.goto(`${ROUTE}?palette=moss&glyph=2`);
+	test("the miniatures work: the bag counts, the directory filters, the garden moves", async ({ page }) => {
+		await page.goto(ROUTE);
+		const built = page.locator("#projects .built");
+		const add = built.getByRole("button", { name: "Add to bag" });
+		await add.click();
+		await add.click();
+		await expect(built.locator(".built-shop__bag p")).toHaveText("Bag 2");
+
+		const marketing = built.getByRole("button", { name: /^Marketing/ });
+		await marketing.click();
+		await expect(marketing).toHaveAttribute("aria-pressed", "true");
+		await expect(built.locator(".built-dir__readout")).toContainText("851 of 5,618 listings");
+		await marketing.click();
+		await expect(built.locator(".built-dir__readout")).toContainText(/^5,618 listings/);
+
+		const house = built.getByRole("button", { name: /^House/ });
+		await house.focus();
+		await house.press("ArrowRight");
+		await house.press("ArrowDown");
+		await expect(house).toHaveAccessibleName("House, 22 by 14 metres, 9 from the left and 7 from the top");
+	});
+
+	test("the garden plan can be dragged up and down by touch without scrolling the page", async ({ browser }) => {
+		const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+		const page = await context.newPage();
+		await page.goto(ROUTE);
+		const house = page.getByRole("button", { name: /^House/ });
+		await house.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+		const box = (await house.boundingBox())!;
+		const scroll = await page.evaluate(() => scrollY);
+		const cdp = await context.newCDPSession(page);
+		const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+		await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+		for (let i = 1; i <= 8; i++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y + i * 8 }] });
+		await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+		await expect(house).not.toHaveAccessibleName(/ 6 from the top$/);
+		expect(await page.evaluate(() => scrollY)).toBe(scroll);
+		await context.close();
+	});
+
+	test("the footer's preview options pick the agents shape, on home only", async ({ page }) => {
+		await page.goto(ROUTE);
 		const options = page.getByRole("navigation", { name: "Preview options" });
-		await options.getByRole("link", { name: "3 depth" }).click();
-		await expect(page).toHaveURL(/\?palette=moss&glyph=2&built=3#projects$/);
-		await expect(page.locator(".b3")).toHaveCount(1);
-		await expect(options.getByRole("link", { name: "3 depth" })).toHaveAttribute("aria-current", "true");
+		await options.getByRole("link", { name: "2", exact: true }).click();
+		await expect(page).toHaveURL(/\?glyph=2#focus$/);
+		await expect(options.getByRole("link", { name: "2", exact: true })).toHaveAttribute("aria-current", "true");
+		await page.goto(`${ROUTE}/projects`);
+		await expect(options).toHaveCount(0);
 	});
 
 	test("llms.txt lists the work, projects and the published post", async ({ request }) => {
@@ -389,23 +412,20 @@ test.describe("narrow screens", () => {
 test.describe("defaults", () => {
 	test("a bare URL gets the section heads, the conveyor glyph and graphite", async ({ page }) => {
 		await page.goto(ROUTE);
-		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "graphite");
 		await expect(page.locator(".frame-band").first()).toBeAttached();
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "4");
 	});
 
-	test("palette and glyph can be overridden together", async ({ page }) => {
+	test("the glyph can be overridden", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(`${ROUTE}?palette=moss&glyph=2`);
-		await expect(page.locator(".sc")).toHaveAttribute("data-theme", "moss");
+		await page.goto(`${ROUTE}?glyph=2`);
 		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "2");
 	});
 
 	test("the pillars param is gone: it changes nothing", async ({ page }) => {
 		await page.goto(`${ROUTE}?pillars=3`);
 		await expect(page.locator("#focus h2").first()).toHaveText("AI agents and software factories");
-		await expect(page.locator(".palettes a").filter({ hasText: "moss" })).toHaveAttribute("href", `${ROUTE}?palette=moss`);
 	});
 
 	test("the focus sections do not scroll sideways at 375px", async ({ page }) => {

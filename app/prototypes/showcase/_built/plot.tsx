@@ -90,19 +90,19 @@ export function Plot() {
 	const at = (style: Record<string, number>) => style as CSSProperties;
 
 	return (
-		<div className="b2-plot__sheet" data-held={held || undefined}>
-			<span className="b2-plot__width" aria-hidden="true">
+		<div className="built-plot__sheet" data-held={held || undefined}>
+			<span className="built-plot__width" aria-hidden="true">
 				100 m
 			</span>
-			<span className="b2-plot__height" aria-hidden="true">
+			<span className="built-plot__height" aria-hidden="true">
 				60 m
 			</span>
-			<div className="b2-plot__land" ref={plotRef} role="group" aria-label="A plot of 100 by 60 metres. Arrow keys move the focused element.">
+			<div className="built-plot__land" ref={plotRef} role="group" aria-label="A plot of 100 by 60 metres. Arrow keys move the focused element.">
 				{items.map((item) => (
 					<button
 						type="button"
 						key={item.id}
-						className="b2-plot__item"
+						className="built-plot__item"
 						data-active={item.id === active || undefined}
 						style={at({ "--x": item.x, "--y": item.y, "--w": item.w, "--h": item.h })}
 						aria-label={`${item.name}, ${item.w} by ${item.h} metres, ${item.x} from the left and ${item.y} from the top`}
@@ -116,15 +116,15 @@ export function Plot() {
 						<svg viewBox={`0 0 ${item.w} ${item.h}`} aria-hidden="true" focusable="false">
 							{DRAWING[item.id]}
 						</svg>
-						<span className="b2-plot__name" {...nameAt(item)}>
+						<span className="built-plot__name" {...nameAt(item)}>
 							{item.name}
 						</span>
 					</button>
 				))}
-				<span className="b2-plot__dim b2-plot__dim--x" style={at({ "--x": now.x, "--y": now.y + now.h / 2 })} aria-hidden="true">
+				<span className="built-plot__dim built-plot__dim--x" style={at({ "--x": now.x, "--y": now.y + now.h / 2 })} aria-hidden="true">
 					{now.x > 5 ? <b>{now.x} m</b> : null}
 				</span>
-				<span className="b2-plot__dim b2-plot__dim--y" style={at({ "--x": now.x + now.w / 2, "--y": now.y })} aria-hidden="true">
+				<span className="built-plot__dim built-plot__dim--y" style={at({ "--x": now.x + now.w / 2, "--y": now.y })} aria-hidden="true">
 					{now.y > 4 ? <b>{now.y} m</b> : null}
 				</span>
 			</div>

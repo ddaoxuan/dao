@@ -4,7 +4,7 @@ export const alt = "Dawid Dao Xuan, Forward Deployed Engineer at Vercel";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Satori takes plain colour strings; these approximate the default ink palette
+// Satori takes plain colour strings; these approximate the ink palette the images were drawn in
 // (--color-field, --color-name and --color-field-ink).
 const FIELD = "#1e2c44";
 const PAPER = "#f3ecdf";

@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { mulberry32 } from "../../_hero/shapes";
+import { mulberry32 } from "../_hero/shapes";
 import { type Stage, bytes, dot, reducedMotion, runStage } from "./stage";
 
 /** The kayak was stippled from the demo's product photo, 1200 by 680. */
@@ -251,21 +251,21 @@ export function Storefront({ product, price, children }: { product: string; pric
 	};
 
 	return (
-		<div className="b2-shop">
-			<canvas className="b2-shop__canvas" ref={canvasRef} aria-hidden="true" />
-			<div className="b2-shop__text">{children}</div>
-			<div className="b2-shop__kayak" ref={kayakRef} aria-hidden="true" onClick={add} />
-			<div className="b2-shop__till">
-				<p className="b2-shop__product">
+		<div className="built-shop">
+			<canvas className="built-shop__canvas" ref={canvasRef} aria-hidden="true" />
+			<div className="built-shop__text">{children}</div>
+			<div className="built-shop__kayak" ref={kayakRef} aria-hidden="true" onClick={add} />
+			<div className="built-shop__till">
+				<p className="built-shop__product">
 					{product}
 					<span>From {price}</span>
 				</p>
-				<button type="button" className="b2-shop__add" onClick={add}>
+				<button type="button" className="built-shop__add" onClick={add}>
 					Add to bag
 				</button>
 			</div>
-			<div className="b2-shop__bag">
-				<div className="b2-shop__bag-art" ref={bagRef} aria-hidden="true" />
+			<div className="built-shop__bag">
+				<div className="built-shop__bag-art" ref={bagRef} aria-hidden="true" />
 				<p aria-live="polite">
 					Bag <b>{count}</b>
 				</p>

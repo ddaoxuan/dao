@@ -8,7 +8,7 @@ import { ExternalLink } from "lucide-react";
 
 import { DUMP, KIND_LABEL, feedOrder, readingMinutes } from "../_data/dump";
 import type { DumpEntry } from "../_data/dump-types";
-import { BASE, type SearchParams, type View, absolute, href, viewFrom } from "../_lib/site";
+import { BASE, absolute, href } from "../_lib/site";
 import { dumpMarkdown } from "../_lib/markdown";
 import { DUMP_PAGE } from "../_data/pages";
 
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 	openGraph: { title: "Dump", url: `${BASE}/dump` },
 };
 
-function Entry({ entry, view }: { entry: DumpEntry; view: View }) {
-	const permalink = href(view, `/dump/${entry.slug}`);
+function Entry({ entry }: { entry: DumpEntry }) {
+	const permalink = href(`/dump/${entry.slug}`);
 	return (
 		<li className="feed-item" id={entry.slug}>
 			<p className="feed-item__when">
@@ -74,8 +74,7 @@ function Entry({ entry, view }: { entry: DumpEntry; view: View }) {
 	);
 }
 
-export default async function DumpPage({ searchParams }: { searchParams: SearchParams }) {
-	const view = await viewFrom(searchParams);
+export default function DumpPage() {
 	const ld = {
 		"@context": "https://schema.org",
 		"@type": "CollectionPage",
@@ -100,15 +99,15 @@ export default async function DumpPage({ searchParams }: { searchParams: SearchP
 		],
 	};
 	return (
-		<Shell view={view} path="/dump" markdown={dumpMarkdown()}>
+		<Shell markdown={dumpMarkdown()}>
 			<JsonLd data={ld} />
-			<PageBar palette={view.palette} current="dump" />
+			<PageBar current="dump" />
 			<main id="main">
 				<PageHead title={DUMP_PAGE.title} lead={DUMP_PAGE.lead} />
 				<div className="container lists">
 					<ol className="feed">
 						{feedOrder().map((entry) => (
-							<Entry key={entry.slug} entry={entry} view={view} />
+							<Entry key={entry.slug} entry={entry} />
 						))}
 					</ol>
 				</div>

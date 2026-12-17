@@ -1,67 +1,35 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
-import { BUILT_VARIANTS, DEFAULT_BUILT } from "../_built/variants";
+import { BASE } from "../_lib/site";
 
-type Option = { param: string; label: string; anchor: string; initial: string; home?: boolean; values: [value: string, name: string][] };
-
-/** Every query param the prototype answers to. Remove this block when the design is settled. */
-const OPTIONS: Option[] = [
-	{
-		param: "built",
-		label: "Things I’ve built",
-		anchor: "projects",
-		initial: DEFAULT_BUILT,
-		home: true,
-		values: BUILT_VARIANTS.map(({ id, name }) => [id, name]),
-	},
-	{
-		param: "glyph",
-		label: "Agents shape",
-		anchor: "focus",
-		initial: "4",
-		home: true,
-		values: [["1", "1"], ["2", "2"], ["3", "3"], ["4", "PR conveyor"]],
-	},
-];
+const GLYPHS = [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4 PR conveyor"]] as const;
+const DEFAULT_GLYPH = "4";
 
 /**
- * Prototype only: links for trying each variant, keeping the rest of the query as it is.
+ * Prototype only: links for trying each dot shape beside the agents section. Remove when one is picked.
  * Plain links, so the page loads afresh: the particle canvas reads the URL once.
  */
-export function PreviewOptions({ home }: { home: boolean }) {
-	const pathname = usePathname();
-	const search = useSearchParams();
-	const to = (option: Option, value: string) => {
-		const next = new URLSearchParams(search);
-		if (value === option.initial) next.delete(option.param);
-		else next.set(option.param, value);
-		const query = next.toString();
-		return `${pathname}${query ? `?${query}` : ""}#${option.anchor}`;
-	};
+export function PreviewOptions() {
+	const given = useSearchParams().get("glyph");
+	const current = GLYPHS.find(([id]) => id === given)?.[0] ?? DEFAULT_GLYPH;
 	return (
 		<nav className="preview-options" aria-label="Preview options">
 			<p className="preview-options__title">Preview options</p>
 			<dl>
-				{OPTIONS.filter((option) => home || !option.home).map((option) => {
-					const given = search.get(option.param);
-					const current = option.values.some(([value]) => value === given) ? given : option.initial;
-					return (
-						<div key={option.param}>
-							<dt>
-								{option.label} <code>?{option.param}=</code>
-							</dt>
-							<dd>
-								{option.values.map(([value, name]) => (
-									<a key={value} href={to(option, value)} aria-current={value === current ? "true" : undefined}>
-										{name === value ? value : `${value} ${name}`}
-									</a>
-								))}
-							</dd>
-						</div>
-					);
-				})}
+				<div>
+					<dt>
+						Agents shape <code>?glyph=</code>
+					</dt>
+					<dd>
+						{GLYPHS.map(([id, name]) => (
+							<a key={id} href={`${BASE}${id === DEFAULT_GLYPH ? "" : `?glyph=${id}`}#focus`} aria-current={id === current ? "true" : undefined}>
+								{name}
+							</a>
+						))}
+					</dd>
+				</div>
 			</dl>
 		</nav>
 	);

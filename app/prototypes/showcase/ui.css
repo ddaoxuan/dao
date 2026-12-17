@@ -80,13 +80,8 @@
 .footer__top { grid-column: 12 / -1; justify-self: end; padding-block: var(--space-xs); white-space: nowrap; }
 .footer__agents { grid-column: 1 / -1; color: color-mix(in oklab, var(--color-field-ink) 78%, var(--color-field)); }
 .footer__llms { display: inline-block; padding-block: var(--space-xs); color: var(--color-field-ink); font-family: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.8125rem; }
-.palettes { grid-column: 8 / span 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
-.palettes ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); }
-.palettes__swatch { display: inline-flex; align-items: center; gap: var(--space-xs); padding-block: var(--space-xs); text-decoration: none; }
-.palettes__swatch[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; }
-.palettes__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--color-field); box-shadow: 0 0 0 1.5px var(--color-name); flex-shrink: 0; }
 @media (max-width: 60rem) {
-	.footer__name, .footer__links, .palettes { grid-column: 1 / -1; }
+	.footer__name, .footer__links { grid-column: 1 / -1; }
 	.footer__top { grid-column: 1 / -1; justify-self: start; }
 }
 
@@ -187,7 +182,6 @@
 	.textlink,
 	.social a,
 	.footer__grid a,
-	.palettes__swatch,
 	.article__company,
 	.article__link,
 	.article__back,
@@ -204,7 +198,6 @@
 	.textlink,
 	.social a,
 	.footer__grid a,
-	.palettes__swatch,
 	.article__company,
 	.article__link,
 	.article__back,

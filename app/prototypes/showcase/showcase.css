@@ -1,100 +1,19 @@
 /* Hallmark · shape: poster then stack · genre: modern-minimal · theme: custom · job: hire · idea: "the name is a poster on one calm colour field, and the work stacks over it as you scroll" · vibe: "loud name, quiet facts, real screens"
- * paper: oklch(97.5% 0.006 80) · accent: oklch(50% 0.1 255) · palettes: graphite (default), ink, moss, sand, clay · display: Geist 700 · body: Geist 400 · hero: the name set across the viewport on the palette's field, the portrait in duotone behind the second line · nav: anchor row on the field, no wordmark (the name is the hero) · footer: colophon line on the field · imagery: screenshots 3 (playwright capture), portrait 1 (GitHub avatar) · signature: the giant name crossing the portrait
+ * paper: oklch(97.5% 0.006 80) · accent: oklch(50% 0.1 255) · palette: graphite · display: Geist 700 · body: Geist 400 · hero: the name set across the viewport on the palette's field, the portrait in duotone behind the second line · nav: anchor row on the field, no wordmark (the name is the hero) · footer: colophon line on the field · imagery: screenshots 3 (playwright capture), portrait 1 (GitHub avatar) · signature: the giant name crossing the portrait
  * axes: light/grotesk-heavy/cool · posture: committed (the palette's field carries the hero and the close) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, a big-name hero fits anyone; tied it to him with the portrait crossing the name and his three real screens stacking under it */
 /* Hallmark · answered F4 · one button recipe, inverted on the field-coloured card so it keeps its contrast there */
 /* Hallmark · dismissed F18 · ui-sdk marks its parts with data-slot (navigation-menu, tabs-panel); those are controls, not picture slots */
 /* Hallmark · dismissed 58 · the hero sentence is the owner's own two-sentence line, kept verbatim from the brief */
 
-/* Palettes: every colour on the page comes from these tokens. The page sets data-theme on its wrapper from ?palette=; :root carries the default, so the page scrollbar keeps ink. */
+/* Every colour on the page comes from these tokens: charcoal field, warm paper, one ochre accent. */
 
 :root {
-	--color-field: oklch(31% 0.055 255);
-	--color-field-ink: oklch(87% 0.02 80);
-	--color-field-rule: oklch(45% 0.05 255);
-	--color-name: oklch(94% 0.018 80);
-	--color-signal: oklch(82% 0.06 75);
-	--color-duo-dark: oklch(22% 0.045 255);
-	--color-duo-light: oklch(80% 0.03 80);
-	--color-paper: oklch(97.5% 0.006 80);
-	--color-paper-2: oklch(93.5% 0.012 80);
-	--color-ink: oklch(25% 0.04 255);
-	--color-ink-2: oklch(38% 0.035 255);
-	--color-quiet: oklch(49% 0.03 255);
-	--color-rule: oklch(87% 0.012 80);
-	--color-night: oklch(22% 0.04 255);
-	--color-night-ink: oklch(94% 0.015 80);
-	--color-night-quiet: oklch(76% 0.02 250);
-	--color-night-rule: oklch(34% 0.04 255);
-	--color-accent: oklch(50% 0.1 255);
-	--color-focus: oklch(62% 0.16 250);
-	--color-error-ink: oklch(48% 0.16 27);
-	--color-error-edge: oklch(56% 0.17 27);
-	--color-select-bg: var(--color-field);
-	--color-select-ink: var(--color-name);
-	/* Masks read alpha only; this is the opaque end of every mask gradient. */
-	--color-mask: oklch(25% 0.02 255);
-}
-
-[data-theme="moss"] {
-	--color-field: oklch(35% 0.05 135);
-	--color-field-ink: oklch(88% 0.03 95);
-	--color-field-rule: oklch(48% 0.05 135);
-	--color-name: oklch(94% 0.03 95);
-	--color-signal: oklch(84% 0.08 100);
-	--color-duo-dark: oklch(24% 0.04 135);
-	--color-duo-light: oklch(82% 0.04 100);
-	--color-paper: oklch(97.5% 0.007 110);
-	--color-paper-2: oklch(93.5% 0.014 110);
-	--color-ink: oklch(23% 0.03 140);
-	--color-ink-2: oklch(37% 0.03 140);
-	--color-quiet: oklch(48% 0.03 140);
-	--color-rule: oklch(87% 0.014 110);
-	--color-night: oklch(21% 0.025 140);
-	--color-night-ink: oklch(94% 0.02 100);
-	--color-night-quiet: oklch(76% 0.025 120);
-	--color-night-rule: oklch(33% 0.03 140);
-	--color-accent: oklch(48% 0.09 140);
-	--color-focus: oklch(62% 0.16 140);
-	--color-select-bg: var(--color-field);
-	--color-select-ink: var(--color-name);
-}
-
-[data-theme="sand"] {
-	--color-field: oklch(89% 0.03 75);
-	--color-field-ink: oklch(31% 0.02 60);
-	--color-field-rule: oklch(74% 0.03 70);
-	--color-name: oklch(23% 0.02 55);
-	--color-signal: oklch(50% 0.08 50);
-	--color-duo-dark: oklch(58% 0.03 60);
-	/* A light hero needs a lighter print: lift the midtones before the duotone. */
-	--duo-brightness: 1.75;
-	--duo-contrast: 1.1;
-	--color-duo-light: oklch(96% 0.012 80);
-	--color-paper: oklch(97.5% 0.006 80);
-	--color-paper-2: oklch(93% 0.014 75);
-	--color-ink: oklch(22% 0.015 60);
-	--color-ink-2: oklch(37% 0.02 60);
-	--color-quiet: oklch(48% 0.02 60);
-	--color-rule: oklch(86% 0.015 75);
-	--color-night: oklch(27% 0.014 60);
-	--color-night-ink: oklch(94% 0.012 75);
-	--color-night-quiet: oklch(77% 0.018 70);
-	--color-night-rule: oklch(38% 0.015 60);
-	--color-accent: oklch(50% 0.08 50);
-	--color-focus: oklch(58% 0.16 50);
-	--color-select-bg: var(--color-ink);
-	--color-select-ink: var(--color-paper);
-}
-
-[data-theme="graphite"] {
 	--color-field: oklch(27% 0.006 260);
 	--color-field-ink: oklch(85% 0.006 80);
 	--color-field-rule: oklch(40% 0.006 260);
 	--color-name: oklch(94% 0.008 80);
 	--color-signal: oklch(76% 0.08 75);
-	--color-duo-dark: oklch(20% 0.006 260);
-	--color-duo-light: oklch(78% 0.008 80);
 	--color-paper: oklch(97.5% 0.003 80);
 	--color-paper-2: oklch(93.5% 0.005 80);
 	--color-ink: oklch(22% 0.006 260);
@@ -107,32 +26,12 @@
 	--color-night-rule: oklch(33% 0.006 260);
 	--color-accent: oklch(52% 0.09 70);
 	--color-focus: oklch(66% 0.16 70);
+	--color-error-ink: oklch(48% 0.16 27);
+	--color-error-edge: oklch(56% 0.17 27);
 	--color-select-bg: var(--color-field);
 	--color-select-ink: var(--color-name);
-}
-
-[data-theme="clay"] {
-	--color-field: oklch(50% 0.075 40);
-	--color-field-ink: oklch(95% 0.012 60);
-	--color-field-rule: oklch(62% 0.06 40);
-	--color-name: oklch(96% 0.014 65);
-	--color-signal: oklch(85% 0.06 60);
-	--color-duo-dark: oklch(27% 0.03 40);
-	--color-duo-light: oklch(80% 0.04 55);
-	--color-paper: oklch(97.5% 0.006 50);
-	--color-paper-2: oklch(93.5% 0.012 45);
-	--color-ink: oklch(22% 0.02 40);
-	--color-ink-2: oklch(37% 0.02 40);
-	--color-quiet: oklch(48% 0.02 40);
-	--color-rule: oklch(87% 0.012 45);
-	--color-night: oklch(24% 0.025 40);
-	--color-night-ink: oklch(95% 0.01 50);
-	--color-night-quiet: oklch(77% 0.015 45);
-	--color-night-rule: oklch(36% 0.025 40);
-	--color-accent: oklch(52% 0.09 42);
-	--color-focus: oklch(64% 0.15 42);
-	--color-select-bg: var(--color-field);
-	--color-select-ink: var(--color-name);
+	/* Masks read alpha only; this is the opaque end of every mask gradient. */
+	--color-mask: oklch(25% 0.02 255);
 }
 
 :root {
@@ -194,7 +93,6 @@ html:has(.sc) { scrollbar-color: var(--color-quiet) var(--color-paper); }
 html:has(.sc) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(.sc) { scroll-behavior: auto; } }
 
-/* Derived colours are declared here, not on :root, so each palette on .sc resolves its own. */
 .sc {
 	--color-accent-ink: var(--color-paper);
 	--color-shade: color-mix(in oklab, var(--color-night) 45%, transparent);

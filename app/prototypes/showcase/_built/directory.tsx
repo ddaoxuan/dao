@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { mulberry32 } from "../../_hero/shapes";
+import { mulberry32 } from "../_hero/shapes";
 import { dot, reducedMotion, runStage } from "./stage";
 
 export type Category = { name: string; count: number };
@@ -162,7 +162,7 @@ export function Directory({ total, categories, start }: { total: number; categor
 	const shown = categories.find((category) => category.name === picked);
 	return (
 		<>
-			<ul className="b2-dir__filters" aria-label="Filter the listings by category">
+			<ul className="built-dir__filters" aria-label="Filter the listings by category">
 				{categories.map((category) => (
 					<li key={category.name}>
 						<button
@@ -180,9 +180,9 @@ export function Directory({ total, categories, start }: { total: number; categor
 					</li>
 				))}
 			</ul>
-			<div className="b2-dir__field">
+			<div className="built-dir__field">
 				<canvas ref={canvasRef} aria-hidden="true" />
-				<p className="b2-dir__readout">
+				<p className="built-dir__readout">
 					<span aria-live="polite">
 						<b>{number(shown ? shown.count : total)}</b>
 						{shown ? ` of ${number(total)} listings` : " listings"}

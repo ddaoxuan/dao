@@ -8,7 +8,7 @@ import { type Entry, entryName, entryPath, entryTitle, entryWhen } from "../_dat
 import { OPEN_SOURCE, PROJECTS, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import { StarBadge } from "../_components/star-badge";
 import { WORK } from "../_data/work";
-import { BASE, type SearchParams, type View, absolute, href, viewFrom } from "../_lib/site";
+import { BASE, absolute, href } from "../_lib/site";
 import { projectsMarkdown } from "../_lib/markdown";
 import { PROJECTS_PAGE } from "../_data/pages";
 
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
 	openGraph: { title: "Projects", url: `${BASE}/projects` },
 };
 
-function Row({ entry, view, when, featured }: { entry: Entry; view: View; when: boolean; featured?: boolean }) {
+function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?: boolean }) {
 	const shot = entry.shots.find((s) => s.kind === "desktop");
 	const classes = ["list-row", "list-row--marked", when ? "" : "list-row--nowhen", featured ? "list-row--featured" : ""]
 		.filter(Boolean)
 		.join(" ");
 	return (
 		<li>
-			<Link className={classes} href={href(view, entryPath(entry))}>
+			<Link className={classes} href={href(entryPath(entry))}>
 				{when ? <span className="list-row__when">{entryWhen(entry) ?? "Dates to come"}</span> : null}
 				<Mark slug={entry.slug} />
 				<span className="list-row__main">
@@ -53,8 +53,7 @@ function Row({ entry, view, when, featured }: { entry: Entry; view: View; when: 
 	);
 }
 
-export default async function ProjectsPage({ searchParams }: { searchParams: SearchParams }) {
-	const view = await viewFrom(searchParams);
+export default function ProjectsPage() {
 	const ld = {
 		"@context": "https://schema.org",
 		"@type": "CollectionPage",
@@ -63,9 +62,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
 		hasPart: [...WORK, ...PROJECTS].map((entry) => ({ "@type": "WebPage", name: entryTitle(entry), url: absolute(entryPath(entry)) })),
 	};
 	return (
-		<Shell view={view} path="/projects" markdown={projectsMarkdown()}>
+		<Shell markdown={projectsMarkdown()}>
 			<JsonLd data={ld} />
-			<PageBar palette={view.palette} current="projects" />
+			<PageBar current="projects" />
 			<main id="main">
 				<PageHead title={PROJECTS_PAGE.title} lead={PROJECTS_PAGE.lead} />
 				<div className="container lists">
@@ -73,7 +72,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
 						<h2 id="work-head" className="list-group__title">Work</h2>
 						<ol className="list">
 							{WORK.map((entry) => (
-								<Row key={entry.slug} entry={entry} view={view} when />
+								<Row key={entry.slug} entry={entry} when />
 							))}
 						</ol>
 					</section>
@@ -81,7 +80,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
 						<h2 id="oss-head" className="list-group__title">Open source</h2>
 						<ol className="list">
 							{OPEN_SOURCE.map((entry) => (
-								<Row key={entry.slug} entry={entry} view={view} when={false} featured />
+								<Row key={entry.slug} entry={entry} when={false} featured />
 							))}
 						</ol>
 					</section>
@@ -89,7 +88,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
 						<h2 id="startup-head" className="list-group__title">Startup</h2>
 						<ol className="list">
 							{STARTUPS.map((entry) => (
-								<Row key={entry.slug} entry={entry} view={view} when={false} featured />
+								<Row key={entry.slug} entry={entry} when={false} featured />
 							))}
 						</ol>
 					</section>
@@ -97,7 +96,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
 						<h2 id="side-head" className="list-group__title">Side projects</h2>
 						<ol className="list">
 							{SIDE_PROJECTS.map((entry) => (
-								<Row key={entry.slug} entry={entry} view={view} when={false} />
+								<Row key={entry.slug} entry={entry} when={false} />
 							))}
 						</ol>
 					</section>

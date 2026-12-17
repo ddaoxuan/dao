@@ -1,12 +1,11 @@
 /*
- * Dot shapes for hero 3 and the small accents that follow it down the page.
+ * Dot shapes for the hero and the small accents that follow it down the page.
  * The portrait is sampled once at authoring time (face-sample.mjs → face.json);
  * the bag and the agent graph come from plain geometry with the same number of points,
  * so dot i always has a place in each shape and a morph is a per-dot interpolation.
  */
 
 export type FaceSet = { desktop: number[]; mobile: number[] };
-export type FaceData = { light: FaceSet; dark: FaceSet };
 
 /** x0, y0, x1, y1 … in unit space (about -1..1), plus an optional 0..1 tone per dot. */
 export type Shape = { xy: Float32Array; tone?: Float32Array };

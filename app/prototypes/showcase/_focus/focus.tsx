@@ -7,7 +7,7 @@ import { type AccentShape, FocusFollower, FocusMark } from "../_hero/accent";
 import { FOCUS, WEB_TOPICS as WEB, type WebTopic } from "../_data/focus";
 import { PROJECTS } from "../_data/projects";
 import { StarBadge } from "../_components/star-badge";
-import { href, type View } from "../_lib/site";
+import { href } from "../_lib/site";
 import "./focus.css";
 
 const commerce = PROJECTS.find((p) => p.slug === "enterprise-commerce");
@@ -50,7 +50,7 @@ function Sec({
  * e-commerce, then SEO, AEO and web performance. Text on the right; on wide screens the hero's
  * dots follow in the left column as each section's own finished shape.
  */
-export function Focus({ view }: { view: View }) {
+export function Focus() {
 	return (
 		<div className="focus" id="focus">
 			<FocusFollower />
@@ -59,10 +59,10 @@ export function Focus({ view }: { view: View }) {
 				<h2 id="agents-head">{FOCUS.agentsTitle}</h2>
 				<p className="focus__lead">{FOCUS.agentsLead}</p>
 				<p className="focus__actions">
-					<Button className="button" render={<Link href={href(view, "/projects/vercel")} />}>
+					<Button className="button" render={<Link href={href("/projects/vercel")} />}>
 						The work at Vercel
 					</Button>
-					<Link className="textlink" href={href(view, "/dump/what-a-software-factory-is")}>
+					<Link className="textlink" href={href("/dump/what-a-software-factory-is")}>
 						What a software factory is
 					</Link>
 				</p>
@@ -74,7 +74,7 @@ export function Focus({ view }: { view: View }) {
 				</h2>
 				<p className="focus__lead">{commerce?.summary}</p>
 				<p className="focus__actions">
-					<Button className="button" render={<Link href={href(view, "/projects/enterprise-commerce")} />}>
+					<Button className="button" render={<Link href={href("/projects/enterprise-commerce")} />}>
 						enterprise-commerce
 					</Button>
 					{commerce?.stars ? <StarBadge stars={commerce.stars} /> : null}
