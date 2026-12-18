@@ -4,6 +4,7 @@ import listedDesktop from "../_images/listed-desktop.jpg";
 import listedDetail from "../_images/listed-detail.jpg";
 import listedMobile from "../_images/listed-mobile.jpg";
 import placesShot from "../_images/places.jpg";
+import placesMobile from "../_images/places-mobile.jpg";
 import smakiDesktop from "../_images/smaki-desktop.jpg";
 import smakiDetail from "../_images/smaki-detail.jpg";
 import smakiMobile from "../_images/smaki-mobile.jpg";
@@ -130,16 +131,27 @@ export const PROJECTS: ProjectEntry[] = [
 		period: null,
 		tone: "paper",
 		facts: [],
-		context: ["A 3D globe you can turn, with a pin and a visit count on each visited country."],
+		context: ["A globe drawn in dots, with a pin and a count of places on each visited country. You drag it to turn it, or pick a country from the list to turn the globe to it."],
 		owned: ["Everything: the idea, the design and the code."],
-		built: ["A 3D Earth you can drag to turn.", "Pins with a label and a visit count for each country."],
+		built: [
+			"A 3D globe whose land is drawn in dots, generated once from Natural Earth map data.",
+			"Pins grouped by country, each labelled with its number of places.",
+			"A country list that turns the globe to the country you pick; on a phone the list sits in a sheet under the globe.",
+		],
 		impact: null,
-		stack: ["Next.js 14", "three.js", "React Three Fiber", "drei"],
+		stack: ["Next.js 16", "React 19", "React Three Fiber", "three.js", "Tailwind CSS 4"],
 		links: [
 			{ label: "Open the app", href: "https://places-visited-olive.vercel.app" },
 			{ label: "Source on GitHub", href: "https://github.com/ddaoxuan/places-visited" },
 		],
-		shots: [{ src: placesShot, alt: "places-visited: a 3D globe turned to Europe with pins on the United Kingdom, Poland, Spain, Greece and Turkey.", kind: "desktop" }],
+		shots: [
+			{
+				src: placesShot,
+				alt: "places-visited: a dotted globe turned to Europe with pins on the United Kingdom, Poland, the Czech Republic, Spain, Greece and Turkey, beside a list of seven countries and 24 places.",
+				kind: "desktop",
+			},
+			{ src: placesMobile, alt: "places-visited on a phone: the dotted globe under the title, with the countries in a sheet at the bottom.", kind: "mobile" },
+		],
 	},
 ];
 

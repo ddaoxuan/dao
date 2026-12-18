@@ -2,57 +2,57 @@ import { expect, test } from "@playwright/test";
 
 const ROUTE = "/prototypes/showcase";
 test.describe("hero", () => {
-		test("the text is server-rendered, before any canvas", async ({ browser }) => {
-			const context = await browser.newContext({ javaScriptEnabled: false });
-			const page = await context.newPage();
-			await page.goto(ROUTE);
-			const header = page.locator("header.hero");
-			await expect(header.getByRole("heading", { level: 1 })).toContainText("Dao Xuan");
-			await expect(header.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
-			await expect(header.getByText("Forward Deployed Engineer at Vercel.", { exact: true })).toBeVisible();
-			await expect(header.getByRole("link", { name: "GitHub", exact: true })).toBeVisible();
-			await context.close();
-		});
+	test("the text is server-rendered, before any canvas", async ({ browser }) => {
+		const context = await browser.newContext({ javaScriptEnabled: false });
+		const page = await context.newPage();
+		await page.goto(ROUTE);
+		const header = page.locator("header.hero");
+		await expect(header.getByRole("heading", { level: 1 })).toContainText("Dao Xuan");
+		await expect(header.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
+		await expect(header.getByText("Forward Deployed Engineer at Vercel.", { exact: true })).toBeVisible();
+		await expect(header.getByRole("link", { name: "GitHub", exact: true })).toBeVisible();
+		await context.close();
+	});
 
-		test("decorative layers are hidden from assistive tech, no errors, no overflow", async ({ page }) => {
-			const errors: string[] = [];
-			page.on("pageerror", (error) => errors.push(error.message));
-			await page.goto(ROUTE);
-			await page.waitForTimeout(800);
-			for (const canvas of await page.locator("header.hero canvas").all()) {
-				const hidden = await canvas.evaluate((el) => el.closest("[aria-hidden='true']") !== null);
-				expect(hidden).toBe(true);
-			}
-			await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-			expect(errors).toEqual([]);
+	test("decorative layers are hidden from assistive tech, no errors, no overflow", async ({ page }) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
+		await page.goto(ROUTE);
+		await page.waitForTimeout(800);
+		for (const canvas of await page.locator("header.hero canvas").all()) {
+			const hidden = await canvas.evaluate((el) => el.closest("[aria-hidden='true']") !== null);
+			expect(hidden).toBe(true);
+		}
+		await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+		expect(errors).toEqual([]);
 
-			await page.setViewportSize({ width: 375, height: 760 });
-			await page.goto(ROUTE);
-			await page.waitForTimeout(500);
-			const widths = await page.evaluate(() => ({
-				scroll: document.documentElement.scrollWidth,
-				client: document.documentElement.clientWidth,
-			}));
-			expect(widths.scroll).toBeLessThanOrEqual(widths.client);
-		});
+		await page.setViewportSize({ width: 375, height: 760 });
+		await page.goto(ROUTE);
+		await page.waitForTimeout(500);
+		const widths = await page.evaluate(() => ({
+			scroll: document.documentElement.scrollWidth,
+			client: document.documentElement.clientWidth,
+		}));
+		expect(widths.scroll).toBeLessThanOrEqual(widths.client);
+	});
 
-		test("reduced motion draws one static frame", async ({ browser }) => {
-			const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
-			const page = await context.newPage();
-			await page.goto(ROUTE);
-			await page.mouse.move(5, 5);
-			await page.waitForTimeout(1200);
-			const header = page.locator("header.hero");
-			const first = await header.screenshot();
-			await page.waitForTimeout(700);
-			const second = await header.screenshot();
-			expect(first.equals(second)).toBe(true);
-			await context.close();
-		});
+	test("reduced motion draws one static frame", async ({ browser }) => {
+		const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+		const page = await context.newPage();
+		await page.goto(ROUTE);
+		await page.mouse.move(5, 5);
+		await page.waitForTimeout(1200);
+		const header = page.locator("header.hero");
+		const first = await header.screenshot();
+		await page.waitForTimeout(700);
+		const second = await header.screenshot();
+		expect(first.equals(second)).toBe(true);
+		await context.close();
+	});
 
 	test("the hero draws the dot canvas, hidden from assistive tech", async ({ page }) => {
 		await page.goto(ROUTE);
-		const canvas = page.locator("header.hero .hero3__art[aria-hidden='true'] canvas");
+		const canvas = page.locator("header.hero .hero__art[aria-hidden='true'] canvas");
 		await expect(canvas).toHaveCount(1);
 		// Something is drawn: the stippled face.
 		await expect

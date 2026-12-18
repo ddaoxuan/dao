@@ -5,19 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { mulberry32, tokenRgb } from "../_hero/shapes";
 
 /**
- * Prototype: ?bg= picks the dots behind notes and project pages, in the hero's language: small
- * quiet dots with a few in the accent. They never move on their own, so they don't pull at the
- * reader: they sit on the page and scroll with it, and only part around the pointer, then settle.
- * They keep clear of the text; the contents list sits on a patch of paper. Remove the loser once one is picked.
+ * The stipple behind notes and project pages, in the hero's language: small quiet dots with a few
+ * in the accent, thickening towards the page edges like the shading in the portrait. They never
+ * move on their own, so they don't pull at the reader: they sit on the page and scroll with it,
+ * and only part around the pointer, then settle. They keep clear of the text; the contents list
+ * sits on a patch of paper.
  */
-export const BACKDROPS = [
-	["0", "plain"],
-	["1", "scatter"],
-	["2", "stipple"],
-] as const;
-type Backdrop = (typeof BACKDROPS)[number][0];
-type Mode = Exclude<Backdrop, "0">;
-
 /** Pixels of air kept clear beside the text before dots start to show. */
 const PAD = 28;
 const REACH = 120;
@@ -31,7 +24,7 @@ const smooth = (a: number, b: number, x: number) => {
 	return t * t * (3 - 2 * t);
 };
 
-function run(canvas: HTMLCanvasElement, mode: Mode, ink: string, signal: string, article: Element) {
+function run(canvas: HTMLCanvasElement, ink: string, signal: string, article: Element) {
 	const ctx = canvas.getContext("2d");
 	if (!ctx) return () => {};
 	const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,7 +53,7 @@ function run(canvas: HTMLCanvasElement, mode: Mode, ink: string, signal: string,
 	/** How much a dot at screen x shows: nothing over the text, fading in beside it, full in the margins. */
 	const shows = (px: number, [left, right]: [number, number]) => {
 		const out = px < left ? left - px : px > right ? px - right : -1;
-		return out < 0 ? 0 : smooth(PAD, PAD + (mode === "2" ? 420 : 180), out);
+		return out < 0 ? 0 : smooth(PAD, PAD + 420, out);
 	};
 
 	const seed = () => {
@@ -72,20 +65,19 @@ function run(canvas: HTMLCanvasElement, mode: Mode, ink: string, signal: string,
 		canvas.height = Math.round(h * dpr);
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		const clear = band();
-		const tries = Math.round((CELL * CELL) / (mode === "2" ? 210 : 2600));
+		const tries = Math.round((CELL * CELL) / 210);
 		const pts: number[] = [];
 		for (let cy = 0; cy * CELL < tall; cy++)
 			for (let cx = 0; cx * CELL < w; cx++) {
-				const rand = mulberry32(((cx + 1) * 73856093) ^ ((cy + 1) * 19349663) ^ (mode === "2" ? 0x5eed : 0x0dd));
+				const rand = mulberry32(((cx + 1) * 73856093) ^ ((cy + 1) * 19349663) ^ 0x5eed);
 				for (let k = 0; k < tries; k++) {
 					const px = (cx + rand()) * CELL;
 					const py = (cy + rand()) * CELL;
 					const r = rand();
 					const s = rand();
 					const a = shows(px, clear);
-					// The stipple thickens towards the page edges, like the shading in the portrait.
-					const keep = mode === "2" ? a ** 1.6 : a > 0.02 ? 1 : 0;
-					if (px < w && py < tall && r < keep) pts.push(px, py, s);
+					// Thicker towards the page edges, like the shading in the portrait.
+					if (px < w && py < tall && r < a ** 1.6) pts.push(px, py, s);
 				}
 			}
 		n = pts.length / 3;
@@ -99,7 +91,7 @@ function run(canvas: HTMLCanvasElement, mode: Mode, ink: string, signal: string,
 			x[i] = pts[i * 3];
 			y[i] = pts[i * 3 + 1];
 			const s = pts[i * 3 + 2];
-			size[i] = mode === "2" ? 0.7 + s * 0.5 : 0.8 + s * 0.7;
+			size[i] = 0.7 + s * 0.5;
 			warm[i] = s > 0.94 ? 1 : 0;
 		}
 	};
@@ -205,13 +197,9 @@ function run(canvas: HTMLCanvasElement, mode: Mode, ink: string, signal: string,
 export function Backdrop() {
 	const boxRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
-	const [bg, setBg] = useState<Backdrop>("0");
 	const [wide, setWide] = useState(false);
 
 	useEffect(() => {
-		const given = new URLSearchParams(window.location.search).get("bg");
-		const found = BACKDROPS.find(([id]) => id === given);
-		if (found) setBg(found[0]);
 		const mql = window.matchMedia(WIDE);
 		const onChange = () => setWide(mql.matches);
 		onChange();
@@ -223,15 +211,15 @@ export function Backdrop() {
 		const box = boxRef.current;
 		const canvas = canvasRef.current;
 		const article = box?.closest(".article");
-		if (bg === "0" || !wide || !box || !canvas || !article) return;
+		if (!wide || !box || !canvas || !article) return;
 		const rgb = (name: string) => `rgb(${tokenRgb(box, name).join(" ")})`;
-		return run(canvas, bg, rgb("--color-quiet"), rgb("--color-accent"), article);
-	}, [bg, wide]);
+		return run(canvas, rgb("--color-quiet"), rgb("--color-accent"), article);
+	}, [wide]);
 
 	// No canvas and no listeners on phones and small tablets.
-	if (bg === "0" || !wide) return null;
+	if (!wide) return null;
 	return (
-		<div className="backdrop" data-bg={bg} ref={boxRef} aria-hidden="true">
+		<div className="backdrop" ref={boxRef} aria-hidden="true">
 			<canvas className="backdrop__canvas" ref={canvasRef} />
 		</div>
 	);

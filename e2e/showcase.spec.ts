@@ -73,16 +73,11 @@ test.describe("showcase home", () => {
 		expect(person.knowsAbout).toContain("AI agents");
 	});
 
-	test("the field and the night band keep the graphite colours, whatever the query says", async ({ page }) => {
-		const colours = async (query: string) => {
-			await page.goto(`${ROUTE}${query}`);
-			return page.evaluate(() => [".hero", ".about", ".projects"].map((s) => getComputedStyle(document.querySelector(s)!).backgroundColor));
-		};
-		const [hero, about, band] = await colours("");
+	test("the field and the night band keep the graphite colours", async ({ page }) => {
+		await page.goto(ROUTE);
+		const [hero, about, band] = await page.evaluate(() => [".hero", ".about", ".projects"].map((s) => getComputedStyle(document.querySelector(s)!).backgroundColor));
 		expect(about).toBe(hero);
 		expect(band).not.toBe(hero);
-		expect(await colours("?palette=moss")).toEqual([hero, about, band]);
-		await expect(page.getByRole("navigation", { name: "Palette" })).toHaveCount(0);
 	});
 
 	test("text selection on the field stands out from the field", async ({ page }) => {
@@ -273,18 +268,6 @@ test.describe("showcase pages", () => {
 		await expect(built.locator(".built-dir__readout")).toContainText(/^5,618 listings/);
 	});
 
-	test("the footer lists the background options on note and project pages only", async ({ page }) => {
-		for (const path of ["", "/projects", "/about", "/dump"]) {
-			await page.goto(`${ROUTE}${path}`);
-			await expect(page.getByRole("navigation", { name: "Preview options" }), path || "/").toHaveCount(0);
-		}
-		await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
-		const options = page.getByRole("navigation", { name: "Preview options" });
-		await options.getByRole("link", { name: "2 stipple" }).click();
-		await expect(page).toHaveURL(/\?bg=2$/);
-		await expect(options.getByRole("link", { name: "2 stipple" })).toHaveAttribute("aria-current", "true");
-	});
-
 	test("picking a category never moves the list: on a phone the names keep their place", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.goto(ROUTE);
@@ -298,44 +281,40 @@ test.describe("showcase pages", () => {
 		}
 	});
 
-	test("note and project pages offer the backgrounds; each one draws without errors or sideways scroll", async ({ page }) => {
+	test("note and project pages draw the stipple, with no options in the footer and no sideways scroll", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		for (const path of ["/dump/what-a-software-factory-is", "/projects/listedai"]) {
 			await page.goto(`${ROUTE}${path}`);
-			await expect(page.locator(".backdrop")).toHaveCount(0);
-			const options = page.getByRole("navigation", { name: "Preview options" });
-			await expect(options.getByRole("link")).toHaveText(["0 plain", "1 scatter", "2 stipple"]);
-			for (const bg of ["1", "2"]) {
-				await page.goto(`${ROUTE}${path}?bg=${bg}`);
-				await expect(page.locator(".backdrop")).toHaveAttribute("data-bg", bg);
-				await expect(page.locator(".backdrop canvas")).toHaveCount(1);
-				const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-				expect(widths[0]).toBeLessThanOrEqual(widths[1]);
-			}
+			await expect(page.locator(".backdrop canvas")).toHaveCount(1);
+			await expect(page.getByRole("navigation", { name: "Preview options" })).toHaveCount(0);
+			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+			expect(widths[0]).toBeLessThanOrEqual(widths[1]);
+		}
+		for (const path of ["", "/projects", "/about", "/dump"]) {
+			await page.goto(`${ROUTE}${path}`);
+			await expect(page.locator(".backdrop"), path || "/").toHaveCount(0);
 		}
 		expect(errors).toEqual([]);
 	});
 
-	test("the background dots never move on their own: left alone, the canvas does not change", async ({ page }) => {
+	test("the stipple never moves on its own: left alone, the canvas does not change", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		for (const bg of ["1", "2"]) {
-			await page.goto(`${ROUTE}/dump/what-a-software-factory-is?bg=${bg}`);
-			await page.mouse.move(1, 1);
-			const canvas = page.locator(".backdrop canvas");
-			await expect(canvas).toHaveCount(1);
-			await page.waitForTimeout(600);
-			const before = await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL());
-			await page.waitForTimeout(1500);
-			expect(await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL()), bg).toBe(before);
-		}
+		await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
+		await page.mouse.move(1, 1);
+		const canvas = page.locator(".backdrop canvas");
+		await expect(canvas).toHaveCount(1);
+		await page.waitForTimeout(600);
+		const before = await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+		await page.waitForTimeout(1500);
+		expect(await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL())).toBe(before);
 	});
 
 	test("phones and small tablets get no background at all: no canvas, nothing running", async ({ page }) => {
 		for (const width of [390, 820]) {
 			await page.setViewportSize({ width, height: 844 });
-			await page.goto(`${ROUTE}/dump/what-a-software-factory-is?bg=2`);
+			await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
 			await expect(page.locator(".article__body")).toBeVisible();
 			await expect(page.locator(".backdrop"), `${width}`).toHaveCount(0);
 		}
@@ -493,16 +472,12 @@ test.describe("narrow screens", () => {
 });
 
 test.describe("defaults", () => {
-	test("a bare URL gets the section heads and the software factory shape; ?glyph= is gone", async ({ page }) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(`${ROUTE}?glyph=2`);
-		await expect(page.locator(".frame-band").first()).toBeAttached();
-		await expect(page.locator("#focus .focus__stick")).not.toHaveAttribute("data-glyph");
-	});
-
-	test("the pillars param is gone: it changes nothing", async ({ page }) => {
-		await page.goto(`${ROUTE}?pillars=3`);
-		await expect(page.locator("#focus h2").first()).toHaveText("AI agents and software factories");
+	test("the old prototype params change nothing: the server sends the same page, with no option menus", async ({ page, request }) => {
+		const plain = await (await request.get(ROUTE)).text();
+		const old = await (await request.get(`${ROUTE}?palette=moss&hero=2&frame=1&hover=1&built=3&glyph=2&pillars=3&bg=1`)).text();
+		expect(old).toBe(plain);
+		await page.goto(ROUTE);
+		await expect(page.getByRole("navigation", { name: /Palette|Preview options/ })).toHaveCount(0);
 	});
 
 	test("the focus sections do not scroll sideways at 375px", async ({ page }) => {

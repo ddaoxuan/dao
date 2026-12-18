@@ -1,8 +1,7 @@
 import { GeistSans } from "geist/font/sans";
-import { type ReactNode, Suspense } from "react";
+import type { ReactNode } from "react";
 
 import { BASE } from "../_lib/site";
-import { PreviewOptions } from "./preview-options";
 import { SocialRow } from "./social-row";
 import { type Section, SiteNav } from "./site-nav";
 import { Toasts } from "./toasts";
@@ -18,11 +17,8 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 
 /** Every showcase page: the token wrapper, the skip link, the page, the footer and the toast region. */
 export function Shell({
-	preview = false,
 	children,
 }: {
-	/** Note and project pages list the background options in the footer. */
-	preview?: boolean;
 	children: ReactNode;
 }) {
 	return (
@@ -44,11 +40,6 @@ export function Shell({
 							/llms.txt
 						</a>
 					</p>
-					{preview ? (
-						<Suspense>
-							<PreviewOptions />
-						</Suspense>
-					) : null}
 				</div>
 			</footer>
 			<Toasts />

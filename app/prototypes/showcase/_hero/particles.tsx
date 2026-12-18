@@ -229,9 +229,9 @@ export function ParticleFace() {
 	}, []);
 
 	return (
-		<div className="hero3__visual">
-			<div className="hero3__art" ref={boxRef} aria-hidden="true">
-				<canvas className="hero3__canvas" ref={canvasRef} />
+		<div className="hero__visual">
+			<div className="hero__art" ref={boxRef} aria-hidden="true">
+				<canvas className="hero__canvas" ref={canvasRef} />
 			</div>
 		</div>
 	);

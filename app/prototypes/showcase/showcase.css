@@ -1,9 +1,8 @@
-/* Hallmark · shape: poster then stack · genre: modern-minimal · theme: custom · job: hire · idea: "the name is a poster on one calm colour field, and the work stacks over it as you scroll" · vibe: "loud name, quiet facts, real screens"
- * paper: oklch(97.5% 0.006 80) · accent: oklch(50% 0.1 255) · palette: graphite · display: Geist 700 · body: Geist 400 · hero: the name set across the viewport on the palette's field, the portrait in duotone behind the second line · nav: anchor row on the field, no wordmark (the name is the hero) · footer: colophon line on the field · imagery: screenshots 3 (playwright capture), portrait 1 (GitHub avatar) · signature: the giant name crossing the portrait
- * axes: light/grotesk-heavy/cool · posture: committed (the palette's field carries the hero and the close) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, a big-name hero fits anyone; tied it to him with the portrait crossing the name and his three real screens stacking under it */
-/* Hallmark · answered F4 · one button recipe, inverted on the field-coloured card so it keeps its contrast there */
-/* Hallmark · dismissed F18 · ui-sdk marks its parts with data-slot (navigation-menu, tabs-panel); those are controls, not picture slots */
+/* Hallmark · shape: poster then stack · genre: modern-minimal · theme: custom (graphite) · job: hire · idea: "the name and a face made of dots on one calm field, then the work as small working pieces of itself" · vibe: "loud name, quiet facts, things that run"
+ * paper: oklch(97.5% 0.003 80) · accent: oklch(52% 0.09 70) · display: Geist 700 · body: Geist 400 · hero: the name beside a stippled portrait that parts around the pointer · nav: a shell prompt on the field · footer: colophon on the field, ending in (END) · imagery: canvas dots throughout, real screenshots on project pages · signature: the particle language, from the face to the miniatures and the stipple
+ * axes: dark-field/grotesk-heavy/warm-accent · posture: committed (the field carries the hero, the projects band and the close) · contrast: pass · fold: pass · v3.0.0 */
+/* Hallmark · answered F4 · one button recipe, inverted on the field and the night band so it keeps its contrast there */
+/* Hallmark · dismissed F18 · ui-sdk marks its parts with data-slot (navigation-menu, toast); those are controls, not picture slots */
 /* Hallmark · dismissed 58 · the hero sentence is the owner's own two-sentence line, kept verbatim from the brief */
 
 /* Every colour on the page comes from these tokens: charcoal field, warm paper, one ochre accent. */
@@ -26,12 +25,8 @@
 	--color-night-rule: oklch(33% 0.006 260);
 	--color-accent: oklch(52% 0.09 70);
 	--color-focus: oklch(66% 0.16 70);
-	--color-error-ink: oklch(48% 0.16 27);
-	--color-error-edge: oklch(56% 0.17 27);
 	--color-select-bg: var(--color-field);
 	--color-select-ink: var(--color-name);
-	/* Masks read alpha only; this is the opaque end of every mask gradient. */
-	--color-mask: oklch(25% 0.02 255);
 }
 
 :root {
@@ -43,9 +38,7 @@
 	--text-lead: clamp(1.125rem, 0.45vw + 1rem, 1.5rem);
 	--text-title: clamp(1.25rem, 0.6vw + 1rem, 1.625rem);
 	--text-post: clamp(1.5rem, 1.6vw + 0.9rem, 2.5rem);
-	--text-card: clamp(2rem, 1.8vw + 1rem, 2.75rem);
 	--text-section: clamp(2.75rem, 4vw + 1rem, 4.5rem);
-	--text-contact: clamp(2.5rem, 5.5vw, 5.25rem);
 	--text-name: clamp(5rem, 19vw, 17.5rem);
 
 	--space-3xs: 2px;
@@ -57,35 +50,28 @@
 	--space-xl: 40px;
 	--space-2xl: 64px;
 	--space-3xl: 96px;
-	--space-4xl: 144px;
 
 	--container: 1440px;
 	--gutter: 64px;
 	--gap-columns: 32px;
 	--section-gap-s: 120px;
 	--section-gap: 144px;
-	--section-gap-l: 176px;
-	--radius-card: 28px;
 	--radius-shot: 12px;
 	--radius-pill: 999px;
 
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-	--ease-in: cubic-bezier(0.7, 0, 0.84, 0);
 	--dur-micro: 120ms;
-	--dur-short: 220ms;
-	--dur-long: 420ms;
 	--z-raised: 10;
-	--z-sticky: 200;
 	--z-skip: 600;
 
 	color-scheme: light;
 	scroll-padding-top: var(--space-xl);
 }
 @media (max-width: 60rem) {
-	:root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+	:root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; }
 }
 @media (max-width: 40rem) {
-	:root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; --text-name: 21.5vw; }
+	:root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --gap-columns: 16px; --text-name: 21.5vw; }
 }
 
 html, body { overflow-x: clip; }
@@ -94,7 +80,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(.sc) { scroll-behavior: auto; } }
 
 .sc {
-	--color-accent-ink: var(--color-paper);
 	--color-shade: color-mix(in oklab, var(--color-night) 45%, transparent);
 	position: relative;
 	isolation: isolate;
@@ -141,7 +126,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 .hero :focus-visible, .about :focus-visible, .footer :focus-visible { outline-color: var(--color-field-ink); }
 
 
-.hero__stage { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--space-2xl); }
 
 .hero__name {
 	position: relative;
@@ -176,7 +160,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 
 @media (max-width: 40rem) {
 	.hero { min-height: 0; }
-	.hero__stage { justify-content: flex-start; padding-top: var(--space-xs); padding-bottom: var(--space-2xl); }
 	.hero__foot { margin-top: var(--space-lg); }
 }
 

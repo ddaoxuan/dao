@@ -10,8 +10,8 @@ export function Hero() {
 	return (
 		<header className="hero" id="top">
 			<HeroNav />
-			<div className="container hero3__stage">
-				<div className="hero3__text">
+			<div className="container hero__stage">
+				<div className="hero__text">
 					<HeroName />
 					<HeroFoot />
 				</div>

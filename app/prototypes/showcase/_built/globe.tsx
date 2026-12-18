@@ -9,13 +9,15 @@ const RAD = Math.PI / 180;
 
 type Place = { name: string; lat: number; lon: number; side: "left" | "right" | "below" };
 
-// The countries pinned in the app's screenshot.
+// The countries in the app's own list (lib/places.ts in ddaoxuan/places-visited), pinned near their middle.
 const PLACES: Place[] = [
 	{ name: "United Kingdom", lat: 53.2, lon: -1.6, side: "left" },
 	{ name: "Poland", lat: 52, lon: 19.2, side: "right" },
+	{ name: "Czech Republic", lat: 49.8, lon: 15.5, side: "left" },
 	{ name: "Spain", lat: 40, lon: -3.6, side: "left" },
 	{ name: "Greece", lat: 39, lon: 22, side: "below" },
 	{ name: "Turkey", lat: 39, lon: 35, side: "right" },
+	{ name: "United States", lat: 39.5, lon: -98.5, side: "right" },
 ];
 
 /** Unit vector for a point on the sphere: x towards 90° east, y north, z towards 0° east. */
@@ -104,7 +106,8 @@ export function Globe() {
 					};
 					const px = radius / 290;
 
-					// Where each pin and its label sit, so the land can leave them room.
+					// Where each pin and its label sit, so the land can leave them room. A pin shows only once it faces
+					// the viewer, so one just over the rim (the United States, seen from Europe) leaves no ghost label.
 					const placed = pins.map((p, i) => {
 						const [x, y, z] = turn(p[0], p[1], p[2]);
 						const hx = cx + x * radius * 1.13;
@@ -114,7 +117,7 @@ export function Globe() {
 						const side = PLACES[i].side === "left" && hx - w < -2 ? "right" : PLACES[i].side;
 						const left = side === "right" ? hx + 8 : side === "left" ? hx - 8 - w : hx - w / 2;
 						const top = side === "below" ? hy + 8 : hy - 11;
-						return { x: cx + x * radius, y: cy - y * radius, hx, hy, side, left, right: left + w, top, bottom: top + 22, near: Math.min(1, Math.max(0, (z - 0.02) * 7)) };
+						return { x: cx + x * radius, y: cy - y * radius, hx, hy, side, left, right: left + w, top, bottom: top + 22, near: Math.min(1, Math.max(0, (z - 0.14) * 6)) };
 					});
 					const covered = (sx: number, sy: number) => placed.some((p) => p.near > 0.3 && sx > p.left && sx < p.right && sy > p.top && sy < p.bottom);
 

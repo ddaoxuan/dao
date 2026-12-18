@@ -1,5 +1,5 @@
 /* Hallmark · shape: long-form single column (dump permalinks and project pages) · genre: modern-minimal · theme: custom · job: hire · idea: "a calm reading column under the field bar: modest title, one quiet meta line, the screen if there is one, then the text" · vibe: "quiet page, readable measure, real screens"
- * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · hero: none, a modest title on paper under the thin field bar · nav: shared site nav in the field bar, an On this page rail with scrollspy · footer: shared colophon · imagery: playwright screenshots on project pages, none on notes · signature: the reading column itself
+ * paper: colour tokens · accent: colour tokens · display: Geist 700 · body: Geist 400 · hero: none, a modest title on paper under the thin field bar · nav: shared site nav in the field bar, an On this page rail with scrollspy · footer: shared colophon · imagery: playwright screenshots on project pages, none on notes · signature: the reading column itself
  * axes: light/grotesk-heavy/cool · posture: restrained (the field shows only in the bar and the footer) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H4 E4 S3 R5 V3 · weakest: S, a reading column is a known shape; kept it plain on purpose, the owner asked for calm over a banner */
 /* Hallmark · waive 44c · the long-form page opens on a modest title, not a full-screen hero · the owner asked for no banner block on notes and project pages */
@@ -181,7 +181,7 @@ ol.prose-list { list-style: decimal; }
 }
 .article__note-meta { color: var(--color-quiet); font-size: var(--text-sm); }
 
-/* ---------- Prototype backdrops behind the page (?bg=), see backdrop.tsx ---------- */
+/* ---------- The stipple behind the page, see backdrop.tsx ---------- */
 
 .article { position: relative; isolation: isolate; }
 .backdrop {

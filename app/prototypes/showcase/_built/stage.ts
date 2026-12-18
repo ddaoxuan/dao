@@ -24,7 +24,7 @@ function readInks(host: Element): Inks {
 }
 
 /**
- * Runs one canvas: sizes it to its box, hands the scene the palette's colours, and only asks for
+ * Runs one canvas: sizes it to its box, hands the scene the site's colours, and only asks for
  * frames while the canvas is on screen, the tab is visible and the scene still has something moving.
  */
 export function runStage(canvas: HTMLCanvasElement, make: (inks: Inks, kick: () => void) => Scene): Stage {

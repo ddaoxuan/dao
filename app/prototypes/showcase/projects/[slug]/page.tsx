@@ -192,7 +192,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 	);
 
 	return (
-		<Shell preview>
+		<Shell>
 			<JsonLd data={jsonLd(entry)} />
 			<PageBar current="projects" />
 			<Article

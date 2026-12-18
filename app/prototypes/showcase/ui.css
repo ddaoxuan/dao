@@ -1,10 +1,10 @@
 @import "@ui-sdk/core/layer.css";
 /* Hallmark · shape: showcase chrome (ui-sdk parts) · genre: modern-minimal · theme: custom · job: hire · idea: "the shared chrome every showcase page wears, drawn from the palette tokens in showcase.css" · vibe: "quiet controls on a calm field"
- * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · hero: n/a, see showcase.css · nav: ui-sdk navigation menu on the field · footer: colophon with links and the palette switcher · imagery: none · signature: n/a
+ * paper: colour tokens · accent: colour tokens · display: Geist 700 · body: Geist 400 · hero: n/a, see showcase.css · nav: ui-sdk navigation menu on the field · footer: colophon with links and the palette switcher · imagery: none · signature: n/a
  * axes: light/grotesk-heavy/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P3 H4 E4 S3 R5 V3 · weakest: S, chrome is generic by nature; kept it to the palette's field and one button recipe */
+/* Hallmark · pre-emit critique: P3 H4 E4 S3 R5 V3 · weakest: S, chrome is generic by nature; kept it to the field and one button recipe */
 
-/* Every colour below is a palette token declared in showcase.css. */
+/* Every colour below is a token declared in showcase.css. */
 
 /* ---------- Buttons (ui-sdk Button, DialogTrigger, DialogClose) ---------- */
 
@@ -83,20 +83,6 @@
 	.footer__top { grid-column: 1 / -1; justify-self: start; }
 }
 
-/* ---------- Tooltip ---------- */
-
-.tooltip {
-	max-width: 32ch;
-	padding: var(--space-xs) var(--space-sm);
-	border-radius: 8px;
-	background: var(--color-ink);
-	color: var(--color-paper);
-	font-size: var(--text-sm);
-	line-height: 1.4;
-	transition: opacity var(--dur-micro) var(--ease-out);
-}
-.tooltip:is([data-starting-style], [data-ending-style]) { opacity: 0; }
-
 /* ---------- Toasts (ui-sdk ToastRegion) ---------- */
 
 .toasts { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: var(--z-skip); width: min(360px, calc(100% - 2 * var(--space-md))); height: var(--toast-front-height); }
@@ -134,18 +120,6 @@
 .toast__close { padding: var(--space-2xs) 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--text-sm); text-decoration: underline; cursor: pointer; }
 .toast :focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
 
-/* ---------- Tabs (ui-sdk Tabs, project screenshots) ---------- */
-
-.tabs [data-slot="tabs-list"] { display: inline-flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--radius-pill); background: var(--color-paper-2); }
-.tabs [data-slot="tabs-tab"] { min-height: 40px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; }
-.tabs [data-slot="tabs-tab"]:hover { color: var(--color-ink); }
-.tabs [data-slot="tabs-tab"][data-selected] { background: var(--color-ink); color: var(--color-paper); }
-.tabs [data-slot="tabs-panel"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-
-@media (prefers-reduced-motion: reduce) {
-	.sc :is(.button, .button--quiet), .tooltip, .toast { transition: none; }
-}
-
 /* ---------- Marks: company logos and project favicons beside titles ---------- */
 
 .mark { --mark-h: 28px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 64px; height: var(--mark-h); color: var(--color-ink); }
@@ -167,7 +141,7 @@
 
 /* ---------- Hover language: a small cluster of accent dots, like the stray warm dots in the face ---------- */
 
-/* The dot is the palette's signal colour on dark surfaces, and a deeper tone of it on paper so it stays visible. */
+/* The dot is the signal colour on dark surfaces, and a deeper tone of it on paper so it stays visible. */
 .sc {
 	--dot-on-paper: oklch(from var(--color-signal) calc(l - 0.2) calc(c + 0.05) h);
 	--dot: var(--dot-on-paper);
@@ -286,14 +260,3 @@
 }
 .sc a.stars:is(:hover, :focus-visible) .stars__label { background-size: calc(100% - 0.5em) 1.5px; opacity: 1; }
 
-/* ---------- Footer: prototype options ---------- */
-
-.preview-options { grid-column: 1 / -1; display: grid; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 1px dashed var(--color-field-rule); }
-.preview-options__title { font-weight: 700; }
-.preview-options dl { display: grid; gap: var(--space-2xs); }
-.preview-options dl > div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0 var(--gap-columns); align-items: baseline; }
-.preview-options code { font-family: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.8125rem; opacity: 0.72; }
-.preview-options dd { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
-.preview-options dd a { padding-block: var(--space-xs); text-decoration: none; }
-.sc .preview-options a[aria-current] { color: var(--color-signal); font-weight: 700; }
-@media (max-width: 40rem) { .preview-options dl > div { grid-template-columns: minmax(0, 1fr); } }

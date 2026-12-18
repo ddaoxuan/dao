@@ -1,5 +1,5 @@
 /*
- * Samples the portrait into the stippled face for hero 3, once, at authoring time:
+ * Samples the portrait into the stippled face for the hero, once, at authoring time:
  *   node app/prototypes/showcase/_hero/face-sample.mjs
  * writes face.json next to it. Re-run only when the portrait changes.
  *

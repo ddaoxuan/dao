@@ -4,11 +4,11 @@ export const alt = "Dawid Dao Xuan, Forward Deployed Engineer at Vercel";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Satori takes plain colour strings; these approximate the ink palette the images were drawn in
-// (--color-field, --color-name and --color-field-ink).
-const FIELD = "#1e2c44";
-const PAPER = "#f3ecdf";
-const INK = "#d9d1c2";
+// Satori takes plain colour strings: the graphite tokens --color-field, --color-name and
+// --color-field-ink, converted from oklch.
+const FIELD = "#252729";
+const PAPER = "#eeebe5";
+const INK = "#d0cdc9";
 
 export default function OpengraphImage() {
 	return new ImageResponse(
