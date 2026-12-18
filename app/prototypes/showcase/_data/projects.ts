@@ -73,7 +73,7 @@ export const PROJECTS: ProjectEntry[] = [
 	},
 	{
 		kind: "project",
-		slug: "smakiazjisiemianowice",
+		slug: "smaki-azji",
 		group: "side",
 		label: "Side project",
 		title: "Smaki Azji",
@@ -85,7 +85,7 @@ export const PROJECTS: ProjectEntry[] = [
 			{ term: "Language", detail: "Polish" },
 		],
 		context: [
-			"Smaki Azji is a Thai and Vietnamese restaurant on ul. Śląska in Siemianowice Śląskie, open every day for eating in and takeaway.",
+			"Smaki Azji is a Thai and Vietnamese restaurant in Poland, open every day for eating in and takeaway.",
 			"The site is where people read the menu, find the restaurant and order takeaway.",
 		],
 		owned: ["The whole site, end to end: design and build."],
@@ -172,7 +172,7 @@ function projectBySlug(slug: string) {
 }
 
 /** The projects the home page's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer and places-visited stay on /projects. */
-export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice"].map((slug) => {
+export const HOME_BUILT = ["enterprise-commerce", "listedai", "smaki-azji"].map((slug) => {
 	const project = projectBySlug(slug);
 	if (!project) throw new Error(`No project ${slug}`);
 	return project;

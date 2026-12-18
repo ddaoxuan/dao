@@ -34,7 +34,7 @@ export function Mark({ slug, size = "md" }: { slug: string; size?: "sm" | "md" |
 					/>
 				</span>
 			);
-		case "smakiazjisiemianowice":
+		case "smaki-azji":
 			return (
 				<span className={className} aria-hidden="true">
 					<Image className="mark__icon" src={smakiIcon} alt="" sizes="28px" />
