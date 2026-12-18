@@ -1,4 +1,5 @@
 import { Button } from "@ui-sdk/react/button";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FrameBand, JsonLd, Shell } from "./_components/shell";
@@ -7,28 +8,25 @@ import { Focus } from "./_focus/focus";
 import { Built } from "./_built";
 import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
-import { PROFILE, SAME_AS } from "./_data/profile";
 import { HOME_PAGE } from "./_data/pages";
-import { SITE_URL, href } from "./_lib/site";
+import { homeLd } from "./_lib/jsonld";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "./_lib/metadata";
+import { href } from "./_lib/site";
 
-const personLd = {
-	"@context": "https://schema.org",
-	"@type": "Person",
-	name: PROFILE.name,
-	jobTitle: PROFILE.role,
-	worksFor: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-	url: SITE_URL,
-	image: PROFILE.portrait,
-	knowsAbout: ["AI agents", "Software factories", "Agentic engineering", "Next.js", "E-commerce", "SEO", "Answer engine optimisation", "Web performance"],
-	sameAs: SAME_AS,
-};
+export const metadata: Metadata = pageMetadata({
+	title: HOME_TITLE,
+	absoluteTitle: true,
+	description: HOME_DESCRIPTION,
+	path: "",
+	type: "profile",
+});
 
 export default function ShowcasePage() {
 	const latest = feedOrder().slice(0, 4);
 
 	return (
 		<Shell>
-			<JsonLd data={personLd} />
+			<JsonLd data={homeLd()} />
 
 			<Hero />
 

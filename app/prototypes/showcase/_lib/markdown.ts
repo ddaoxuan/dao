@@ -1,17 +1,17 @@
 // Each page as Markdown, served to agents that ask for it (Accept: text/markdown) and under /md. Built on the server from the same data the page renders.
 
 import { GRAVEYARD } from "../_data/graveyard";
-import { KIND_LABEL, dumpBySlug, feedOrder, permalinkEntries } from "../_data/dump";
+import { DUMP, KIND_LABEL, dumpBySlug, feedOrder, permalinkEntries } from "../_data/dump";
 import type { Block, DumpEntry } from "../_data/dump-types";
 import { ENTRIES, type Entry, entryBySlug, entryPath, entryTitle, entryWhen } from "../_data/entries";
-import { FOCUS, WEB_TOPICS } from "../_data/focus";
+import { FOCUS, FOCUS_LINKS, WEB_TOPICS } from "../_data/focus";
 import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages";
 import { PROFILE, SOCIAL } from "../_data/profile";
 import { HOME_BUILT, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import type { ProjectEntry } from "../_data/types";
 import { starsPhrase } from "./stars";
 import { WORK } from "../_data/work";
-import { BASE, absolute } from "./site";
+import { BASE, absolute, markdownHref, SITE_URL } from "./site";
 
 /** Joins sections with one blank line between them and a trailing newline. */
 function doc(parts: (string | null | false | undefined)[]): string {
@@ -28,8 +28,10 @@ function entryLine(entry: Entry): string {
 }
 
 /** A project's facts for its Markdown meta list: its label, the star count, then its own facts. */
-function projectMeta(entry: ProjectEntry): string[] {
-	return [entry.label, entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null, ...entry.facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(
+export function projectMeta(entry: ProjectEntry): string[] {
+	// The page leaves out the Site fact (its live link says it), so the twin does too.
+	const facts = entry.facts.filter((fact) => fact.term !== "Site");
+	return [entry.label, entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null, ...facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(
 		(item): item is string => Boolean(item),
 	);
 }
@@ -72,8 +74,10 @@ export function homeMarkdown(): string {
 		`${PROFILE.tagline}\n\n${PROFILE.lead}`,
 		`## ${FOCUS.agentsTitle}`,
 		FOCUS.agentsLead,
+		list(FOCUS_LINKS.agents.map((link) => `[${link.label}](${absolute(link.path)})`)),
 		`## ${FOCUS.commerceTitle}`,
 		OPEN_SOURCE.map((entry) => `${entry.summary}${entry.stars ? ` ${entry.owner ?? ""}${entry.title} has ${starsPhrase(entry.stars)}.` : ""}`).join(" "),
+		list(FOCUS_LINKS.commerce.map((link) => `[${link.label}](${absolute(link.path)})`)),
 		`## ${FOCUS.webTitle}`,
 		list(
 			WEB_TOPICS.map(
@@ -209,4 +213,56 @@ export function markdownRoutes(): string[][] {
 		["dump"],
 		...permalinkEntries().map((entry) => ["dump", entry.slug]),
 	];
+}
+
+/** A page's Markdown twin as an absolute URL, for llms.txt. */
+function twin(path: string): string {
+	return `${SITE_URL}${markdownHref(path)}`;
+}
+
+/**
+ * The site map for language models, in the llmstxt.org shape: an h1, a one-line summary in a quote, a note on
+ * how to read the site, then sections of links. Pages link their Markdown twins; Optional holds what a short
+ * context can skip.
+ */
+export function llmsTxt(): string {
+	const published = DUMP.filter((entry) => entry.external);
+	const projectLine = (entry: Entry, extra = "") => `- [${entryTitle(entry)}](${twin(entryPath(entry))})${extra}: ${entry.summary}`;
+	return doc([
+		`# ${PROFILE.name}`,
+		`> ${PROFILE.lead} ${PROFILE.tagline}`,
+		`Every page on this site is also served as Markdown: send \`Accept: text/markdown\` to the page's URL, or fetch it under ${absolute("/md")}. The links below go straight to the Markdown; each names its page as canonical. All of it in one file: ${absolute("/llms-full.txt")}`,
+		"## Pages",
+		list([
+			`[Home](${twin("")}): ${PROFILE.tagline}`,
+			`[${PROJECTS_PAGE.title}](${twin("/projects")}): ${PROJECTS_PAGE.lead}`,
+			`[${ABOUT_PAGE.title}](${twin("/about")}): ${ABOUT_PAGE.bio[0]}`,
+			`[${DUMP_PAGE.title}](${twin("/dump")}): ${DUMP_PAGE.description}`,
+		]),
+		"## Work",
+		WORK.map((entry) => projectLine(entry)).join("\n"),
+		"## Open source",
+		OPEN_SOURCE.map((entry) => `${projectLine(entry)}${entry.stars ? ` (${starsPhrase(entry.stars)})` : ""}`).join("\n"),
+		"## Startup",
+		STARTUPS.map((entry) => projectLine(entry, ` (${entry.label})`)).join("\n"),
+		"## Side projects",
+		SIDE_PROJECTS.map((entry) => projectLine(entry, ` (${entry.label})`)).join("\n"),
+		"## Published",
+		published
+			.map(
+				(entry) =>
+					`- [${entry.title}](${entry.external?.href}) (${entry.external?.series ? `${entry.external.series}, ` : ""}${entry.external?.site}, ${entry.date}): ${entry.summary}`,
+			)
+			.join("\n"),
+		"## Elsewhere",
+		list(SOCIAL.map((link) => `[${link.label}](${link.canonical})`)),
+		"## Optional",
+		list(permalinkEntries().map((entry) => `[${entry.title}](${twin(`/dump/${entry.slug}`)}): ${entry.summary} (a sample note)`)),
+	]);
+}
+
+/** Every page's Markdown in one file, for agents that want the whole site in one fetch. */
+export function llmsFullTxt(): string {
+	const pages = markdownRoutes().map((segments) => markdownFor(segments)?.trim());
+	return `${pages.filter(Boolean).join("\n\n---\n\n")}\n`;
 }

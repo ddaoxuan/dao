@@ -10,6 +10,7 @@ Verify your change before you hand it off.
 ## Read before you change
 - Before you add, change or remove anything visible on the site (layout, colour, type, motion, particles, copy), read DESIGN.md.
 - Before you add a file, move code between folders or import across folders under `app/prototypes/showcase`, read docs/decisions/architecture.md.
+- Before you change robots.txt, the sitemap or the robots meta, or promote the showcase, read docs/decisions/indexing.md.
 - Before you change the package manager, the pnpm version or the CI install steps, or add `pnpm-workspace.yaml`, read docs/decisions/package-manager.md.
 
 Decision docs in docs/decisions/ keep one current doc per topic, with a title, the decision that stands and a Considered list.

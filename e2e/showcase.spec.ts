@@ -47,7 +47,7 @@ test.describe("showcase home", () => {
 		page.on("pageerror", (error) => errors.push(error.message));
 		await page.goto(ROUTE);
 
-		await expect(page).toHaveTitle("Dawid Dao Xuan");
+		await expect(page).toHaveTitle("Dawid Dao Xuan · Forward Deployed Engineer at Vercel");
 		const h1 = page.getByRole("heading", { level: 1 });
 		await expect(h1).toHaveCount(1);
 		await expect(h1).toContainText("Dao Xuan");
@@ -67,9 +67,8 @@ test.describe("showcase home", () => {
 	test("describes a Person who knows about AI agents, and stays out of search", async ({ page }) => {
 		await page.goto(ROUTE);
 		await expect(page.locator('head meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-		const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
-		const person = JSON.parse(ld ?? "{}");
-		expect(person["@type"]).toBe("Person");
+		const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
+		const person = ld["@graph"].find((node: { "@type": string }) => node["@type"] === "Person");
 		expect(person.knowsAbout).toContain("AI agents");
 	});
 
@@ -167,7 +166,8 @@ test.describe("showcase pages", () => {
 		await expect(page.locator(".hero .social")).toHaveCount(1);
 		await expect(page.locator(".footer .social")).toHaveCount(1);
 		const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
-		expect(ld.sameAs).toEqual([
+		const person = ld["@graph"].find((node: { "@type": string }) => node["@type"] === "Person");
+		expect(person.sameAs).toEqual([
 			"https://x.com/dawiddaoxuan",
 			"https://github.com/ddaoxuan",
 			"https://www.linkedin.com/in/dawid-dao-xuan",

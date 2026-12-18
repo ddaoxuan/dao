@@ -7,7 +7,10 @@ import { Blocks } from "../../_article/blocks";
 import { formatDate, readingLabel } from "../../_article/format";
 import { JsonLd, PageBar, Shell } from "../../_components/shell";
 import { adjacentPermalinks, dumpBySlug, permalinkEntries, readingMinutes } from "../../_data/dump";
-import { BASE, absolute, href } from "../../_lib/site";
+import { DUMP_PAGE } from "../../_data/pages";
+import { noteLd } from "../../_lib/jsonld";
+import { pageMetadata } from "../../_lib/metadata";
+import { href } from "../../_lib/site";
 
 type Params = Promise<{ slug: string }>;
 
@@ -20,13 +23,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
 	const entry = dumpBySlug((await params).slug);
 	if (!entry) return {};
-	const url = `${BASE}/dump/${entry.slug}`;
-	return {
+	return pageMetadata({
 		title: entry.title,
-		description: entry.summary,
-		alternates: { canonical: url },
-		openGraph: { type: "article", title: entry.title, description: entry.summary, url, publishedTime: entry.date, tags: entry.tags },
-	};
+		description: entry.summary ?? DUMP_PAGE.description,
+		path: `/dump/${entry.slug}`,
+		type: "article",
+		published: entry.date,
+		tags: entry.tags,
+	});
 }
 
 export default async function DumpEntryPage({ params }: { params: Params }) {
@@ -36,21 +40,9 @@ export default async function DumpEntryPage({ params }: { params: Params }) {
 	const { newer, older } = adjacentPermalinks(slug);
 	const toc = entry.body.flatMap((block) => (block.type === "h2" ? [{ id: block.id, text: block.text }] : []));
 
-	const ld = {
-		"@context": "https://schema.org",
-		"@type": "BlogPosting",
-		headline: entry.title,
-		description: entry.summary,
-		datePublished: entry.date,
-		keywords: entry.tags.join(", "),
-		url: absolute(`/dump/${entry.slug}`),
-		mainEntityOfPage: absolute(`/dump/${entry.slug}`),
-		author: { "@type": "Person", name: "Dawid Dao Xuan", url: absolute("") },
-	};
-
 	return (
 		<Shell>
-			<JsonLd data={ld} />
+			<JsonLd data={noteLd(entry)} />
 			<PageBar current="dump" />
 			<Article
 				back={{ label: "Dump", href: href("/dump") }}

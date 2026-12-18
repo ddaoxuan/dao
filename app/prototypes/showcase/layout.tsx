@@ -7,25 +7,11 @@ import "./lists.css";
 import "./_article/article.css";
 import "./frame.css";
 
-const title = "Dawid Dao Xuan";
-const description =
-	"Forward Deployed Engineer at Vercel. AI agents, software factories, Next.js e-commerce.";
+import { SITE_METADATA } from "./_lib/metadata";
 
-export const metadata: Metadata = {
-	title,
-	description,
-	// Prototype guard: keep this route out of search until a design is promoted.
-	robots: { index: false, follow: false },
-	alternates: { canonical: "/prototypes/showcase" },
-	openGraph: {
-		title,
-		description,
-		url: "/prototypes/showcase",
-		siteName: title,
-		type: "profile",
-	},
-	twitter: { card: "summary_large_image", title, description },
-};
+// The base URL, title template, authorship and robots for every page. Whether search engines may index
+// the showcase is the INDEXED switch in _lib/site.ts. Each page adds its own metadata with pageMetadata().
+export const metadata: Metadata = SITE_METADATA;
 
 export default function ShowcaseLayout({ children }: { children: ReactNode }) {
 	return children;
