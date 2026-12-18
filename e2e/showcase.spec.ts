@@ -268,6 +268,17 @@ test.describe("showcase pages", () => {
 		await expect(built.locator(".built-dir__readout")).toContainText(/^5,618 listings/);
 	});
 
+	test("the category filters are one tab stop, worked with the arrow keys", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(ROUTE);
+		await page.getByRole("button", { name: /^Business/ }).focus();
+		await page.keyboard.press("ArrowDown");
+		await expect(page.getByRole("button", { name: /^Compliance/ })).toBeFocused();
+		await page.keyboard.press("Space");
+		await expect(page.getByRole("button", { name: /^Compliance/ })).toHaveAttribute("aria-pressed", "true");
+		await expect(page.locator(".built-dir__readout")).toContainText("92 of 5,618 listings");
+	});
+
 	test("picking a category never moves the list: on a phone the names keep their place", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.goto(ROUTE);

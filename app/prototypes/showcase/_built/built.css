@@ -13,7 +13,7 @@
 /* ---------- The words: the same four lines for every project, at two sizes ---------- */
 
 .built .built-words { position: relative; display: grid; justify-items: start; gap: var(--space-md); }
-.built .built-words__kind { font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.4; color: var(--color-night-quiet); }
+.built .built-words__kind { font-family: var(--font-code); font-size: var(--text-label); line-height: 1.4; color: var(--color-night-quiet); }
 .built .built-words h3 { font-size: clamp(1.75rem, 1.5vw + 1rem, 2.375rem); line-height: 1.02; letter-spacing: -0.03em; }
 .built .built-words h3 a { text-decoration: none; padding-bottom: 0.06em; }
 .built .built-words__owner { display: block; font-size: 0.5em; font-weight: 400; letter-spacing: -0.01em; line-height: 1.3; color: var(--color-night-quiet); }
@@ -34,13 +34,12 @@
 .built .built-shop__till { position: relative; grid-column: 4 / span 7; grid-row: 3; align-self: end; justify-self: end; display: flex; align-items: center; gap: var(--space-xl); padding-bottom: 34px; }
 .built .built-shop__product { font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .built .built-shop__product span { display: block; font-weight: 400; color: var(--color-night-quiet); font-variant-numeric: tabular-nums; }
-.built .built-shop__add { min-height: 48px; padding-inline: 22px; border-radius: var(--radius-pill); background: var(--color-night-ink); color: var(--color-night); font-weight: 700; white-space: nowrap; transition: background 180ms ease, transform 180ms var(--ease-out); }
-@media (hover: hover) { .built .built-shop__add:not([aria-disabled]):hover { background: var(--color-signal); } }
-.built .built-shop__add:active { transform: scale(0.97); }
+.built .built-shop__add { white-space: nowrap; }
 .built .built-shop__bag { grid-column: 11 / -1; grid-row: 3; align-self: end; justify-self: end; width: min(100%, 148px); padding-bottom: 34px; }
 .built .built-shop__bag-art { aspect-ratio: 1 / 1.12; }
 .built .built-shop[data-added] .built-shop__kayak { cursor: default; }
-.built .built-shop__add[aria-disabled] { background: transparent; color: var(--color-night-ink); box-shadow: inset 0 0 0 1px var(--color-night-rule); cursor: default; transform: none; }
+/* Done, not unavailable: the full-strength quiet button, without the disabled fade. */
+.sc .built .built-shop__add[data-disabled] { cursor: default; opacity: 1; transform: none; }
 .built .built-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- ListedAI: the directory, one dot per listing ---------- */
@@ -48,9 +47,8 @@
 .built .built-dir { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
 .built .built-dir > .built-words { grid-column: 1 / span 6; align-self: end; }
 .built .built-dir__filters { grid-column: 7 / -1; align-self: end; columns: 2; column-gap: var(--gap-columns); }
-.built .built-dir__filters li { break-inside: avoid; }
-.built .built-dir__filters button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); width: 100%; min-height: 44px; text-align: left; line-height: 1.25; color: var(--color-night-quiet); border-bottom: 1px solid var(--color-night-rule); transition: color 180ms ease, border-color 180ms ease; }
-.built .built-dir__filters b { font-family: var(--font-code); font-size: 0.8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.built .built-dir__filters button { break-inside: avoid; position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); width: 100%; min-height: 44px; text-align: left; line-height: 1.25; color: var(--color-night-quiet); border-bottom: 1px solid var(--color-night-rule); transition: color 180ms ease, border-color 180ms ease; }
+.built .built-dir__filters b { font-family: var(--font-code); font-size: var(--text-label); font-weight: 400; font-variant-numeric: tabular-nums; }
 .built .built-dir__filters button:hover { color: var(--color-night-ink); border-color: var(--color-night-quiet); }
 .built .built-dir__filters button[aria-pressed="true"] { color: var(--color-signal); border-color: var(--color-signal); }
 .built .built-dir__filters button[aria-pressed="true"] span { font-weight: 700; }
@@ -59,7 +57,7 @@
 .built .built-dir__filters span[data-label]::after { content: attr(data-label); font-weight: 700; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; user-select: none; }
 .built .built-dir__field { grid-column: 1 / -1; }
 .built .built-dir__field canvas { width: 100%; height: clamp(300px, 31vw, 460px); }
-.built .built-dir__readout { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.5; color: var(--color-night-quiet); }
+.built .built-dir__readout { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-family: var(--font-code); font-size: var(--text-label); line-height: 1.5; color: var(--color-night-quiet); }
 .built .built-dir__readout b { color: var(--color-signal); }
 
 /* ---------- The side projects: two smaller pieces, the picture on alternate sides ---------- */

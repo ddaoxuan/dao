@@ -32,7 +32,12 @@
 :root {
 	--font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 	--font-body: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+	/* The machine voice: the prompt, section heads, dates, labels, counts and code. */
+	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 
+	/* Mono labels and the bold mono heads of the pager frame. */
+	--text-label: 0.8125rem;
+	--text-label-head: 0.9375rem;
 	--text-sm: 0.875rem;
 	--text-md: 1rem;
 	--text-lead: clamp(1.125rem, 0.45vw + 1rem, 1.5rem);

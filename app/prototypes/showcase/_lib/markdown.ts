@@ -7,7 +7,7 @@ import { ENTRIES, type Entry, entryBySlug, entryPath, entryTitle, entryWhen } fr
 import { FOCUS, WEB_TOPICS } from "../_data/focus";
 import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages";
 import { PROFILE, SOCIAL } from "../_data/profile";
-import { FEATURED, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
+import { HOME_BUILT, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import type { ProjectEntry } from "../_data/types";
 import { starsPhrase } from "../_components/star-badge";
 import { WORK } from "../_data/work";
@@ -82,7 +82,7 @@ export function homeMarkdown(): string {
 		),
 		`## ${HOME_PAGE.builtTitle}`,
 		HOME_PAGE.builtLead,
-		list([...FEATURED.map((entry) => `${entryLine(entry)} (${entry.label})`), ...SIDE_PROJECTS.map(entryLine)]),
+		list(HOME_BUILT.map((entry) => `${entryLine(entry)} (${entry.label})`)),
 		`## ${HOME_PAGE.dumpTitle}`,
 		HOME_PAGE.dumpLead,
 		list(latest.map(dumpLine)),

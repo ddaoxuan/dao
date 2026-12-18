@@ -49,7 +49,7 @@ All paths are under `app/prototypes/showcase/`.
 **Dots** are the only ornament. Gradients, glows, illustrations, emoji and decorative icons all give way to dots drawn on a canvas.
 
 - **Ink first, ochre as accent.** Most dots take the surface's ink colours. A few, roughly one in twenty to one in seven, take the accent: about 5% in the face, 6% in the stipple, 3 of 20 in the favicon. On dark surfaces the accent is `--color-signal`; on paper it is `--color-accent`.
-- **Ochre means "this one".** Beyond the sprinkle, ochre marks the selected or meaningful item: the picked category, a visited country, the bag filling, the dimension being moved. Give it that same meaning anywhere new.
+- **Ochre means "this one".** Beyond the sprinkle, ochre marks the item that matters: the picked category, a visited country, the bag filling, the current page, the hovered link. In a miniature, the subject itself may be ochre (the kayak, the noodles), because it is the one thing that piece is about. Give ochre that same meaning anywhere new.
 - **Colours come from tokens.** Canvases read colours with `tokenRgb()` from `_hero/shapes.ts`, so they follow the CSS. The exceptions are files that can't read CSS (link-preview images, the favicon); those use the graphite tokens converted to hex, as `_lib/og.tsx` does.
 - **The same every time.** Shapes come from geometry or sampled data, with fixed seeds (`mulberry32`), so a page draws the same picture on every load.
 - **Counts that claim to be data are data.** ListedAI's field has exactly 5,618 dots, one per listing. The globe lights the countries in the places-visited app's own list. Any dot that stands for something stands for the real thing.
@@ -85,7 +85,7 @@ Every moving thing uses one of these motion types. Reach for an existing one bef
 **Interface motion**:
 - **Links:** text tints to `--dot`, and a dotted rule draws in underneath (1.5 px dots every 4 px). The tint takes 180 ms; the rule takes 320 ms with `cubic-bezier(0.22, 1, 0.36, 1)`.
 - **Buttons:** fade to 86% opacity on hover and drop 1 px when pressed.
-- **Small state changes:** `--dur-micro` with `--ease-out`.
+- **Small state changes:** `--dur-micro` with `--ease-out`. Things that slide, like the contents-list marker and toasts, use `--ease-out` over about 280 to 400 ms.
 
 **Budget**:
 - A canvas asks for frames only while it is on screen (an `IntersectionObserver`), the tab is visible, and something is still moving. At rest it draws nothing. `runStage` in `_built/stage.ts` does all three for you.
@@ -112,7 +112,7 @@ One palette, graphite: a charcoal **field**, warm **paper**, a darker **night**,
 
 - **Geist Sans** sets everything you read. Display type is 700 weight with tight tracking (about −0.03 to −0.045 em) and `text-wrap: balance`.
 - **Mono** (`--font-code`) sets the machine voice: the shell prompt, section heads such as "01 / Focus", dates, metadata, labels, counts, and code.
-- **Sizes** come from the `--text-*` tokens: `--text-name` for the hero, `--text-section` for section titles, `--text-title`, `--text-lead`, `--text-md` and `--text-sm`.
+- **Sizes** come from the `--text-*` tokens: `--text-name` for the hero, `--text-section` for section titles, `--text-title`, `--text-lead`, `--text-md` and `--text-sm`. Mono uses `--text-label` for labels and `--text-label-head` for the bold section heads.
 - **Case:** headings and labels are in sentence case. Small labels are mono at normal tracking, not spaced-out capitals.
 - **Prose** keeps to `--measure` (40rem).
 
@@ -132,14 +132,15 @@ One palette, graphite: a charcoal **field**, warm **paper**, a darker **night**,
 
 - **ui-sdk:** build interactive parts with `@ui-sdk/react` (`Button`, `NavigationMenu`, `Toast` and so on), styled from the tokens.
 - **Buttons:**
-  - A pill at least 48 px tall: ink on paper, inverted on field and night.
-  - A quiet variant with a 1.5 px outline.
+  - Every button uses the `.button` recipe, including those inside miniatures: a pill at least 48 px tall, ink on paper, inverted on field and night.
+  - The quiet variant, `.button--quiet`, has a 1.5 px outline. It also marks a one-shot action that is done ("In your bag").
   - Inline links use `.textlink` with the dotted hover rule.
 - **Marks:** a project or role shows its real favicon or logo in a fixed slot. With no real icon, it gets a two-letter monogram on the field.
 - **Metrics:** the GitHub star badge is the only metric a project carries.
 - **Layout holds still when state changes.** A label that turns bold when selected reserves its bold width beforehand, as the category filter does with `data-label`.
-- **Touch:** a drag target sets `touch-action: none` so the drag moves the item. Everything else pans.
+- **Touch:** a small drag target sets `touch-action: none`, so the drag moves the item. A large canvas (the globe, the wok) sets `touch-action: pan-y`: sideways drags work it and vertical swipes still scroll the page, so it never traps the reader.
 - **Status:** a one-shot action announces its result through `role="status"`.
+- **Keyboard:** a set of choices is one ui-sdk `ToggleGroup`: one tab stop, with arrow keys that follow the reading direction of the layout (up and down for columns, left and right for rows).
 
 ## Copy
 

@@ -20,7 +20,7 @@ export const ABOUT_PAGE = {
 
 export const HOME_PAGE = {
 	builtTitle: "Things I’ve built",
-	builtLead: "An open-source storefront I help build and a startup I built and exited, then a restaurant site I run and a globe of visited countries.",
+	builtLead: "An open-source storefront I help build and a startup I built and exited, then a restaurant’s website and a globe of visited countries.",
 	dumpTitle: "From the dump",
 	dumpLead: "Short notes, things I learned, links and snippets. One is published on vercel.com; the rest are samples for now.",
 	about: "I work with customer teams at Vercel on AI agents, software factories and Next.js e-commerce.",

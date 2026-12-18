@@ -164,3 +164,10 @@ export const SIDE_PROJECTS = PROJECTS.filter((entry) => entry.group === "side");
 export function projectBySlug(slug: string) {
 	return PROJECTS.find((entry) => entry.slug === slug);
 }
+
+/** The projects home's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer stays on /projects. */
+export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"].map((slug) => {
+	const project = projectBySlug(slug);
+	if (!project) throw new Error(`No project ${slug}`);
+	return project;
+});

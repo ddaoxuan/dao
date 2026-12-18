@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { mulberry32 } from "../_hero/shapes";
 import { dot, reducedMotion, runStage } from "./stage";
@@ -8,6 +9,20 @@ import { dot, reducedMotion, runStage } from "./stage";
 export type Category = { name: string; count: number };
 
 const number = (n: number) => n.toLocaleString("en-GB");
+
+/** Phones lay the filters out in wrapping rows, wider screens in columns: the arrow keys follow the reading direction. */
+const ROWS = "(max-width: 40rem)";
+function useRows() {
+	return useSyncExternalStore(
+		(onChange) => {
+			const mql = window.matchMedia(ROWS);
+			mql.addEventListener("change", onChange);
+			return () => mql.removeEventListener("change", onChange);
+		},
+		() => window.matchMedia(ROWS).matches,
+		() => false,
+	);
+}
 
 /**
  * The directory as a field of dots, one per listing. Picking a category pulls exactly that many
@@ -159,27 +174,28 @@ export function Directory({ total, categories, start }: { total: number; categor
 		};
 	}, [categories, total]);
 
+	const rows = useRows();
 	const shown = categories.find((category) => category.name === picked);
 	return (
 		<>
-			<ul className="built-dir__filters" aria-label="Filter the listings by category">
+			<ToggleGroup
+				className="built-dir__filters"
+				aria-label="Filter the listings by category"
+				orientation={rows ? "horizontal" : "vertical"}
+				value={picked ? [picked] : []}
+				onValueChange={(value) => {
+					const next = value[0] ?? null;
+					setPicked(next);
+					pickRef.current(next);
+				}}
+			>
 				{categories.map((category) => (
-					<li key={category.name}>
-						<button
-							type="button"
-							aria-pressed={picked === category.name}
-							onClick={() => {
-								const next = picked === category.name ? null : category.name;
-								setPicked(next);
-								pickRef.current(next);
-							}}
-						>
-							<span data-label={category.name}>{category.name}</span>
-							<b>{number(category.count)}</b>
-						</button>
-					</li>
+					<Toggle key={category.name} value={category.name}>
+						<span data-label={category.name}>{category.name}</span>
+						<b>{number(category.count)}</b>
+					</Toggle>
 				))}
-			</ul>
+			</ToggleGroup>
 			<div className="built-dir__field">
 				<canvas ref={canvasRef} aria-hidden="true" />
 				<p className="built-dir__readout">

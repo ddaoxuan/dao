@@ -8,7 +8,6 @@
 /* Hallmark · waive 79 · the title block is short by design · notes and project pages start the text straight under a modest title */
 
 :root {
-	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 	--text-prose: clamp(1.0625rem, 0.25vw + 1rem, 1.1875rem);
 	--measure: 40rem;
 }
@@ -83,9 +82,9 @@
 	color: var(--color-quiet);
 	line-height: 1.35;
 	text-decoration: none;
-	transition: color 200ms var(--ease-out);
+	transition: color 180ms ease;
 }
-.toc a:hover { color: var(--color-ink); }
+.toc a:hover { color: var(--dot); }
 .toc a[aria-current] { color: var(--color-ink); }
 .article__after { max-width: var(--measure); margin: var(--space-3xl) auto 0; }
 

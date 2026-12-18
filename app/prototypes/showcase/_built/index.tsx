@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { StarBadge } from "../_components/star-badge";
-import { projectBySlug } from "../_data/projects";
+import { HOME_BUILT } from "../_data/projects";
 import type { ProjectEntry } from "../_data/types";
 import { href } from "../_lib/site";
 import { type Category, Directory } from "./directory";
@@ -49,12 +49,7 @@ function Words({ project }: { project: ProjectEntry }) {
 
 /** Each project as a small working piece of itself, drawn in the dots and hairlines of the rest of the site. */
 export function Built() {
-	// land-visualizer stays on /projects; the home page keeps the four that read best as miniatures.
-	const [commerce, listed, smaki, places] = ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"].map((slug) => {
-		const project = projectBySlug(slug);
-		if (!project) throw new Error(`No project ${slug}`);
-		return project;
-	});
+	const [commerce, listed, smaki, places] = HOME_BUILT;
 	return (
 		<div className="built">
 			<article className="built-commerce">

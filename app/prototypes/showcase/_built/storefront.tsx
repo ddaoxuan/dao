@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { mulberry32 } from "../_hero/shapes";
@@ -261,9 +262,9 @@ export function Storefront({ product, price, children }: { product: string; pric
 					{product}
 					<span>From {price}</span>
 				</p>
-				<button type="button" className="built-shop__add" onClick={add} aria-disabled={added || undefined}>
+				<Button className={`button built-shop__add${added ? " button--quiet" : ""}`} onClick={add} disabled={added} focusableWhenDisabled>
 					{added ? "In your bag" : "Add to bag"}
-				</button>
+				</Button>
 				<span className="built-sr" role="status">
 					{added ? "Added to bag" : ""}
 				</span>

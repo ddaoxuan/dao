@@ -7,7 +7,6 @@
 /* The pager frame: the prompt, the section heads and (END). */
 
 .sc {
-	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 	/* Man pages set section heads at column 0 and the body a few columns in: the heads hang this far left of the content edge. */
 	--t-hang: calc(var(--gutter) / 2);
 	/* How far article text sits in from its section heads. */
@@ -27,7 +26,7 @@
 /* ---------- Nav: a fixed prompt line. "Dawid Dao Xuan:~ $ ▌  projects/  about/  dump/" ---------- */
 
 .sc .topbar { font-family: var(--font-code); }
-.sc .site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) 2ch; font-size: 0.8125rem; }
+.sc .site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) 2ch; font-size: var(--text-label); }
 .sc .site-nav [data-slot="navigation-menu-item"] { display: inline-flex; align-items: center; }
 .sc .site-nav__home { margin-right: 2ch; }
 
@@ -70,7 +69,7 @@
 .sc .frame-label {
 	margin-left: calc(-1 * var(--t-hang));
 	font-family: var(--font-code);
-	font-size: 0.9375rem;
+	font-size: var(--text-label-head);
 	font-weight: 700;
 	line-height: 1.3;
 	color: var(--t-head);
@@ -83,7 +82,7 @@
 .sc .list-group__title {
 	margin-left: calc(-1 * var(--t-hang));
 	font-family: var(--font-code);
-	font-size: 0.9375rem;
+	font-size: var(--text-label-head);
 	letter-spacing: 0;
 }
 
@@ -97,10 +96,10 @@
 .sc .prose :not(pre) > code { border-radius: 0; }
 
 /* The contents rail reads as the section list. Type only: the rail keeps its sticky position and its own scroll. */
-.sc .toc { font-family: var(--font-code); font-size: 0.8125rem; }
+.sc .toc { font-family: var(--font-code); font-size: var(--text-label); }
 
 /* Dates read as a column of the listing. */
-.sc :is(.list-row__when, .feed-item__when, .article__meta, .list-row__facts, .stars) { font-family: var(--font-code); font-size: 0.8125rem; }
+.sc :is(.list-row__when, .feed-item__when, .article__meta, .list-row__facts, .stars) { font-family: var(--font-code); font-size: var(--text-label); }
 
 /* ---------- The end of the page: less marks it with (END) in reverse video ---------- */
 
@@ -115,7 +114,7 @@
 	background: var(--color-field-ink);
 	color: var(--color-field);
 	font-family: var(--font-code);
-	font-size: 0.8125rem;
+	font-size: var(--text-label);
 	line-height: 1.4;
 }
 .sc .footer__llms { font-family: var(--font-code); }
