@@ -50,7 +50,7 @@ export default async function DumpEntryPage({ params }: { params: Params }) {
 	};
 
 	return (
-		<Shell markdown={dumpEntryMarkdown(entry)}>
+		<Shell preview="article" markdown={dumpEntryMarkdown(entry)}>
 			<JsonLd data={ld} />
 			<PageBar current="dump" />
 			<Article

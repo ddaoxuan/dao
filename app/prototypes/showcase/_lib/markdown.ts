@@ -1,5 +1,6 @@
 // Each page as Markdown, for the Copy as Markdown button. Built on the server from the same data the page renders.
 
+import { GRAVEYARD } from "../_data/graveyard";
 import { KIND_LABEL, dumpBySlug, feedOrder, permalinkEntries } from "../_data/dump";
 import type { Block, DumpEntry } from "../_data/dump-types";
 import { ENTRIES, type Entry, entryBySlug, entryPath, entryTitle, entryWhen } from "../_data/entries";
@@ -106,6 +107,10 @@ export function projectsMarkdown(): string {
 		list(STARTUPS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
 		"## Side projects",
 		list(SIDE_PROJECTS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
+		section(
+			"Graveyard",
+			GRAVEYARD.length ? list(GRAVEYARD.map((grave) => `${grave.name} (${grave.started}): ${grave.what} Stopped: ${grave.cause}`)) : null,
+		),
 	]);
 }
 

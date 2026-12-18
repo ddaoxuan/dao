@@ -1,31 +1,26 @@
-/* Hallmark · shape: frame layer over every showcase page · genre: modern-minimal · theme: custom · job: hire · idea: "the site read in a pager: a fixed shell prompt for the nav, man-page sections set flush-left in bold mono with the body indented under them, line numbers down the gutter of anything you read line by line, and (END) where the page stops" · vibe: "plain, exact, at home in a shell"
+/* Hallmark · shape: frame layer over every showcase page · genre: modern-minimal · theme: custom · job: hire · idea: "the site read in a pager: a fixed shell prompt for the nav, man-page sections set flush-left in bold mono with the body indented under them, and (END) where the page stops" · vibe: "plain, exact, at home in a shell"
  * paper: palette tokens · accent: palette tokens · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code), sentence case, bold for section heads · hero: untouched, the frame only draws over it · nav: a fixed prompt line, "Dawid Dao Xuan:~ $", with the pages as the directories you can go to; the current page is marked on its link only, so the prompt never changes width · footer: shared colophon under a reverse-video (END) · imagery: none · signature: the prompt and cursor
  * axes: light/grotesk-heavy/cool · posture: restrained (the prompt's cursor is the one thing that moves, and it is static under reduced motion) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, terminal chrome is a familiar developer costume; every piece is a real pager or shell convention (prompt cwd, man-page section layout, less -N numbering, (END)) and it carries real state only */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, terminal chrome is a familiar developer costume; every piece is a real pager or shell convention (prompt cwd, man-page section layout, (END)) and it carries real state only */
 /* Hallmark · dismissed eyebrow · the section heads are the existing sentence-case "02 / Projects" indices in bold mono, set flush-left like a man page section, not tracked caps; they stay hidden from assistive tech as duplicates */
 
-/* The pager frame: the prompt, the section heads, the line numbers and (END). */
+/* The pager frame: the prompt, the section heads and (END). */
 
 .sc {
 	--font-code: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 	/* Man pages set section heads at column 0 and the body a few columns in: the heads hang this far left of the content edge. */
 	--t-hang: calc(var(--gutter) / 2);
-	/* The gutter the line numbers sit in, left of the text. */
-	--t-num: 3rem;
 	/* How far article text sits in from its section heads. */
 	--t-indent: 1.75rem;
 	--t-head: var(--color-ink);
-	--t-num-ink: var(--color-quiet);
 	--t-surface: var(--color-paper);
 }
 .sc :is(.hero, .pagebar, .about, .footer, .frame-band--field) {
 	--t-head: var(--color-name);
-	--t-num-ink: var(--color-field-ink);
 	--t-surface: var(--color-field);
 }
 .sc :is(.projects, .frame-band--night) {
 	--t-head: var(--color-night-ink);
-	--t-num-ink: var(--color-night-quiet);
 	--t-surface: var(--color-night);
 }
 
@@ -115,37 +110,6 @@
 
 /* Dates read as a column of the listing. */
 .sc :is(.list-row__when, .feed-item__when, .article__meta, .list-row__facts, .stars) { font-family: var(--font-code); font-size: 0.8125rem; }
-
-/* ---------- Line numbers: like less -N, one per line you read (a row, an entry, a block of the text) ---------- */
-
-@media (min-width: 60rem) {
-	.sc :is(.list, .feed, .article__body) { counter-reset: t-line; }
-	/* Code blocks and screenshots clip their own overflow, so they carry no number; the count skips them. */
-	.sc :is(.list > li, .feed > li, .article__body > :not(.prose-code, figure)) { position: relative; counter-increment: t-line; }
-	.sc :is(.list > li, .feed > li, .article__body > :not(.prose-code, figure))::before {
-		content: counter(t-line) / "";
-		position: absolute;
-		left: calc(-1 * var(--t-num) - var(--space-xs));
-		width: var(--t-num);
-		text-align: right;
-		font-family: var(--font-code);
-		font-size: 0.75rem;
-		font-weight: 400;
-		line-height: 1;
-		letter-spacing: 0;
-		color: var(--t-num-ink);
-		font-variant-numeric: tabular-nums;
-		pointer-events: none;
-	}
-	/* Numbers line up with the first line of text in each row. */
-	.sc .list > li::before { top: calc(var(--space-lg) + 0.45em); }
-	.sc .list > li:has(.list-row--compact)::before { top: calc(var(--space-md) + 0.45em); }
-	.sc .list > li:has(.list-row--featured)::before { top: calc(var(--space-xl) + 0.45em); }
-	.sc .feed > li::before { top: calc(var(--space-xl) + 0.45em); }
-	.sc .article__body > :not(.prose-code, figure)::before { top: 0.55em; }
-	/* Indented blocks keep their number in the same gutter column as the heads. */
-	.sc .article__body > :not(.prose-h2, .prose-code, figure)::before { left: calc(-1 * var(--t-num) - var(--space-xs) - var(--t-indent)); }
-}
 
 /* ---------- The end of the page: less marks it with (END) in reverse video ---------- */
 

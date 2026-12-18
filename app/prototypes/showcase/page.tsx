@@ -29,7 +29,7 @@ export default function ShowcasePage() {
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell home markdown={homeMarkdown()}>
+		<Shell preview="home" markdown={homeMarkdown()}>
 			<JsonLd data={personLd} />
 
 			<Hero />

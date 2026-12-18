@@ -90,3 +90,10 @@
 @media (prefers-reduced-motion: reduce) {
 	.list-row { transition: none; }
 }
+
+/* The graveyard: unshipped things, so no links to a page of their own and no marks. */
+.list-group__lead { color: var(--color-quiet); font-size: var(--text-sm); margin-top: calc(-1 * var(--space-xs)); }
+.list-row--grave { grid-template-columns: var(--when-col) minmax(0, 1fr); }
+.list-row--grave .fill { grid-column: 1 / -1; justify-self: start; }
+.list-row__cause { display: block; margin-top: var(--space-2xs); color: var(--color-quiet); font-size: var(--text-sm); }
+.list-row__cause::before { content: "Stopped: "; }

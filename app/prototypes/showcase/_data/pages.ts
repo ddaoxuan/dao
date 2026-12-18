@@ -14,14 +14,14 @@ export const ABOUT_PAGE = {
 	title: "About",
 	bio: [
 		"I’m a Forward Deployed Engineer at Vercel, based in London. I work with customer teams on AI agents, software factories and Next.js e-commerce.",
-		"Before Vercel I was a senior frontend developer at Virgin Experience Days. I contribute to Blazity’s open-source enterprise-commerce, I built ListedAI, a directory of AI tools, and exited it, and on the side I run the website for my cousin’s restaurant, Smaki Azji.",
+		"Before Vercel I was a senior frontend developer at Virgin Experience Days. I contribute to Blazity’s open-source enterprise-commerce, I built ListedAI, a directory of AI tools, and exited it, and on the side I run the website for a restaurant, Smaki Azji.",
 	],
 };
 
 export const HOME_PAGE = {
 	builtTitle: "Things I’ve built",
-	builtLead: "An open-source storefront I help build and a startup I built and exited, then a restaurant site I run and two apps for home.",
+	builtLead: "An open-source storefront I help build and a startup I built and exited, then a restaurant site I run and a globe of visited countries.",
 	dumpTitle: "From the dump",
 	dumpLead: "Short notes, things I learned, links and snippets. One is published on vercel.com; the rest are samples for now.",
-	about: "I work with customer teams at Vercel on AI agents, software factories and Next.js e-commerce, from London.",
+	about: "I work with customer teams at Vercel on AI agents, software factories and Next.js e-commerce.",
 };

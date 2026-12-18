@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { Backdrop } from "./backdrop";
 import { type TocItem, Toc } from "./toc";
 
 /**
@@ -39,6 +40,7 @@ export function Article({
 }) {
 	return (
 		<main id="main" className="article">
+			<Backdrop />
 			<div className="container">
 				<header className="article__head">
 					<Link className="article__back" href={back.href}>

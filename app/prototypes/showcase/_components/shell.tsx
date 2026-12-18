@@ -20,12 +20,12 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 
 /** Every showcase page: the token wrapper, the skip link, the page, the footer and the toast region. */
 export function Shell({
-	home = false,
+	preview,
 	markdown,
 	children,
 }: {
-	/** Home also shows the preview options in its footer. */
-	home?: boolean;
+	/** Which prototype options the footer lists, if any. */
+	preview?: "home" | "article";
 	/** The page as Markdown, for the Copy as Markdown button in the top bar. */
 	markdown: string;
 	children: ReactNode;
@@ -50,9 +50,9 @@ export function Shell({
 								/llms.txt
 							</a>
 						</p>
-						{home ? (
+						{preview ? (
 							<Suspense>
-								<PreviewOptions />
+								<PreviewOptions kind={preview} />
 							</Suspense>
 						) : null}
 					</div>

@@ -227,7 +227,7 @@ test.describe("showcase pages", () => {
 		await expect(page.locator(".article__mark svg")).toHaveCount(1);
 	});
 
-	test("Things I’ve built: five titled projects in order, each linked, with no errors or sideways scroll", async ({ page }) => {
+	test("Things I’ve built: four titled projects in order, each linked, with no errors or sideways scroll", async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		for (const width of [1440, 820, 375]) {
@@ -238,12 +238,12 @@ test.describe("showcase pages", () => {
 				/enterprise-\s*commerce/,
 				/ListedAI/,
 				/Smaki Azji/,
-				/land-\s*visualizer/,
 				/places-\s*visited/,
 			]);
-			for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "land-visualizer", "places-visited"]) {
+			for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"]) {
 				await expect(projects.locator(`a[href^="${ROUTE}/projects/${slug}"]`).first()).toBeAttached();
 			}
+			await expect(projects.locator('a[href*="land-visualizer"]')).toHaveCount(0);
 			await expect(projects.getByText("Startup, exited").first()).toBeVisible();
 			await expect(projects.locator("a.stars")).toHaveCount(1);
 			await projects.scrollIntoViewIfNeeded();
@@ -253,13 +253,17 @@ test.describe("showcase pages", () => {
 		expect(errors).toEqual([]);
 	});
 
-	test("the miniatures work: the bag counts, the directory filters, the garden moves", async ({ page }) => {
+	test("the miniatures work: one click fills the bag for good, the directory filters", async ({ page }) => {
 		await page.goto(ROUTE);
 		const built = page.locator("#projects .built");
 		const add = built.getByRole("button", { name: "Add to bag" });
 		await add.click();
-		await add.click();
-		await expect(built.locator(".built-shop__bag p")).toHaveText("Bag 2");
+		const added = built.getByRole("button", { name: "In your bag" });
+		await expect(added).toHaveAttribute("aria-disabled", "true");
+		await expect(built.getByRole("status")).toHaveText("Added to bag");
+		await added.click({ force: true });
+		await expect(built.getByRole("button", { name: "In your bag" })).toHaveCount(1);
+		await expect(built.locator(".built-shop__bag")).not.toContainText(/\d/);
 
 		const marketing = built.getByRole("button", { name: /^Marketing/ });
 		await marketing.click();
@@ -267,30 +271,6 @@ test.describe("showcase pages", () => {
 		await expect(built.locator(".built-dir__readout")).toContainText("851 of 5,618 listings");
 		await marketing.click();
 		await expect(built.locator(".built-dir__readout")).toContainText(/^5,618 listings/);
-
-		const house = built.getByRole("button", { name: /^House/ });
-		await house.focus();
-		await house.press("ArrowRight");
-		await house.press("ArrowDown");
-		await expect(house).toHaveAccessibleName("House, 22 by 14 metres, 9 from the left and 7 from the top");
-	});
-
-	test("the garden plan can be dragged up and down by touch without scrolling the page", async ({ browser }) => {
-		const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-		const page = await context.newPage();
-		await page.goto(ROUTE);
-		const house = page.getByRole("button", { name: /^House/ });
-		await house.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-		const box = (await house.boundingBox())!;
-		const scroll = await page.evaluate(() => scrollY);
-		const cdp = await context.newCDPSession(page);
-		const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-		await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
-		for (let i = 1; i <= 8; i++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y + i * 8 }] });
-		await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-		await expect(house).not.toHaveAccessibleName(/ 6 from the top$/);
-		expect(await page.evaluate(() => scrollY)).toBe(scroll);
-		await context.close();
 	});
 
 	test("the footer's preview options pick the agents shape, on home only", async ({ page }) => {
@@ -301,6 +281,52 @@ test.describe("showcase pages", () => {
 		await expect(options.getByRole("link", { name: "2", exact: true })).toHaveAttribute("aria-current", "true");
 		await page.goto(`${ROUTE}/projects`);
 		await expect(options).toHaveCount(0);
+	});
+
+	test("note and project pages offer the backgrounds; each one draws without errors or sideways scroll", async ({ page }) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
+		for (const path of ["/dump/what-a-software-factory-is", "/projects/listedai"]) {
+			await page.goto(`${ROUTE}${path}`);
+			await expect(page.locator(".backdrop")).toHaveCount(0);
+			const options = page.getByRole("navigation", { name: "Preview options" });
+			await expect(options.getByRole("link")).toHaveText(["0 plain", "1 dot grid", "2 halftone margins", "3 dotted contours", "4 cursor field"]);
+			for (const bg of ["1", "2", "3", "4"]) {
+				await page.goto(`${ROUTE}${path}?bg=${bg}`);
+				await expect(page.locator(".backdrop")).toHaveAttribute("data-bg", bg);
+				if (bg === "2" || bg === "3") await expect(page.locator(".backdrop")).toHaveCSS("background-image", /^url\(/);
+				const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+				expect(widths[0]).toBeLessThanOrEqual(widths[1]);
+			}
+		}
+		expect(errors).toEqual([]);
+	});
+
+	test("text blocks and rows carry no line numbers", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		for (const [path, selector] of [["/dump/what-a-software-factory-is", ".article__body > p"], ["/projects", ".list > li"]]) {
+			await page.goto(`${ROUTE}${path}`);
+			const content = await page.locator(selector).first().evaluate((el) => getComputedStyle(el, "::before").content);
+			expect(content, path).toBe("none");
+		}
+	});
+
+	test("no family ties anywhere, and the home About says nothing of the city", async ({ page, request }) => {
+		for (const path of ["/llms.txt", "/md", "/md/projects", "/md/about", "/md/projects/smakiazjisiemianowice", "/md/projects/places-visited"]) {
+			const text = await (await request.get(`${ROUTE}${path}`)).text();
+			expect(text, path).not.toMatch(/cousin|family|we’ve been/i);
+		}
+		await page.goto(ROUTE);
+		await expect(page.locator("#about")).not.toContainText("London");
+	});
+
+	test("/projects ends with a graveyard of unshipped things", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects`);
+		const graveyard = page.getByRole("region", { name: "Graveyard" });
+		await expect(graveyard).toBeVisible();
+		await expect(graveyard).toContainText("Things I started and never shipped.");
+		const heads = await page.locator(".list-group__title").allTextContents();
+		expect(heads.at(-1)).toBe("Graveyard");
 	});
 
 	test("llms.txt lists the work, projects and the published post", async ({ request }) => {
@@ -410,11 +436,11 @@ test.describe("narrow screens", () => {
 });
 
 test.describe("defaults", () => {
-	test("a bare URL gets the section heads, the conveyor glyph and graphite", async ({ page }) => {
+	test("a bare URL gets the section heads and the software factory glyph", async ({ page }) => {
 		await page.goto(ROUTE);
 		await expect(page.locator(".frame-band").first()).toBeAttached();
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "4");
+		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "5");
 	});
 
 	test("the glyph can be overridden", async ({ page }) => {

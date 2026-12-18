@@ -35,12 +35,13 @@
 .built .built-shop__product { font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .built .built-shop__product span { display: block; font-weight: 400; color: var(--color-night-quiet); font-variant-numeric: tabular-nums; }
 .built .built-shop__add { min-height: 48px; padding-inline: 22px; border-radius: var(--radius-pill); background: var(--color-night-ink); color: var(--color-night); font-weight: 700; white-space: nowrap; transition: background 180ms ease, transform 180ms var(--ease-out); }
-@media (hover: hover) { .built .built-shop__add:hover { background: var(--color-signal); } }
+@media (hover: hover) { .built .built-shop__add:not([aria-disabled]):hover { background: var(--color-signal); } }
 .built .built-shop__add:active { transform: scale(0.97); }
-.built .built-shop__bag { grid-column: 11 / -1; grid-row: 3; align-self: end; justify-self: end; width: min(100%, 148px); display: grid; gap: var(--space-sm); }
+.built .built-shop__bag { grid-column: 11 / -1; grid-row: 3; align-self: end; justify-self: end; width: min(100%, 148px); padding-bottom: 34px; }
 .built .built-shop__bag-art { aspect-ratio: 1 / 1.12; }
-.built .built-shop__bag p { text-align: center; font-variant-numeric: tabular-nums; color: var(--color-night-quiet); line-height: 1.4; }
-.built .built-shop__bag b { color: var(--color-night-ink); }
+.built .built-shop[data-added] .built-shop__kayak { cursor: default; }
+.built .built-shop__add[aria-disabled] { background: transparent; color: var(--color-night-ink); box-shadow: inset 0 0 0 1px var(--color-night-rule); cursor: default; transform: none; }
+.built .built-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- ListedAI: the directory, one dot per listing ---------- */
 
@@ -58,45 +59,17 @@
 .built .built-dir__readout { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.5; color: var(--color-night-quiet); }
 .built .built-dir__readout b { color: var(--color-signal); }
 
-/* ---------- The side projects: three smaller pieces, set loosely around each other ---------- */
+/* ---------- The side projects: two smaller pieces, the picture on alternate sides ---------- */
 
-.built .built-home { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.built .built-home { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
 
-.built .built-wok { grid-column: 1 / span 5; display: grid; gap: var(--space-xl); margin-top: calc(-1 * var(--space-3xl)); }
+.built .built-wok { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; margin-top: calc(-1 * var(--space-3xl)); }
+.built .built-wok .built-wok__canvas { grid-column: 7 / span 5; grid-row: 1; }
+.built .built-wok .built-words { grid-column: 1 / span 5; grid-row: 1; padding-bottom: var(--space-3xl); }
 .built .built-wok__canvas { width: 100%; aspect-ratio: 1 / 1.12; touch-action: pan-y; }
 
-.built .built-plot { grid-column: 6 / -1; display: grid; gap: var(--space-xl); margin-top: var(--space-3xl); }
-.built .built-plot .built-words { margin-left: 40px; }
-.built .built-plot__sheet { position: relative; padding: 28px 0 0 40px; font-size: 0.8125rem; line-height: 1.3; }
-.built .built-plot__sheet :is(.built-plot__width, .built-plot__height) { position: absolute; color: var(--color-night-quiet); font-family: var(--font-code); white-space: nowrap; }
-.built .built-plot__width { top: 0; left: calc(50% + 20px); transform: translateX(-50%); }
-.built .built-plot__height { left: 10px; top: calc(50% - 4px); transform: translate(-50%, -50%) rotate(-90deg); }
-.built .built-plot__land { position: relative; aspect-ratio: 100 / 60; border: 1px solid var(--color-night-quiet); background: radial-gradient(circle, color-mix(in oklab, var(--color-night-quiet) 42%, transparent) 0.8px, transparent 1.1px) 0 0 / 2.5% calc(100% / 24); }
-.built .built-plot__item { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) / 60 * 100%); width: calc(var(--w) * 1%); height: calc(var(--h) / 60 * 100%); background: var(--color-night) !important; box-shadow: 0 0 0 1px var(--color-night-ink); cursor: grab !important; touch-action: none; user-select: none; -webkit-user-select: none; transition: box-shadow 180ms ease, translate 220ms var(--ease-out); }
-.built .built-plot__item::before { content: ""; position: absolute; inset: -8px; }
-.built .built-plot__item svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--color-night-quiet); pointer-events: none; }
-.built .built-plot__item svg * { vector-effect: non-scaling-stroke; stroke-width: 1px; }
-.built .built-plot__item .is-dot { fill: var(--color-night-ink); stroke: none; }
-.built .built-plot__item .is-crown { stroke: var(--color-night-ink); stroke-width: 1.6px; stroke-dasharray: 0.1 4; stroke-linecap: round; }
-.built .built-plot__name { position: absolute; left: 0; top: calc(100% + 6px); white-space: nowrap; padding-inline: 2px; background: var(--color-night); color: var(--color-night-ink); pointer-events: none; }
-.built .built-plot__name[data-at="right"] { left: calc(100% + 6px); top: 0; }
-.built .built-plot__name[data-at="left"] { left: auto; right: calc(100% + 6px); top: 0; }
-.built .built-plot__name[data-at="above"] { top: auto; bottom: calc(100% + 6px); }
-.built .built-plot__name[data-end] { left: auto; right: 0; }
-.built .built-plot__item:hover { box-shadow: 0 0 0 1px var(--color-signal); }
-.built .built-plot__item[data-active] { z-index: 1; box-shadow: 0 0 0 1.5px var(--color-signal); }
-.built .built-plot__item[data-active] .is-dot { fill: var(--color-signal); }
-.built .built-plot__item[data-active] :is(.is-crown, path) { stroke: var(--color-signal); }
-.built .built-plot__item[data-active] .built-plot__name { color: var(--color-signal); }
-.built .built-plot__sheet[data-held] .built-plot__item { cursor: grabbing !important; }
-.built .built-plot__dim { position: absolute; pointer-events: none; color: var(--color-signal); }
-.built .built-plot__dim--x { left: 0; top: calc(var(--y) / 60 * 100%); width: calc(var(--x) * 1%); border-top: 1px dashed; }
-.built .built-plot__dim--y { top: 0; left: calc(var(--x) * 1%); height: calc(var(--y) / 60 * 100%); border-left: 1px dashed; }
-.built .built-plot__dim b { position: absolute; font-family: var(--font-code); font-size: 0.75rem; font-weight: 400; line-height: 1; padding: 2px; white-space: nowrap; background: var(--color-night); }
-.built .built-plot__dim--x b { left: 50%; bottom: 4px; transform: translateX(-50%); }
-.built .built-plot__dim--y b { left: 5px; top: 50%; transform: translateY(-50%); }
 
-.built .built-globe { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: var(--gap-columns); margin-top: var(--space-2xl); }
+.built .built-globe { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--gap-columns); }
 .built .built-globe .built-words { padding-bottom: var(--space-3xl); }
 .built .built-globe__box { position: relative; aspect-ratio: 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .built .built-globe__box[data-held] { cursor: grabbing; }
@@ -122,8 +95,9 @@
 @media (max-width: 60rem) {
 	.built .built-dir { row-gap: var(--space-xl); }
 	.built .built-dir > .built-words, .built .built-dir__filters { grid-column: 1 / -1; }
-	.built .built-wok { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; margin-top: calc(-1 * var(--space-2xl)); }
-	.built .built-plot { grid-column: 1 / -1; }
+	.built .built-wok { margin-top: calc(-1 * var(--space-2xl)); }
+	.built .built-wok .built-wok__canvas { grid-column: 7 / -1; }
+	.built .built-wok .built-words { grid-column: 1 / span 6; padding-bottom: var(--space-xl); }
 	.built .built-globe { grid-column: 1 / -1; }
 }
 
@@ -137,10 +111,7 @@
 	.built .built-dir__filters { columns: 1; display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 	.built .built-dir__filters button { width: auto; border: 0; gap: var(--space-xs); }
 	.built .built-wok { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
-	.built .built-plot__sheet { padding: 26px 0 0; font-size: 0.75rem; }
-	.built .built-plot .built-words { margin-left: 0; }
-	.built .built-plot__width { left: 50%; }
-	.built .built-plot__height { display: none; }
+	.built .built-wok :is(.built-wok__canvas, .built-words) { grid-column: 1; grid-row: auto; padding: 0; }
 	.built .built-globe { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
 	.built .built-globe__box { margin-inline: -8px; }
 	.built .built-globe .built-words { padding: 0; }

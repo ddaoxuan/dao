@@ -1,12 +1,11 @@
 import Link from "next/link";
 
 import { StarBadge } from "../_components/star-badge";
-import { PROJECTS } from "../_data/projects";
+import { projectBySlug } from "../_data/projects";
 import type { ProjectEntry } from "../_data/types";
 import { href } from "../_lib/site";
 import { type Category, Directory } from "./directory";
 import { Globe } from "./globe";
-import { Plot } from "./plot";
 import { Storefront } from "./storefront";
 import { Wok } from "./wok";
 import "./built.css";
@@ -50,7 +49,12 @@ function Words({ project }: { project: ProjectEntry }) {
 
 /** Each project as a small working piece of itself, drawn in the dots and hairlines of the rest of the site. */
 export function Built() {
-	const [commerce, listed, smaki, land, places] = PROJECTS;
+	// land-visualizer stays on /projects; the home page keeps the four that read best as miniatures.
+	const [commerce, listed, smaki, places] = ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"].map((slug) => {
+		const project = projectBySlug(slug);
+		if (!project) throw new Error(`No project ${slug}`);
+		return project;
+	});
 	return (
 		<div className="built">
 			<article className="built-commerce">
@@ -66,10 +70,6 @@ export function Built() {
 				<article className="built-wok">
 					<Wok />
 					<Words project={smaki} />
-				</article>
-				<article className="built-plot">
-					<Words project={land} />
-					<Plot />
 				</article>
 				<article className="built-globe">
 					<Globe />

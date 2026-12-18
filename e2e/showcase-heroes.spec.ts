@@ -118,9 +118,9 @@ test.describe("hero", () => {
 		}
 	});
 
-	test("?glyph=1..4 picks the agent glyph; anything else falls back to the default", async ({ page }) => {
+	test("?glyph=1..5 picks the agent glyph; anything else falls back to the default", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
-		for (const [query, glyph] of [["", "4"], ["?glyph=1", "1"], ["?glyph=2", "2"], ["?glyph=3", "3"], ["?glyph=9", "4"]]) {
+		for (const [query, glyph] of [["", "5"], ["?glyph=1", "1"], ["?glyph=4", "4"], ["?glyph=5", "5"], ["?glyph=9", "5"]]) {
 			await page.goto(`${ROUTE}${query}`);
 			const mark = page.locator(".focus__mark[data-shape='graph']");
 			await mark.scrollIntoViewIfNeeded();

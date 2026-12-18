@@ -8,7 +8,6 @@ import { type Stage, bytes, dot, reducedMotion, runStage } from "./stage";
 /** The kayak was stippled from the demo's product photo, 1200 by 680. */
 const PHOTO = { w: 1200, h: 680 };
 const POUR = 1.7;
-const FULL = 6;
 
 type Kayak = { n: number; x: Float32Array; y: Float32Array; tone: Float32Array; hull: Uint8Array };
 
@@ -57,8 +56,8 @@ export function Storefront({ product, price, children }: { product: string; pric
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const kayakRef = useRef<HTMLDivElement>(null);
 	const bagRef = useRef<HTMLDivElement>(null);
-	const pourRef = useRef<(count: number) => void>(() => {});
-	const [count, setCount] = useState(0);
+	const pourRef = useRef<() => void>(() => {});
+	const [added, setAdded] = useState(false);
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -112,9 +111,9 @@ export function Storefront({ product, price, children }: { product: string; pric
 			};
 
 			stage = runStage(canvas, (inks, kick) => {
-				pourRef.current = (next) => {
-					sold = next;
-					if (still) shown = next;
+				pourRef.current = () => {
+					sold = 1;
+					if (still) shown = 1;
 					else if (pouring < 0) pouring = 0;
 					kick();
 				};
@@ -215,7 +214,7 @@ export function Storefront({ product, price, children }: { product: string; pric
 						ctx.beginPath();
 						for (let i = 0; i < bag.outline.length; i += 2) dot(ctx, bx(bag.outline[i]), by(bag.outline[i + 1]), br);
 						ctx.fill();
-						const lit = Math.round((Math.min(shown, FULL) / FULL) * bag.fill.length);
+						const lit = Math.round(Math.min(shown, 1) * bag.fill.length);
 						for (const [from, to, colour, scale] of [[0, lit, inks.signal, 1.25], [lit, bag.fill.length, inks.quiet, 0.5]] as const) {
 							ctx.fillStyle = colour;
 							ctx.beginPath();
@@ -245,13 +244,15 @@ export function Storefront({ product, price, children }: { product: string; pric
 		};
 	}, []);
 
+	// One kayak per visit: the first click pours it in and fills the bag; after that the button only says so.
 	const add = () => {
-		setCount(count + 1);
-		pourRef.current(count + 1);
+		if (added) return;
+		setAdded(true);
+		pourRef.current();
 	};
 
 	return (
-		<div className="built-shop">
+		<div className="built-shop" data-added={added || undefined}>
 			<canvas className="built-shop__canvas" ref={canvasRef} aria-hidden="true" />
 			<div className="built-shop__text">{children}</div>
 			<div className="built-shop__kayak" ref={kayakRef} aria-hidden="true" onClick={add} />
@@ -260,15 +261,15 @@ export function Storefront({ product, price, children }: { product: string; pric
 					{product}
 					<span>From {price}</span>
 				</p>
-				<button type="button" className="built-shop__add" onClick={add}>
-					Add to bag
+				<button type="button" className="built-shop__add" onClick={add} aria-disabled={added || undefined}>
+					{added ? "In your bag" : "Add to bag"}
 				</button>
+				<span className="built-sr" role="status">
+					{added ? "Added to bag" : ""}
+				</span>
 			</div>
 			<div className="built-shop__bag">
 				<div className="built-shop__bag-art" ref={bagRef} aria-hidden="true" />
-				<p aria-live="polite">
-					Bag <b>{count}</b>
-				</p>
 			</div>
 		</div>
 	);
