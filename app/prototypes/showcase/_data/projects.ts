@@ -157,15 +157,13 @@ export const PROJECTS: ProjectEntry[] = [
 
 export const OPEN_SOURCE = PROJECTS.filter((entry) => entry.group === "open-source");
 export const STARTUPS = PROJECTS.filter((entry) => entry.group === "startup");
-/** The featured cards: the open-source storefront, then the startup. */
-export const FEATURED = [...OPEN_SOURCE, ...STARTUPS];
 export const SIDE_PROJECTS = PROJECTS.filter((entry) => entry.group === "side");
 
-export function projectBySlug(slug: string) {
+function projectBySlug(slug: string) {
 	return PROJECTS.find((entry) => entry.slug === slug);
 }
 
-/** The projects home's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer stays on /projects. */
+/** The projects the home page's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer stays on /projects. */
 export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"].map((slug) => {
 	const project = projectBySlug(slug);
 	if (!project) throw new Error(`No project ${slug}`);

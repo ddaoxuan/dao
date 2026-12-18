@@ -26,7 +26,7 @@ When rules pull against each other, the earlier one wins.
 
 ## Where things live
 
-The code is the source of truth for values. This file says what they are for.
+The code is the source of truth for values. This file says what they are for. How the code is layered is in `docs/decisions/architecture.md`.
 
 | What | Where |
 | --- | --- |
@@ -36,7 +36,8 @@ The code is the source of truth for values. This file says what they are for.
 | Lists (/projects, /dump, /about) | `lists.css` |
 | Notes and project pages | `_article/` |
 | The hero face | `_hero/particles.tsx`, `_hero/face.json` |
-| Focus shapes and the follower | `_hero/accent.tsx`, `_hero/shapes.ts`, `_focus/` |
+| Focus shapes and the follower | `_focus/` |
+| Shared dot utilities (seeded random, token colours, geometry) | `_lib/dots.ts` |
 | Things I've built (the miniatures) | `_built/` |
 | The stipple behind long reads | `_article/backdrop.tsx` |
 | All copy and facts | `_data/` |
@@ -50,7 +51,7 @@ All paths are under `app/prototypes/showcase/`.
 
 - **Ink first, ochre as accent.** Most dots take the surface's ink colours. A few, roughly one in twenty to one in seven, take the accent: about 5% in the face, 6% in the stipple, 3 of 20 in the favicon. On dark surfaces the accent is `--color-signal`; on paper it is `--color-accent`.
 - **Ochre means "this one".** Beyond the sprinkle, ochre marks the item that matters: the picked category, a visited country, the bag filling, the current page, the hovered link. In a miniature, the subject itself may be ochre (the kayak, the noodles), because it is the one thing that piece is about. Give ochre that same meaning anywhere new.
-- **Colours come from tokens.** Canvases read colours with `tokenRgb()` from `_hero/shapes.ts`, so they follow the CSS. The exceptions are files that can't read CSS (link-preview images, the favicon); those use the graphite tokens converted to hex, as `_lib/og.tsx` does.
+- **Colours come from tokens.** Canvases read colours with `tokenRgb()` from `_lib/dots.ts`, so they follow the CSS. The exceptions are files that can't read CSS (link-preview images, the favicon); those use the graphite tokens converted to hex, as `_lib/og.tsx` does.
 - **The same every time.** Shapes come from geometry or sampled data, with fixed seeds (`mulberry32`), so a page draws the same picture on every load.
 - **Counts that claim to be data are data.** ListedAI's field has exactly 5,618 dots, one per listing. The globe lights the countries in the places-visited app's own list. Any dot that stands for something stands for the real thing.
 - **Size follows the drawing.** Dot radius scales with the drawn size of the shape, so a stipple keeps its grain at any size. Texture dots stay fine; dots that are counted items (one per listing) or pins may be larger, so they read as things.
@@ -72,7 +73,7 @@ Every moving thing uses one of these motion types. Reach for an existing one bef
 
 **Gather** and **drift** belong to the home page, where nothing long is being read. Reading surfaces stay **still**.
 
-**Morph**, as the follower does it (constants in `_hero/accent.tsx`):
+**Morph**, as the follower does it (constants in `_focus/accent.tsx`):
 - It is timed, not tied to the scroll: about 1.45 s, with dot starts staggered over the first third.
 - Each dot bows a little sideways as it flies, so the dots read as one flow.
 - A new target mid-flight re-aims every dot from where it is. Dots never jump.

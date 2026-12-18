@@ -1,4 +1,4 @@
-import { tokenRgb } from "../_hero/shapes";
+import { tokenRgb } from "../_lib/dots";
 
 export type Inks = { ink: string; quiet: string; rule: string; signal: string };
 

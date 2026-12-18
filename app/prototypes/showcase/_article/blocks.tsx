@@ -13,7 +13,7 @@ function Heading({ block }: { block: Extract<Block, { type: "h2" | "h3" }> }) {
 	);
 }
 
-export function BlockView({ block }: { block: Block }) {
+function BlockView({ block }: { block: Block }) {
 	switch (block.type) {
 		case "p":
 			return <p>{block.text}</p>;

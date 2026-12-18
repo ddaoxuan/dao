@@ -2,7 +2,7 @@ import { DUMP, permalinkEntries } from "../_data/dump";
 import { entryPath, entryTitle } from "../_data/entries";
 import { PROFILE, SOCIAL } from "../_data/profile";
 import { OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
-import { starsPhrase } from "../_components/star-badge";
+import { starsPhrase } from "../_lib/stars";
 import { WORK } from "../_data/work";
 import { absolute } from "../_lib/site";
 

@@ -77,7 +77,3 @@ export const WORK: WorkEntry[] = [
 		shots: [],
 	},
 ];
-
-export function workBySlug(slug: string) {
-	return WORK.find((entry) => entry.slug === slug);
-}
