@@ -34,7 +34,7 @@ export default function OpengraphImage() {
 					AI agents, software factories, Next.js e-commerce
 				</div>
 				<div style={{ marginTop: 12, fontSize: 30, color: INK }}>
-					Forward Deployed Engineer at Vercel, based in London
+					Forward Deployed Engineer at Vercel
 				</div>
 			</div>
 		),

@@ -2,8 +2,6 @@ import { GeistSans } from "geist/font/sans";
 import { type ReactNode, Suspense } from "react";
 
 import { BASE } from "../_lib/site";
-import { CopyMarkdown } from "./copy-markdown";
-import { PageProvider } from "./page-context";
 import { PreviewOptions } from "./preview-options";
 import { SocialRow } from "./social-row";
 import { type Section, SiteNav } from "./site-nav";
@@ -20,14 +18,11 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 
 /** Every showcase page: the token wrapper, the skip link, the page, the footer and the toast region. */
 export function Shell({
-	preview,
-	markdown,
+	preview = false,
 	children,
 }: {
-	/** Which prototype options the footer lists, if any. */
-	preview?: "home" | "article";
-	/** The page as Markdown, for the Copy as Markdown button in the top bar. */
-	markdown: string;
+	/** Note and project pages list the background options in the footer. */
+	preview?: boolean;
 	children: ReactNode;
 }) {
 	return (
@@ -35,40 +30,37 @@ export function Shell({
 			<a className="skip" href="#main">
 				Skip to content
 			</a>
-			<PageProvider value={{ markdown }}>
-				{children}
-				<footer className="footer">
-					<div className="container footer__grid">
-						<p className="footer__name">Dawid Dao Xuan</p>
-						<SocialRow className="footer__links" />
-						<a className="footer__top" href="#top">
-							Back to the top
+			{children}
+			<footer className="footer">
+				<div className="container footer__grid">
+					<p className="footer__name">Dawid Dao Xuan</p>
+					<SocialRow className="footer__links" />
+					<a className="footer__top" href="#top">
+						Back to the top
+					</a>
+					<p className="footer__agents">
+						For AI agents:{" "}
+						<a className="footer__llms" href={`${BASE}/llms.txt`}>
+							/llms.txt
 						</a>
-						<p className="footer__agents">
-							For AI agents:{" "}
-							<a className="footer__llms" href={`${BASE}/llms.txt`}>
-								/llms.txt
-							</a>
-						</p>
-						{preview ? (
-							<Suspense>
-								<PreviewOptions kind={preview} />
-							</Suspense>
-						) : null}
-					</div>
-				</footer>
-			</PageProvider>
+					</p>
+					{preview ? (
+						<Suspense>
+							<PreviewOptions />
+						</Suspense>
+					) : null}
+				</div>
+			</footer>
 			<Toasts />
 		</div>
 	);
 }
 
-/** The nav row, with Copy as Markdown at its end. On home it sits inside the hero; elsewhere it is a thin band of the field. */
+/** The nav row. On home it sits inside the hero; elsewhere it is a thin band of the field. */
 export function TopBar({ current }: { current: Section }) {
 	return (
 		<div className="container topbar">
 			<SiteNav current={current} />
-			<CopyMarkdown />
 		</div>
 	);
 }

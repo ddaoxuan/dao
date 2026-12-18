@@ -8,7 +8,6 @@ import { formatDate, readingLabel } from "../../_article/format";
 import { JsonLd, PageBar, Shell } from "../../_components/shell";
 import { adjacentPermalinks, dumpBySlug, permalinkEntries, readingMinutes } from "../../_data/dump";
 import { BASE, absolute, href } from "../../_lib/site";
-import { dumpEntryMarkdown } from "../../_lib/markdown";
 
 type Params = Promise<{ slug: string }>;
 
@@ -50,7 +49,7 @@ export default async function DumpEntryPage({ params }: { params: Params }) {
 	};
 
 	return (
-		<Shell preview="article" markdown={dumpEntryMarkdown(entry)}>
+		<Shell preview>
 			<JsonLd data={ld} />
 			<PageBar current="dump" />
 			<Article

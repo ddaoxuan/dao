@@ -2,9 +2,8 @@ export const PROFILE = {
 	name: "Dawid Dao Xuan",
 	role: "Forward Deployed Engineer",
 	company: "Vercel",
-	city: "London",
 	tagline: "AI agents, software factories, Next.js e-commerce.",
-	lead: "Forward Deployed Engineer at Vercel, based in London.",
+	lead: "Forward Deployed Engineer at Vercel.",
 	portrait: "https://github.com/ddaoxuan.png",
 };
 

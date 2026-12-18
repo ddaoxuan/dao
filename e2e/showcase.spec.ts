@@ -273,17 +273,33 @@ test.describe("showcase pages", () => {
 		await expect(built.locator(".built-dir__readout")).toContainText(/^5,618 listings/);
 	});
 
-	test("the footer's preview options pick the agents shape, on home only", async ({ page }) => {
-		await page.goto(ROUTE);
+	test("the footer lists the background options on note and project pages only", async ({ page }) => {
+		for (const path of ["", "/projects", "/about", "/dump"]) {
+			await page.goto(`${ROUTE}${path}`);
+			await expect(page.getByRole("navigation", { name: "Preview options" }), path || "/").toHaveCount(0);
+		}
+		await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
 		const options = page.getByRole("navigation", { name: "Preview options" });
-		await options.getByRole("link", { name: "2", exact: true }).click();
-		await expect(page).toHaveURL(/\?glyph=2#focus$/);
-		await expect(options.getByRole("link", { name: "2", exact: true })).toHaveAttribute("aria-current", "true");
-		await page.goto(`${ROUTE}/projects`);
-		await expect(options).toHaveCount(0);
+		await options.getByRole("link", { name: "2 flow" }).click();
+		await expect(page).toHaveURL(/\?bg=2$/);
+		await expect(options.getByRole("link", { name: "2 flow" })).toHaveAttribute("aria-current", "true");
+	});
+
+	test("picking a category never moves the list: on a phone the names keep their place", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(ROUTE);
+		const filters = page.locator(".built-dir__filters button");
+		await filters.first().scrollIntoViewIfNeeded();
+		const boxes = () => filters.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width)]; }));
+		const before = await boxes();
+		for (const name of ["Software Development & IT", "Education & Information", "Business", "Marketing"]) {
+			await page.getByRole("button", { name: new RegExp(`^${name.replace("&", "\\&")}`) }).click();
+			expect(await boxes(), name).toEqual(before);
+		}
 	});
 
 	test("note and project pages offer the backgrounds; each one draws without errors or sideways scroll", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		for (const path of ["/dump/what-a-software-factory-is", "/projects/listedai"]) {
@@ -302,6 +318,17 @@ test.describe("showcase pages", () => {
 		expect(errors).toEqual([]);
 	});
 
+	test("phones and small tablets get no background at all: no canvas, nothing running", async ({ page }) => {
+		for (const width of [390, 820]) {
+			await page.setViewportSize({ width, height: 844 });
+			await page.goto(`${ROUTE}/dump/what-a-software-factory-is?bg=2`);
+			await expect(page.locator(".article__body")).toBeVisible();
+			await expect(page.locator(".backdrop"), `${width}`).toHaveCount(0);
+		}
+		await page.setViewportSize({ width: 1280, height: 844 });
+		await expect(page.locator(".backdrop canvas")).toHaveCount(1);
+	});
+
 	test("text blocks and rows carry no line numbers", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		for (const [path, selector] of [["/dump/what-a-software-factory-is", ".article__body > p"], ["/projects", ".list > li"]]) {
@@ -311,13 +338,15 @@ test.describe("showcase pages", () => {
 		}
 	});
 
-	test("no family ties anywhere, and the home About says nothing of the city", async ({ page, request }) => {
-		for (const path of ["/llms.txt", "/md", "/md/projects", "/md/about", "/md/projects/smakiazjisiemianowice", "/md/projects/places-visited"]) {
+	test("no family ties and no city anywhere: pages, Markdown, llms.txt and JSON-LD", async ({ page, request }) => {
+		for (const path of ["/llms.txt", "/md", "/md/projects", "/md/about", "/md/projects/vercel", "/md/projects/smakiazjisiemianowice", "/md/projects/places-visited"]) {
 			const text = await (await request.get(`${ROUTE}${path}`)).text();
-			expect(text, path).not.toMatch(/cousin|family|we’ve been/i);
+			expect(text, path).not.toMatch(/cousin|family|we’ve been|London/i);
 		}
-		await page.goto(ROUTE);
-		await expect(page.locator("#about")).not.toContainText("London");
+		for (const path of ["", "/about", "/projects/vercel"]) {
+			await page.goto(`${ROUTE}${path}`);
+			expect(await page.content(), path || "/").not.toContain("London");
+		}
 	});
 
 	test("/projects ends with a graveyard of unshipped things", async ({ page }) => {
@@ -325,6 +354,10 @@ test.describe("showcase pages", () => {
 		const graveyard = page.getByRole("region", { name: "Graveyard" });
 		await expect(graveyard).toBeVisible();
 		await expect(graveyard).toContainText("Things I started and never shipped.");
+		// Names only: no links, no pages of their own.
+		await expect(graveyard.locator(".graveyard li").first()).toHaveText("sfgrok");
+		expect(await graveyard.locator(".graveyard li").count()).toBeGreaterThan(5);
+		await expect(graveyard.locator("a")).toHaveCount(0);
 		const heads = await page.locator(".list-group__title").allTextContents();
 		expect(heads.at(-1)).toBe("Graveyard");
 	});
@@ -436,17 +469,11 @@ test.describe("narrow screens", () => {
 });
 
 test.describe("defaults", () => {
-	test("a bare URL gets the section heads and the software factory glyph", async ({ page }) => {
-		await page.goto(ROUTE);
-		await expect(page.locator(".frame-band").first()).toBeAttached();
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "5");
-	});
-
-	test("the glyph can be overridden", async ({ page }) => {
+	test("a bare URL gets the section heads and the software factory shape; ?glyph= is gone", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(`${ROUTE}?glyph=2`);
-		await expect(page.locator("#focus .focus__stick")).toHaveAttribute("data-glyph", "2");
+		await expect(page.locator(".frame-band").first()).toBeAttached();
+		await expect(page.locator("#focus .focus__stick")).not.toHaveAttribute("data-glyph");
 	});
 
 	test("the pillars param is gone: it changes nothing", async ({ page }) => {
@@ -464,19 +491,15 @@ test.describe("defaults", () => {
 });
 
 test.describe("frame and agent touches", () => {
-	for (const path of ["", "/projects", "/projects/smakiazjisiemianowice", "/about", "/dump", "/dump/what-a-software-factory-is"]) {
-		test(`${path || "/"} copies itself as Markdown`, async ({ page, context }) => {
-			await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	test("no page has a Copy as Markdown button; agents get Markdown by asking for it", async ({ page, request }) => {
+		for (const path of ["", "/projects", "/about", "/dump", "/dump/what-a-software-factory-is"]) {
 			await page.goto(`${ROUTE}${path}`);
-			const h1 = ((await page.getByRole("heading", { level: 1 }).textContent()) ?? "").replace(/\s+/g, " ").trim();
-			await page.getByRole("button", { name: "Copy as Markdown" }).click();
-			await expect(page.getByText("Copied as Markdown", { exact: true })).toBeVisible();
-			const markdown = await page.evaluate(() => navigator.clipboard.readText());
-			expect(markdown.length).toBeGreaterThan(100);
-			expect(markdown.startsWith("# ")).toBe(true);
-			expect(markdown.replace(/\s+/g, " ")).toContain(h1);
-		});
-	}
+			await expect(page.getByRole("button", { name: /markdown/i }), path || "/").toHaveCount(0);
+			const response = await request.get(`${ROUTE}${path}`, { headers: { Accept: "text/markdown" } });
+			expect(response.headers()["content-type"], path || "/").toContain("text/markdown");
+			expect((await response.text()).startsWith("# "), path || "/").toBe(true);
+		}
+	});
 
 	test("the footer points agents at llms.txt", async ({ page }) => {
 		for (const path of ["", "/dump"]) {

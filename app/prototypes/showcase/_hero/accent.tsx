@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
-import { bagShape, clamp01, ease, gaugeShape, graphShape, mulberry32, resolveGlyph, type Shape, tokenRgb } from "./shapes";
+import { bagShape, clamp01, ease, gaugeShape, graphShape, mulberry32, type Shape, tokenRgb } from "./shapes";
 
 /*
  * The small dot shapes beside the home sections after the hero.
@@ -29,7 +29,6 @@ const IN = 0.4;
 /** How far a dot bows off the straight line mid-flight, as a share of its trip. */
 const BEND = 0.22;
 
-const glyphParam = () => resolveGlyph(new URLSearchParams(window.location.search).get("glyph"));
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 function useMedia(query: string) {
@@ -44,7 +43,7 @@ function useMedia(query: string) {
 	);
 }
 
-function shapeOf(name: AccentShape, n: number, seed: number, glyph: number): Shape {
+function shapeOf(name: AccentShape, n: number, seed: number): Shape {
 	const rand = mulberry32(seed);
 	switch (name) {
 		case "bag":
@@ -52,7 +51,7 @@ function shapeOf(name: AccentShape, n: number, seed: number, glyph: number): Sha
 		case "gauge":
 			return gaugeShape(n, rand);
 		default:
-			return graphShape(n, rand, glyph);
+			return graphShape(n, rand);
 	}
 }
 
@@ -336,11 +335,9 @@ export function FocusFollower() {
 		const canvas = canvasRef.current;
 		const wrap = box?.closest(".focus");
 		if (!active || !box || !canvas || !wrap) return;
-		const glyph = glyphParam();
-		box.dataset.glyph = String(glyph);
 		const markers = Array.from(wrap.querySelectorAll<HTMLElement>("[data-accent-at]"));
 		const names = markers.map((m) => m.dataset.accentAt as AccentShape);
-		const shapes = new Map(names.map((name, i) => [name, shapeOf(name, DOTS, 7 + i, glyph)] as const));
+		const shapes = new Map(names.map((name, i) => [name, shapeOf(name, DOTS, 7 + i)] as const));
 		const end = wrap.querySelector<HTMLElement>("[data-accent-end]");
 		const above = (el: Element, at: number) => el.getBoundingClientRect().top < window.innerHeight * at;
 
@@ -394,9 +391,7 @@ export function FocusMark({ shape }: { shape: AccentShape }) {
 		const box = boxRef.current;
 		const canvas = canvasRef.current;
 		if (follow || !box || !canvas) return;
-		const glyph = glyphParam();
-		if (shape === "graph") box.dataset.glyph = String(glyph);
-		const dots = runDots(box, canvas, new Map([[shape, shapeOf(shape, DOTS, 3, glyph)]]), true);
+		const dots = runDots(box, canvas, new Map([[shape, shapeOf(shape, DOTS, 3)]]), true);
 		dots.show(shape);
 		return () => dots.destroy();
 	}, [follow, shape]);

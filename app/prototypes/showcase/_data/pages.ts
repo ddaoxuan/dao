@@ -1,4 +1,4 @@
-// Page copy shared by the rendered page and its Markdown twin (Copy as Markdown), so the two never drift.
+// Page copy shared by the rendered page and its Markdown twin (served to agents), so the two never drift.
 
 export const PROJECTS_PAGE = {
 	title: "Projects",
@@ -13,7 +13,7 @@ export const DUMP_PAGE = {
 export const ABOUT_PAGE = {
 	title: "About",
 	bio: [
-		"I’m a Forward Deployed Engineer at Vercel, based in London. I work with customer teams on AI agents, software factories and Next.js e-commerce.",
+		"I’m a Forward Deployed Engineer at Vercel. I work with customer teams on AI agents, software factories and Next.js e-commerce.",
 		"Before Vercel I was a senior frontend developer at Virgin Experience Days. I contribute to Blazity’s open-source enterprise-commerce, I built ListedAI, a directory of AI tools, and exited it, and on the side I run the website for a restaurant, Smaki Azji.",
 	],
 };

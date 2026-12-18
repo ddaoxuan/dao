@@ -9,7 +9,7 @@ test.describe("hero", () => {
 			const header = page.locator("header.hero");
 			await expect(header.getByRole("heading", { level: 1 })).toContainText("Dao Xuan");
 			await expect(header.getByText("AI agents, software factories, Next.js e-commerce.")).toBeVisible();
-			await expect(header.getByText("Forward Deployed Engineer at Vercel, based in London.")).toBeVisible();
+			await expect(header.getByText("Forward Deployed Engineer at Vercel.", { exact: true })).toBeVisible();
 			await expect(header.getByRole("link", { name: "GitHub", exact: true })).toBeVisible();
 			await context.close();
 		});
@@ -115,16 +115,6 @@ test.describe("hero", () => {
 		for (const lead of ["#agents-head + .focus__lead", "#commerce-head + .focus__lead", "#seo-head + .focus__line", "#perf-head + .focus__line"]) {
 			const text = (await page.locator(lead).boundingBox())!;
 			expect(accent.x + accent.width).toBeLessThanOrEqual(text.x);
-		}
-	});
-
-	test("?glyph=1..5 picks the agent glyph; anything else falls back to the default", async ({ page }) => {
-		await page.setViewportSize({ width: 390, height: 844 });
-		for (const [query, glyph] of [["", "5"], ["?glyph=1", "1"], ["?glyph=4", "4"], ["?glyph=5", "5"], ["?glyph=9", "5"]]) {
-			await page.goto(`${ROUTE}${query}`);
-			const mark = page.locator(".focus__mark[data-shape='graph']");
-			await mark.scrollIntoViewIfNeeded();
-			await expect(mark).toHaveAttribute("data-glyph", glyph);
 		}
 	});
 

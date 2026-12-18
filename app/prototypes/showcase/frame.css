@@ -63,15 +63,6 @@
 .sc .site-nav__home ~ [data-slot="navigation-menu-item"] [data-slot="navigation-menu-link"]::after { content: "/" / ""; }
 
 
-/* Copy as Markdown: a plain mono command, no box of its own. */
-.sc .topbar .copy-md {
-	font-family: var(--font-code);
-	font-size: 0.8125rem;
-	box-shadow: none;
-	/* No box, so it lines up with the prompt's left edge when it wraps under it. */
-	padding-inline: 0;
-}
-
 /* ---------- Section heads: man-page style, bold mono at the left margin, the body indented under them ---------- */
 
 .frame-band { position: relative; z-index: 1; background: var(--t-surface); }

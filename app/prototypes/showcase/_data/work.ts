@@ -13,7 +13,6 @@ export const WORK: WorkEntry[] = [
 		summary: "I work with customer teams on AI agents, software factories and Next.js e-commerce.",
 		facts: [
 			{ term: "Role", detail: "Forward Deployed Engineer" },
-			{ term: "Based in", detail: "London" },
 			{ term: "Focus", detail: "AI agents, software factories, Next.js e-commerce" },
 		],
 		context: [

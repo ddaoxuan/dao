@@ -9,7 +9,6 @@ import { formatShortDate } from "./_article/format";
 import { KIND_LABEL, feedOrder } from "./_data/dump";
 import { PROFILE, SAME_AS } from "./_data/profile";
 import { HOME_PAGE } from "./_data/pages";
-import { homeMarkdown } from "./_lib/markdown";
 import { SITE_URL, href } from "./_lib/site";
 
 const personLd = {
@@ -18,7 +17,6 @@ const personLd = {
 	name: PROFILE.name,
 	jobTitle: PROFILE.role,
 	worksFor: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-	address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
 	url: SITE_URL,
 	image: PROFILE.portrait,
 	knowsAbout: ["AI agents", "Software factories", "Agentic engineering", "Next.js", "E-commerce", "SEO", "Answer engine optimisation", "Web performance"],
@@ -29,7 +27,7 @@ export default function ShowcasePage() {
 	const latest = feedOrder().slice(0, 4);
 
 	return (
-		<Shell preview="home" markdown={homeMarkdown()}>
+		<Shell>
 			<JsonLd data={personLd} />
 
 			<Hero />

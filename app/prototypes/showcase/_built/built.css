@@ -54,6 +54,9 @@
 .built .built-dir__filters button:hover { color: var(--color-night-ink); border-color: var(--color-night-quiet); }
 .built .built-dir__filters button[aria-pressed="true"] { color: var(--color-signal); border-color: var(--color-signal); }
 .built .built-dir__filters button[aria-pressed="true"] span { font-weight: 700; }
+/* Each name keeps the width of its bold self, so picking one never re-wraps the list. */
+.built .built-dir__filters span[data-label] { display: inline-grid; }
+.built .built-dir__filters span[data-label]::after { content: attr(data-label); font-weight: 700; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; user-select: none; }
 .built .built-dir__field { grid-column: 1 / -1; }
 .built .built-dir__field canvas { width: 100%; height: clamp(300px, 31vw, 460px); }
 .built .built-dir__readout { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.5; color: var(--color-night-quiet); }

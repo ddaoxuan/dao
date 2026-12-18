@@ -9,7 +9,6 @@ import { ExternalLink } from "lucide-react";
 import { DUMP, KIND_LABEL, feedOrder, readingMinutes } from "../_data/dump";
 import type { DumpEntry } from "../_data/dump-types";
 import { BASE, absolute, href } from "../_lib/site";
-import { dumpMarkdown } from "../_lib/markdown";
 import { DUMP_PAGE } from "../_data/pages";
 
 export const metadata: Metadata = {
@@ -99,7 +98,7 @@ export default function DumpPage() {
 		],
 	};
 	return (
-		<Shell markdown={dumpMarkdown()}>
+		<Shell>
 			<JsonLd data={ld} />
 			<PageBar current="dump" />
 			<main id="main">

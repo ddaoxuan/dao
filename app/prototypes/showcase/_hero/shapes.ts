@@ -69,14 +69,6 @@ function fill(poly: V[], k: number, rand: () => number, out: V[]) {
 	for (let n = 0; n < k && pts.length; n++) out.push(pts.splice(Math.floor(rand() * pts.length), 1)[0]);
 }
 
-function inDisc(cx: number, cy: number, r: number, k: number, rand: () => number, out: V[]) {
-	for (let n = 0; n < k; n++) {
-		const a = rand() * Math.PI * 2;
-		const d = Math.sqrt(rand()) * r;
-		out.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d]);
-	}
-}
-
 function arc(cx: number, cy: number, r: number, from: number, to: number, steps = 24): V[] {
 	const p: V[] = [];
 	for (let i = 0; i <= steps; i++) {
@@ -149,93 +141,8 @@ function roundRect(x0: number, y0: number, x1: number, y1: number, r: number): V
 	];
 }
 
-/** An open arrowhead (a chevron) at tip, pointing along (dx, dy). */
-function head(tip: V, dx: number, dy: number, size: number, k: number, rand: () => number, out: V[]) {
-	const l = Math.hypot(dx, dy);
-	const [ux, uy] = [dx / l, dy / l];
-	const back: V = [tip[0] - ux * size, tip[1] - uy * size];
-	alongPath([[back[0] - uy * size * 0.75, back[1] + ux * size * 0.75], tip, [back[0] + uy * size * 0.75, back[1] - ux * size * 0.75]], k, rand, 0.03, out);
-}
-
-/** Glyph 1. The agent loop: think, act, observe, round again. Three nodes on a ring, an arrow on each leg. */
-function loopGlyph(n: number, rand: () => number): V[] {
-	const pts: V[] = [];
-	const [cx, cy, r] = [0, 0.05, 0.66];
-	const nodes = [-Math.PI / 2, Math.PI / 6, (Math.PI * 5) / 6];
-	const gap = 0.42;
-	nodes.forEach((a0, i) => {
-		const a1 = nodes[(i + 1) % 3] + (i === 2 ? Math.PI * 2 : 0);
-		alongPath(arc(cx, cy, r, a0 + gap, a1 - gap, 24), Math.round(n * 0.13), rand, 0.045, pts);
-		const end = a1 - gap;
-		head([cx + Math.cos(end) * r, cy + Math.sin(end) * r], -Math.sin(end), Math.cos(end), 0.16, Math.round(n * 0.05), rand, pts);
-	});
-	const each = Math.floor((n - pts.length) / 3);
-	nodes.forEach((a, i) => {
-		const k = i === 2 ? n - pts.length : each;
-		const [x, y] = [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
-		alongPath(arc(x, y, 0.2, 0, Math.PI * 2, 24), Math.round(k * 0.45), rand, 0.02, pts);
-		fill(arc(x, y, 0.15, 0, Math.PI * 2, 20), k - Math.round(k * 0.45), rand, pts);
-	});
-	return pts;
-}
-
-/** Glyph 2. A terminal: a window, a prompt, a cursor, and two short lines of tool output. */
-function terminalGlyph(n: number, rand: () => number): V[] {
-	const pts: V[] = [];
-	alongPath(roundRect(-0.88, -0.66, 0.88, 0.7, 0.14), Math.round(n * 0.4), rand, 0.035, pts);
-	alongPath([[-0.86, -0.36], [0.86, -0.36]], Math.round(n * 0.1), rand, 0.02, pts);
-	// The prompt, bold, and the block cursor after it.
-	alongPath([[-0.62, -0.14], [-0.32, 0.06], [-0.62, 0.26]], Math.round(n * 0.14), rand, 0.06, pts);
-	alongPath([[-0.62, 0.46], [-0.3, 0.46]], Math.round(n * 0.07), rand, 0.06, pts);
-	alongPath([[-0.16, 0.46], [0.5, 0.46]], Math.round(n * 0.1), rand, 0.06, pts);
-	fill([[0.1, -0.12], [0.3, -0.12], [0.3, 0.24], [0.1, 0.24]], n - pts.length, rand, pts);
-	return pts;
-}
-
-/** Glyph 3. A spec becomes a pull request: a page of lines, an arrow, the pull request mark. */
-function specGlyph(n: number, rand: () => number): V[] {
-	const pts: V[] = [];
-	// The page, with a folded corner and three lines of text.
-	alongPath([[-0.92, -0.62], [-0.52, -0.62], [-0.36, -0.46], [-0.36, 0.66], [-0.92, 0.66], [-0.92, -0.62]], Math.round(n * 0.26), rand, 0.035, pts);
-	for (const y of [-0.22, 0.04, 0.3]) alongPath([[-0.8, y], [y > 0.2 ? -0.62 : -0.48, y]], Math.round(n * 0.035), rand, 0.04, pts);
-	// The arrow.
-	alongPath([[-0.24, 0.02], [0.06, 0.02]], Math.round(n * 0.06), rand, 0.04, pts);
-	head([0.08, 0.02], 1, 0, 0.14, Math.round(n * 0.04), rand, pts);
-	// The pull request mark: a branch with two commits, and a line that comes back round to it.
-	const nodeAt = (x: number, y: number, k: number) => {
-		alongPath(arc(x, y, 0.13, 0, Math.PI * 2, 20), Math.round(k * 0.6), rand, 0.025, pts);
-		inDisc(x, y, 0.07, k - Math.round(k * 0.6), rand, pts);
-	};
-	alongPath([[0.36, -0.38], [0.36, 0.4]], Math.round(n * 0.08), rand, 0.04, pts);
-	alongPath([[0.8, 0.4], [0.8, -0.2], ...arc(0.62, -0.2, 0.18, 0, -Math.PI / 2, 8), [0.56, -0.38]], Math.round(n * 0.08), rand, 0.04, pts);
-	head([0.54, -0.38], -1, 0, 0.12, Math.round(n * 0.035), rand, pts);
-	const each = Math.floor((n - pts.length) / 3);
-	nodeAt(0.36, -0.52, each);
-	nodeAt(0.36, 0.54, each);
-	nodeAt(0.8, 0.54, n - pts.length);
-	return pts;
-}
-
-/** Glyph 4. A software factory: pull requests riding a belt, one after another, all one way. */
-function beltGlyph(n: number, rand: () => number): V[] {
-	const pts: V[] = [];
-	alongPath(roundRect(-0.9, 0.3, 0.9, 0.62, 0.16), Math.round(n * 0.3), rand, 0.03, pts);
-	for (const x of [-0.6, 0, 0.6]) alongPath(arc(x, 0.46, 0.06, 0, Math.PI * 2, 10), Math.round(n * 0.03), rand, 0.02, pts);
-	alongPath([[-0.7, -0.46], [0.78, -0.46]], Math.round(n * 0.08), rand, 0.035, pts);
-	head([0.8, -0.46], 1, 0, 0.14, Math.round(n * 0.04), rand, pts);
-	// Three boxes on the belt, each a pull request: an outline and a filled mark inside.
-	const each = Math.floor((n - pts.length) / 3);
-	[-0.6, 0, 0.6].forEach((x, i) => {
-		const k = i === 2 ? n - pts.length : each;
-		const box = roundRect(x - 0.22, -0.2, x + 0.22, 0.22, 0.05);
-		alongPath(box, Math.round(k * 0.62), rand, 0.03, pts);
-		fill([[x - 0.09, -0.05], [x + 0.09, -0.05], [x + 0.09, 0.11], [x - 0.09, 0.11]], k - Math.round(k * 0.62), rand, pts);
-	});
-	return pts;
-}
-
 /**
- * Glyph 5. The factory itself: a sawtooth-roofed shed with a smoking chimney and lit windows,
+ * The agents section's shape, a software factory: a sawtooth-roofed shed with a smoking chimney and lit windows,
  * and a pull request coming out of its door on a belt.
  */
 function factoryGlyph(n: number, rand: () => number): V[] {
@@ -265,17 +172,9 @@ function factoryGlyph(n: number, rand: () => number): V[] {
 	return pts;
 }
 
-export const GLYPHS = [loopGlyph, terminalGlyph, specGlyph, beltGlyph, factoryGlyph] as const;
-/** ?glyph=1..5 picks the agent glyph; DEFAULT_GLYPH is the one shown without it. */
-export const DEFAULT_GLYPH = 5;
-export function resolveGlyph(value: string | null | undefined): number {
-	const g = Number(value);
-	return Number.isInteger(g) && g >= 1 && g <= GLYPHS.length ? g : DEFAULT_GLYPH;
-}
-
-/** The agents section's shape: one of the glyphs above, bold, with few parts and one direction. */
-export function graphShape(n: number, rand: () => number, glyph = DEFAULT_GLYPH): Shape {
-	return finish(GLYPHS[glyph - 1](n, rand), n, rand);
+/** The agents section's shape: the software factory, bold, with few parts and one direction. */
+export function graphShape(n: number, rand: () => number): Shape {
+	return finish(factoryGlyph(n, rand), n, rand);
 }
 
 /** Web performance: a gauge, a strong rim, the fast end of the dial filled, the needle well into it. */

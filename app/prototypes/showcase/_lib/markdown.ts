@@ -1,4 +1,4 @@
-// Each page as Markdown, for the Copy as Markdown button. Built on the server from the same data the page renders.
+// Each page as Markdown, served to agents that ask for it (Accept: text/markdown) and under /md. Built on the server from the same data the page renders.
 
 import { GRAVEYARD } from "../_data/graveyard";
 import { KIND_LABEL, dumpBySlug, feedOrder, permalinkEntries } from "../_data/dump";
@@ -107,10 +107,9 @@ export function projectsMarkdown(): string {
 		list(STARTUPS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
 		"## Side projects",
 		list(SIDE_PROJECTS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
-		section(
-			"Graveyard",
-			GRAVEYARD.length ? list(GRAVEYARD.map((grave) => `${grave.name} (${grave.started}): ${grave.what} Stopped: ${grave.cause}`)) : null,
-		),
+		"## Graveyard",
+		"Things I started and never shipped.",
+		list(GRAVEYARD),
 	]);
 }
 
@@ -181,7 +180,7 @@ export function dumpEntryMarkdown(entry: DumpEntry): string {
 
 /**
  * The Markdown for a route below BASE, as segments ([] is home, ["dump", slug] a note), or null when there is none.
- * Serves content negotiation: the same document Copy as Markdown gives, for agents sending Accept: text/markdown.
+ * Serves content negotiation: each page as Markdown, for agents sending Accept: text/markdown.
  */
 export function markdownFor(segments: string[]): string | null {
 	const [section, slug, ...rest] = segments;

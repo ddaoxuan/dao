@@ -21,6 +21,8 @@ type Mode = Exclude<Backdrop, "0">;
 
 /** Pixels of air kept clear on each side of the reading column before dots start to show. */
 const PAD = 28;
+/** Below this the text fills the screen and there are no margins to fill, so nothing is drawn at all. */
+const WIDE = "(min-width: 60rem)";
 const REACH = 120;
 
 const smooth = (a: number, b: number, x: number) => {
@@ -203,18 +205,24 @@ export function Backdrop() {
 	const boxRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const [bg, setBg] = useState<Backdrop>("0");
+	const [wide, setWide] = useState(false);
 
 	useEffect(() => {
 		const given = new URLSearchParams(window.location.search).get("bg");
 		const found = BACKDROPS.find(([id]) => id === given);
 		if (found) setBg(found[0]);
+		const mql = window.matchMedia(WIDE);
+		const onChange = () => setWide(mql.matches);
+		onChange();
+		mql.addEventListener("change", onChange);
+		return () => mql.removeEventListener("change", onChange);
 	}, []);
 
 	useEffect(() => {
 		const box = boxRef.current;
 		const canvas = canvasRef.current;
 		const article = box?.closest(".article");
-		if (bg === "0" || !box || !canvas || !article) return;
+		if (bg === "0" || !wide || !box || !canvas || !article) return;
 		const rgb = (name: string) => `rgb(${tokenRgb(box, name).join(" ")})`;
 		// The text column: the body, or the head above it while the body is not yet on screen.
 		const column = (): [number, number] => {
@@ -224,9 +232,10 @@ export function Backdrop() {
 		};
 		const rail = () => article.querySelector(".toc")?.getBoundingClientRect() ?? null;
 		return run(canvas, bg, rgb("--color-quiet"), rgb("--color-accent"), column, rail);
-	}, [bg]);
+	}, [bg, wide]);
 
-	if (bg === "0") return null;
+	// No canvas, no loop and no listeners on phones and small tablets.
+	if (bg === "0" || !wide) return null;
 	return (
 		<div className="backdrop" data-bg={bg} ref={boxRef} aria-hidden="true">
 			<canvas className="backdrop__canvas" ref={canvasRef} />

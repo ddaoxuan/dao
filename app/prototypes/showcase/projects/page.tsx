@@ -10,7 +10,6 @@ import { OPEN_SOURCE, PROJECTS, SIDE_PROJECTS, STARTUPS } from "../_data/project
 import { StarBadge } from "../_components/star-badge";
 import { WORK } from "../_data/work";
 import { BASE, absolute, href } from "../_lib/site";
-import { projectsMarkdown } from "../_lib/markdown";
 import { PROJECTS_PAGE } from "../_data/pages";
 
 export const metadata: Metadata = {
@@ -63,7 +62,7 @@ export default function ProjectsPage() {
 		hasPart: [...WORK, ...PROJECTS].map((entry) => ({ "@type": "WebPage", name: entryTitle(entry), url: absolute(entryPath(entry)) })),
 	};
 	return (
-		<Shell markdown={projectsMarkdown()}>
+		<Shell>
 			<JsonLd data={ld} />
 			<PageBar current="projects" />
 			<main id="main">
@@ -104,34 +103,11 @@ export default function ProjectsPage() {
 					<section className="list-group" aria-labelledby="graveyard-head">
 						<h2 id="graveyard-head" className="list-group__title">Graveyard</h2>
 						<p className="list-group__lead">Things I started and never shipped.</p>
-						<ol className="list">
-							{GRAVEYARD.length ? (
-								GRAVEYARD.map((grave) => (
-									<li key={grave.name}>
-										<div className="list-row list-row--grave">
-											<span className="list-row__when">{grave.started}</span>
-											<span className="list-row__main">
-												<span className="list-row__title">
-													{grave.href ? (
-														<a href={grave.href} target="_blank" rel="noopener noreferrer">
-															{grave.name}
-														</a>
-													) : (
-														grave.name
-													)}
-												</span>
-												<span className="list-row__summary">{grave.what}</span>
-												<span className="list-row__cause">{grave.cause}</span>
-											</span>
-										</div>
-									</li>
-								))
-							) : (
-								<li className="list-row list-row--grave">
-									<span className="fill">To come: the name, the year, what it was for and why it stopped</span>
-								</li>
-							)}
-						</ol>
+						<ul className="graveyard">
+							{GRAVEYARD.map((name) => (
+								<li key={name}>{name}</li>
+							))}
+						</ul>
 					</section>
 				</div>
 			</main>

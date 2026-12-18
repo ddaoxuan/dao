@@ -9,12 +9,11 @@ import { PROFILE, SAME_AS } from "../_data/profile";
 import { WORK } from "../_data/work";
 import portrait from "../_images/portrait.jpg";
 import { BASE, SITE_URL, absolute, href } from "../_lib/site";
-import { aboutMarkdown } from "../_lib/markdown";
 import { ABOUT_PAGE } from "../_data/pages";
 
 export const metadata: Metadata = {
 	title: "About",
-	description: "Forward Deployed Engineer at Vercel, based in London. AI agents, software factories, Next.js e-commerce.",
+	description: "Forward Deployed Engineer at Vercel. AI agents, software factories, Next.js e-commerce.",
 	alternates: { canonical: `${BASE}/about` },
 	openGraph: { title: "About Dawid Dao Xuan", url: `${BASE}/about`, type: "profile" },
 };
@@ -29,7 +28,6 @@ export default function AboutPage() {
 			name: PROFILE.name,
 			jobTitle: PROFILE.role,
 			worksFor: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-			address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
 			url: SITE_URL,
 			image: PROFILE.portrait,
 			knowsAbout: ["AI agents", "Software factories", "Agentic engineering", "Next.js", "E-commerce", "Web performance"],
@@ -38,7 +36,7 @@ export default function AboutPage() {
 	};
 
 	return (
-		<Shell markdown={aboutMarkdown()}>
+		<Shell>
 			<JsonLd data={ld} />
 			<PageBar current="about" />
 			<main id="main">

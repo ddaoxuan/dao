@@ -174,7 +174,7 @@ export function Directory({ total, categories, start }: { total: number; categor
 								pickRef.current(next);
 							}}
 						>
-							<span>{category.name}</span>
+							<span data-label={category.name}>{category.name}</span>
 							<b>{number(category.count)}</b>
 						</button>
 					</li>

@@ -22,7 +22,6 @@ import {
 } from "../../_data/entries";
 import type { Shot } from "../../_data/types";
 import { BASE, absolute, href } from "../../_lib/site";
-import { entryMarkdown } from "../../_lib/markdown";
 
 type Params = Promise<{ slug: string }>;
 
@@ -193,7 +192,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 	);
 
 	return (
-		<Shell preview="article" markdown={entryMarkdown(entry)}>
+		<Shell preview>
 			<JsonLd data={jsonLd(entry)} />
 			<PageBar current="projects" />
 			<Article

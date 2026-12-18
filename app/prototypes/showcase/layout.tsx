@@ -9,7 +9,7 @@ import "./frame.css";
 
 const title = "Dawid Dao Xuan";
 const description =
-	"Forward Deployed Engineer at Vercel, based in London. AI agents, software factories, Next.js e-commerce.";
+	"Forward Deployed Engineer at Vercel. AI agents, software factories, Next.js e-commerce.";
 
 export const metadata: Metadata = {
 	title,
