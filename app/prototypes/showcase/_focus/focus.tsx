@@ -2,7 +2,6 @@ import { Button } from "@ui-sdk/react/button";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-
 import { type AccentShape, FocusFollower, FocusMark } from "../_hero/accent";
 import { FOCUS, WEB_TOPICS as WEB, type WebTopic } from "../_data/focus";
 import { PROJECTS } from "../_data/projects";
@@ -47,8 +46,8 @@ function Sec({
 
 /**
  * The home sections after the hero, in order: AI agents and software factories, Next.js
- * e-commerce, then SEO, AEO and web performance. Text on the right; on wide screens the hero's
- * dots follow in the left column as each section's own finished shape.
+ * e-commerce, then SEO, AEO and web performance (one run under one gauge). Text on the right; on wide
+ * screens the hero's dots follow in the left column as each section's own finished shape.
  */
 export function Focus() {
 	return (
@@ -82,13 +81,14 @@ export function Focus() {
 			</Sec>
 
 			<div className="focus__run" role="region" aria-labelledby="web-head">
-				{/* The run's heading belongs to its first topic: the follower turns to that shape here. */}
-				<span className="focus__at" data-accent-at={WEB[0].shape} />
+				{/* One shape, the gauge, for the whole run: its rows are text only. */}
+				<span className="focus__at" data-accent-at="gauge" />
 				<div className="container focus__runhead">
+					<FocusMark shape="gauge" />
 					<h2 id="web-head">{FOCUS.webTitle}</h2>
 				</div>
 				{WEB.map((topic, i) => (
-					<Sec key={topic.id} shape={topic.shape} labelledBy={`${topic.id}-head`} end={i === WEB.length - 1} marker={i > 0} compact>
+					<Sec key={topic.id} labelledBy={`${topic.id}-head`} end={i === WEB.length - 1} compact>
 						<h3 id={`${topic.id}-head`}>
 							{topic.title}
 							{topic.aside ? <span className="focus__aside">{topic.aside}</span> : null}

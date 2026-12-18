@@ -290,11 +290,11 @@ test.describe("showcase pages", () => {
 			await page.goto(`${ROUTE}${path}`);
 			await expect(page.locator(".backdrop")).toHaveCount(0);
 			const options = page.getByRole("navigation", { name: "Preview options" });
-			await expect(options.getByRole("link")).toHaveText(["0 plain", "1 dot grid", "2 halftone margins", "3 dotted contours", "4 cursor field"]);
+			await expect(options.getByRole("link")).toHaveText(["0 plain", "1 drift", "2 flow", "3 stipple", "4 depth"]);
 			for (const bg of ["1", "2", "3", "4"]) {
 				await page.goto(`${ROUTE}${path}?bg=${bg}`);
 				await expect(page.locator(".backdrop")).toHaveAttribute("data-bg", bg);
-				if (bg === "2" || bg === "3") await expect(page.locator(".backdrop")).toHaveCSS("background-image", /^url\(/);
+				await expect(page.locator(".backdrop canvas")).toHaveCount(1);
 				const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
 				expect(widths[0]).toBeLessThanOrEqual(widths[1]);
 			}

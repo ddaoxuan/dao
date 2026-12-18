@@ -278,21 +278,6 @@ export function graphShape(n: number, rand: () => number, glyph = DEFAULT_GLYPH)
 	return finish(GLYPHS[glyph - 1](n, rand), n, rand);
 }
 
-/** SEO: a magnifier over three lines of results, the first one longer and bolder. */
-export function searchShape(n: number, rand: () => number): Shape {
-	const pts: V[] = [];
-	const [cx, cy, r] = [-0.12, -0.14, 0.5];
-	alongPath(arc(cx, cy, r, 0, Math.PI * 2, 48), Math.round(n * 0.34), rand, 0.035, pts);
-	alongPath(arc(cx, cy, r - 0.1, 0, Math.PI * 2, 40), Math.round(n * 0.12), rand, 0.02, pts);
-	// The handle: thick, out to the lower right.
-	for (const o of [-0.05, 0, 0.05]) alongPath([[cx + 0.38 + o, cy + 0.38 - o], [0.78 + o, 0.8 - o]], Math.round(n * 0.07), rand, 0.025, pts);
-	// Result lines inside the lens.
-	alongPath([[-0.42, -0.26], [0.16, -0.26]], Math.round(n * 0.08), rand, 0.05, pts);
-	alongPath([[-0.42, -0.08], [0.06, -0.08]], Math.round(n * 0.05), rand, 0.03, pts);
-	alongPath([[-0.42, 0.08], [-0.04, 0.08]], n - pts.length, rand, 0.03, pts);
-	return finish(pts, n, rand);
-}
-
 /** Web performance: a gauge, a strong rim, the fast end of the dial filled, the needle well into it. */
 export function gaugeShape(n: number, rand: () => number): Shape {
 	const pts: V[] = [];

@@ -51,13 +51,13 @@
 .focus__aside { font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; color: var(--color-quiet); white-space: nowrap; }
 .focus__line { color: var(--color-ink-2); max-width: 44ch; }
 
-/* One heading for the run, then a compact row per topic; SEO and web performance have their own shape, AEO is text only. */
+/* One heading for the run beside one shape, the gauge, then a compact text row per topic. */
 .focus__run { position: relative; margin-top: var(--space-3xl); }
-.focus__runhead { padding-bottom: var(--space-sm); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 var(--gap-columns); }
-.focus__runhead h2 { text-wrap: balance; grid-column: 2; font-size: var(--text-section); line-height: 0.96; letter-spacing: -0.045em; max-width: 14ch; }
+.focus__runhead { padding-bottom: var(--space-sm); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-sm) var(--gap-columns); align-items: start; }
+.focus__runhead h2 { text-wrap: balance; grid-column: 2; grid-row: 1; font-size: var(--text-section); line-height: 0.96; letter-spacing: -0.045em; max-width: 14ch; }
 .focus__sec--compact + .focus__sec--compact,
 .focus__runhead + .focus__sec--compact { margin-top: 0; }
-.focus__sec--compact .focus__grid { min-height: 13rem; align-items: center; }
+.focus__sec--compact .focus__grid { min-height: 0; align-items: start; }
 .focus__sec--compact .focus__text { gap: var(--space-sm); padding-block: var(--space-xl); border-bottom: 1px solid var(--color-rule); }
 .focus__sec--compact:last-of-type .focus__text { border-bottom: 0; }
 .focus__sec--compact h3 { font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.02em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); }
@@ -72,13 +72,18 @@
 	.focus__rail { display: none; }
 	.focus__sec + .focus__sec, .focus__run { margin-top: var(--space-2xl); }
 	.focus__runhead { grid-template-columns: minmax(0, 1fr); }
-	.focus__runhead h2 { grid-column: 1; }
+	.focus__runhead { padding-bottom: var(--space-lg); }
+	.focus__runhead h2 { grid-column: 1; grid-row: 2; }
 	.focus__sec--compact .focus__grid { min-height: 0; }
 	.focus__sec--compact .focus__text { padding-block: 0 var(--space-lg); }
-	.focus__sec--compact .focus__mark { width: 4rem; }
 	.focus__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); min-height: 0; }
 	.focus__text { grid-column: 1; grid-row: 2; }
-	/* A text-only row (AEO): no empty shape row above its heading. */
+	/* The run's text-only rows: no empty shape row above their headings. */
 	.focus__grid:not(:has(.focus__mark)) .focus__text { grid-row: 1; }
 	.focus__mark { grid-column: 1; grid-row: 1; justify-self: start; width: 5.5rem; margin-left: calc(var(--space-xs) * -1); visibility: visible; }
+}
+
+/* While the follower draws the gauge in the side column, the run's own still gauge takes no room. */
+@media (min-width: 40.01rem) and (prefers-reduced-motion: no-preference) {
+	.focus__runhead .focus__mark { display: none; }
 }

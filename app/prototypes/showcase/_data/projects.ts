@@ -68,12 +68,11 @@ export const PROJECTS: ProjectEntry[] = [
 		group: "side",
 		label: "Side project",
 		title: "Smaki Azji",
-		summary: "The website for a Thai and Vietnamese restaurant in Poland. I built it and run it.",
+		summary: "The website for a Thai and Vietnamese restaurant in Poland.",
 		period: null,
 		tone: "field",
 		facts: [
 			{ term: "Site", detail: "smakiazjisiemianowice.pl" },
-			{ term: "Ownership", detail: "Built and run end to end" },
 			{ term: "Language", detail: "Polish" },
 		],
 		context: [

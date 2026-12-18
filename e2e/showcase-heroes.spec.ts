@@ -92,7 +92,7 @@ test.describe("hero", () => {
 		for (const [head, shape, text] of [
 			["#agents-head", "graph", "#agents-head + .focus__lead"],
 			["#commerce-head", "bag", "#commerce-head + .focus__lead"],
-			["#seo-head", "search", "#seo-head + .focus__line"],
+			["#seo-head", "gauge", "#seo-head + .focus__line"],
 			["#perf-head", "gauge", "#perf-head + .focus__line"],
 		]) {
 			await scrollTo(head, 0.45);
@@ -148,8 +148,7 @@ test.describe("hero", () => {
 		for (const [shape, head] of [
 			["graph", "#agents-head"],
 			["bag", "#commerce-head"],
-			["search", "#seo-head"],
-			["gauge", "#perf-head"],
+			["gauge", "#web-head"],
 		]) {
 			const mark = page.locator(`.focus__mark[data-shape='${shape}']`);
 			await mark.scrollIntoViewIfNeeded();

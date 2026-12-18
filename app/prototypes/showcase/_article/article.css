@@ -189,18 +189,7 @@ ol.prose-list { list-style: decimal; }
 	inset: 0;
 	z-index: -1;
 	pointer-events: none;
-	/* Clips the fixed canvas of the cursor field to the article, so it never draws over the bar or the footer. */
+	/* Clips the fixed canvas to the article, so the dots never draw over the bar or the footer. */
 	clip-path: inset(0);
-	background-repeat: repeat-y;
-	background-position: top center;
-	background-size: 100% auto;
-	mask-image: linear-gradient(to bottom, #000 calc(100% - 320px), transparent);
 }
-.backdrop[data-bg="1"] {
-	background-image: radial-gradient(circle, var(--color-rule) 1.1px, transparent 1.6px);
-	background-size: 22px 22px;
-	background-repeat: repeat;
-	background-position: 11px 11px;
-}
-.backdrop[data-bg="3"] { opacity: 0.45; }
 .backdrop__canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }

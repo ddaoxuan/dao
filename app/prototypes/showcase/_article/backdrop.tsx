@@ -2,163 +2,200 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { tokenRgb } from "../_hero/shapes";
+import { mulberry32, tokenRgb } from "../_hero/shapes";
 
-/** Prototype: ?bg= picks the paper behind notes and project pages. Remove the losers once one is picked. */
+/**
+ * Prototype: ?bg= picks the particles behind notes and project pages, in the hero's language:
+ * small quiet dots with a few in the accent, parting around the pointer, never over the text.
+ * Remove the losers once one is picked.
+ */
 export const BACKDROPS = [
 	["0", "plain"],
-	["1", "dot grid"],
-	["2", "halftone margins"],
-	["3", "dotted contours"],
-	["4", "cursor field"],
+	["1", "drift"],
+	["2", "flow"],
+	["3", "stipple"],
+	["4", "depth"],
 ] as const;
 type Backdrop = (typeof BACKDROPS)[number][0];
+type Mode = Exclude<Backdrop, "0">;
 
-const PITCH = 22;
-/** Half the reading column plus a little air: the patterns stay out of the text. */
-const COLUMN = 360;
+/** Pixels of air kept clear on each side of the reading column before dots start to show. */
+const PAD = 28;
+const REACH = 120;
 
 const smooth = (a: number, b: number, x: number) => {
 	const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
 	return t * t * (3 - 2 * t);
 };
+const wrap = (v: number, max: number) => ((v % max) + max) % max;
 
-/** A tile of the page's width, drawn once and repeated down the page as a background image. */
-function tile(width: number, height: number, ink: string, draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void) {
-	const dpr = Math.min(window.devicePixelRatio || 1, 2);
-	const canvas = document.createElement("canvas");
-	canvas.width = Math.round(width * dpr);
-	canvas.height = Math.round(height * dpr);
-	const ctx = canvas.getContext("2d");
-	if (!ctx) return "";
-	ctx.scale(dpr, dpr);
-	ctx.fillStyle = ink;
-	draw(ctx, width, height);
-	return `url(${canvas.toDataURL("image/png")})`;
-}
-
-/** Dots that grow from nothing beside the text to a coarse halftone at the page's edges. */
-function halftone(ctx: CanvasRenderingContext2D, w: number, h: number) {
-	const cx = w / 2;
-	ctx.beginPath();
-	for (let y = PITCH / 2; y < h; y += PITCH)
-		for (let x = PITCH / 2; x < w; x += PITCH) {
-			const r = 4.2 * smooth(COLUMN, COLUMN + 380, Math.abs(x - cx)) ** 1.4;
-			if (r < 0.35) continue;
-			ctx.moveTo(x + r, y);
-			ctx.arc(x, y, r, 0, Math.PI * 2);
-		}
-	ctx.fill();
-}
-
-/** A contour map in dots: a smooth field that repeats every tile, so the tiles meet without a seam. */
-function contours(ctx: CanvasRenderingContext2D, w: number, h: number) {
-	const waves = [
-		[0.0061, 2, 0.4, 1],
-		[0.0037, 1, 2.1, 0.8],
-		[0.0094, 3, 4.4, 0.45],
-		[0.0023, 4, 1.3, 0.35],
-	];
-	const field = (x: number, y: number) =>
-		waves.reduce((sum, [kx, m, phase, amp]) => sum + amp * Math.sin(kx * x + (Math.PI * 2 * m * y) / h + phase), 0);
-	const cx = w / 2;
-	const step = 2;
-	const levels = 3.2;
-	const index: number[] = [];
-	ctx.beginPath();
-	for (let y = 0; y < h; y += step)
-		for (let x = 0; x < w; x += step) {
-			const v = field(x, y) * levels;
-			// Distance to the nearest contour in pixels: how far off the level, over how steep the field is here.
-			const gx = (field(x + 1, y) - field(x - 1, y)) * levels * 0.5;
-			const gy = (field(x, y + 1) - field(x, y - 1)) * levels * 0.5;
-			const off = Math.abs(v - Math.round(v)) / Math.max(1e-4, Math.hypot(gx, gy));
-			if (off > 0.7) continue;
-			// Fewer lines beside the text: there, only every other level.
-			const level = Math.round(v);
-			const margin = smooth(COLUMN - 40, COLUMN + 160, Math.abs(x - cx));
-			if (margin < 0.5 && level % 2 !== 0) continue;
-			const r = level % 4 === 0 ? 1.05 : 0.7;
-			index.push(x, y, r * (0.55 + 0.45 * margin));
-		}
-	for (let i = 0; i < index.length; i += 3) {
-		ctx.moveTo(index[i] + index[i + 2], index[i + 1]);
-		ctx.arc(index[i], index[i + 1], index[i + 2], 0, Math.PI * 2);
-	}
-	ctx.fill();
-}
-
-/** A fixed grid of fine dots; the ones near the pointer swell and take the accent. */
-function cursorField(canvas: HTMLCanvasElement, quiet: string, signal: string) {
+function run(canvas: HTMLCanvasElement, mode: Mode, ink: string, signal: string, column: () => [number, number], keepClear: () => DOMRect | null) {
 	const ctx = canvas.getContext("2d");
 	if (!ctx) return () => {};
 	const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	const reach = 150;
-	let raf = 0;
+	const rand = mulberry32(11);
+	let w = 0;
+	let h = 0;
+	let n = 0;
+	// Per dot: where it lives (x, and y on a strip one screen tall that scrolls past), its drift,
+	// how far the pointer has pushed it, its depth, size and colour.
+	let x = new Float32Array(0);
+	let y = new Float32Array(0);
+	let phase = new Float32Array(0);
+	let ox = new Float32Array(0);
+	let oy = new Float32Array(0);
+	let depth = new Float32Array(0);
+	let size = new Float32Array(0);
+	let warm = new Uint8Array(0);
 	let mx = -9999;
 	let my = -9999;
-	const draw = () => {
-		raf = 0;
+	let raf = 0;
+	let last = 0;
+
+	/** How much a dot at screen x shows: nothing over the text, fading in beside it, full in the margins. */
+	const shows = (px: number) => {
+		const [left, right] = column();
+		const out = px < left ? left - px : px > right ? px - right : -1;
+		return out < 0 ? 0 : smooth(PAD, PAD + (mode === "3" ? 420 : 180), out);
+	};
+
+	const seed = () => {
 		const dpr = Math.min(window.devicePixelRatio || 1, 2);
-		const w = canvas.clientWidth;
-		const h = canvas.clientHeight;
-		if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
-		if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
+		w = canvas.clientWidth;
+		h = canvas.clientHeight;
+		canvas.width = Math.round(w * dpr);
+		canvas.height = Math.round(h * dpr);
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-		ctx.clearRect(0, 0, w, h);
-		// The grid is pinned to the page, so it scrolls with the text.
-		const oy = -(window.scrollY % PITCH);
-		const lit: [number, number, number][] = [];
-		ctx.fillStyle = quiet;
-		ctx.beginPath();
-		for (let y = oy + PITCH / 2; y < h; y += PITCH)
-			for (let x = PITCH / 2; x < w; x += PITCH) {
-				const d = Math.hypot(x - mx, y - my);
-				const k = d < reach ? (1 - d / reach) ** 2 : 0;
-				if (k > 0.25) {
-					lit.push([x, y, 0.8 + k * 2.2]);
-					continue;
-				}
-				const r = 0.8 + k * 2.2;
-				ctx.moveTo(x + r, y);
-				ctx.arc(x, y, r, 0, Math.PI * 2);
-			}
-		ctx.fill();
-		ctx.fillStyle = signal;
-		ctx.beginPath();
-		for (const [x, y, r] of lit) {
-			ctx.moveTo(x + r, y);
-			ctx.arc(x, y, r, 0, Math.PI * 2);
+		const per = { "1": 2600, "2": 1500, "3": 420, "4": 2000 }[mode];
+		const want = Math.round((w * h) / per);
+		const xs: number[] = [];
+		for (let tries = 0; xs.length < want * 2 && tries < want * 40; tries++) {
+			const px = rand() * w;
+			// The stipple thickens towards the page edges, like the shading in the portrait.
+			const keep = mode === "3" ? shows(px) ** 1.6 : shows(px) > 0.02 ? 1 : 0;
+			if (rand() < keep) xs.push(px, rand() * h);
 		}
-		ctx.fill();
+		n = xs.length / 2;
+		x = new Float32Array(n);
+		y = new Float32Array(n);
+		phase = new Float32Array(n);
+		ox = new Float32Array(n);
+		oy = new Float32Array(n);
+		depth = new Float32Array(n);
+		size = new Float32Array(n);
+		warm = new Uint8Array(n);
+		for (let i = 0; i < n; i++) {
+			x[i] = xs[i * 2];
+			y[i] = xs[i * 2 + 1];
+			phase[i] = rand() * Math.PI * 2;
+			depth[i] = mode === "4" ? 0.25 + rand() * 0.75 : 1;
+			size[i] = mode === "3" ? 0.7 + rand() * 0.5 : mode === "4" ? 0.6 + depth[i] * 1.5 : 0.8 + rand() * 0.7;
+			warm[i] = rand() < 0.06 ? 1 : 0;
+		}
+	};
+
+	const frame = (now: number) => {
+		raf = 0;
+		const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+		last = now;
+		const t = now / 1000;
+		const scroll = window.scrollY;
+		// Drift and flow ride the page a little slower than the text; the stipple is pinned to it; depth layers it.
+		const parallax = { "1": 0.35, "2": 0.5, "3": 1, "4": 1 }[mode];
+		const ease = still ? 1 : 1 - Math.exp(-dt * 6);
+		// Boxes of text beside the column (the On this page list) stay clear too.
+		const clear = keepClear();
+		const sx = new Float32Array(n);
+		const sy = new Float32Array(n);
+		const alpha = new Float32Array(n);
+		for (let i = 0; i < n; i++) {
+			if (dt > 0 && !still) {
+				if (mode === "1") {
+					x[i] += Math.sin(t * 0.21 + phase[i]) * 6 * dt;
+					y[i] += (Math.cos(t * 0.17 + phase[i] * 1.3) * 5 - 2) * dt;
+				} else if (mode === "2") {
+					const a = Math.sin(x[i] * 0.0042 + t * 0.06) + Math.cos(y[i] * 0.0051 - t * 0.04) * 1.4;
+					x[i] += Math.cos(a) * 16 * dt;
+					y[i] += Math.sin(a) * 16 * dt;
+				} else {
+					x[i] += Math.sin(t * 0.5 + phase[i]) * 0.6 * dt;
+					y[i] += Math.cos(t * 0.4 + phase[i]) * 0.6 * dt;
+				}
+				x[i] = wrap(x[i], w);
+			}
+			const px = x[i];
+			const py = wrap(y[i] - scroll * parallax * depth[i], h + 40) - 20;
+			// The pointer parts them, as it parts the face in the hero.
+			let tx = 0;
+			let ty = 0;
+			const dx = px - mx;
+			const dy = py - my;
+			const d = Math.hypot(dx, dy);
+			if (d < REACH && d > 0.01) {
+				const k = (1 - d / REACH) ** 2 * 34;
+				tx = (dx / d) * k;
+				ty = (dy / d) * k;
+			}
+			ox[i] += (tx - ox[i]) * ease;
+			oy[i] += (ty - oy[i]) * ease;
+			sx[i] = px + ox[i];
+			sy[i] = py + oy[i];
+			alpha[i] = clear && px > clear.left - 20 && px < clear.right + 20 && py > clear.top - 20 && py < clear.bottom + 20 ? 0 : shows(px);
+		}
+		ctx.clearRect(0, 0, w, h);
+		for (let pass = 0; pass < 2; pass++) {
+			ctx.fillStyle = pass ? signal : ink;
+			// Three strengths, so the dots fade in beside the text without a fill per dot.
+			for (const [from, to, strength] of [[0.02, 0.45, 0.35], [0.45, 0.85, 0.7], [0.85, 2, 1]]) {
+				ctx.globalAlpha = strength * (pass ? 0.9 : 0.75);
+				ctx.beginPath();
+				for (let i = 0; i < n; i++) {
+					if (warm[i] !== pass || alpha[i] < from || alpha[i] >= to) continue;
+					const r = size[i] * (pass ? 1.25 : 1);
+					ctx.moveTo(sx[i] + r, sy[i]);
+					ctx.arc(sx[i], sy[i], r, 0, Math.PI * 2);
+				}
+				ctx.fill();
+			}
+		}
+		ctx.globalAlpha = 1;
+		if (!still && !document.hidden) raf = requestAnimationFrame(frame);
 	};
 	const ask = () => {
-		if (!raf) raf = requestAnimationFrame(draw);
+		if (!raf) raf = requestAnimationFrame(frame);
 	};
 	const onMove = (e: PointerEvent) => {
 		if (e.pointerType !== "mouse") return;
-		const rect = canvas.getBoundingClientRect();
-		mx = e.clientX - rect.left;
-		my = e.clientY - rect.top;
+		mx = e.clientX;
+		my = e.clientY;
 		ask();
 	};
 	const onLeave = () => {
 		mx = my = -9999;
 		ask();
 	};
-	draw();
+	const onResize = () => {
+		seed();
+		ask();
+	};
+	const onVisible = () => {
+		last = 0;
+		ask();
+	};
+	seed();
+	ask();
+	window.addEventListener("resize", onResize);
 	window.addEventListener("scroll", ask, { passive: true });
-	window.addEventListener("resize", ask);
-	if (!still) {
-		window.addEventListener("pointermove", onMove, { passive: true });
-		document.documentElement.addEventListener("pointerleave", onLeave);
-	}
+	window.addEventListener("pointermove", onMove, { passive: true });
+	document.documentElement.addEventListener("pointerleave", onLeave);
+	document.addEventListener("visibilitychange", onVisible);
 	return () => {
 		cancelAnimationFrame(raf);
+		window.removeEventListener("resize", onResize);
 		window.removeEventListener("scroll", ask);
-		window.removeEventListener("resize", ask);
 		window.removeEventListener("pointermove", onMove);
 		document.documentElement.removeEventListener("pointerleave", onLeave);
+		document.removeEventListener("visibilitychange", onVisible);
 	};
 }
 
@@ -175,35 +212,24 @@ export function Backdrop() {
 
 	useEffect(() => {
 		const box = boxRef.current;
-		if (!box || bg === "0" || bg === "1") return;
+		const canvas = canvasRef.current;
+		const article = box?.closest(".article");
+		if (bg === "0" || !box || !canvas || !article) return;
 		const rgb = (name: string) => `rgb(${tokenRgb(box, name).join(" ")})`;
-		if (bg === "4") {
-			const canvas = canvasRef.current;
-			return canvas ? cursorField(canvas, rgb("--color-rule"), rgb("--color-accent")) : undefined;
-		}
-		const paint = () => {
-			const width = box.clientWidth;
-			box.style.backgroundImage = bg === "2" ? tile(width, PITCH * 8, rgb("--color-rule"), halftone) : tile(width, 960, rgb("--color-quiet"), contours);
+		// The text column: the body, or the head above it while the body is not yet on screen.
+		const column = (): [number, number] => {
+			const body = article.querySelector(".article__body") ?? article.querySelector(".article__head");
+			const r = body?.getBoundingClientRect();
+			return r ? [r.left, r.right] : [0, 0];
 		};
-		paint();
-		let last = box.clientWidth;
-		const ro = new ResizeObserver(() => {
-			if (box.clientWidth !== last) {
-				last = box.clientWidth;
-				paint();
-			}
-		});
-		ro.observe(box);
-		return () => {
-			ro.disconnect();
-			box.style.backgroundImage = "";
-		};
+		const rail = () => article.querySelector(".toc")?.getBoundingClientRect() ?? null;
+		return run(canvas, bg, rgb("--color-quiet"), rgb("--color-accent"), column, rail);
 	}, [bg]);
 
 	if (bg === "0") return null;
 	return (
 		<div className="backdrop" data-bg={bg} ref={boxRef} aria-hidden="true">
-			{bg === "4" ? <canvas className="backdrop__canvas" ref={canvasRef} /> : null}
+			<canvas className="backdrop__canvas" ref={canvasRef} />
 		</div>
 	);
 }

@@ -11,16 +11,16 @@ import { expect, type Page, test } from "@playwright/test";
  */
 
 const ROUTE = "/prototypes/showcase";
-/** Each heading and the shape beside it. AEO is a text-only row: the magnifier stays. */
+/** Each heading and the shape beside it. The SEO, AEO and performance run shares one gauge. */
 const SECTIONS = [
 	["#agents-head", "graph"],
 	["#commerce-head", "bag"],
-	["#web-head", "search"],
-	["#seo-head", "search"],
-	["#aeo-head", "search"],
+	["#web-head", "gauge"],
+	["#seo-head", "gauge"],
+	["#aeo-head", "gauge"],
 	["#perf-head", "gauge"],
 ] as const;
-const ALLOWED = new Set(["none", "graph", "bag", "search", "gauge"]);
+const ALLOWED = new Set(["none", "graph", "bag", "gauge"]);
 /** The furthest a dot may move in one frame, in shape units (the shape spans -1..1): anything more is a jump. */
 const MAX_STEP = 0.35;
 
@@ -115,13 +115,15 @@ test.describe("the follower at 1440", () => {
 		expectNoJumps(await samples(page));
 	});
 
-	test("the AEO row is text only: no shape of its own, no marker", async ({ page }) => {
+	test("the SEO, AEO and performance rows are text only under one gauge; there is no magnifier", async ({ page }) => {
 		await page.goto(ROUTE);
-		const row = page.locator(".focus__sec:has(#aeo-head)");
-		await expect(row.locator(".focus__mark")).toHaveCount(0);
-		await expect(row.locator("[data-accent-at]")).toHaveCount(0);
+		for (const head of ["#seo-head", "#aeo-head", "#perf-head"]) {
+			const row = page.locator(`.focus__sec:has(${head})`);
+			await expect(row.locator(".focus__mark")).toHaveCount(0);
+			await expect(row.locator("[data-accent-at]")).toHaveCount(0);
+		}
 		const order = await page.locator("#focus [data-accent-at]").evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.accentAt));
-		expect(order).toEqual(["graph", "bag", "search", "gauge"]);
+		expect(order).toEqual(["graph", "bag", "gauge"]);
 	});
 
 	test("each section change is a visible, timed morph that flows from one finished shape to the next", async ({ page }) => {
@@ -129,7 +131,7 @@ test.describe("the follower at 1440", () => {
 		await page.goto(ROUTE);
 		await centre(page, "#agents-head");
 		await expectFinished(page, "graph");
-		for (const [head, shape] of [["#commerce-head", "bag"], ["#seo-head", "search"], ["#perf-head", "gauge"]] as const) {
+		for (const [head, shape] of [["#commerce-head", "bag"], ["#web-head", "gauge"]] as const) {
 			await centre(page, head);
 			// Not scrubbed: with the page still, the dots are mid-flow, then land on their own.
 			await expect.poll(async () => Number(await page.locator("#focus .focus__stick").getAttribute("data-progress"))).toBeGreaterThan(0.2);
@@ -138,7 +140,7 @@ test.describe("the follower at 1440", () => {
 		const seq = await samples(page);
 		expectNoJumps(seq);
 		const seen = morphs(seq);
-		expect(seen.map((m) => `${m.from}>${m.to}`)).toEqual(["graph>bag", "bag>search", "search>gauge"]);
+		expect(seen.map((m) => `${m.from}>${m.to}`)).toEqual(["graph>bag", "bag>gauge"]);
 		for (const m of seen) {
 			expect(m.mid).toBe(true);
 			expect(m.ms).toBeGreaterThan(1200);
@@ -209,7 +211,7 @@ test.describe("the follower at 1440", () => {
 		expectNoJumps(seq);
 	});
 
-	for (const [head, shape] of [["#commerce-head", "bag"], ["#seo-head", "search"], ["#perf-head", "gauge"]] as const) {
+	for (const [head, shape] of [["#commerce-head", "bag"], ["#seo-head", "gauge"], ["#perf-head", "gauge"]] as const) {
 		test(`a deep link to ${head} lands the heading at reading height beside its own shape`, async ({ page }) => {
 			await recordFrames(page);
 			await page.goto(`${ROUTE}${head}`);
@@ -240,17 +242,16 @@ test.describe("the follower at 1440", () => {
 test.describe("the section shapes at 390", () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 
-	test("each heading in view sits under its own finished, still shape; AEO has none", async ({ page }) => {
+	test("each section heading sits under its own finished, still shape; the run's rows have none", async ({ page }) => {
 		await page.goto(ROUTE);
 		await expect(page.locator(".focus__rail")).toBeHidden();
 		for (const [head, shape] of SECTIONS) {
-			if (head === "#web-head") continue;
-			await centre(page, head);
-			const mark = page.locator(`.focus__sec:has(${head}) .focus__mark`);
-			if (head === "#aeo-head") {
-				await expect(mark).toHaveCount(0);
+			if (["#seo-head", "#aeo-head", "#perf-head"].includes(head)) {
+				await expect(page.locator(`.focus__sec:has(${head}) .focus__mark`)).toHaveCount(0);
 				continue;
 			}
+			await centre(page, head);
+			const mark = page.locator(head === "#web-head" ? ".focus__runhead .focus__mark" : `.focus__sec:has(${head}) .focus__mark`);
 			await expect(mark).toBeInViewport();
 			await expect(mark).toHaveAttribute("data-shape", shape);
 			await expect(mark).toHaveAttribute("data-drawn", shape);
@@ -267,9 +268,9 @@ test.describe("the section shapes at 390", () => {
 			await expect(mark).toHaveAttribute("data-settled", "true");
 			expect(await mark.getAttribute("data-drawn")).toBe(await mark.getAttribute("data-shape"));
 		}
-		await centre(page, "#perf-head");
+		await centre(page, "#web-head");
 		await page.reload();
-		const mark = page.locator(".focus__sec:has(#perf-head) .focus__mark");
+		const mark = page.locator(".focus__runhead .focus__mark");
 		await expect(mark).toBeInViewport();
 		await expect(mark).toHaveAttribute("data-drawn", "gauge");
 		await expect(mark).toHaveAttribute("data-settled", "true");

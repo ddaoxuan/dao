@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
-import { bagShape, clamp01, ease, gaugeShape, graphShape, mulberry32, resolveGlyph, searchShape, type Shape, tokenRgb } from "./shapes";
+import { bagShape, clamp01, ease, gaugeShape, graphShape, mulberry32, resolveGlyph, type Shape, tokenRgb } from "./shapes";
 
 /*
  * The small dot shapes beside the home sections after the hero.
@@ -15,7 +15,7 @@ import { bagShape, clamp01, ease, gaugeShape, graphShape, mulberry32, resolveGly
  * Narrow screens, or reduced motion: no following; each section shows its own small, still shape.
  */
 
-export type AccentShape = "graph" | "bag" | "search" | "gauge";
+export type AccentShape = "graph" | "bag" | "gauge";
 
 const DOTS = 420;
 const FOLLOW = "(min-width: 40.01rem) and (prefers-reduced-motion: no-preference)";
@@ -49,8 +49,6 @@ function shapeOf(name: AccentShape, n: number, seed: number, glyph: number): Sha
 	switch (name) {
 		case "bag":
 			return bagShape(n, rand);
-		case "search":
-			return searchShape(n, rand);
 		case "gauge":
 			return gaugeShape(n, rand);
 		default:
