@@ -193,3 +193,5 @@ ol.prose-list { list-style: decimal; }
 	clip-path: inset(0);
 }
 .backdrop__canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+/* The contents list reads on a patch of plain paper, with a soft edge, over the dots. */
+.article:has(.backdrop) .toc { background: var(--color-paper); box-shadow: 0 0 0 20px var(--color-paper), 0 0 24px 28px color-mix(in oklab, var(--color-paper) 85%, transparent); }

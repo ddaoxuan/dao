@@ -280,9 +280,9 @@ test.describe("showcase pages", () => {
 		}
 		await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
 		const options = page.getByRole("navigation", { name: "Preview options" });
-		await options.getByRole("link", { name: "2 flow" }).click();
+		await options.getByRole("link", { name: "2 stipple" }).click();
 		await expect(page).toHaveURL(/\?bg=2$/);
-		await expect(options.getByRole("link", { name: "2 flow" })).toHaveAttribute("aria-current", "true");
+		await expect(options.getByRole("link", { name: "2 stipple" })).toHaveAttribute("aria-current", "true");
 	});
 
 	test("picking a category never moves the list: on a phone the names keep their place", async ({ page }) => {
@@ -306,8 +306,8 @@ test.describe("showcase pages", () => {
 			await page.goto(`${ROUTE}${path}`);
 			await expect(page.locator(".backdrop")).toHaveCount(0);
 			const options = page.getByRole("navigation", { name: "Preview options" });
-			await expect(options.getByRole("link")).toHaveText(["0 plain", "1 drift", "2 flow", "3 stipple", "4 depth"]);
-			for (const bg of ["1", "2", "3", "4"]) {
+			await expect(options.getByRole("link")).toHaveText(["0 plain", "1 scatter", "2 stipple"]);
+			for (const bg of ["1", "2"]) {
 				await page.goto(`${ROUTE}${path}?bg=${bg}`);
 				await expect(page.locator(".backdrop")).toHaveAttribute("data-bg", bg);
 				await expect(page.locator(".backdrop canvas")).toHaveCount(1);
@@ -316,6 +316,20 @@ test.describe("showcase pages", () => {
 			}
 		}
 		expect(errors).toEqual([]);
+	});
+
+	test("the background dots never move on their own: left alone, the canvas does not change", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		for (const bg of ["1", "2"]) {
+			await page.goto(`${ROUTE}/dump/what-a-software-factory-is?bg=${bg}`);
+			await page.mouse.move(1, 1);
+			const canvas = page.locator(".backdrop canvas");
+			await expect(canvas).toHaveCount(1);
+			await page.waitForTimeout(600);
+			const before = await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+			await page.waitForTimeout(1500);
+			expect(await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL()), bg).toBe(before);
+		}
 	});
 
 	test("phones and small tablets get no background at all: no canvas, nothing running", async ({ page }) => {
