@@ -12,6 +12,8 @@ Set it to `true` and the pages become `index, follow` with large image previews,
 
 The sitemap (`sitemap.ts` in the showcase) is always served and lists every page, never the Markdown twins. A twin's `Link: <page>; rel="canonical"` header folds it into its page.
 
+Responses carry no `Vary: Accept`. Next.js 15 sets `Vary` itself on app routes and drops a value from `next.config`, both under `next start` and on Vercel. Vercel's CDN applies the `Accept: text/markdown` rewrite before its cache, so it keeps HTML and Markdown apart. A shared cache in front of Vercel could still mix them.
+
 ## Promoting the showcase
 1. Set `INDEXED = true`.
 2. Moving the showcase to the site root is a separate change. Move the route and set `BASE` to `""` in `_lib/site.ts`; `absolute()`, the canonical URLs, the JSON-LD `@id`s and the sitemap all follow it. Retire the old `app/page.tsx` and `app/favicon.ico`: the root favicon is still listed before the showcase's `icon.svg` on every page. Update `SHOWCASE` in `next.config.ts`.
