@@ -14,7 +14,7 @@ export const ABOUT_PAGE = {
 	title: "About",
 	bio: [
 		"I’m a Forward Deployed Engineer at Vercel. I work with customer teams on AI agents, software factories and Next.js e-commerce.",
-		"Before Vercel I was a senior frontend developer at Virgin Experience Days. I contribute to Blazity’s open-source enterprise-commerce, I built ListedAI, a directory of AI tools, and exited it, and on the side I run the website for a restaurant, Smaki Azji.",
+		"Before Vercel I was a senior frontend developer at Virgin Experience Days. I contribute to Blazity’s open-source enterprise-commerce, I built ListedAI, a directory of AI tools, and exited it, and on the side I made the website for a restaurant, Smaki Azji.",
 	],
 };
 

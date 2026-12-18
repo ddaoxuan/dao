@@ -80,7 +80,7 @@ export const PROJECTS: ProjectEntry[] = [
 			"Smaki Azji is a Thai and Vietnamese restaurant on ul. Śląska in Siemianowice Śląskie, open every day for eating in and takeaway.",
 			"The site is where people read the menu, find the restaurant and order takeaway.",
 		],
-		owned: ["The whole site, end to end: design, build and keeping it running."],
+		owned: ["The whole site, end to end: design and build."],
 		built: [
 			"A home page with a background video and sliders of recommended dishes and categories.",
 			"A menu in 19 categories, a page for every category and a page for every dish, with its description, price and similar dishes.",
