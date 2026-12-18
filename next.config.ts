@@ -29,10 +29,9 @@ const nextConfig: NextConfig = {
 		// Prototypes stay out of search until one is promoted. The header covers what a meta tag can't:
 		// the Markdown twins, llms.txt and the card images. No robots.txt Disallow, or crawlers never see it.
 		const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
-		// A page and its Markdown share a URL, so caches must key on Accept. (Vercel applies these headers; a local
-		// `next start` replaces Vary with its own router headers.)
-		const vary = { key: "Vary", value: "Accept" };
 		// The HTML names its Markdown twin. A negotiated response is the twin itself, which names the page as canonical.
+		// No Vary: Accept here: Next.js 15 sets Vary itself on app routes and drops ours, locally and on Vercel. Vercel's
+		// CDN evaluates the Accept rewrite before its cache, so it never serves one form for the other.
 		const alternate = (path: string) => ({
 			missing: wantsMarkdown,
 			headers: [{ key: "Link", value: `<${path}>; rel="alternate"; type="text/markdown"` }],
@@ -40,9 +39,6 @@ const nextConfig: NextConfig = {
 		return [
 			{ source: "/prototypes", headers: noindex },
 			{ source: "/prototypes/:path*", headers: noindex },
-			{ source: SHOWCASE, headers: [vary] },
-			{ source: `${SHOWCASE}/${PAGE}`, headers: [vary] },
-			{ source: `${SHOWCASE}/md/:path*`, headers: [vary] },
 			{ source: SHOWCASE, ...alternate(`${SHOWCASE}/md`) },
 			{ source: `${SHOWCASE}/${PAGE}`, ...alternate(`${SHOWCASE}/md/:path`) },
 		];

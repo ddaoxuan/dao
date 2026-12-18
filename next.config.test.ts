@@ -5,13 +5,6 @@ import config from "./next.config";
 const SHOWCASE = "/prototypes/showcase";
 
 describe("next.config content negotiation", () => {
-	it("every page and twin varies on Accept, so caches keep HTML and Markdown apart", async () => {
-		const rules = (await config.headers?.()) ?? [];
-		const varies = rules.filter((rule) => rule.headers.some((header) => header.key === "Vary" && header.value === "Accept"));
-		expect(varies.map((rule) => rule.source)).toEqual([SHOWCASE, expect.stringContaining(`${SHOWCASE}/:path(`), `${SHOWCASE}/md/:path*`]);
-		expect(varies.every((rule) => !rule.has && !rule.missing)).toBe(true);
-	});
-
 	it("HTML advertises its twin; a negotiated response does not", async () => {
 		const rules = (await config.headers?.()) ?? [];
 		const links = rules.filter((rule) => rule.headers.some((header) => header.key === "Link"));
