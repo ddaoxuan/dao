@@ -49,9 +49,6 @@ export default function ShowcasePage() {
 							<Button className="button" render={<Link href={href("/projects")} />}>
 								All projects
 							</Button>
-							<Link className="textlink" href={href("/projects#graveyard")}>
-								Graveyard
-							</Link>
 						</p>
 					</div>
 				</section>

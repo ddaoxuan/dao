@@ -342,13 +342,11 @@ test.describe("showcase pages", () => {
 		}
 	});
 
-	test("home links to all projects and to the graveyard", async ({ page }) => {
+	test("home links to all projects, and leaves the graveyard to /projects", async ({ page }) => {
 		await page.goto(ROUTE);
 		const projects = page.locator("#projects");
 		await expect(projects.getByRole("link", { name: "All projects" })).toHaveAttribute("href", `${ROUTE}/projects`);
-		await projects.getByRole("link", { name: "Graveyard" }).click();
-		await expect(page).toHaveURL(new RegExp(`${ROUTE}/projects#graveyard$`));
-		await expect(page.locator("#graveyard-head")).toBeInViewport();
+		await expect(page.getByRole("link", { name: /graveyard/i })).toHaveCount(0);
 	});
 
 	test("/projects ends with a graveyard of unshipped things", async ({ page }) => {
