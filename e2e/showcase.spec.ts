@@ -349,11 +349,21 @@ test.describe("showcase pages", () => {
 		}
 	});
 
+	test("home links to all projects and to the graveyard", async ({ page }) => {
+		await page.goto(ROUTE);
+		const projects = page.locator("#projects");
+		await expect(projects.getByRole("link", { name: "All projects" })).toHaveAttribute("href", `${ROUTE}/projects`);
+		await projects.getByRole("link", { name: "Graveyard" }).click();
+		await expect(page).toHaveURL(new RegExp(`${ROUTE}/projects#graveyard$`));
+		await expect(page.locator("#graveyard-head")).toBeInViewport();
+	});
+
 	test("/projects ends with a graveyard of unshipped things", async ({ page }) => {
 		await page.goto(`${ROUTE}/projects`);
 		const graveyard = page.getByRole("region", { name: "Graveyard" });
 		await expect(graveyard).toBeVisible();
-		await expect(graveyard).toContainText("Things I started and never shipped.");
+		// The heading only: no line under it.
+		await expect(graveyard.locator("p")).toHaveCount(0);
 		// Names only: no links, no pages of their own.
 		await expect(graveyard.locator(".graveyard li").first()).toHaveText("sfgrok");
 		expect(await graveyard.locator(".graveyard li").count()).toBeGreaterThan(5);

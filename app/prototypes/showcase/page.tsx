@@ -45,6 +45,14 @@ export default function ShowcasePage() {
 							<p>{HOME_PAGE.builtLead}</p>
 						</div>
 						<Built />
+						<p className="projects__more">
+							<Button className="button" render={<Link href={href("/projects")} />}>
+								All projects
+							</Button>
+							<Link className="textlink" href={href("/projects#graveyard")}>
+								Graveyard
+							</Link>
+						</p>
 					</div>
 				</section>
 

@@ -197,6 +197,7 @@ html:has(.sc) { scroll-behavior: smooth; }
 .latest h2 { font-size: var(--text-section); line-height: 1; letter-spacing: -0.035em; }
 .latest__head p { color: var(--color-quiet); max-width: 36ch; }
 .latest__more { margin-top: var(--space-xl); }
+.projects__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--section-gap-s); }
 
 /* ---------- About and contact: back on the field ---------- */
 

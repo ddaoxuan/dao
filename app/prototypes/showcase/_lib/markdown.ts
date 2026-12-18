@@ -108,7 +108,6 @@ export function projectsMarkdown(): string {
 		"## Side projects",
 		list(SIDE_PROJECTS.map((entry) => `${entryLine(entry)} (${entry.label})`)),
 		"## Graveyard",
-		"Things I started and never shipped.",
 		list(GRAVEYARD),
 	]);
 }

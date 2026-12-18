@@ -36,6 +36,7 @@
 
 /* On field-coloured surfaces the button inverts so it keeps its contrast. */
 .sc :is(.hero, .pagebar, .about, .footer) .button:not(.button--quiet) { background-color: var(--color-name); color: var(--color-field); }
+.sc .projects .button:not(.button--quiet) { background-color: var(--color-night-ink); color: var(--color-night); }
 
 /* ---------- Top bar and site nav (ui-sdk NavigationMenu) ---------- */
 

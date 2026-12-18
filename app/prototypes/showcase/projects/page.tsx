@@ -100,9 +100,8 @@ export default function ProjectsPage() {
 							))}
 						</ol>
 					</section>
-					<section className="list-group" aria-labelledby="graveyard-head">
+					<section className="list-group" id="graveyard" aria-labelledby="graveyard-head">
 						<h2 id="graveyard-head" className="list-group__title">Graveyard</h2>
-						<p className="list-group__lead">Things I started and never shipped.</p>
 						<ul className="graveyard">
 							{GRAVEYARD.map((name) => (
 								<li key={name}>{name}</li>

@@ -92,7 +92,6 @@
 }
 
 /* The graveyard: unshipped things, names only, so no rows, links or marks. */
-.list-group__lead { color: var(--color-quiet); font-size: var(--text-sm); margin-top: calc(-1 * var(--space-xs)); }
 .graveyard {
 	display: flex;
 	flex-wrap: wrap;
