@@ -1,0 +1,164 @@
+import { type Page, expect, test } from "@playwright/test";
+
+const ROUTE = "/prototypes/showcase";
+const SITE = "https://www.daoxuan.dev";
+
+// Every page: path, its own title (before the template), and whether it is the home page.
+const PAGES = [
+	["", "Dawid Dao Xuan · Forward Deployed Engineer at Vercel"],
+	["/projects", "Projects · Dawid Dao Xuan"],
+	["/projects/vercel", "Forward Deployed Engineer at Vercel · Dawid Dao Xuan"],
+	["/projects/enterprise-commerce", "Blazity/enterprise-commerce · Dawid Dao Xuan"],
+	["/projects/smaki-azji", "Smaki Azji · Dawid Dao Xuan"],
+	["/about", "About · Dawid Dao Xuan"],
+	["/dump", "Dump · Dawid Dao Xuan"],
+	["/dump/what-a-software-factory-is", "What a software factory is · Dawid Dao Xuan"],
+] as const;
+
+const meta = (page: Page, attr: "name" | "property", key: string) => page.locator(`head meta[${attr}="${key}"]`).first().getAttribute("content");
+
+/** Width and height from a PNG's IHDR chunk. */
+function pngSize(body: Buffer): { width: number; height: number } {
+	expect(body.subarray(1, 4).toString("ascii")).toBe("PNG");
+	return { width: body.readUInt32BE(16), height: body.readUInt32BE(20) };
+}
+
+test.describe("metadata on every page", () => {
+	for (const [path, title] of PAGES) {
+		test(`${path || "/"}: title, description, canonical, Markdown twin, Open Graph, X and robots`, async ({ page }) => {
+			await page.goto(`${ROUTE}${path}`);
+			const url = `${SITE}${ROUTE}${path}`;
+			await expect(page).toHaveTitle(title);
+			expect((await meta(page, "name", "description"))?.length).toBeGreaterThan(40);
+			await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", url);
+			await expect(page.locator('head link[rel="alternate"][type="text/markdown"]')).toHaveAttribute("href", `${SITE}${ROUTE}/md${path}`);
+			await expect(page.locator('head meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+
+			expect(await meta(page, "property", "og:url")).toBe(url);
+			expect(await meta(page, "property", "og:site_name")).toBe("Dawid Dao Xuan");
+			expect(await meta(page, "property", "og:locale")).toBe("en_GB");
+			expect(await meta(page, "property", "og:title")).toBe(title.replace(/ · Dawid Dao Xuan$/, ""));
+			expect(await meta(page, "property", "og:description")).toBe(await meta(page, "name", "description"));
+			expect(await meta(page, "property", "og:image")).toMatch(new RegExp(`^${SITE}${ROUTE}${path}/opengraph-image`));
+			expect(await meta(page, "property", "og:image:width")).toBe("1200");
+			expect(await meta(page, "property", "og:image:height")).toBe("630");
+			expect((await meta(page, "property", "og:image:alt"))?.length).toBeGreaterThan(5);
+
+			expect(await meta(page, "name", "twitter:card")).toBe("summary_large_image");
+			expect(await meta(page, "name", "twitter:site")).toBe("@dawiddaoxuan");
+			expect(await meta(page, "name", "twitter:creator")).toBe("@dawiddaoxuan");
+			expect(await meta(page, "name", "twitter:title")).toBe(await meta(page, "property", "og:title"));
+			expect(await meta(page, "name", "twitter:image")).toBe(await meta(page, "property", "og:image"));
+
+			await expect(page.locator('head link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", new RegExp(`^${ROUTE}/icon.svg`));
+			await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute("href", new RegExp(`^${ROUTE}/apple-icon.png`));
+		});
+
+		test(`${path || "/"}: its card is a 1200 × 630 PNG`, async ({ page, request }) => {
+			await page.goto(`${ROUTE}${path}`);
+			const image = new URL((await meta(page, "property", "og:image")) ?? "");
+			const res = await request.get(`${image.pathname}${image.search}`);
+			expect(res.status()).toBe(200);
+			expect(res.headers()["content-type"]).toBe("image/png");
+			const body = await res.body();
+			expect(pngSize(body)).toEqual({ width: 1200, height: 630 });
+			// X's limit for summary_large_image.
+			expect(body.length).toBeLessThan(5 * 1024 * 1024);
+		});
+
+		test(`${path || "/"}: JSON-LD names the site and the same person, and no place`, async ({ page }) => {
+			await page.goto(`${ROUTE}${path}`);
+			const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+			expect(scripts).toHaveLength(1);
+			const ld = JSON.parse(scripts[0]);
+			const types = (ld["@graph"] as { "@type": string }[]).map((node) => node["@type"]);
+			expect(types.slice(0, 2)).toEqual(["WebSite", "Person"]);
+			expect(scripts[0]).toContain(`"@id":"${SITE}${ROUTE}#person"`);
+			expect(scripts[0]).not.toMatch(/"(address|location|homeLocation)"/);
+		});
+	}
+
+	test("a slug with no page has no card either", async ({ request }) => {
+		expect((await request.get(`${ROUTE}/projects/nope/opengraph-image`)).status()).toBe(404);
+		expect((await request.get(`${ROUTE}/dump/nope/opengraph-image`)).status()).toBe(404);
+	});
+});
+
+test.describe("crawl", () => {
+	test("robots.txt lets everything be crawled and names no sitemap while the showcase is noindex", async ({ request }) => {
+		const res = await request.get("/robots.txt");
+		expect(res.status()).toBe(200);
+		const text = await res.text();
+		expect(text).toMatch(/User-Agent: \*\nAllow: \//);
+		expect(text).not.toMatch(/Disallow|Sitemap/);
+	});
+
+	test("the sitemap lists the pages, absolute", async ({ request }) => {
+		const res = await request.get(`${ROUTE}/sitemap.xml`);
+		expect(res.status()).toBe(200);
+		const xml = await res.text();
+		for (const [path] of PAGES) expect(xml).toContain(`<loc>${SITE}${ROUTE}${path}</loc>`);
+		expect(xml).not.toContain("/md");
+	});
+});
+
+test.describe("Markdown for agents", () => {
+	test("a twin names its page as canonical and stays out of search", async ({ request }) => {
+		for (const [path] of PAGES) {
+			const res = await request.get(`${ROUTE}/md${path}`);
+			expect(res.headers().link, path).toBe(`<${SITE}${ROUTE}${path}>; rel="canonical"`);
+			expect(res.headers()["x-robots-tag"], path).toBe("noindex");
+		}
+	});
+
+	test("a negotiated response is the twin: it names the page as canonical, not itself as an alternate", async ({ request }) => {
+		for (const [path] of PAGES) {
+			const res = await request.get(`${ROUTE}${path}`, { headers: { Accept: "text/markdown, text/html, */*" } });
+			expect(res.headers()["content-type"], path).toContain("text/markdown");
+			expect(res.headers().link, path).toBe(`<${SITE}${ROUTE}${path}>; rel="canonical"`);
+		}
+	});
+
+	test("a page's Markdown is also at its URL plus .md", async ({ request }) => {
+		for (const [path, md] of [
+			["/index.md", "# Dawid Dao Xuan"],
+			["/projects.md", "# Projects"],
+			["/projects/vercel.md", "# Forward Deployed Engineer at Vercel"],
+			["/dump/what-a-software-factory-is.md", "# What a software factory is"],
+		] as const) {
+			const res = await request.get(`${ROUTE}${path}`);
+			expect(res.status(), path).toBe(200);
+			expect(res.headers()["content-type"], path).toContain("text/markdown");
+			expect((await res.text()).startsWith(md), path).toBe(true);
+		}
+	});
+
+	test("llms.txt and llms-full.txt are plain text, out of search", async ({ request }) => {
+		for (const file of ["/llms.txt", "/llms-full.txt"]) {
+			const res = await request.get(`${ROUTE}${file}`);
+			expect(res.status(), file).toBe(200);
+			expect(res.headers()["content-type"], file).toContain("text/plain");
+			expect(res.headers()["x-robots-tag"], file).toBe("noindex");
+		}
+		const full = await (await request.get(`${ROUTE}/llms-full.txt`)).text();
+		for (const [, title] of PAGES.slice(1)) expect(full).toContain(`# ${title.replace(/ · Dawid Dao Xuan$/, "")}\n`);
+	});
+
+	for (const [path] of PAGES) {
+		test(`${path || "/"}: the twin carries the page's headings and lead`, async ({ page, request }) => {
+			const md = await (await request.get(`${ROUTE}/md${path}`)).text();
+			const flat = (text: string) => text.replace(/\s+/g, " ").replace(/[’]/g, "'").trim();
+			const headings = md.split("\n").filter((line) => /^#{1,3} /.test(line)).map((line) => flat(line.replace(/^#+ /, "")));
+			await page.goto(`${ROUTE}${path}`);
+			const main = page.locator("main");
+			const pageHeadings = (await main.locator("h2").allTextContents()).map((text) => flat(text.replace(/#$/, "")));
+			const bare = (text: string) => text.replace(/\s+/g, "");
+			// The twin's h1 may say more (a role's twin adds "at Vercel", which the page prints under the title).
+			expect(bare(md.split("\n")[0]), "h1").toContain(bare(`#${(await page.locator("h1").textContent()) ?? ""}`));
+			for (const heading of pageHeadings) expect(headings, `page heading "${heading}" in the twin`).toContain(heading);
+			for (const lead of await page.locator(".pagehead__lead, .article__lead").allTextContents()) {
+				expect(flat(md)).toContain(flat(lead));
+			}
+		});
+	}
+});

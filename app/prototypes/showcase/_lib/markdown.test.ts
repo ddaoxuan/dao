@@ -10,6 +10,11 @@ import {
 	dumpMarkdown,
 	entryMarkdown,
 	homeMarkdown,
+	llmsFullTxt,
+	llmsTxt,
+	markdownFor,
+	markdownRoutes,
+	projectMeta,
 	projectsMarkdown,
 } from "./markdown";
 import { BASE, SITE_URL } from "./site";
@@ -184,5 +189,60 @@ describe("blocksToMarkdown", () => {
 		expect(markdown).toBe(
 			"## Why\n\nBecause.\n\n- a\n- b\n\n1. one\n2. two\n\n> Quoted.\n\n`x.ts`\n\n```ts\nconst x = 1;\n```",
 		);
+	});
+});
+
+describe("llms.txt", () => {
+	const text = llmsTxt();
+
+	it("follows llmstxt.org: an h1, a quoted summary, then h2 sections of links", () => {
+		const lines = text.split("\n");
+		expect(lines[0]).toBe("# Dawid Dao Xuan");
+		expect(lines[2]).toMatch(/^> Forward Deployed Engineer at Vercel\./);
+		expect(text.match(/^# /gm)).toHaveLength(1);
+		for (const section of ["## Pages", "## Work", "## Open source", "## Startup", "## Side projects", "## Published", "## Elsewhere", "## Optional"]) {
+			expect(text).toContain(`\n${section}\n`);
+		}
+		expect(text.trimEnd().split("\n## ").at(-1)?.startsWith("Optional")).toBe(true);
+		expectAbsoluteLinks(text);
+	});
+
+	it("links every page to its Markdown twin", () => {
+		for (const entry of ENTRIES) expect(text).toContain(`(${SITE_URL}${BASE}/md/projects/${entry.slug})`);
+		for (const entry of permalinkEntries()) expect(text).toContain(`(${SITE_URL}${BASE}/md/dump/${entry.slug})`);
+		for (const path of ["", "/projects", "/about", "/dump"]) expect(text).toContain(`(${SITE_URL}${BASE}/md${path})`);
+	});
+
+	it("says how to get Markdown and where the full text is", () => {
+		expect(text).toContain("Accept: text/markdown");
+		expect(text).toContain(`${SITE_URL}${BASE}/llms-full.txt`);
+	});
+});
+
+describe("llms-full.txt", () => {
+	it("is every page's Markdown, in route order", () => {
+		const full = llmsFullTxt();
+		const titles = markdownRoutes().map((segments) => markdownFor(segments)?.split("\n")[0]);
+		let at = -1;
+		for (const title of titles) {
+			const next = full.indexOf(`${title}\n`, at + 1);
+			expect(next, title).toBeGreaterThan(at);
+			at = next;
+		}
+	});
+});
+
+describe("twins match their pages", () => {
+	it("a project's twin leaves out the Site fact, as the page does", () => {
+		const entry = ENTRIES.find((item) => item.kind === "project" && item.facts.some((fact) => fact.term === "Site"));
+		if (!entry || entry.kind !== "project") throw new Error("no project with a Site fact");
+		expect(projectMeta(entry).some((item) => item.startsWith("Site:"))).toBe(false);
+	});
+
+	it("home carries the focus links the page shows", () => {
+		const home = homeMarkdown();
+		expect(home).toContain(`[The work at Vercel](${SITE_URL}${BASE}/projects/vercel)`);
+		expect(home).toContain(`[The work at Virgin Experience Days](${SITE_URL}${BASE}/projects/virgin-experience-days)`);
+		expect(home).toContain(`[enterprise-commerce](${SITE_URL}${BASE}/projects/enterprise-commerce)`);
 	});
 });

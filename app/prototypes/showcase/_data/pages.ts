@@ -7,6 +7,8 @@ export const PROJECTS_PAGE = {
 
 export const DUMP_PAGE = {
 	title: "Dump",
+	/** For search results and link previews; the lead below is the page's own intro. */
+	description: "Short notes, things I learned, links and snippets. The first, on running Vercel Speed Insights behind a reverse proxy, is published on vercel.com.",
 	lead: "Short notes, things I learned, links and snippets. Not essays. The first one is published on vercel.com.",
 };
 
