@@ -1,11 +1,11 @@
 import type { StaticImageData } from "next/image";
 
 export type Shot = { src: StaticImageData; alt: string; kind: "desktop" | "mobile" };
-export type LinkOut = { label: string; href: string };
-export type Fact = { term: string; detail: string };
+type LinkOut = { label: string; href: string };
+type Fact = { term: string; detail: string };
 
 /** A case study: a role at a company (work) or something he built (project). `null` means "to come". */
-export type CaseStudy = {
+type CaseStudy = {
 	slug: string;
 	title: string;
 	owner?: string;
@@ -21,7 +21,7 @@ export type CaseStudy = {
 	shots: Shot[];
 };
 
-export type Publication = { title: string; href: string; site: string; series?: string; date: string };
+type Publication = { title: string; href: string; site: string; series?: string; date: string };
 
 export type WorkEntry = CaseStudy & {
 	kind: "work";

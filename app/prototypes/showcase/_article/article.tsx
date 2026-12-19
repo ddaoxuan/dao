@@ -55,6 +55,9 @@ export function Article({
 							{link ? (
 								<a className="article__link" href={link.href} target="_blank" rel="noopener noreferrer">
 									{link.label}
+									<span className="article__link-arrow" aria-hidden="true">
+										↗
+									</span>
 								</a>
 							) : null}
 						</p>

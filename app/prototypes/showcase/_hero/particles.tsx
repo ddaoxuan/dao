@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-import { type FaceSet, faceShape, mulberry32, tokenRgb } from "./shapes";
+import { mulberry32, tokenRgb } from "../_lib/dots";
+import { type FaceSet, faceShape } from "./shapes";
 
 /*
  * The hero's stippled portrait: dots gather into the face on load, then drift a little and

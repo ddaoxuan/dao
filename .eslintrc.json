@@ -1,3 +1,85 @@
 {
-  "extends": ["next/core-web-vitals", "next/typescript"]
+	"extends": [
+		"next/core-web-vitals",
+		"next/typescript"
+	],
+	"overrides": [
+		{
+			"files": [
+				"app/prototypes/showcase/**/*.{ts,tsx}"
+			],
+			"rules": {
+				"react/forbid-elements": [
+					"error",
+					{
+						"forbid": [
+							{
+								"element": "button",
+								"message": "Use Button or Toggle from @ui-sdk/react (see DESIGN.md, Components)."
+							},
+							{
+								"element": "input",
+								"message": "Use the @ui-sdk/react form parts (see DESIGN.md, Components)."
+							},
+							{
+								"element": "select",
+								"message": "Use the @ui-sdk/react form parts (see DESIGN.md, Components)."
+							},
+							{
+								"element": "textarea",
+								"message": "Use the @ui-sdk/react form parts (see DESIGN.md, Components)."
+							},
+							{
+								"element": "dialog",
+								"message": "Use Dialog from @ui-sdk/react (see DESIGN.md, Components)."
+							}
+						]
+					}
+				],
+				"no-restricted-syntax": [
+					"error",
+					{
+						"selector": "Literal[value=/#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?([0-9a-fA-F]{2})?$|^\\s*(rgba?|hsla?|oklch|oklab)\\(/]",
+						"message": "Colours come from the CSS tokens: read them with tokenRgb() from _lib/dots (see DESIGN.md, Particles)."
+					},
+					{
+						"selector": "TemplateElement[value.raw=/(^|[^\\w$])(rgba?|hsla?|oklch|oklab)\\(\\s*\\d/]",
+						"message": "Colours come from the CSS tokens: read them with tokenRgb() from _lib/dots (see DESIGN.md, Particles)."
+					},
+					{
+						"selector": "Identifier[name='searchParams']",
+						"message": "Showcase pages are static: they read no query string (see docs/decisions/architecture.md)."
+					},
+					{
+						"selector": "NewExpression[callee.name='URLSearchParams']",
+						"message": "Showcase pages are static: they read no query string (see docs/decisions/architecture.md)."
+					}
+				],
+				"no-restricted-imports": [
+					"error",
+					{
+						"paths": [
+							{
+								"name": "next/navigation",
+								"importNames": [
+									"useSearchParams"
+								],
+								"message": "Showcase pages are static: they read no query string (see docs/decisions/architecture.md)."
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"files": [
+				"app/prototypes/showcase/_lib/og.tsx",
+				"app/prototypes/showcase/**/opengraph-image.tsx",
+				"app/prototypes/showcase/**/twitter-image.tsx"
+			],
+			"rules": {
+				"no-restricted-syntax": "off"
+			}
+		}
+	]
 }

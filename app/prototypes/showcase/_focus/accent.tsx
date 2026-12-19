@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
-import { bagShape, clamp01, ease, gaugeShape, graphShape, mulberry32, type Shape, tokenRgb } from "./shapes";
+import { type Shape, clamp01, ease, mulberry32, tokenRgb } from "../_lib/dots";
+import { bagShape, gaugeShape, graphShape } from "./shapes";
 
 /*
  * The small dot shapes beside the home sections after the hero.

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { mulberry32 } from "../_hero/shapes";
+import { mulberry32 } from "../_lib/dots";
 import { dot, reducedMotion, runStage } from "./stage";
 
 const TAU = Math.PI * 2;

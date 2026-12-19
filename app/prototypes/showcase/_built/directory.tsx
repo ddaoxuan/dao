@@ -3,7 +3,7 @@
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { mulberry32 } from "../_hero/shapes";
+import { mulberry32 } from "../_lib/dots";
 import { dot, reducedMotion, runStage } from "./stage";
 
 export type Category = { name: string; count: number };

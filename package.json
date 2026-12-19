@@ -10,7 +10,11 @@
 		"typecheck": "tsc --noEmit",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test",
+		"knip": "knip --no-progress",
+		"check:arch": "depcruise app --config .dependency-cruiser.cjs",
+		"check": "next lint && tsc --noEmit && knip --no-progress && depcruise app --config .dependency-cruiser.cjs",
+		"prepare": "simple-git-hooks || true"
 	},
 	"dependencies": {
 		"@ui-sdk/core": "0.1.0-beta.24",
@@ -33,12 +37,18 @@
 		"@types/node": "^20.17.16",
 		"@types/react": "19.2.10",
 		"@types/react-dom": "19.2.3",
+		"dependency-cruiser": "^18.9.1",
 		"eslint": "^9.19.0",
 		"eslint-config-next": "^15.1.6",
 		"jsdom": "^30.0.1",
+		"knip": "^6.56.2",
 		"postcss": "^8.5.1",
+		"simple-git-hooks": "^2.14.0",
 		"tailwindcss": "^4.0.0",
 		"typescript": "^5.7.3",
 		"vitest": "^3.2.7"
+	},
+	"simple-git-hooks": {
+		"pre-commit": "if node -e \"process.exit(require('./package.json').scripts?.check ? 0 : 1)\"; then npx -y pnpm@10.15.1 run check; fi"
 	}
 }

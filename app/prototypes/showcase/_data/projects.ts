@@ -30,7 +30,7 @@ export const PROJECTS: ProjectEntry[] = [
 		impact: null,
 		stack: ["Next.js", "Shopify", "Algolia"],
 		links: [
-			{ label: "Open the demo", href: "https://next-enterprise-commerce.vercel.app" },
+			{ label: "next-enterprise-commerce.vercel.app", href: "https://next-enterprise-commerce.vercel.app" },
 			{ label: "Source on GitHub", href: "https://github.com/Blazity/enterprise-commerce" },
 		],
 		shots: [{ src: commerceShot, alt: "The enterprise-commerce demo storefront: a kayak hero, category menu and search.", kind: "desktop" }],
@@ -89,7 +89,7 @@ export const PROJECTS: ProjectEntry[] = [
 		],
 		impact: null,
 		stack: ["Next.js (App Router)", "Vercel", "Vercel Blob"],
-		links: [{ label: "Open the site", href: "https://smakiazjisiemianowice.pl/" }],
+		links: [{ label: "smakiazjisiemianowice.pl", href: "https://smakiazjisiemianowice.pl/" }],
 		shots: [
 			{ src: smakiDesktop, alt: "Smaki Azji home page on desktop: noodles lifted from a flaming wok behind the restaurant’s name, under an orange order bar.", kind: "desktop" },
 			{ src: smakiDetail, alt: "Smaki Azji menu page with the Pyszne.pl ordering box and cards for new dishes.", kind: "desktop" },
@@ -116,7 +116,7 @@ export const PROJECTS: ProjectEntry[] = [
 		impact: null,
 		stack: ["Next.js 14", "nuqs", "react-draggable", "Radix UI", "Tailwind CSS"],
 		links: [
-			{ label: "Open the app", href: "https://land-visualizer.vercel.app" },
+			{ label: "land-visualizer.vercel.app", href: "https://land-visualizer.vercel.app" },
 			{ label: "Source on GitHub", href: "https://github.com/ddaoxuan/land-visualizer" },
 		],
 		shots: [{ src: landShot, alt: "land-visualizer with a 100 by 60 metre plot holding a house, terrace, vegetable patch, orchard and greenhouse.", kind: "desktop" }],
@@ -141,7 +141,7 @@ export const PROJECTS: ProjectEntry[] = [
 		impact: null,
 		stack: ["Next.js 16", "React 19", "React Three Fiber", "three.js", "Tailwind CSS 4"],
 		links: [
-			{ label: "Open the app", href: "https://places-visited-olive.vercel.app" },
+			{ label: "places-visited-olive.vercel.app", href: "https://places-visited-olive.vercel.app" },
 			{ label: "Source on GitHub", href: "https://github.com/ddaoxuan/places-visited" },
 		],
 		shots: [
@@ -157,15 +157,13 @@ export const PROJECTS: ProjectEntry[] = [
 
 export const OPEN_SOURCE = PROJECTS.filter((entry) => entry.group === "open-source");
 export const STARTUPS = PROJECTS.filter((entry) => entry.group === "startup");
-/** The featured cards: the open-source storefront, then the startup. */
-export const FEATURED = [...OPEN_SOURCE, ...STARTUPS];
 export const SIDE_PROJECTS = PROJECTS.filter((entry) => entry.group === "side");
 
-export function projectBySlug(slug: string) {
+function projectBySlug(slug: string) {
 	return PROJECTS.find((entry) => entry.slug === slug);
 }
 
-/** The projects home's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer stays on /projects. */
+/** The projects the home page's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer stays on /projects. */
 export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"].map((slug) => {
 	const project = projectBySlug(slug);
 	if (!project) throw new Error(`No project ${slug}`);

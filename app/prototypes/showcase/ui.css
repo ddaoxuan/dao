@@ -215,6 +215,15 @@
 .sc .pager__link:is(:hover, :focus-visible) .pager__title {
 	background-size: 100% 1.5px;
 }
+/* The page's one way out to the live thing: bold, with the rule already drawn in ink; hover tints it like every other link. */
+.sc .article__meta .article__link {
+	font-weight: 700;
+	background-image: repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 4px);
+	background-size: 100% 1.5px;
+	text-decoration: none;
+}
+.sc .article__link-arrow { display: inline-block; margin-left: 0.3em; transition: transform var(--dur-micro) var(--ease-out); }
+.sc .article__link:is(:hover, :focus-visible) .article__link-arrow { transform: translate(2px, -2px); }
 .sc :is(.list-row__title, .pager__title) { justify-self: start; width: fit-content; max-width: 100%; }
 .sc .pager__link--next .pager__title { justify-self: end; }
 .sc .list-row__owner { transition: color 180ms ease; }

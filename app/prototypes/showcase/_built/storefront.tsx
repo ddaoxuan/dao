@@ -3,7 +3,7 @@
 import { Button } from "@ui-sdk/react/button";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { mulberry32 } from "../_hero/shapes";
+import { mulberry32 } from "../_lib/dots";
 import { type Stage, bytes, dot, reducedMotion, runStage } from "./stage";
 
 /** The kayak was stippled from the demo's product photo, 1200 by 680. */

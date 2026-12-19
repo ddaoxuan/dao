@@ -1,0 +1,12 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"entry": [
+		"app/prototypes/showcase/_hero/face-sample.mjs"
+	],
+	"ignoreDependencies": [
+		"eslint",
+		"eslint-config-next",
+		"postcss-load-config",
+		"sharp"
+	]
+}

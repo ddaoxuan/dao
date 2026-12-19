@@ -9,7 +9,7 @@ import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages"
 import { PROFILE, SOCIAL } from "../_data/profile";
 import { HOME_BUILT, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import type { ProjectEntry } from "../_data/types";
-import { starsPhrase } from "../_components/star-badge";
+import { starsPhrase } from "./stars";
 import { WORK } from "../_data/work";
 import { BASE, absolute } from "./site";
 
@@ -28,7 +28,7 @@ function entryLine(entry: Entry): string {
 }
 
 /** A project's facts for its Markdown meta list: its label, the star count, then its own facts. */
-export function projectMeta(entry: ProjectEntry): string[] {
+function projectMeta(entry: ProjectEntry): string[] {
 	return [entry.label, entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null, ...entry.facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(
 		(item): item is string => Boolean(item),
 	);

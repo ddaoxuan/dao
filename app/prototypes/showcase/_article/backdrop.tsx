@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { mulberry32, tokenRgb } from "../_hero/shapes";
+import { mulberry32, tokenRgb } from "../_lib/dots";
 
 /**
  * The stipple behind notes and project pages, in the hero's language: small quiet dots with a few

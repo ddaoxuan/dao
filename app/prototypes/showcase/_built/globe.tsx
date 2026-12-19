@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef } from "react";
 
 import land from "./land.json";
@@ -243,15 +244,14 @@ export function Globe() {
 			<ul aria-label="Countries pinned on the globe">
 				{PLACES.map((place) => (
 					<li key={place.name}>
-						<button
-							type="button"
+						<Button
 							className="built-globe__pin"
 							data-side={place.side}
 							onClick={() => faceRef.current(place)}
 							onFocus={(e) => e.currentTarget.matches(":focus-visible") && faceRef.current(place)}
 						>
 							<span>{place.name}</span>
-						</button>
+						</Button>
 					</li>
 				))}
 			</ul>
