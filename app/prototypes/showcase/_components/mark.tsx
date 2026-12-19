@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import enterpriseCommerceIcon from "../_images/marks/enterprise-commerce.png";
+import landIcon from "../_images/marks/land-visualizer.png";
 import listedIcon from "../_images/marks/listedai.png";
 import placesIcon from "../_images/marks/places-visited.png";
 import smakiIcon from "../_images/marks/smaki-azji.png";
@@ -11,8 +12,8 @@ import virginLogo from "../_images/marks/virgin-experience-days.svg";
  * The small logo or favicon beside a role or project title. Every mark sits in the
  * same fixed slot so titles line up, and is decorative: the name is always next to it.
  * Sources: Vercel's triangle mark; Virgin Experience Days' monochrome site logo;
- * the favicons served by smakiazjisiemianowice.pl, listedai.co, next-enterprise-commerce.vercel.app and
- * places-visited-olive.vercel.app (its Apple touch icon). land-visualizer only serves the default Next.js favicon, so it gets a monogram.
+ * the favicons served by smakiazjisiemianowice.pl, listedai.co and next-enterprise-commerce.vercel.app, and the
+ * Apple touch icons of places-visited-olive.vercel.app and land-visualizer.vercel.app.
  */
 export function Mark({ slug, size = "md" }: { slug: string; size?: "sm" | "md" | "lg" }) {
 	const className = `mark mark--${size}`;
@@ -55,7 +56,7 @@ export function Mark({ slug, size = "md" }: { slug: string; size?: "sm" | "md" |
 		case "land-visualizer":
 			return (
 				<span className={className} aria-hidden="true">
-					<span className="mark__monogram">LV</span>
+					<Image className="mark__icon" src={landIcon} alt="" sizes="28px" />
 				</span>
 			);
 		case "places-visited":
