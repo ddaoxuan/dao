@@ -4,9 +4,8 @@ import Link from "next/link";
 
 import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
-import { entryName, entryPath, entryWhen } from "../_data/entries";
+import { employer, entryPath, timeline } from "../_data/entries";
 import { PROFILE, SAME_AS } from "../_data/profile";
-import { WORK } from "../_data/work";
 import portrait from "../_images/portrait.jpg";
 import { BASE, SITE_URL, absolute, href } from "../_lib/site";
 import { ABOUT_PAGE } from "../_data/pages";
@@ -57,14 +56,14 @@ export default function AboutPage() {
 					<section className="list-group" aria-labelledby="experience-head">
 						<h2 id="experience-head" className="list-group__title">Experience</h2>
 						<ol className="list">
-							{WORK.map((entry) => (
-								<li key={entry.slug}>
+							{timeline().map(({ entry, position, when }) => (
+								<li key={`${entry.slug}-${position.title}`}>
 									<Link className="list-row list-row--compact list-row--marked" href={href(entryPath(entry))}>
-										<span className="list-row__when">{entryWhen(entry) ?? "Dates to come"}</span>
+										<span className="list-row__when">{when}</span>
 										<Mark slug={entry.slug} />
 										<span className="list-row__main">
-											<span className="list-row__title">{entryName(entry)}</span>
-											{entry.company ? <span className="list-row__sub">{entry.company}</span> : null}
+											<span className="list-row__title">{position.title}</span>
+											<span className="list-row__sub">{employer(entry)}</span>
 										</span>
 									</Link>
 								</li>

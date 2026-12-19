@@ -4,7 +4,8 @@ const ROUTE = "/prototypes/showcase";
 const PROJECT_SLUGS = [
 	"vercel",
 	"virgin-experience-days",
-	"earlier",
+	"devzone",
+	"self-employed",
 	"enterprise-commerce",
 	"listedai",
 	"smakiazjisiemianowice",
@@ -152,7 +153,8 @@ test.describe("showcase pages", () => {
 		);
 		await expect(page.getByRole("heading", { name: "Elsewhere" })).toHaveCount(0);
 		await expect(page.getByText(/Dawid Dao ?Xuan on (X|LinkedIn|GitHub)/)).toHaveCount(0);
-		await expect(page.locator("main .mark svg, main .mark .mark__wordmark")).toHaveCount(2);
+		// Vercel once, Virgin Experience Days once for each of its two titles.
+		await expect(page.locator("main .mark svg, main .mark .mark__wordmark")).toHaveCount(3);
 	});
 
 	test("social links show handles, are named by network, and sit once in the hero and once in the footer", async ({ page }) => {
@@ -442,10 +444,10 @@ test.describe("long-form scrollspy", () => {
 			await expect(page.locator(target!)).toHaveCount(1);
 		}
 		await page.evaluate(() => {
-			document.getElementById("impact")!.scrollIntoView({ block: "start", behavior: "instant" });
+			document.getElementById("built")!.scrollIntoView({ block: "start", behavior: "instant" });
 			window.scrollBy({ top: 20, behavior: "instant" });
 		});
-		await expect(toc.locator('a[href="#impact"]')).toHaveAttribute("aria-current", "true");
+		await expect(toc.locator('a[href="#built"]')).toHaveAttribute("aria-current", "true");
 	});
 });
 
@@ -543,6 +545,16 @@ test.describe("showcase hover and footer", () => {
 		await page.goto(ROUTE);
 		await expect(page.locator(".footer__name")).toHaveText("Dawid Dao Xuan");
 		await expect(page.locator("footer")).not.toContainText("London");
+	});
+
+	test("a role page with two titles lists both, and leaves out sections it has nothing for", async ({ page }) => {
+		await page.goto(`${ROUTE}/projects/virgin-experience-days`);
+		await expect(page.locator(".article__note")).toContainText("Senior Developer, contract, Jan 2024 – Jul 2026");
+		await expect(page.locator(".article__note")).toContainText("Frontend Developer, full-time, Aug 2021 – Jan 2024");
+		await page.goto(`${ROUTE}/projects/vercel`);
+		await expect(page.getByRole("heading", { name: "Context" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: /What I owned|What I built|Impact/ })).toHaveCount(0);
+		await expect(page.locator("main")).not.toContainText(/to come/i);
 	});
 
 	test("a role's company is one link with its mark, opening in a new tab", async ({ page }) => {

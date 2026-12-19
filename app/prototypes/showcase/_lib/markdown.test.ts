@@ -48,12 +48,20 @@ describe("page markdown", () => {
 	});
 
 	for (const entry of ENTRIES) {
-		it(`project page ${entry.slug} carries its h1 and sections`, () => {
+		it(`project page ${entry.slug} carries its h1 and the sections it has something for`, () => {
 			const markdown = entryMarkdown(entry);
 			expect(h1(markdown)).toContain(entryName(entry));
-			for (const heading of ["## Context", "## What I owned", "## What I built", "## Impact"]) {
-				expect(markdown).toContain(heading);
+			const sections: [string, string[] | null][] = [
+				["## Context", entry.context],
+				["## What I owned", entry.owned],
+				["## What I built", entry.built],
+				["## Impact", entry.impact],
+			];
+			for (const [heading, items] of sections) {
+				if (items?.length) expect(markdown).toContain(heading);
+				else expect(markdown).not.toContain(heading);
 			}
+			expect(markdown).not.toMatch(/to come/i);
 			expect(markdown).toContain(`Source: ${SITE_URL}${BASE}/projects/${entry.slug}`);
 		});
 	}

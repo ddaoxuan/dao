@@ -58,7 +58,7 @@ test.describe("content negotiation", () => {
 			expect(text).toContain("708 stars on GitHub");
 			expect(text).not.toMatch(/commits/i);
 		}
-		for (const text of [home, projects, llms]) expect(text).toContain("I built it and exited.");
+		for (const text of [home, projects, llms]) expect(text).toContain("I co-founded it, built it and exited.");
 		expect(projects).toContain("## Startup");
 		expect(llms).toContain("## Startup");
 	});

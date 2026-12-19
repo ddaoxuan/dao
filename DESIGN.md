@@ -147,7 +147,8 @@ One palette, graphite: a charcoal **field**, warm **paper**, a darker **night**,
 ## Copy
 
 - **Plain facts in the first person.** Say what it is and what he did. The site offers nothing: no services, no hire-me calls to action.
-- **Real or blank.** An unknown fact is a dashed `.fill` blank saying what is to come.
+- **Real or left out.** A case-study section with nothing real to say yet (What I owned, What I built, Impact) is left out, not shown as a blank.
+- **Employers' numbers stay private.** Revenue, traffic and performance figures from a past employer are its business data: say what changed in words, without the numbers. Public counts, such as GitHub stars or a directory's listings, are fine.
 - **Private by default.** No relatives, partners or travelling companions, and no city.
   - Describe a project by itself: "a Thai and Vietnamese restaurant in Poland", "a globe of visited countries".
   - The display name is always "Dawid Dao Xuan".

@@ -157,8 +157,6 @@ ol.prose-list { list-style: decimal; }
 
 /* ---------- Placeholders and pager ---------- */
 
-.prose-tocome { display: grid; gap: var(--space-xs); justify-items: start; }
-.prose-tocome p { color: var(--color-quiet); font-size: var(--text-md); }
 
 .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
 .pager__link { display: grid; gap: var(--space-2xs); padding: var(--space-md) 0; text-decoration: none; }

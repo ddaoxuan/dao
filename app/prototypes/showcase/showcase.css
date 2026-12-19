@@ -114,8 +114,6 @@ html:has(.sc) { scroll-behavior: smooth; }
 .skip { position: absolute; left: var(--space-md); top: var(--space-md); z-index: var(--z-skip); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
 .skip:focus-visible { transform: none; }
 
-/* A fact still to come: a dashed blank, never a link. */
-.fill { display: inline-block; padding: 0.45em 0.6em; line-height: 1.1; border: 1px dashed currentColor; border-radius: 4px; opacity: 0.72; }
 
 /* ---------- Hero: the field ---------- */
 

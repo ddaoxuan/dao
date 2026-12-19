@@ -3,12 +3,23 @@
 import { GRAVEYARD } from "../_data/graveyard";
 import { KIND_LABEL, dumpBySlug, feedOrder, permalinkEntries } from "../_data/dump";
 import type { Block, DumpEntry } from "../_data/dump-types";
-import { ENTRIES, type Entry, entryBySlug, entryPath, entryTitle, entryWhen } from "../_data/entries";
+import {
+	ENTRIES,
+	type Entry,
+	employer,
+	entryBySlug,
+	entryPath,
+	entryTitle,
+	entryWhen,
+	positionLine,
+	timeline,
+	workDates,
+} from "../_data/entries";
 import { FOCUS, WEB_TOPICS } from "../_data/focus";
 import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages";
 import { PROFILE, SOCIAL } from "../_data/profile";
 import { HOME_BUILT, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
-import type { ProjectEntry } from "../_data/types";
+import type { ProjectEntry, WorkEntry } from "../_data/types";
 import { starsPhrase } from "./stars";
 import { WORK } from "../_data/work";
 import { BASE, absolute } from "./site";
@@ -27,9 +38,9 @@ function entryLine(entry: Entry): string {
 	return `[${entryTitle(entry)}](${absolute(entryPath(entry))}): ${entry.summary}${stars}`;
 }
 
-/** A project's facts for its Markdown meta list: its label, the star count, then its own facts. */
+/** A project's facts for its Markdown meta list: its label, its years, the star count, then its own facts. */
 function projectMeta(entry: ProjectEntry): string[] {
-	return [entry.label, entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null, ...entry.facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(
+	return [entry.label, entry.period, entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null, ...entry.facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(
 		(item): item is string => Boolean(item),
 	);
 }
@@ -100,7 +111,7 @@ export function projectsMarkdown(): string {
 		`# ${PROJECTS_PAGE.title}`,
 		PROJECTS_PAGE.lead,
 		"## Work",
-		list(WORK.map((entry) => `${entryLine(entry)} (${entryWhen(entry) ?? "dates to come"})`)),
+		list(WORK.map((entry) => `${entryLine(entry)} (${entryWhen(entry)})`)),
 		"## Open source",
 		list(OPEN_SOURCE.map(entryLine)),
 		"## Startup",
@@ -112,15 +123,19 @@ export function projectsMarkdown(): string {
 	]);
 }
 
-function section(title: string, body: string | null): string {
-	return `## ${title}\n\n${body ?? "To come."}`;
+/** A case-study section, or nothing when there is nothing real to say yet: the page leaves it out too. */
+function section(title: string, body: string | null): string | null {
+	return body ? `## ${title}\n\n${body}` : null;
+}
+
+/** A role's Markdown meta list: its dates, the employer, and its terms or, for more than one title, each position. */
+function workMeta(entry: WorkEntry): string[] {
+	const positions = entry.positions.length > 1 ? entry.positions.map(positionLine) : [entry.positions[0].terms];
+	return [workDates(entry), employer(entry), ...positions];
 }
 
 export function entryMarkdown(entry: Entry): string {
-	const meta =
-		entry.kind === "work"
-			? [entryWhen(entry) ?? "Dates to come", entry.company].filter(Boolean)
-			: projectMeta(entry);
+	const meta = entry.kind === "work" ? workMeta(entry) : projectMeta(entry);
 	const published =
 		entry.kind === "work" && entry.published?.length
 			? list(entry.published.map((piece) => `Published: [${piece.title}](${piece.href}) (${piece.site}, ${piece.date})`))
@@ -131,10 +146,10 @@ export function entryMarkdown(entry: Entry): string {
 		list(meta.filter((item): item is string => Boolean(item))),
 		entry.links.length ? list(entry.links.map((link) => `[${link.label}](${link.href})`)) : null,
 		published,
-		section("Context", entry.context ? entry.context.join("\n\n") : null),
-		section("What I owned", entry.owned ? list(entry.owned) : null),
-		section("What I built", entry.built ? list(entry.built, true) : null),
-		section("Impact", entry.impact ? list(entry.impact) : null),
+		section("Context", entry.context?.length ? entry.context.join("\n\n") : null),
+		section("What I owned", entry.owned?.length ? list(entry.owned) : null),
+		section("What I built", entry.built?.length ? list(entry.built, true) : null),
+		section("Impact", entry.impact?.length ? list(entry.impact) : null),
 		`Source: ${absolute(entryPath(entry))}`,
 	]);
 }
@@ -144,7 +159,7 @@ export function aboutMarkdown(): string {
 		`# ${ABOUT_PAGE.title}`,
 		...ABOUT_PAGE.bio,
 		"## Experience",
-		list(WORK.map((entry) => `${entryLine(entry)} (${entryWhen(entry) ?? "dates to come"})`)),
+		list(timeline().map(({ entry, position, when }) => `[${position.title}, ${employer(entry)}](${absolute(entryPath(entry))}) (${when})`)),
 		"## Elsewhere",
 		list(SOCIAL.map((link) => `${link.label}: ${link.canonical}`)),
 	]);
