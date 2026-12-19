@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { permalinkEntries } from "../_data/dump";
-import { ENTRIES, entryName } from "../_data/entries";
+import type { DumpEntry } from "../_data/dump-types";
+import { ENTRIES, entryBySlug, entryName } from "../_data/entries";
+import type { WorkEntry } from "../_data/types";
 import {
 	aboutMarkdown,
 	blocksToMarkdown,
@@ -39,7 +40,12 @@ describe("page markdown", () => {
 			expect(markdown.trim().length).toBeGreaterThan(100);
 			expect(h1(markdown)).toBe(`# ${title}`);
 			expect(markdown.match(/^# /gm)).toHaveLength(1);
-			expectAbsoluteLinks(markdown);
+			if (name === "dump") {
+				expect(markdown).toContain("https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy");
+				expect(markdown).not.toMatch(/\]\(\//);
+			} else {
+				expectAbsoluteLinks(markdown);
+			}
 		});
 	}
 
@@ -48,30 +54,120 @@ describe("page markdown", () => {
 	});
 
 	for (const entry of ENTRIES) {
-		it(`project page ${entry.slug} carries its h1 and sections`, () => {
+		it(`project page ${entry.slug} carries its h1 and the sections it has something for`, () => {
 			const markdown = entryMarkdown(entry);
 			expect(h1(markdown)).toContain(entryName(entry));
-			for (const heading of ["## Context", "## What I owned", "## What I built", "## Impact"]) {
-				expect(markdown).toContain(heading);
+			const sections: [string, string[] | null][] = [
+				["## Context", entry.context],
+				["## What I owned", entry.owned],
+				["## What I built", entry.built],
+				["## Impact", entry.impact],
+			];
+			for (const [heading, items] of sections) {
+				if (items?.length) expect(markdown).toContain(heading);
+				else expect(markdown).not.toContain(heading);
 			}
+			if (entry.kind === "work" && entry.published?.length) expect(markdown).toContain("## Published");
+			else expect(markdown).not.toContain("## Published");
+			expect(markdown).not.toMatch(/to come/i);
 			expect(markdown).toContain(`Source: ${SITE_URL}${BASE}/projects/${entry.slug}`);
 		});
 	}
 
-	for (const entry of permalinkEntries()) {
-		it(`note ${entry.slug} carries its title and its body`, () => {
-			const markdown = dumpEntryMarkdown(entry);
-			expect(h1(markdown)).toBe(`# ${entry.title}`);
-			const firstParagraph = entry.body.find((block) => block.type === "p");
-			if (firstParagraph?.type === "p") expect(markdown).toContain(firstParagraph.text);
-			expectAbsoluteLinks(`${markdown}\n[self](${SITE_URL})`);
-		});
-	}
+	it("renders a role's published pieces in a trailing ## Published section, newest first, with no meta line", () => {
+		const vercel = entryBySlug("vercel");
+		expect(vercel).toBeDefined();
+		const vercelMd = entryMarkdown(vercel!);
+		expect(vercelMd).not.toContain("Published:");
+		expect(vercelMd.indexOf("## Published")).toBeGreaterThan(vercelMd.indexOf("## Context"));
+		expect(vercelMd).toContain(
+			"- [Set up Speed Insights behind a reverse proxy with multiple Vercel projects](https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy) (FDE Field Notes, vercel.com, 2026-11-19)",
+		);
 
-	it("the dump inlines short entries, code fenced with its language", () => {
+		const multi: WorkEntry = {
+			kind: "work",
+			slug: "example",
+			title: "Example",
+			company: "Example",
+			positions: [{ title: "Engineer", terms: "Full-time", from: "2025-01", to: null }],
+			summary: "Summary.",
+			facts: [],
+			context: ["Context."],
+			owned: null,
+			built: null,
+			impact: ["Impact."],
+			stack: null,
+			links: [],
+			published: [
+				{ title: "Older post", href: "https://example.com/older", site: "example.com", date: "2026-01-10" },
+				{ title: "Newer post", href: "https://example.com/newer", site: "example.com", series: "Notes", date: "2026-08-05" },
+			],
+			shots: [],
+		};
+		const multiMd = entryMarkdown(multi);
+		expect(multiMd).not.toContain("Published:");
+		expect(multiMd.indexOf("## Published")).toBeGreaterThan(multiMd.indexOf("## Impact"));
+		expect(multiMd).toContain(
+			"## Published\n\n- [Newer post](https://example.com/newer) (Notes, example.com, 2026-08-05)\n- [Older post](https://example.com/older) (example.com, 2026-01-10)",
+		);
+	});
+
+	it("home lists enterprise-commerce, ListedAI and Smaki Azji under Things I’ve built, without places-visited", () => {
+		const markdown = homeMarkdown();
+		expect(markdown).toContain(
+			"An open-source storefront I helped build, a startup I co-founded and exited, and a restaurant’s website.",
+		);
+		const builtSection = markdown.slice(markdown.indexOf("## Things I’ve built"), markdown.indexOf("## From the dump"));
+		const commercePos = builtSection.indexOf("enterprise-commerce");
+		const listedPos = builtSection.indexOf("ListedAI");
+		const smakiPos = builtSection.indexOf("Smaki Azji");
+		expect(commercePos).toBeGreaterThan(-1);
+		expect(listedPos).toBeGreaterThan(commercePos);
+		expect(smakiPos).toBeGreaterThan(listedPos);
+		expect(builtSection).not.toContain("places-visited");
+		expect(builtSection).not.toContain("land-visualizer");
+	});
+
+	it("home carries the Virgin Experience Days e-commerce lead, web topics and About copy without repeating the enterprise-commerce summary", () => {
+		const markdown = homeMarkdown();
+		const commerceSection = markdown.slice(markdown.indexOf("## Next.js e-commerce"), markdown.indexOf("## SEO, AEO and web performance"));
+		expect(commerceSection).toContain(
+			"## Next.js e-commerce\n\nI spent five years moving Virgin Experience Days’ storefronts from .NET and PHP to Next.js. I was also a core contributor to Blazity’s open-source enterprise-commerce. Blazity/enterprise-commerce has 708 stars on GitHub.",
+		);
+		expect(commerceSection).not.toContain("An open-source Next.js storefront with Shopify and Algolia.");
+		expect(markdown).toContain(
+			"- SEO: At Virgin Experience Days the site reached #1 on Google for “spa days” for the first time. Every page on this site carries JSON-LD structured data and its own Open Graph image.",
+		);
+		expect(markdown).toContain(
+			"- Web performance: At Virgin Experience Days the US storefront came to respond faster and serve smaller pages. At Vercel I wrote up how to run Speed Insights behind a reverse proxy. https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
+		);
+		expect(markdown).toContain(
+			"## About\n\nBefore Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
+		);
+	});
+
+	it("formats a native dump note with its title, body and canonical source", () => {
+		const note: DumpEntry = {
+			slug: "example-note",
+			date: "2026-12-01",
+			kind: "note",
+			title: "Example note",
+			summary: "A short summary.",
+			tags: ["Next.js"],
+			permalink: true,
+			body: [{ type: "p", text: "First paragraph." }],
+		};
+		const markdown = dumpEntryMarkdown(note);
+		expect(h1(markdown)).toBe("# Example note");
+		expect(markdown).toContain("First paragraph.");
+		expect(markdown).toContain(`Source: ${SITE_URL}${BASE}/dump/example-note`);
+	});
+
+	it("the dump lists the published Speed Insights entry and mentions no samples", () => {
 		const markdown = dumpMarkdown();
-		expect(markdown).toMatch(/```ts\n/);
-		expect(markdown).toContain("revalidateTag hits every fetch with that tag");
+		expect(markdown).toContain("Set up Speed Insights behind a reverse proxy with multiple Vercel projects");
+		expect(markdown).toContain("https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy");
+		expect(markdown).not.toMatch(/sample/i);
 	});
 });
 

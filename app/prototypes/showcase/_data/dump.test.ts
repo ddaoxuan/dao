@@ -8,7 +8,6 @@ import {
 	feedOrder,
 	permalinkEntries,
 	readingMinutes,
-	wordCount,
 } from "./dump";
 import type { DumpEntry } from "./dump-types";
 
@@ -26,6 +25,21 @@ function copyStrings(entry: DumpEntry): string[] {
 }
 
 describe("DUMP", () => {
+	it("holds only the Speed Insights entry", () => {
+		expect(DUMP).toHaveLength(1);
+		expect(DUMP[0]).toMatchObject({
+			slug: "speed-insights-behind-reverse-proxy",
+			date: "2026-11-19",
+			kind: "note",
+			permalink: false,
+			external: {
+				href: "https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
+				site: "vercel.com",
+				series: "FDE Field Notes",
+			},
+		});
+	});
+
 	it("is sorted newest first", () => {
 		const dates = DUMP.map((entry) => entry.date);
 		expect([...dates].sort().reverse()).toEqual(dates);
@@ -33,23 +47,6 @@ describe("DUMP", () => {
 
 	it("has unique slugs", () => {
 		expect(new Set(DUMP.map((entry) => entry.slug)).size).toBe(DUMP.length);
-	});
-
-	it("gives every permalink entry a summary and at least one h2 with an id", () => {
-		for (const entry of permalinkEntries()) {
-			expect(entry.summary, entry.slug).toBeTruthy();
-			const h2s = entry.body.filter((block) => block.type === "h2");
-			expect(h2s.length, entry.slug).toBeGreaterThanOrEqual(1);
-			for (const h2 of h2s) expect(h2.type === "h2" && h2.id).toBeTruthy();
-		}
-	});
-
-	it("keeps short entries short enough to read inline", () => {
-		for (const entry of DUMP.filter((e) => !e.permalink && !e.external)) {
-			const words = wordCount(entry);
-			expect(words, entry.slug).toBeGreaterThanOrEqual(40);
-			expect(words, entry.slug).toBeLessThanOrEqual(110);
-		}
 	});
 
 	it("contains no em or en dashes in any copy", () => {
@@ -60,14 +57,6 @@ describe("DUMP", () => {
 		}
 	});
 
-	it("gives link entries an https href", () => {
-		const links = DUMP.filter((entry) => entry.kind === "link");
-		expect(links.length).toBeGreaterThan(0);
-		for (const entry of links) {
-			expect(entry.link?.href.startsWith("https://"), entry.slug).toBe(true);
-		}
-	});
-
 	it("labels every kind", () => {
 		for (const entry of DUMP) expect(KIND_LABEL[entry.kind]).toBeTruthy();
 	});
@@ -75,42 +64,29 @@ describe("DUMP", () => {
 
 describe("helpers", () => {
 	it("finds entries by slug", () => {
-		expect(dumpBySlug(DUMP[0].slug)).toBe(DUMP[0]);
+		expect(dumpBySlug("speed-insights-behind-reverse-proxy")).toBe(DUMP[0]);
 		expect(dumpBySlug("nope")).toBeUndefined();
 	});
 
-	it("puts the real, published entry first in the feed and links it out", () => {
-		const [first] = feedOrder();
-		expect(first.external?.href).toMatch(/^https:\/\/vercel\.com\//);
-		expect(first.permalink).toBe(false);
-		expect(feedOrder()).toHaveLength(DUMP.length);
+	it("puts the published entry first in the feed and links it out", () => {
+		const entries = feedOrder();
+		expect(entries).toHaveLength(1);
+		expect(entries[0].external?.href).toBe("https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy");
+		expect(entries[0].permalink).toBe(false);
 	});
 
-	it("lists only permalink entries, newest first", () => {
-		const entries = permalinkEntries();
-		expect(entries.every((entry) => entry.permalink)).toBe(true);
-		const dates = entries.map((entry) => entry.date);
-		expect([...dates].sort().reverse()).toEqual(dates);
+	it("has no permalink entries while only external entries exist", () => {
+		expect(permalinkEntries()).toEqual([]);
 	});
 
-	it("adjacentPermalinks skips short entries", () => {
-		const shortSlugs = new Set(DUMP.filter((e) => !e.permalink).map((e) => e.slug));
-		for (const entry of permalinkEntries()) {
-			const { newer, older } = adjacentPermalinks(entry.slug);
-			if (newer) expect(shortSlugs.has(newer.slug)).toBe(false);
-			if (older) expect(shortSlugs.has(older.slug)).toBe(false);
-		}
-		// The CWV note sits below short entries in DUMP but its newer permalink neighbour is the factory note.
-		expect(adjacentPermalinks("fixing-core-web-vitals-on-product-pages").newer?.slug).toBe(
-			"what-a-software-factory-is",
-		);
-		expect(adjacentPermalinks("what-a-software-factory-is").newer).toBeNull();
-		expect(adjacentPermalinks("moving-a-storefront-to-vercel").older).toBeNull();
-		expect(adjacentPermalinks("til-revalidatetag-hits-every-fetch")).toEqual({ newer: null, older: null });
+	it("returns null neighbours for non-permalink and unknown slugs", () => {
+		expect(adjacentPermalinks("speed-insights-behind-reverse-proxy")).toEqual({ newer: null, older: null });
+		expect(adjacentPermalinks("nope")).toEqual({ newer: null, older: null });
 	});
 
-	it("readingMinutes is at least 1", () => {
+	it("readingMinutes is at least 1 and rounds up at 220 words per minute", () => {
 		expect(readingMinutes({ body: [] })).toBe(1);
+		expect(readingMinutes({ body: [{ type: "p", text: Array(250).fill("word").join(" ") }] })).toBe(2);
 		for (const entry of DUMP) expect(readingMinutes(entry)).toBeGreaterThanOrEqual(1);
 	});
 });

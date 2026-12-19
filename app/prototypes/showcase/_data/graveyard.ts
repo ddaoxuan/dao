@@ -8,6 +8,7 @@ export const GRAVEYARD: string[] = [
 	"anki",
 	"llm-wiki",
 	"godo",
+	"alcepto",
 	"r-guessing",
 	"startup-template",
 	"house-scraper",

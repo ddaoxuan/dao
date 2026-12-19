@@ -25,7 +25,6 @@
 .article__mark .mark { justify-content: flex-start; }
 .article__note { padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); font-size: var(--text-md); }
 .article__note p + p { margin-top: var(--space-2xs); }
-.article__note a { font-weight: 700; text-underline-offset: 0.2em; }
 .article__lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 40ch; }
 .article__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); color: var(--color-quiet); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .article__company { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--color-ink); text-decoration: none; }
@@ -121,6 +120,7 @@ ul.prose-list { list-style: disc; }
 ol.prose-list { list-style: decimal; }
 .prose-list li + li { margin-top: 0.4em; }
 .prose-list li::marker { color: var(--color-quiet); }
+.prose-list__meta { color: var(--color-quiet); font-size: var(--text-sm); }
 
 .prose-quote { margin-inline: 0; padding-block: var(--space-md); border-block: 1px solid var(--color-rule); }
 .prose-quote p { font-weight: 700; line-height: 1.45; }
@@ -157,8 +157,6 @@ ol.prose-list { list-style: decimal; }
 
 /* ---------- Placeholders and pager ---------- */
 
-.prose-tocome { display: grid; gap: var(--space-xs); justify-items: start; }
-.prose-tocome p { color: var(--color-quiet); font-size: var(--text-md); }
 
 .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
 .pager__link { display: grid; gap: var(--space-2xs); padding: var(--space-md) 0; text-decoration: none; }
@@ -178,7 +176,6 @@ ol.prose-list { list-style: decimal; }
 @media (prefers-reduced-motion: reduce) {
 	.prose-anchor, .toc a, .toc ol::before { transition: none; }
 }
-.article__note-meta { color: var(--color-quiet); font-size: var(--text-sm); }
 
 /* ---------- The stipple behind the page, see backdrop.tsx ---------- */
 

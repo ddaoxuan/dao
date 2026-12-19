@@ -10,7 +10,6 @@ test.describe("content negotiation", () => {
 		["/projects/vercel", "# Forward Deployed Engineer at Vercel"],
 		["/about", "# About"],
 		["/dump", "# Dump"],
-		["/dump/what-a-software-factory-is", "# What a software factory is"],
 	] as const) {
 		test(`${path || "/"} answers Accept: text/markdown with Markdown`, async ({ request }) => {
 			const res = await request.get(`${ROUTE}${path}`, { headers: MARKDOWN });
@@ -58,7 +57,7 @@ test.describe("content negotiation", () => {
 			expect(text).toContain("708 stars on GitHub");
 			expect(text).not.toMatch(/commits/i);
 		}
-		for (const text of [home, projects, llms]) expect(text).toContain("I built it and exited.");
+		for (const text of [home, projects, llms]) expect(text).toContain("I co-founded it, built it and exited.");
 		expect(projects).toContain("## Startup");
 		expect(llms).toContain("## Startup");
 	});

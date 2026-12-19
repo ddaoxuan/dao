@@ -26,6 +26,6 @@ export type DumpEntry = {
 	tags: string[];
 	permalink: boolean;
 	body: Block[];
-	/** A real piece published elsewhere: the entry links out and has no page here. Everything else is a sample. */
+	/** A piece published elsewhere. The entry links out and has no page here. */
 	external?: { href: string; site: string; series?: string };
 };

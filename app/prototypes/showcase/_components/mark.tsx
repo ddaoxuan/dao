@@ -12,7 +12,7 @@ import virginLogo from "../_images/marks/virgin-experience-days.svg";
  * same fixed slot so titles line up, and is decorative: the name is always next to it.
  * Sources: Vercel's triangle mark; Virgin Experience Days' monochrome site logo;
  * the favicons served by smakiazjisiemianowice.pl, listedai.co, next-enterprise-commerce.vercel.app and
- * places-visited-olive.vercel.app (its Apple touch icon). land-visualizer only serves the default Next.js favicon, so it gets a monogram.
+ * places-visited-olive.vercel.app (its Apple touch icon). land-visualizer only serves the default Next.js favicon and Devzone has no mark here, so each gets a monogram.
  */
 export function Mark({ slug, size = "md" }: { slug: string; size?: "sm" | "md" | "lg" }) {
 	const className = `mark mark--${size}`;
@@ -56,6 +56,12 @@ export function Mark({ slug, size = "md" }: { slug: string; size?: "sm" | "md" |
 			return (
 				<span className={className} aria-hidden="true">
 					<span className="mark__monogram">LV</span>
+				</span>
+			);
+		case "devzone":
+			return (
+				<span className={className} aria-hidden="true">
+					<span className="mark__monogram">DZ</span>
 				</span>
 			);
 		case "places-visited":

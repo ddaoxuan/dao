@@ -10,7 +10,7 @@ import smakiDetail from "../_images/smaki-detail.jpg";
 import smakiMobile from "../_images/smaki-mobile.jpg";
 import type { ProjectEntry } from "./types";
 
-// Facts come from the live sites, their public repos (package.json) and the brief. Unknowns are null.
+// Facts come from the live sites, their public repos (package.json), his CV and the brief. Unknowns are null.
 export const PROJECTS: ProjectEntry[] = [
 	{
 		kind: "project",
@@ -20,15 +20,22 @@ export const PROJECTS: ProjectEntry[] = [
 		title: "enterprise-commerce",
 		owner: "Blazity/",
 		summary: "An open-source Next.js storefront with Shopify and Algolia. I’m its second largest contributor.",
-		period: null,
+		period: "2024 – 2025",
 		tone: "paper",
 		facts: [],
 		stars: { count: 708, repo: "Blazity/enterprise-commerce", href: "https://github.com/Blazity/enterprise-commerce" },
-		context: ["An open-source starter from Blazity for large Next.js storefronts, with Shopify as the commerce backend and Algolia for search."],
-		owned: null,
-		built: null,
+		context: [
+			"An open-source starter from Blazity for large Next.js storefronts, with Shopify as the commerce backend and Algolia for search.",
+			"I was a core contributor from 2024 to 2025.",
+		],
+		owned: ["The starter’s first end-to-end implementation."],
+		built: [
+			"A generator for large product catalogues, 10,000 products and more, with product enrichment and generated images.",
+			"SEO and performance work, CLI tooling and documentation.",
+			"Prototypes of AI shopping with the Vercel AI SDK, such as conversational product discovery. They were rolled back when the project changed direction.",
+		],
 		impact: null,
-		stack: ["Next.js", "Shopify", "Algolia"],
+		stack: ["Next.js", "Vercel", "AI SDK", "Shopify", "Algolia", "Meilisearch"],
 		links: [
 			{ label: "next-enterprise-commerce.vercel.app", href: "https://next-enterprise-commerce.vercel.app" },
 			{ label: "Source on GitHub", href: "https://github.com/Blazity/enterprise-commerce" },
@@ -41,21 +48,22 @@ export const PROJECTS: ProjectEntry[] = [
 		group: "startup",
 		label: "Startup, exited",
 		title: "ListedAI",
-		summary: "A directory of AI tools you can search and filter by category, cost and features. I built it and exited.",
-		period: null,
+		summary: "A directory of AI tools you can search and filter by category, cost and features. I co-founded it, built it and exited.",
+		period: "2023 – 2024",
 		tone: "paper",
 		facts: [{ term: "Listings", detail: "5,618 in 158 categories (as the site showed in December 2026)" }],
 		context: [
 			"ListedAI is a directory of AI tools: each tool gets a card with a screenshot, sorted into categories and subcategories, with new listings added daily.",
 		],
-		owned: null,
+		owned: ["The whole customer-facing platform, as co-founder."],
 		built: [
-			"Category and subcategory pages with tool counts, search and sorting.",
+			"Category and subcategory pages with tool counts, search and sorting, on the then-new Next.js App Router.",
 			"Filters for cost (free, freemium, free trial, paid) and features such as an API, a browser extension or open source.",
 			"Favourites, a page of tools added today, and forms to submit or sponsor a tool.",
+			"A pipeline that adds tools automatically: scraping, screenshots and AI-written metadata.",
 		],
-		impact: null,
-		stack: ["Next.js", "Vercel"],
+		impact: ["The directory grew past 4,000 tools before I exited."],
+		stack: ["Next.js (App Router)", "Vercel", "Algolia", "AI SDK", "NextAuth", "Cloudinary", "Vercel Postgres"],
 		links: [{ label: "listedai.co", href: "https://www.listedai.co/" }],
 		shots: [
 			{ src: listedDesktop, alt: "ListedAI home page on desktop: the category sidebar, filters and a grid of AI tool cards.", kind: "desktop" },
@@ -136,7 +144,7 @@ export const PROJECTS: ProjectEntry[] = [
 		built: [
 			"A 3D globe whose land is drawn in dots, generated once from Natural Earth map data.",
 			"Pins grouped by country, each labelled with its number of places.",
-			"A country list that turns the globe to the country you pick; on a phone the list sits in a sheet under the globe.",
+			"A country list that turns the globe to the country you pick. On a phone the list sits in a sheet under the globe.",
 		],
 		impact: null,
 		stack: ["Next.js 16", "React 19", "React Three Fiber", "three.js", "Tailwind CSS 4"],
@@ -163,8 +171,8 @@ function projectBySlug(slug: string) {
 	return PROJECTS.find((entry) => entry.slug === slug);
 }
 
-/** The projects the home page's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer stays on /projects. */
-export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"].map((slug) => {
+/** The projects the home page's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer and places-visited stay on /projects. */
+export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice"].map((slug) => {
 	const project = projectBySlug(slug);
 	if (!project) throw new Error(`No project ${slug}`);
 	return project;

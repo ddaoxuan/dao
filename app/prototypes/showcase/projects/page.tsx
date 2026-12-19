@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
-import { type Entry, entryName, entryPath, entryTitle, entryWhen } from "../_data/entries";
+import { type Entry, employer, entryName, entryPath, entryTitle, entryWhen } from "../_data/entries";
 import { GRAVEYARD } from "../_data/graveyard";
 import { OPEN_SOURCE, PROJECTS, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import { StarBadge } from "../_components/star-badge";
@@ -28,14 +28,14 @@ function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?
 	return (
 		<li>
 			<Link className={classes} href={href(entryPath(entry))}>
-				{when ? <span className="list-row__when">{entryWhen(entry) ?? "Dates to come"}</span> : null}
+				{when ? <span className="list-row__when">{entryWhen(entry)}</span> : null}
 				<Mark slug={entry.slug} />
 				<span className="list-row__main">
 					<span className="list-row__title">
 						{entry.kind === "project" && entry.owner ? <span className="list-row__owner">{entry.owner}</span> : null}
 						{entryName(entry)}
 					</span>
-					{entry.kind === "work" && entry.company ? <span className="list-row__sub">{entry.company}</span> : null}
+					{entry.kind === "work" ? <span className="list-row__sub">{employer(entry)}</span> : null}
 					<span className="list-row__summary">{entry.summary}</span>
 					{featured && entry.kind === "project" && entry.stars ? (
 						<span className="list-row__facts">

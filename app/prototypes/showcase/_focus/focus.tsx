@@ -61,9 +61,6 @@ export function Focus() {
 					<Button className="button" render={<Link href={href("/projects/vercel")} />}>
 						The work at Vercel
 					</Button>
-					<Link className="textlink" href={href("/dump/what-a-software-factory-is")}>
-						What a software factory is
-					</Link>
 				</p>
 			</Sec>
 
@@ -71,11 +68,14 @@ export function Focus() {
 				<h2 id="commerce-head">
 					Next.js <span className="nowrap">e-commerce</span>
 				</h2>
-				<p className="focus__lead">{commerce?.summary}</p>
+				<p className="focus__lead">{FOCUS.commerceLead}</p>
 				<p className="focus__actions">
-					<Button className="button" render={<Link href={href("/projects/enterprise-commerce")} />}>
-						enterprise-commerce
+					<Button className="button" render={<Link href={href("/projects/virgin-experience-days")} />}>
+						The work at Virgin Experience Days
 					</Button>
+					<Link className="textlink" href={href("/projects/enterprise-commerce")}>
+						enterprise-commerce
+					</Link>
 					{commerce?.stars ? <StarBadge stars={commerce.stars} /> : null}
 				</p>
 			</Sec>

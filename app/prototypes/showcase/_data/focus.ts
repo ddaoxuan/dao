@@ -8,6 +8,7 @@ export const FOCUS = {
 	agentsTitle: "AI agents and software factories",
 	agentsLead: "I build them at Vercel with customer teams. Coding agents take a spec to a pull request that people review.",
 	commerceTitle: "Next.js e-commerce",
+	commerceLead: "I spent five years moving Virgin Experience Days’ storefronts from .NET and PHP to Next.js. I was also a core contributor to Blazity’s open-source enterprise-commerce.",
 	webTitle: "SEO, AEO and web performance",
 };
 
@@ -23,7 +24,7 @@ export const WEB_TOPICS: WebTopic[] = [
 	{
 		id: "seo",
 		title: "SEO",
-		line: "Every page on this site carries JSON-LD structured data and its own Open Graph image.",
+		line: "At Virgin Experience Days the site reached #1 on Google for “spa days” for the first time. Every page on this site carries JSON-LD structured data and its own Open Graph image.",
 	},
 	{
 		id: "aeo",
@@ -35,7 +36,7 @@ export const WEB_TOPICS: WebTopic[] = [
 	{
 		id: "perf",
 		title: "Web performance",
-		line: "Fast storefront pages were my focus at Virgin Experience Days. At Vercel I wrote up how to run Speed Insights behind a reverse proxy.",
+		line: "At Virgin Experience Days the US storefront came to respond faster and serve smaller pages. At Vercel I wrote up how to run Speed Insights behind a reverse proxy.",
 		link: speedInsights ? { label: `Read it on ${speedInsights.site}`, href: speedInsights.href, external: true } : undefined,
 	},
 ];

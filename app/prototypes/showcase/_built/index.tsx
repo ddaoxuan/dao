@@ -5,7 +5,6 @@ import { HOME_BUILT } from "../_data/projects";
 import type { ProjectEntry } from "../_data/types";
 import { href } from "../_lib/site";
 import { type Category, Directory } from "./directory";
-import { Globe } from "./globe";
 import { Storefront } from "./storefront";
 import { Wok } from "./wok";
 import "./built.css";
@@ -49,7 +48,7 @@ function Words({ project }: { project: ProjectEntry }) {
 
 /** Each project as a small working piece of itself, drawn in the dots and hairlines of the rest of the site. */
 export function Built() {
-	const [commerce, listed, smaki, places] = HOME_BUILT;
+	const [commerce, listed, smaki] = HOME_BUILT;
 	return (
 		<div className="built">
 			<article className="built-commerce">
@@ -61,16 +60,10 @@ export function Built() {
 				<Words project={listed} />
 				<Directory total={LISTINGS} categories={CATEGORIES} start="Image & Design" />
 			</article>
-			<div className="built-home">
-				<article className="built-wok">
-					<Wok />
-					<Words project={smaki} />
-				</article>
-				<article className="built-globe">
-					<Globe />
-					<Words project={places} />
-				</article>
-			</div>
+			<article className="built-wok">
+				<Wok />
+				<Words project={smaki} />
+			</article>
 		</div>
 	);
 }

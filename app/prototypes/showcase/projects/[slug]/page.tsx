@@ -14,11 +14,13 @@ import {
 	ENTRIES,
 	type Entry,
 	adjacentEntries,
+	employer,
 	entryBySlug,
 	entryName,
 	entryPath,
 	entryTitle,
-	entryWhen,
+	positionLine,
+	workDates,
 } from "../../_data/entries";
 import type { Shot } from "../../_data/types";
 import { BASE, absolute, href } from "../../_lib/site";
@@ -109,15 +111,6 @@ function Figure({ entry }: { entry: Entry }) {
 	);
 }
 
-function ToCome({ label, line }: { label: string; line: string }) {
-	return (
-		<div className="prose-tocome">
-			<span className="fill">{label}</span>
-			<p>{line}</p>
-		</div>
-	);
-}
-
 function List({ items, ordered }: { items: string[]; ordered?: boolean }) {
 	const Tag = ordered ? "ol" : "ul";
 	return (
@@ -143,12 +136,17 @@ function Section({ id, title, children }: { id: string; title: string; children:
 	);
 }
 
-const SECTIONS: TocItem[] = [
-	{ id: "context", text: "Context" },
-	{ id: "owned", text: "What I owned" },
-	{ id: "built", text: "What I built" },
-	{ id: "impact", text: "Impact" },
-];
+/** The case study's sections, in order. One with nothing real to say yet is left out, not shown as a blank. */
+function sections(entry: Entry, detail: Shot | undefined): TocItem[] {
+	const all = [
+		{ id: "context", text: "Context", shown: Boolean(entry.context?.length) },
+		{ id: "owned", text: "What I owned", shown: Boolean(entry.owned?.length) },
+		{ id: "built", text: "What I built", shown: Boolean(entry.built?.length || detail) },
+		{ id: "impact", text: "Impact", shown: Boolean(entry.impact?.length) },
+		{ id: "published", text: "Published", shown: entry.kind === "work" && Boolean(entry.published?.length) },
+	];
+	return all.filter((section) => section.shown).map(({ id, text }) => ({ id, text }));
+}
 
 export default async function ProjectPage({ params }: { params: Params }) {
 	const { slug } = await params;
@@ -156,14 +154,13 @@ export default async function ProjectPage({ params }: { params: Params }) {
 	if (!entry) notFound();
 	const { prev, next } = adjacentEntries(slug);
 	const detail = entry.shots.filter((shot) => shot.kind === "desktop")[1];
-	const when = entryWhen(entry);
 	const live = entry.links[0];
 
 	const meta = (
 		<>
 			{entry.kind === "work" ? (
 				<>
-					<span>{when ?? "Dates to come"}</span>
+					<span>{workDates(entry)}</span>
 					{entry.company ? (
 						live ? (
 							<a className="article__company" href={live.href} target="_blank" rel="noopener noreferrer">
@@ -173,10 +170,16 @@ export default async function ProjectPage({ params }: { params: Params }) {
 						) : (
 							<span>{entry.company}</span>
 						)
-					) : null}
+					) : (
+						<span>{employer(entry)}</span>
+					)}
+					{entry.positions.length === 1 && entry.company ? <span>{entry.positions[0].terms}</span> : null}
 				</>
 			) : (
-				<span>{when}</span>
+				<>
+					<span>{entry.label}</span>
+					{entry.period ? <span>{entry.period}</span> : null}
+				</>
 			)}
 			{entry.kind === "project" && entry.stars ? <StarBadge stars={entry.stars} /> : null}
 			{entry.kind === "project"
@@ -199,19 +202,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
 				back={{ label: "All projects", href: href("/projects") }}
 				mark={<Mark slug={entry.slug} size="lg" />}
 				note={
-					entry.kind === "work" && entry.published?.length ? (
+					entry.kind === "work" && entry.positions.length > 1 ? (
 						<>
-							{entry.published.map((piece) => (
-								<p key={piece.href}>
-									Published:{" "}
-									<a href={piece.href} target="_blank" rel="noopener noreferrer">
-										{piece.title}
-									</a>{" "}
-									<span className="article__note-meta">
-										({piece.series ? `${piece.series}, ` : ""}
-										{piece.site}, {formatDate(piece.date)})
-									</span>
-								</p>
+							{entry.positions.map((position) => (
+								<p key={position.title}>{positionLine(position)}</p>
 							))}
 						</>
 					) : undefined
@@ -226,7 +220,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 				meta={meta}
 				link={live && entry.kind === "project" ? { label: live.label, href: live.href } : undefined}
 				figure={<Figure entry={entry} />}
-				toc={SECTIONS}
+				toc={sections(entry, detail)}
 				after={
 					<nav className="pager" aria-label="More projects">
 						{prev ? (
@@ -244,40 +238,52 @@ export default async function ProjectPage({ params }: { params: Params }) {
 					</nav>
 				}
 			>
-				<Section id="context" title="Context">
-					{entry.context ? (
-						entry.context.map((line) => <p key={line}>{line}</p>)
-					) : (
-						<ToCome label="Context to come" line="What the company or product is, and where I fitted in." />
-					)}
-				</Section>
-				<Section id="owned" title="What I owned">
-					{entry.owned ? (
+				{entry.context?.length ? (
+					<Section id="context" title="Context">
+						{entry.context.map((line) => (
+							<p key={line}>{line}</p>
+						))}
+					</Section>
+				) : null}
+				{entry.owned?.length ? (
+					<Section id="owned" title="What I owned">
 						<List items={entry.owned} />
-					) : (
-						<ToCome label="Role and scope to come" line="My role, the decisions I made, and who I worked with." />
-					)}
-				</Section>
-				<Section id="built" title="What I built">
-					{entry.built ? (
-						<List items={entry.built} ordered />
-					) : (
-						<ToCome label="Details to come" line="What I built, with screenshots where I can share them." />
-					)}
-					{detail ? (
-						<figure className="article-inline-shot">
-							<Frame shot={detail} />
-							<figcaption>{detail.alt}</figcaption>
-						</figure>
-					) : null}
-				</Section>
-				<Section id="impact" title="Impact">
-					{entry.impact ? (
+					</Section>
+				) : null}
+				{entry.built?.length || detail ? (
+					<Section id="built" title="What I built">
+						{entry.built?.length ? <List items={entry.built} ordered /> : null}
+						{detail ? (
+							<figure className="article-inline-shot">
+								<Frame shot={detail} />
+								<figcaption>{detail.alt}</figcaption>
+							</figure>
+						) : null}
+					</Section>
+				) : null}
+				{entry.impact?.length ? (
+					<Section id="impact" title="Impact">
 						<List items={entry.impact} />
-					) : (
-						<ToCome label="Impact to come" line="What changed because of the work, with numbers where I can share them." />
-					)}
-				</Section>
+					</Section>
+				) : null}
+				{entry.kind === "work" && entry.published?.length ? (
+					<Section id="published" title="Published">
+						<ul className="prose-list">
+							{[...entry.published]
+								.sort((a, b) => b.date.localeCompare(a.date))
+								.map((piece) => (
+									<li key={piece.href}>
+										<a className="textlink" href={piece.href} target="_blank" rel="noopener noreferrer">
+											{piece.title}
+										</a>{" "}
+										<span className="prose-list__meta">
+											({[piece.series, piece.site, formatDate(piece.date)].filter(Boolean).join(", ")})
+										</span>
+									</li>
+								))}
+						</ul>
+					</Section>
+				) : null}
 			</Article>
 		</Shell>
 	);
