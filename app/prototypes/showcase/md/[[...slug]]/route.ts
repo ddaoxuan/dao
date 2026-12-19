@@ -24,7 +24,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
 		headers: {
 			"Content-Type": "text/markdown; charset=utf-8",
 			Link: `<${page}>; rel="canonical"`,
-			...(INDEXED ? {} : { "X-Robots-Tag": "noindex" }),
+			...(INDEXED ? {} : { "X-Robots-Tag": "noindex, nofollow" }),
 		},
 	});
 }
