@@ -5,10 +5,14 @@ import { permalinkEntries } from "./_data/dump";
 import { ENTRIES } from "./_data/entries";
 import { markdownRoutes } from "./_lib/markdown";
 import { INDEXED, SITE_URL, absolute } from "./_lib/site";
-import sitemap from "./sitemap";
+import sitemap, { sitemapEntries } from "./sitemap";
 
 describe("sitemap", () => {
-	const urls = sitemap().map((item) => item.url);
+	const urls = sitemapEntries().map((item) => item.url);
+
+	it("lists nothing while the showcase is noindex", () => {
+		expect(sitemap()).toEqual(INDEXED ? sitemapEntries() : []);
+	});
 
 	it("lists every page once, absolute, and only pages", () => {
 		expect(new Set(urls).size).toBe(urls.length);
@@ -21,7 +25,7 @@ describe("sitemap", () => {
 
 	it("dates notes with the date they carry", () => {
 		for (const entry of permalinkEntries()) {
-			expect(sitemap().find((item) => item.url === absolute(`/dump/${entry.slug}`))?.lastModified).toBe(entry.date);
+			expect(sitemapEntries().find((item) => item.url === absolute(`/dump/${entry.slug}`))?.lastModified).toBe(entry.date);
 		}
 	});
 });
