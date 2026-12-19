@@ -78,13 +78,16 @@ export function blocksToMarkdown(blocks: Block[]): string {
 
 export function homeMarkdown(): string {
 	const latest = feedOrder().slice(0, 4);
+	const commerceStars = OPEN_SOURCE.filter((entry) => entry.stars)
+		.map((entry) => `${entry.owner ?? ""}${entry.title} has ${starsPhrase(entry.stars!)}.`)
+		.join(" ");
 	return doc([
 		`# ${PROFILE.name}`,
 		`${PROFILE.tagline}\n\n${PROFILE.lead}`,
 		`## ${FOCUS.agentsTitle}`,
 		FOCUS.agentsLead,
 		`## ${FOCUS.commerceTitle}`,
-		OPEN_SOURCE.map((entry) => `${entry.summary}${entry.stars ? ` ${entry.owner ?? ""}${entry.title} has ${starsPhrase(entry.stars)}.` : ""}`).join(" "),
+		[FOCUS.commerceLead, commerceStars].filter(Boolean).join(" "),
 		`## ${FOCUS.webTitle}`,
 		list(
 			WEB_TOPICS.map(
@@ -134,22 +137,27 @@ function workMeta(entry: WorkEntry): string[] {
 	return [workDates(entry), employer(entry), ...positions];
 }
 
+function publishedLine(piece: NonNullable<WorkEntry["published"]>[number]): string {
+	const meta = [piece.series, piece.site, piece.date].filter(Boolean).join(", ");
+	return `[${piece.title}](${piece.href}) (${meta})`;
+}
+
 export function entryMarkdown(entry: Entry): string {
 	const meta = entry.kind === "work" ? workMeta(entry) : projectMeta(entry);
 	const published =
 		entry.kind === "work" && entry.published?.length
-			? list(entry.published.map((piece) => `Published: [${piece.title}](${piece.href}) (${piece.site}, ${piece.date})`))
+			? list([...entry.published].sort((a, b) => b.date.localeCompare(a.date)).map(publishedLine))
 			: null;
 	return doc([
 		`# ${entryTitle(entry)}`,
 		entry.summary,
 		list(meta.filter((item): item is string => Boolean(item))),
 		entry.links.length ? list(entry.links.map((link) => `[${link.label}](${link.href})`)) : null,
-		published,
 		section("Context", entry.context?.length ? entry.context.join("\n\n") : null),
 		section("What I owned", entry.owned?.length ? list(entry.owned) : null),
 		section("What I built", entry.built?.length ? list(entry.built, true) : null),
 		section("Impact", entry.impact?.length ? list(entry.impact) : null),
+		section("Published", published),
 		`Source: ${absolute(entryPath(entry))}`,
 	]);
 }

@@ -11,6 +11,7 @@ export const dynamic = "force-static";
 /** A plain-text map of the site for language models (llmstxt.org). */
 export function GET() {
 	const published = DUMP.filter((entry) => entry.external);
+	const notes = permalinkEntries();
 	const lines = [
 		`# ${PROFILE.name}`,
 		"",
@@ -39,9 +40,13 @@ export function GET() {
 				`- [${entry.title}](${entry.external?.href}) (${entry.external?.series ? `${entry.external.series}, ` : ""}${entry.external?.site}, ${entry.date}): ${entry.summary}`,
 		),
 		"",
-		"## Dump (sample notes)",
-		...permalinkEntries().map((entry) => `- [${entry.title}](${absolute(`/dump/${entry.slug}`)}): ${entry.summary}`),
-		"",
+		...(notes.length
+			? [
+					"## Dump",
+					...notes.map((entry) => `- [${entry.title}](${absolute(`/dump/${entry.slug}`)}): ${entry.summary}`),
+					"",
+				]
+			: []),
 		"## Elsewhere",
 		...SOCIAL.map((link) => `- ${link.label}: ${link.canonical}`),
 		"",

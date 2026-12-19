@@ -144,7 +144,7 @@ export const PROJECTS: ProjectEntry[] = [
 		built: [
 			"A 3D globe whose land is drawn in dots, generated once from Natural Earth map data.",
 			"Pins grouped by country, each labelled with its number of places.",
-			"A country list that turns the globe to the country you pick; on a phone the list sits in a sheet under the globe.",
+			"A country list that turns the globe to the country you pick. On a phone the list sits in a sheet under the globe.",
 		],
 		impact: null,
 		stack: ["Next.js 16", "React 19", "React Three Fiber", "three.js", "Tailwind CSS 4"],
@@ -171,8 +171,8 @@ function projectBySlug(slug: string) {
 	return PROJECTS.find((entry) => entry.slug === slug);
 }
 
-/** The projects the home page's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer stays on /projects. */
-export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"].map((slug) => {
+/** The projects the home page's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer and places-visited stay on /projects. */
+export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice"].map((slug) => {
 	const project = projectBySlug(slug);
 	if (!project) throw new Error(`No project ${slug}`);
 	return project;

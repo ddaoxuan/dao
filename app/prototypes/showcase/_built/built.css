@@ -60,31 +60,12 @@
 .built .built-dir__readout { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-family: var(--font-code); font-size: var(--text-label); line-height: 1.5; color: var(--color-night-quiet); }
 .built .built-dir__readout b { color: var(--color-signal); }
 
-/* ---------- The side projects: two smaller pieces, the picture on alternate sides ---------- */
+/* ---------- Smaki Azji: the wok ---------- */
 
-.built .built-home { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
-
-.built .built-wok { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; margin-top: calc(-1 * var(--space-3xl)); }
+.built .built-wok { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; margin-top: calc(-1 * var(--space-3xl)); }
 .built .built-wok .built-wok__canvas { grid-column: 7 / span 5; grid-row: 1; }
 .built .built-wok .built-words { grid-column: 1 / span 5; grid-row: 1; padding-bottom: var(--space-3xl); }
 .built .built-wok__canvas { width: 100%; aspect-ratio: 1 / 1.12; touch-action: pan-y; }
-
-
-.built .built-globe { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--gap-columns); }
-.built .built-globe .built-words { padding-bottom: var(--space-3xl); }
-.built .built-globe__box { position: relative; aspect-ratio: 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
-.built .built-globe__box[data-held] { cursor: grabbing; }
-.built .built-globe__box canvas { width: 100%; height: 100%; }
-.built .built-globe__pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
-.built .built-globe__pin span { position: absolute; top: 0; padding: 2px 6px; font-size: 0.875rem; font-weight: 700; line-height: 1.3; white-space: nowrap; transition: color 180ms ease; }
-/* A taller, invisible target around each label. */
-.built .built-globe__pin span::before { content: ""; position: absolute; inset: -9px -8px; }
-.built .built-globe__pin[data-side="right"] span { left: 8px; transform: translateY(-50%); }
-.built .built-globe__pin[data-side="left"] span { right: 8px; transform: translateY(-50%); }
-.built .built-globe__pin[data-side="below"] span { transform: translate(-50%, 8px); }
-.built .built-globe__pin:hover { color: var(--color-signal); }
-.built .built-globe__pin:focus-visible { outline: none; }
-.built .built-globe__pin:focus-visible span { outline: 2px solid var(--color-night-ink); outline-offset: -2px; color: var(--color-signal); }
 
 @media (max-width: 75rem) {
 	.built .built-dir > .built-words { grid-column: 1 / span 5; }
@@ -99,7 +80,6 @@
 	.built .built-wok { margin-top: calc(-1 * var(--space-2xl)); }
 	.built .built-wok .built-wok__canvas { grid-column: 7 / -1; }
 	.built .built-wok .built-words { grid-column: 1 / span 6; padding-bottom: var(--space-xl); }
-	.built .built-globe { grid-column: 1 / -1; }
 }
 
 @media (max-width: 40rem) {
@@ -113,7 +93,4 @@
 	.built .built-dir__filters button { width: auto; border: 0; gap: var(--space-xs); }
 	.built .built-wok { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
 	.built .built-wok :is(.built-wok__canvas, .built-words) { grid-column: 1; grid-row: auto; padding: 0; }
-	.built .built-globe { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
-	.built .built-globe__box { margin-inline: -8px; }
-	.built .built-globe .built-words { padding: 0; }
 }

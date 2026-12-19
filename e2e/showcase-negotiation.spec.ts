@@ -10,7 +10,6 @@ test.describe("content negotiation", () => {
 		["/projects/vercel", "# Forward Deployed Engineer at Vercel"],
 		["/about", "# About"],
 		["/dump", "# Dump"],
-		["/dump/what-a-software-factory-is", "# What a software factory is"],
 	] as const) {
 		test(`${path || "/"} answers Accept: text/markdown with Markdown`, async ({ request }) => {
 			const res = await request.get(`${ROUTE}${path}`, { headers: MARKDOWN });

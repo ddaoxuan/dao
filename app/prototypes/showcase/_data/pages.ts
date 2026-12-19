@@ -7,7 +7,7 @@ export const PROJECTS_PAGE = {
 
 export const DUMP_PAGE = {
 	title: "Dump",
-	lead: "Short notes, things I learned, links and snippets. Not essays. The first entry is real and lives on vercel.com; the rest are samples for now, while the real ones get written.",
+	lead: "Short notes, things I learned, links and snippets. Not essays. The first one is published on vercel.com.",
 };
 
 export const ABOUT_PAGE = {
@@ -21,8 +21,8 @@ export const ABOUT_PAGE = {
 
 export const HOME_PAGE = {
 	builtTitle: "Things I’ve built",
-	builtLead: "An open-source storefront I helped build and a startup I co-founded and exited, then a restaurant’s website and a globe of visited countries.",
+	builtLead: "An open-source storefront I helped build, a startup I co-founded and exited, and a restaurant’s website.",
 	dumpTitle: "From the dump",
-	dumpLead: "Short notes, things I learned, links and snippets. One is published on vercel.com; the rest are samples for now.",
-	about: "I work with customer teams at Vercel on AI agents, software factories and Next.js e-commerce.",
+	dumpLead: "Short notes, things I learned, links and snippets. The first one is published on vercel.com.",
+	about: "Before Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
 };

@@ -143,6 +143,7 @@ function sections(entry: Entry, detail: Shot | undefined): TocItem[] {
 		{ id: "owned", text: "What I owned", shown: Boolean(entry.owned?.length) },
 		{ id: "built", text: "What I built", shown: Boolean(entry.built?.length || detail) },
 		{ id: "impact", text: "Impact", shown: Boolean(entry.impact?.length) },
+		{ id: "published", text: "Published", shown: entry.kind === "work" && Boolean(entry.published?.length) },
 	];
 	return all.filter((section) => section.shown).map(({ id, text }) => ({ id, text }));
 }
@@ -201,22 +202,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
 				back={{ label: "All projects", href: href("/projects") }}
 				mark={<Mark slug={entry.slug} size="lg" />}
 				note={
-					entry.kind === "work" && (entry.positions.length > 1 || entry.published?.length) ? (
+					entry.kind === "work" && entry.positions.length > 1 ? (
 						<>
-							{entry.positions.length > 1
-								? entry.positions.map((position) => <p key={position.title}>{positionLine(position)}</p>)
-								: null}
-							{entry.published?.map((piece) => (
-								<p key={piece.href}>
-									Published:{" "}
-									<a href={piece.href} target="_blank" rel="noopener noreferrer">
-										{piece.title}
-									</a>{" "}
-									<span className="article__note-meta">
-										({piece.series ? `${piece.series}, ` : ""}
-										{piece.site}, {formatDate(piece.date)})
-									</span>
-								</p>
+							{entry.positions.map((position) => (
+								<p key={position.title}>{positionLine(position)}</p>
 							))}
 						</>
 					) : undefined
@@ -275,6 +264,24 @@ export default async function ProjectPage({ params }: { params: Params }) {
 				{entry.impact?.length ? (
 					<Section id="impact" title="Impact">
 						<List items={entry.impact} />
+					</Section>
+				) : null}
+				{entry.kind === "work" && entry.published?.length ? (
+					<Section id="published" title="Published">
+						<ul className="prose-list">
+							{[...entry.published]
+								.sort((a, b) => b.date.localeCompare(a.date))
+								.map((piece) => (
+									<li key={piece.href}>
+										<a className="textlink" href={piece.href} target="_blank" rel="noopener noreferrer">
+											{piece.title}
+										</a>{" "}
+										<span className="prose-list__meta">
+											({[piece.series, piece.site, formatDate(piece.date)].filter(Boolean).join(", ")})
+										</span>
+									</li>
+								))}
+						</ul>
 					</Section>
 				) : null}
 			</Article>

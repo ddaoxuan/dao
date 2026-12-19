@@ -12,17 +12,10 @@ const PROJECT_SLUGS = [
 	"land-visualizer",
 	"places-visited",
 ];
-const NOTE_SLUGS = [
-	"what-a-software-factory-is",
-	"fixing-core-web-vitals-on-product-pages",
-	"caching-a-large-catalogue-with-isr",
-	"moving-a-storefront-to-vercel",
-];
 const PAGES = ["", "/projects", "/about", "/dump"];
 const ALL_ROUTES = [
 	...PAGES,
 	...PROJECT_SLUGS.map((slug) => `/projects/${slug}`),
-	...NOTE_SLUGS.map((slug) => `/dump/${slug}`),
 ];
 
 // His employer does not allow outside offerings, so the site must never read as one.
@@ -61,8 +54,48 @@ test.describe("showcase home", () => {
 		const order = await page.locator("#focus h2").allTextContents();
 		expect(order.map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["AI agents and software factories", "Next.js e-commerce", "SEO, AEO and web performance"]);
 		await expect(page.getByRole("heading", { level: 2, name: "From the dump" })).toBeVisible();
-		await expect(page.locator("#dump li")).toHaveCount(4);
+		await expect(page.locator("#dump .latest__head p")).not.toContainText(/sample/i);
+		await expect(page.locator("#dump .latest__head p")).toContainText("The first one is published on vercel.com.");
+		await expect(page.locator("#dump li")).toHaveCount(1);
+		await expect(page.locator("#dump li a")).toHaveAttribute(
+			"href",
+			"https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
+		);
+		await expect(page.locator("#focus").getByRole("link", { name: "The work at Vercel" })).toBeVisible();
+		await expect(page.locator("#focus").getByRole("link", { name: "What a software factory is" })).toHaveCount(0);
 		expect(errors).toEqual([]);
+	});
+
+	test("home focus commerce, web topics and About carry their own copy and link patterns", async ({ page }) => {
+		await page.goto(ROUTE);
+		const commerce = page.locator('#focus section[data-topic="bag"]');
+		await expect(commerce.locator(".focus__lead")).toHaveText(
+			"I spent five years moving Virgin Experience Days’ storefronts from .NET and PHP to Next.js. I was also a core contributor to Blazity’s open-source enterprise-commerce.",
+		);
+		await expect(page.locator("#focus")).not.toContainText("An open-source Next.js storefront with Shopify and Algolia.");
+		const vedButton = commerce.locator(".focus__actions a.button");
+		await expect(vedButton).toHaveCount(1);
+		await expect(vedButton).toHaveText("The work at Virgin Experience Days");
+		await expect(vedButton).toHaveAttribute("href", `${ROUTE}/projects/virgin-experience-days`);
+		const ossLink = commerce.locator(".focus__actions a.textlink");
+		await expect(ossLink).toHaveCount(1);
+		await expect(ossLink).toHaveText("enterprise-commerce");
+		await expect(ossLink).toHaveAttribute("href", `${ROUTE}/projects/enterprise-commerce`);
+		await expect(commerce.locator(".focus__actions a.stars")).toHaveAttribute(
+			"href",
+			"https://github.com/Blazity/enterprise-commerce",
+		);
+
+		const webRun = page.locator("#focus .focus__run");
+		await expect(webRun).toContainText(
+			"At Virgin Experience Days the site reached #1 on Google for “spa days” for the first time. Every page on this site carries JSON-LD structured data and its own Open Graph image.",
+		);
+		await expect(webRun).toContainText(
+			"At Virgin Experience Days the US storefront came to respond faster and serve smaller pages. At Vercel I wrote up how to run Speed Insights behind a reverse proxy.",
+		);
+		await expect(page.locator("#about .about__body > p").first()).toHaveText(
+			"Before Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
+		);
 	});
 
 	test("describes a Person who knows about AI agents, and stays out of search", async ({ page }) => {
@@ -114,7 +147,7 @@ test.describe("showcase navigation", () => {
 	});
 
 	test("removed routes are gone", async ({ page }) => {
-		for (const path of ["/blog", "/uses", "/work/vercel"]) {
+		for (const path of ["/blog", "/uses", "/work/vercel", "/dump/what-a-software-factory-is"]) {
 			const response = await page.goto(`${ROUTE}${path}`);
 			expect(response?.status(), path).toBe(404);
 		}
@@ -215,16 +248,29 @@ test.describe("showcase pages", () => {
 		await expect(page.locator(".article__link")).toHaveAttribute("href", "https://www.listedai.co/");
 	});
 
-	test("the Vercel role page links the published post", async ({ page }) => {
+	test("the Vercel role page links the published post in its own section and shows no note", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(`${ROUTE}/projects/vercel`);
-		await expect(page.locator(".article__note").getByRole("link")).toHaveAttribute(
-			"href",
-			"https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
-		);
+		await expect(page.locator(".article__note")).toHaveCount(0);
 		await expect(page.locator(".article__mark svg")).toHaveCount(1);
+
+		const headings = await page.locator(".prose h2").evaluateAll((els) => els.map((el) => el.id));
+		expect(headings).toEqual(["context", "published"]);
+
+		const toc = page.getByRole("navigation", { name: "On this page" });
+		await expect(toc.locator('a[href="#published"]')).toHaveText("Published");
+
+		const publishedHeading = page.locator("h2#published");
+		await expect(publishedHeading).toContainText("Published");
+		const item = page.locator("#published + ul li").first();
+		const link = item.getByRole("link");
+		await expect(link).toHaveAttribute("href", "https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy");
+		await expect(link).toHaveAttribute("target", "_blank");
+		await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+		await expect(item.locator(".prose-list__meta")).toHaveText("(FDE Field Notes, vercel.com, 19 November 2026)");
 	});
 
-	test("Things I’ve built: four titled projects in order, each linked, with no errors or sideways scroll", async ({ page }) => {
+	test("Things I’ve built: three titled projects in order, each linked, with no errors or sideways scroll", async ({ page }) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		for (const width of [1440, 820, 375]) {
@@ -235,12 +281,12 @@ test.describe("showcase pages", () => {
 				/enterprise-\s*commerce/,
 				/ListedAI/,
 				/Smaki Azji/,
-				/places-\s*visited/,
 			]);
-			for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"]) {
+			for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice"]) {
 				await expect(projects.locator(`a[href^="${ROUTE}/projects/${slug}"]`).first()).toBeAttached();
 			}
 			await expect(projects.locator('a[href*="land-visualizer"]')).toHaveCount(0);
+			await expect(projects.locator('a[href*="places-visited"]')).toHaveCount(0);
 			await expect(projects.getByText("Startup, exited").first()).toBeVisible();
 			await expect(projects.locator("a.stars")).toHaveCount(1);
 			await projects.scrollIntoViewIfNeeded();
@@ -294,11 +340,11 @@ test.describe("showcase pages", () => {
 		}
 	});
 
-	test("note and project pages draw the stipple, with no options in the footer and no sideways scroll", async ({ page }) => {
+	test("project pages draw the stipple, with no options in the footer and no sideways scroll", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
-		for (const path of ["/dump/what-a-software-factory-is", "/projects/listedai"]) {
+		for (const path of ["/projects/vercel", "/projects/listedai"]) {
 			await page.goto(`${ROUTE}${path}`);
 			await expect(page.locator(".backdrop canvas")).toHaveCount(1);
 			await expect(page.getByRole("navigation", { name: "Preview options" })).toHaveCount(0);
@@ -314,7 +360,7 @@ test.describe("showcase pages", () => {
 
 	test("the stipple never moves on its own: left alone, the canvas does not change", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
+		await page.goto(`${ROUTE}/projects/listedai`);
 		await page.mouse.move(1, 1);
 		const canvas = page.locator(".backdrop canvas");
 		await expect(canvas).toHaveCount(1);
@@ -327,7 +373,7 @@ test.describe("showcase pages", () => {
 	test("phones and small tablets get no background at all: no canvas, nothing running", async ({ page }) => {
 		for (const width of [390, 820]) {
 			await page.setViewportSize({ width, height: 844 });
-			await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
+			await page.goto(`${ROUTE}/projects/virgin-experience-days`);
 			await expect(page.locator(".article__body")).toBeVisible();
 			await expect(page.locator(".backdrop"), `${width}`).toHaveCount(0);
 		}
@@ -337,7 +383,7 @@ test.describe("showcase pages", () => {
 
 	test("text blocks and rows carry no line numbers", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		for (const [path, selector] of [["/dump/what-a-software-factory-is", ".article__body > p"], ["/projects", ".list > li"]]) {
+		for (const [path, selector] of [["/projects/smakiazjisiemianowice", ".article__body > p"], ["/projects", ".list > li"]]) {
 			await page.goto(`${ROUTE}${path}`);
 			const content = await page.locator(selector).first().evaluate((el) => getComputedStyle(el, "::before").content);
 			expect(content, path).toBe("none");
@@ -383,6 +429,7 @@ test.describe("showcase pages", () => {
 		for (const needle of ["# Dawid Dao Xuan", "ListedAI", "enterprise-commerce", "speed-insights-behind-reverse-proxy"]) {
 			expect(text).toContain(needle);
 		}
+		expect(text).not.toContain("## Dump");
 	});
 
 	test("project pages have no Stack or Links section, one small live link near the title", async ({ page }) => {
@@ -397,30 +444,27 @@ test.describe("showcase pages", () => {
 		await expect(pair.locator(".article-frame--phone img")).toHaveAttribute("alt", /phone/);
 	});
 
-	test("/dump reads short entries inline and links the longer ones", async ({ page }) => {
+	test("/dump shows the published entry linking to vercel.com, with no mention of samples", async ({ page }) => {
 		await page.goto(`${ROUTE}/dump`);
-		await expect(page.locator(".pagehead__lead")).toContainText("samples");
-		const first = page.locator(".feed-item").first();
+		const lead = page.locator(".pagehead__lead");
+		await expect(lead).toHaveText("Short notes, things I learned, links and snippets. Not essays. The first one is published on vercel.com.");
+		await expect(lead).not.toContainText(/sample/i);
+		const items = page.locator(".feed-item");
+		await expect(items).toHaveCount(1);
+		const first = items.first();
 		await expect(first.getByRole("link")).toHaveAttribute("href", "https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy");
 		await expect(first).toContainText("vercel.com");
-		for (const slug of NOTE_SLUGS) {
-			await expect(page.locator(`a[href="${ROUTE}/dump/${slug}"]`).first()).toBeVisible();
+		await expect(first.locator(".feed-item__kind")).toHaveText("vercel.com");
+		for (const emptyKind of ["TIL", "Link", "Snippet"]) {
+			await expect(page.locator("main")).not.toContainText(new RegExp(`\\b${emptyKind}\\b`));
 		}
-		await expect(page.locator(".feed-item .prose-code")).not.toHaveCount(0);
-	});
-
-	test("copying a snippet shows a toast", async ({ page, context }) => {
-		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-		await page.goto(`${ROUTE}/dump`);
-		await page.locator(".feed-item .prose-copy").first().click();
-		await expect(page.getByText("Code copied")).toBeVisible();
 	});
 });
 
 test.describe("long-form scrollspy", () => {
 	test("the On this page link for the section in view is marked current as you scroll", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(`${ROUTE}/dump/what-a-software-factory-is`);
+		await page.goto(`${ROUTE}/projects/virgin-experience-days`);
 		const toc = page.getByRole("navigation", { name: "On this page" });
 		const ids = await page.locator(".prose h2").evaluateAll((hs) => hs.map((h) => h.id));
 		expect(ids.length).toBeGreaterThan(1);
@@ -502,7 +546,7 @@ test.describe("defaults", () => {
 
 test.describe("frame and agent touches", () => {
 	test("no page has a Copy as Markdown button; agents get Markdown by asking for it", async ({ page, request }) => {
-		for (const path of ["", "/projects", "/about", "/dump", "/dump/what-a-software-factory-is"]) {
+		for (const path of ["", "/projects", "/projects/vercel", "/about", "/dump"]) {
 			await page.goto(`${ROUTE}${path}`);
 			await expect(page.getByRole("button", { name: /markdown/i }), path || "/").toHaveCount(0);
 			const response = await request.get(`${ROUTE}${path}`, { headers: { Accept: "text/markdown" } });

@@ -50,10 +50,10 @@ All paths are under `app/prototypes/showcase/`.
 **Dots** are the only ornament. Gradients, glows, illustrations, emoji and decorative icons all give way to dots drawn on a canvas.
 
 - **Ink first, ochre as accent.** Most dots take the surface's ink colours. A few, roughly one in twenty to one in seven, take the accent: about 5% in the face, 6% in the stipple, 3 of 20 in the favicon. On dark surfaces the accent is `--color-signal`; on paper it is `--color-accent`.
-- **Ochre means "this one".** Beyond the sprinkle, ochre marks the item that matters: the picked category, a visited country, the bag filling, the current page, the hovered link. In a miniature, the subject itself may be ochre (the kayak, the noodles), because it is the one thing that piece is about. Give ochre that same meaning anywhere new.
+- **Ochre means "this one".** Beyond the sprinkle, ochre marks the item that matters: the picked category, the bag filling, the current page, the hovered link. In a miniature, the subject itself may be ochre (the kayak, the noodles), because it is the one thing that piece is about. Give ochre that same meaning anywhere new.
 - **Colours come from tokens.** Canvases read colours with `tokenRgb()` from `_lib/dots.ts`, so they follow the CSS. The exceptions are files that can't read CSS (link-preview images, the favicon); those use the graphite tokens converted to hex, as `_lib/og.tsx` does.
 - **The same every time.** Shapes come from geometry or sampled data, with fixed seeds (`mulberry32`), so a page draws the same picture on every load.
-- **Counts that claim to be data are data.** ListedAI's field has exactly 5,618 dots, one per listing. The globe lights the countries in the places-visited app's own list. Any dot that stands for something stands for the real thing.
+- **Counts that claim to be data are data.** ListedAI's field has exactly 5,618 dots, one per listing. Any dot that stands for something stands for the real thing.
 - **Size follows the drawing.** Dot radius scales with the drawn size of the shape, so a stipple keeps its grain at any size. Texture dots stay fine; dots that are counted items (one per listing) or pins may be larger, so they read as things.
 - **Canvases are decoration.** They sit in `aria-hidden` boxes. The meaning lives in the text beside them.
 - **A dotted letter is the smallest mark.** At favicon size, a free cloud of particles blurs. The favicon is a D on a 7×7 dot grid on the field.
@@ -68,7 +68,7 @@ Every moving thing uses one of these motion types. Reach for an existing one bef
 | **Drift** | A tiny idle sway, so a picture feels alive. | Hero face; miniatures while on screen |
 | **Part** | Dots near a mouse pointer ease away, then **settle** exactly back. | Hero face, kayak, stipple |
 | **Morph** | Each dot travels to the same-numbered dot of the next shape. | The focus follower between sections |
-| **Respond** | Motion that the visitor starts: a pour, a filter, a drag, a spin. It stops when they stop. | The miniatures |
+| **Respond** | Motion that the visitor starts: a pour, a filter, a drag. It stops when they stop. | The miniatures |
 | **Still** | No motion of its own; only **part** and **settle**. | Notes and project pages (the stipple) |
 
 **Gather** and **drift** belong to the home page, where nothing long is being read. Reading surfaces stay **still**.
@@ -140,7 +140,7 @@ One palette, graphite: a charcoal **field**, warm **paper**, a darker **night**,
 - **Marks:** a project or role shows its real favicon or logo in a fixed slot. With no real icon, it gets a two-letter monogram on the field.
 - **Metrics:** the GitHub star badge is the only metric a project carries.
 - **Layout holds still when state changes.** A label that turns bold when selected reserves its bold width beforehand, as the category filter does with `data-label`.
-- **Touch:** a small drag target sets `touch-action: none`, so the drag moves the item. A large canvas (the globe, the wok) sets `touch-action: pan-y`: sideways drags work it and vertical swipes still scroll the page, so it never traps the reader.
+- **Touch:** a small drag target sets `touch-action: none`, so the drag moves the item. A large canvas (the wok) sets `touch-action: pan-y`: sideways drags work it and vertical swipes still scroll the page, so it never traps the reader.
 - **Status:** a one-shot action announces its result through `role="status"`.
 - **Keyboard:** a set of choices is one ui-sdk `ToggleGroup`: one tab stop, with arrow keys that follow the reading direction of the layout (up and down for columns, left and right for rows).
 

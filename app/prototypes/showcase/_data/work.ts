@@ -62,7 +62,7 @@ export const WORK: WorkEntry[] = [
 		impact: [
 			"Organic traffic and revenue grew year on year after the SEO and performance work.",
 			"Virgin Experience Days reached #1 on Google for “spa days” for the first time, and for other high-volume keywords.",
-			"The US storefront responded faster and served smaller pages; Google crawled and indexed more of it, and far more of its pages passed Core Web Vitals.",
+			"The US storefront responded faster and served smaller pages. Google crawled and indexed more of it, and far more of its pages passed Core Web Vitals.",
 		],
 		stack: ["Next.js", "Vercel", "AWS", "Terraform", "SAM", "GraphQL", "Algolia", "Prismic", "Commercetools"],
 		links: [{ label: "virginexperiencedays.co.uk", href: "https://www.virginexperiencedays.co.uk" }],
