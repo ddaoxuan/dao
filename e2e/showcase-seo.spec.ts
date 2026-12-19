@@ -93,12 +93,12 @@ test.describe("crawl", () => {
 		expect(text).not.toMatch(/Disallow|Sitemap/);
 	});
 
-	test("the sitemap lists the pages, absolute", async ({ request }) => {
+	test("the sitemap lists no prototype page while the showcase is noindex", async ({ request }) => {
 		const res = await request.get(`${ROUTE}/sitemap.xml`);
 		expect(res.status()).toBe(200);
 		const xml = await res.text();
-		for (const [path] of PAGES) expect(xml).toContain(`<loc>${SITE}${ROUTE}${path}</loc>`);
-		expect(xml).not.toContain("/md");
+		expect(xml).toContain("<urlset");
+		expect(xml).not.toContain("<url>");
 	});
 });
 

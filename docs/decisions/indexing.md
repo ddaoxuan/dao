@@ -4,13 +4,14 @@ The showcase (`app/prototypes/showcase`) stays out of search until it is promote
 
 - every page carries `<meta name="robots" content="noindex, nofollow">`, from the layout's `SITE_METADATA` (`_lib/metadata.ts`);
 - the Markdown twins, `llms.txt` and `llms-full.txt` send `X-Robots-Tag: noindex`;
-- `robots.txt` (`app/robots.ts`) allows everything and lists no sitemap.
+- `robots.txt` (`app/robots.ts`) allows everything and lists no sitemap;
+- the showcase's sitemap (`sitemap.ts`) is served empty, so no sitemap lists a prototype page.
 
-Set it to `true` and the pages become `index, follow` with large image previews, the noindex headers go, and `robots.txt` names `/sitemap.xml`. `e2e/showcase-seo.spec.ts` and `_lib/metadata.test.ts` assert the prototype state; update them in the same change.
+Set it to `true` and the pages become `index, follow` with large image previews, the noindex headers go, `robots.txt` names `/sitemap.xml`, and the sitemap lists every page. `e2e/showcase-seo.spec.ts` and `_lib/metadata.test.ts` assert the prototype state; update them in the same change.
 
 `robots.txt` never disallows the showcase. A crawler has to fetch a page to read its noindex; a disallowed URL can still be listed from links, with no snippet.
 
-The sitemap (`sitemap.ts` in the showcase) is always served and lists every page, never the Markdown twins. A twin's `Link: <page>; rel="canonical"` header folds it into its page.
+`sitemapEntries()` in the showcase's `sitemap.ts` holds the full list, tested while the served sitemap is empty. It never lists the Markdown twins. A twin's `Link: <page>; rel="canonical"` header folds it into its page.
 
 Responses carry no `Vary: Accept`. Next.js 15 sets `Vary` itself on app routes and drops a value from `next.config`, both under `next start` and on Vercel. Vercel's CDN applies the `Accept: text/markdown` rewrite before its cache, so it keeps HTML and Markdown apart. A shared cache in front of Vercel could still mix them.
 
@@ -21,6 +22,6 @@ Responses carry no `Vary: Accept`. Next.js 15 sets `Vary` itself on app routes a
 
 ## Considered
 - We rejected `Disallow: /prototypes/` in `robots.txt` because it hides the noindex from crawlers.
-- We rejected an empty sitemap while the showcase is noindex. Nothing points to the sitemap until promotion, and an always-full sitemap is one tested code path.
+- We rejected serving the full sitemap while the showcase is noindex. Even unlinked, a sitemap listing pages that ask not to be indexed sends crawlers mixed signals, and the prototypes stay out of every sitemap until their content is reworked.
 - We rejected per-bot rules for AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others). The `*` rule already allows them, and the site wants to be read.
 - We rejected listing the Markdown twins in the sitemap because they would be duplicate URLs. `llms.txt` and the `Link` headers point agents at them instead.
