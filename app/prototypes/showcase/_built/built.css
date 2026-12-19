@@ -1,0 +1,119 @@
+/* Things I’ve built, as working miniatures: every project is a small piece of itself that runs, in dots, hairlines and the signal colour. Every selector starts with .built. */
+
+.built {
+	--dot: var(--color-signal);
+	--built-bleed: calc((100vw - min(100vw, var(--container))) / 2 + var(--gutter));
+	display: grid;
+	gap: clamp(96px, 11vw, 168px);
+}
+.built article { min-width: 0; }
+.built canvas { display: block; }
+.built button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- The words: the same four lines for every project, at two sizes ---------- */
+
+.built .built-words { position: relative; display: grid; justify-items: start; gap: var(--space-md); }
+.built .built-words__kind { font-family: var(--font-code); font-size: var(--text-label); line-height: 1.4; color: var(--color-night-quiet); }
+.built .built-words h3 { font-size: clamp(1.75rem, 1.5vw + 1rem, 2.375rem); line-height: 1.02; letter-spacing: -0.03em; }
+.built .built-words h3 a { text-decoration: none; padding-bottom: 0.06em; }
+.built .built-words__owner { display: block; font-size: 0.5em; font-weight: 400; letter-spacing: -0.01em; line-height: 1.3; color: var(--color-night-quiet); }
+.built .built-words__summary { font-size: 1.0625rem; line-height: 1.45; max-width: 34ch; color: var(--color-night-ink); }
+.built .built-words__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); min-height: 32px; }
+.built .built-words__links .textlink { padding-block: 6px; }
+.built :is(.built-commerce, .built-dir) .built-words h3 { font-size: clamp(2.5rem, 5.6vw, 5.5rem); line-height: 0.94; letter-spacing: -0.045em; }
+.built :is(.built-commerce, .built-dir) .built-words__owner { font-size: 0.36em; letter-spacing: -0.02em; margin-bottom: 0.1em; }
+.built :is(.built-commerce, .built-dir) .built-words__summary { font-size: var(--text-lead); line-height: 1.4; max-width: 30ch; }
+
+/* ---------- enterprise-commerce: a product, and the bag it goes into ---------- */
+
+.built .built-shop { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: var(--gap-columns); min-height: clamp(560px, 53vw, 800px); }
+.built .built-shop__canvas { position: absolute; top: -80px; left: calc(-1 * var(--built-bleed)); width: 100vw; height: calc(100% + 120px); pointer-events: none; }
+.built .built-shop__text { position: relative; z-index: 1; grid-column: 1 / span 8; grid-row: 1; pointer-events: none; }
+.built .built-shop__text :is(a, p) { pointer-events: auto; }
+.built .built-shop__kayak { position: absolute; left: 13%; width: 92%; top: 4%; aspect-ratio: 1200 / 680; cursor: pointer; clip-path: polygon(8% 62%, 92% 12%, 94% 22%, 70% 55%, 12% 80%); }
+.built .built-shop__till { position: relative; grid-column: 4 / span 7; grid-row: 3; align-self: end; justify-self: end; display: flex; align-items: center; gap: var(--space-xl); padding-bottom: 34px; }
+.built .built-shop__product { font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.built .built-shop__product span { display: block; font-weight: 400; color: var(--color-night-quiet); font-variant-numeric: tabular-nums; }
+.built .built-shop__add { white-space: nowrap; }
+.built .built-shop__bag { grid-column: 11 / -1; grid-row: 3; align-self: end; justify-self: end; width: min(100%, 148px); padding-bottom: 34px; }
+.built .built-shop__bag-art { aspect-ratio: 1 / 1.12; }
+.built .built-shop[data-added] .built-shop__kayak { cursor: default; }
+/* Done, not unavailable: the full-strength quiet button, without the disabled fade. */
+.sc .built .built-shop__add[data-disabled] { cursor: default; opacity: 1; transform: none; }
+.built .built-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- ListedAI: the directory, one dot per listing ---------- */
+
+.built .built-dir { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.built .built-dir > .built-words { grid-column: 1 / span 6; align-self: end; }
+.built .built-dir__filters { grid-column: 7 / -1; align-self: end; columns: 2; column-gap: var(--gap-columns); }
+.built .built-dir__filters button { break-inside: avoid; position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); width: 100%; min-height: 44px; text-align: left; line-height: 1.25; color: var(--color-night-quiet); border-bottom: 1px solid var(--color-night-rule); transition: color 180ms ease, border-color 180ms ease; }
+.built .built-dir__filters b { font-family: var(--font-code); font-size: var(--text-label); font-weight: 400; font-variant-numeric: tabular-nums; }
+.built .built-dir__filters button:hover { color: var(--color-night-ink); border-color: var(--color-night-quiet); }
+.built .built-dir__filters button[aria-pressed="true"] { color: var(--color-signal); border-color: var(--color-signal); }
+.built .built-dir__filters button[aria-pressed="true"] span { font-weight: 700; }
+/* Each name keeps the width of its bold self, so picking one never re-wraps the list. */
+.built .built-dir__filters span[data-label] { display: inline-grid; }
+.built .built-dir__filters span[data-label]::after { content: attr(data-label); font-weight: 700; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; user-select: none; }
+.built .built-dir__field { grid-column: 1 / -1; }
+.built .built-dir__field canvas { width: 100%; height: clamp(300px, 31vw, 460px); }
+.built .built-dir__readout { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-family: var(--font-code); font-size: var(--text-label); line-height: 1.5; color: var(--color-night-quiet); }
+.built .built-dir__readout b { color: var(--color-signal); }
+
+/* ---------- The side projects: two smaller pieces, the picture on alternate sides ---------- */
+
+.built .built-home { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+
+.built .built-wok { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; margin-top: calc(-1 * var(--space-3xl)); }
+.built .built-wok .built-wok__canvas { grid-column: 7 / span 5; grid-row: 1; }
+.built .built-wok .built-words { grid-column: 1 / span 5; grid-row: 1; padding-bottom: var(--space-3xl); }
+.built .built-wok__canvas { width: 100%; aspect-ratio: 1 / 1.12; touch-action: pan-y; }
+
+
+.built .built-globe { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--gap-columns); }
+.built .built-globe .built-words { padding-bottom: var(--space-3xl); }
+.built .built-globe__box { position: relative; aspect-ratio: 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.built .built-globe__box[data-held] { cursor: grabbing; }
+.built .built-globe__box canvas { width: 100%; height: 100%; }
+.built .built-globe__pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.built .built-globe__pin span { position: absolute; top: 0; padding: 2px 6px; font-size: 0.875rem; font-weight: 700; line-height: 1.3; white-space: nowrap; transition: color 180ms ease; }
+/* A taller, invisible target around each label. */
+.built .built-globe__pin span::before { content: ""; position: absolute; inset: -9px -8px; }
+.built .built-globe__pin[data-side="right"] span { left: 8px; transform: translateY(-50%); }
+.built .built-globe__pin[data-side="left"] span { right: 8px; transform: translateY(-50%); }
+.built .built-globe__pin[data-side="below"] span { transform: translate(-50%, 8px); }
+.built .built-globe__pin:hover { color: var(--color-signal); }
+.built .built-globe__pin:focus-visible { outline: none; }
+.built .built-globe__pin:focus-visible span { outline: 2px solid var(--color-night-ink); outline-offset: -2px; color: var(--color-signal); }
+
+@media (max-width: 75rem) {
+	.built .built-dir > .built-words { grid-column: 1 / span 5; }
+	.built .built-dir__filters { grid-column: 6 / -1; font-size: 0.875rem; }
+}
+
+/* ---------- Tablets: one column of words less, the pieces keep their size ---------- */
+
+@media (max-width: 60rem) {
+	.built .built-dir { row-gap: var(--space-xl); }
+	.built .built-dir > .built-words, .built .built-dir__filters { grid-column: 1 / -1; }
+	.built .built-wok { margin-top: calc(-1 * var(--space-2xl)); }
+	.built .built-wok .built-wok__canvas { grid-column: 7 / -1; }
+	.built .built-wok .built-words { grid-column: 1 / span 6; padding-bottom: var(--space-xl); }
+	.built .built-globe { grid-column: 1 / -1; }
+}
+
+@media (max-width: 40rem) {
+	.built .built-shop { grid-template-rows: auto auto auto; min-height: 0; }
+	.built .built-shop__text { grid-column: 1 / -1; }
+	.built .built-shop__kayak { position: relative; grid-column: 1 / -1; grid-row: 2; left: auto; top: auto; width: calc(100% + 2 * var(--gutter) + 48px); margin: -12px calc(-1 * var(--gutter) - 24px) 0; clip-path: none; }
+	.built .built-shop__till { grid-column: 1 / span 8; grid-row: 3; justify-self: start; align-self: center; flex-direction: column; align-items: flex-start; gap: var(--space-md); padding: 0; }
+	.built .built-shop__bag { grid-column: 9 / -1; width: 112px; }
+	.built .built-dir__field canvas { height: 400px; }
+	.built .built-dir__filters { columns: 1; display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
+	.built .built-dir__filters button { width: auto; border: 0; gap: var(--space-xs); }
+	.built .built-wok { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+	.built .built-wok :is(.built-wok__canvas, .built-words) { grid-column: 1; grid-row: auto; padding: 0; }
+	.built .built-globe { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+	.built .built-globe__box { margin-inline: -8px; }
+	.built .built-globe .built-words { padding: 0; }
+}

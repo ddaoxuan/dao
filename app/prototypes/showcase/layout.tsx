@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
+import "./ui.css";
+import "./showcase.css";
+import "./lists.css";
+import "./_article/article.css";
+import "./frame.css";
+
+const title = "Dawid Dao Xuan";
+const description =
+	"Forward Deployed Engineer at Vercel. AI agents, software factories, Next.js e-commerce.";
+
+export const metadata: Metadata = {
+	title,
+	description,
+	// Prototype guard: keep this route out of search until a design is promoted.
+	robots: { index: false, follow: false },
+	alternates: { canonical: "/prototypes/showcase" },
+	openGraph: {
+		title,
+		description,
+		url: "/prototypes/showcase",
+		siteName: title,
+		type: "profile",
+	},
+	twitter: { card: "summary_large_image", title, description },
+};
+
+export default function ShowcaseLayout({ children }: { children: ReactNode }) {
+	return children;
+}
