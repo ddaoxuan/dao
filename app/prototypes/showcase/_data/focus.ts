@@ -11,6 +11,15 @@ export const FOCUS = {
 	webTitle: "SEO, AEO and web performance",
 };
 
+/** The links under the first two focus sections, for the page and its Markdown twin. Paths are below BASE. */
+export const FOCUS_LINKS = {
+	agents: [
+		{ label: "The work at Vercel", path: "/projects/vercel" },
+		{ label: "What a software factory is", path: "/dump/what-a-software-factory-is" },
+	],
+	commerce: [{ label: "enterprise-commerce", path: "/projects/enterprise-commerce" }],
+};
+
 export type WebTopic = {
 	id: string;
 	title: string;

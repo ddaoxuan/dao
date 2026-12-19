@@ -5,39 +5,24 @@ import Link from "next/link";
 import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
 import { entryName, entryPath, entryWhen } from "../_data/entries";
-import { PROFILE, SAME_AS } from "../_data/profile";
 import { WORK } from "../_data/work";
 import portrait from "../_images/portrait.jpg";
-import { BASE, SITE_URL, absolute, href } from "../_lib/site";
+import { aboutLd } from "../_lib/jsonld";
+import { pageMetadata } from "../_lib/metadata";
+import { href } from "../_lib/site";
 import { ABOUT_PAGE } from "../_data/pages";
 
-export const metadata: Metadata = {
-	title: "About",
-	description: "Forward Deployed Engineer at Vercel. AI agents, software factories, Next.js e-commerce.",
-	alternates: { canonical: `${BASE}/about` },
-	openGraph: { title: "About Dawid Dao Xuan", url: `${BASE}/about`, type: "profile" },
-};
+export const metadata: Metadata = pageMetadata({
+	title: ABOUT_PAGE.title,
+	description: ABOUT_PAGE.bio[0],
+	path: "/about",
+	type: "profile",
+});
 
 export default function AboutPage() {
-	const ld = {
-		"@context": "https://schema.org",
-		"@type": "ProfilePage",
-		url: absolute("/about"),
-		mainEntity: {
-			"@type": "Person",
-			name: PROFILE.name,
-			jobTitle: PROFILE.role,
-			worksFor: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-			url: SITE_URL,
-			image: PROFILE.portrait,
-			knowsAbout: ["AI agents", "Software factories", "Agentic engineering", "Next.js", "E-commerce", "Web performance"],
-			sameAs: SAME_AS,
-		},
-	};
-
 	return (
 		<Shell>
-			<JsonLd data={ld} />
+			<JsonLd data={aboutLd()} />
 			<PageBar current="about" />
 			<main id="main">
 				<div className="about-page__head">

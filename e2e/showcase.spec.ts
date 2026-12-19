@@ -7,7 +7,7 @@ const PROJECT_SLUGS = [
 	"earlier",
 	"enterprise-commerce",
 	"listedai",
-	"smakiazjisiemianowice",
+	"smaki-azji",
 	"land-visualizer",
 	"places-visited",
 ];
@@ -47,7 +47,7 @@ test.describe("showcase home", () => {
 		page.on("pageerror", (error) => errors.push(error.message));
 		await page.goto(ROUTE);
 
-		await expect(page).toHaveTitle("Dawid Dao Xuan");
+		await expect(page).toHaveTitle("Dawid Dao Xuan · Forward Deployed Engineer at Vercel");
 		const h1 = page.getByRole("heading", { level: 1 });
 		await expect(h1).toHaveCount(1);
 		await expect(h1).toContainText("Dao Xuan");
@@ -67,9 +67,8 @@ test.describe("showcase home", () => {
 	test("describes a Person who knows about AI agents, and stays out of search", async ({ page }) => {
 		await page.goto(ROUTE);
 		await expect(page.locator('head meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-		const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
-		const person = JSON.parse(ld ?? "{}");
-		expect(person["@type"]).toBe("Person");
+		const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
+		const person = ld["@graph"].find((node: { "@type": string }) => node["@type"] === "Person");
 		expect(person.knowsAbout).toContain("AI agents");
 	});
 
@@ -167,7 +166,8 @@ test.describe("showcase pages", () => {
 		await expect(page.locator(".hero .social")).toHaveCount(1);
 		await expect(page.locator(".footer .social")).toHaveCount(1);
 		const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
-		expect(ld.sameAs).toEqual([
+		const person = ld["@graph"].find((node: { "@type": string }) => node["@type"] === "Person");
+		expect(person.sameAs).toEqual([
 			"https://x.com/dawiddaoxuan",
 			"https://github.com/ddaoxuan",
 			"https://www.linkedin.com/in/dawid-dao-xuan",
@@ -180,7 +180,7 @@ test.describe("showcase pages", () => {
 		await expect(page.locator('section[aria-labelledby="startup-head"] a.list-row--featured')).toHaveAttribute("href", /\/projects\/listedai/);
 		const side = page.locator('section[aria-labelledby="side-head"] a.list-row');
 		const order = await side.evaluateAll((rows) => rows.map((a) => a.getAttribute("href")?.split("/").pop()));
-		expect(order).toEqual(["smakiazjisiemianowice", "land-visualizer", "places-visited"]);
+		expect(order).toEqual(["smaki-azji", "land-visualizer", "places-visited"]);
 		await expect(page.getByText(/^Side project$/)).toHaveCount(0);
 	});
 
@@ -235,7 +235,7 @@ test.describe("showcase pages", () => {
 				/Smaki Azji/,
 				/places-\s*visited/,
 			]);
-			for (const slug of ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"]) {
+			for (const slug of ["enterprise-commerce", "listedai", "smaki-azji", "places-visited"]) {
 				await expect(projects.locator(`a[href^="${ROUTE}/projects/${slug}"]`).first()).toBeAttached();
 			}
 			await expect(projects.locator('a[href*="land-visualizer"]')).toHaveCount(0);
@@ -343,7 +343,7 @@ test.describe("showcase pages", () => {
 	});
 
 	test("no family ties and no city anywhere: pages, Markdown, llms.txt and JSON-LD", async ({ page, request }) => {
-		for (const path of ["/llms.txt", "/md", "/md/projects", "/md/about", "/md/projects/vercel", "/md/projects/smakiazjisiemianowice", "/md/projects/places-visited"]) {
+		for (const path of ["/llms.txt", "/md", "/md/projects", "/md/about", "/md/projects/vercel", "/md/projects/smaki-azji", "/md/projects/places-visited"]) {
 			const text = await (await request.get(`${ROUTE}${path}`)).text();
 			expect(text, path).not.toMatch(/cousin|family|we’ve been|London/i);
 		}
@@ -384,7 +384,7 @@ test.describe("showcase pages", () => {
 	});
 
 	test("project pages have no Stack or Links section, one small live link near the title", async ({ page }) => {
-		await page.goto(`${ROUTE}/projects/smakiazjisiemianowice`);
+		await page.goto(`${ROUTE}/projects/smaki-azji`);
 		await expect(page.getByRole("heading", { name: /^Stack/ })).toHaveCount(0);
 		await expect(page.getByRole("heading", { name: /^Links/ })).toHaveCount(0);
 		await expect(page.locator(".article__link")).toHaveAttribute("href", "https://smakiazjisiemianowice.pl/");
@@ -436,7 +436,7 @@ test.describe("long-form scrollspy", () => {
 
 	test("project pages carry the same scrollspy index, as working anchors", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto(`${ROUTE}/projects/smakiazjisiemianowice`);
+		await page.goto(`${ROUTE}/projects/smaki-azji`);
 		const toc = page.getByRole("navigation", { name: "On this page" });
 		for (const target of await toc.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href")))) {
 			await expect(page.locator(target!)).toHaveCount(1);
@@ -520,7 +520,7 @@ test.describe("frame and agent touches", () => {
 
 	test("the frame does not scroll sideways at 375px", async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 700 });
-		for (const path of ["", "/projects", "/projects/smakiazjisiemianowice", "/about", "/dump"]) {
+		for (const path of ["", "/projects", "/projects/smaki-azji", "/about", "/dump"]) {
 			await page.goto(`${ROUTE}${path}`);
 			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
 			expect(widths[0], path).toBeLessThanOrEqual(widths[1]);

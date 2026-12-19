@@ -4,21 +4,17 @@ import Link from "next/link";
 
 import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
-import { type Entry, entryName, entryPath, entryTitle, entryWhen } from "../_data/entries";
+import { type Entry, entryName, entryPath, entryWhen } from "../_data/entries";
 import { GRAVEYARD } from "../_data/graveyard";
-import { OPEN_SOURCE, PROJECTS, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
+import { OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import { StarBadge } from "../_components/star-badge";
 import { WORK } from "../_data/work";
-import { BASE, absolute, href } from "../_lib/site";
+import { projectsLd } from "../_lib/jsonld";
+import { pageMetadata } from "../_lib/metadata";
+import { href } from "../_lib/site";
 import { PROJECTS_PAGE } from "../_data/pages";
 
-export const metadata: Metadata = {
-	title: "Projects",
-	description:
-		"Roles at Vercel and Virgin Experience Days, the open-source enterprise-commerce storefront, ListedAI, a startup I built and exited, and side projects: Smaki Azji, land-visualizer and places-visited.",
-	alternates: { canonical: `${BASE}/projects` },
-	openGraph: { title: "Projects", url: `${BASE}/projects` },
-};
+export const metadata: Metadata = pageMetadata({ title: PROJECTS_PAGE.title, description: PROJECTS_PAGE.lead, path: "/projects" });
 
 function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?: boolean }) {
 	const shot = entry.shots.find((s) => s.kind === "desktop");
@@ -54,13 +50,7 @@ function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?
 }
 
 export default function ProjectsPage() {
-	const ld = {
-		"@context": "https://schema.org",
-		"@type": "CollectionPage",
-		name: "Projects",
-		url: absolute("/projects"),
-		hasPart: [...WORK, ...PROJECTS].map((entry) => ({ "@type": "WebPage", name: entryTitle(entry), url: absolute(entryPath(entry)) })),
-	};
+	const ld = projectsLd([...WORK, ...OPEN_SOURCE, ...STARTUPS, ...SIDE_PROJECTS]);
 	return (
 		<Shell>
 			<JsonLd data={ld} />

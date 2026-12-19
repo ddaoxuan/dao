@@ -1,5 +1,6 @@
 import commerceShot from "../_images/commerce.jpg";
 import landShot from "../_images/land.jpg";
+import landMobile from "../_images/land-mobile.jpg";
 import listedDesktop from "../_images/listed-desktop.jpg";
 import listedDetail from "../_images/listed-detail.jpg";
 import listedMobile from "../_images/listed-mobile.jpg";
@@ -65,7 +66,7 @@ export const PROJECTS: ProjectEntry[] = [
 	},
 	{
 		kind: "project",
-		slug: "smakiazjisiemianowice",
+		slug: "smaki-azji",
 		group: "side",
 		label: "Side project",
 		title: "Smaki Azji",
@@ -77,7 +78,7 @@ export const PROJECTS: ProjectEntry[] = [
 			{ term: "Language", detail: "Polish" },
 		],
 		context: [
-			"Smaki Azji is a Thai and Vietnamese restaurant on ul. Śląska in Siemianowice Śląskie, open every day for eating in and takeaway.",
+			"Smaki Azji is a Thai and Vietnamese restaurant in Poland, open every day for eating in and takeaway.",
 			"The site is where people read the menu, find the restaurant and order takeaway.",
 		],
 		owned: ["The whole site, end to end: design and build."],
@@ -102,24 +103,31 @@ export const PROJECTS: ProjectEntry[] = [
 		group: "side",
 		label: "Side project",
 		title: "land-visualizer",
-		summary: "Plan a garden over a bird’s-eye view of your land.",
+		summary: "A garden planner for a plot of land, drawn to scale.",
 		period: null,
 		tone: "night",
 		facts: [{ term: "Interface", detail: "Polish" }],
-		context: ["A small planner for a plot of land: set its size in metres, add what you want on it and move things around at scale."],
+		context: ["A planner for a plot of land: set its width and length in metres, add a house, a terrace, beds or trees, and drag them into place with a mouse or a finger. Each element is drawn as a plan symbol, at scale."],
 		owned: ["Everything: the idea, the design and the code."],
 		built: [
-			"A plot drawn to scale from its width and length in metres.",
-			"Elements with their own sizes, dragged into place on the plot.",
-			"Saved layouts you can switch between, delete and share.",
+			"A plot drawn to scale, with edge guides, a scale bar and a warning when the house stands closer than 4 m to a boundary.",
+			"22 kinds of element in four groups, each drawn as a plan symbol, dragged and resized with Pointer Events and snapped to 0.5 m.",
+			"Undo and redo for every change, several saved layouts and share links; on a phone the panels sit in a sheet under the plot.",
 		],
 		impact: null,
-		stack: ["Next.js 14", "nuqs", "react-draggable", "Radix UI", "Tailwind CSS"],
+		stack: ["Next.js 16", "React 19", "Tailwind CSS 4"],
 		links: [
 			{ label: "land-visualizer.vercel.app", href: "https://land-visualizer.vercel.app" },
 			{ label: "Source on GitHub", href: "https://github.com/ddaoxuan/land-visualizer" },
 		],
-		shots: [{ src: landShot, alt: "land-visualizer with a 100 by 60 metre plot holding a house, terrace, vegetable patch, orchard and greenhouse.", kind: "desktop" }],
+		shots: [
+			{
+				src: landShot,
+				alt: "land-visualizer: a 40 by 60 metre plot drawn to scale with a house, terrace, garage, driveway, pond, vegetable beds, greenhouse and orchard, labelled with their sizes, beside a dark green panel of saved layouts and plot settings.",
+				kind: "desktop",
+			},
+			{ src: landMobile, alt: "land-visualizer on a phone: the plot with its labelled elements, over a sheet listing each element and its area.", kind: "mobile" },
+		],
 	},
 	{
 		kind: "project",
@@ -164,7 +172,7 @@ function projectBySlug(slug: string) {
 }
 
 /** The projects the home page's Things I've built shows, in order, for the page and its Markdown twin. land-visualizer stays on /projects. */
-export const HOME_BUILT = ["enterprise-commerce", "listedai", "smakiazjisiemianowice", "places-visited"].map((slug) => {
+export const HOME_BUILT = ["enterprise-commerce", "listedai", "smaki-azji", "places-visited"].map((slug) => {
 	const project = projectBySlug(slug);
 	if (!project) throw new Error(`No project ${slug}`);
 	return project;

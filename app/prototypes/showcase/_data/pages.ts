@@ -7,6 +7,8 @@ export const PROJECTS_PAGE = {
 
 export const DUMP_PAGE = {
 	title: "Dump",
+	/** For search results and link previews; the lead below is the page's own intro. */
+	description: "Short notes, things I learned, links and snippets on AI agents, software factories and Next.js e-commerce.",
 	lead: "Short notes, things I learned, links and snippets. Not essays. The first entry is real and lives on vercel.com; the rest are samples for now, while the real ones get written.",
 };
 
