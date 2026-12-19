@@ -107,7 +107,7 @@ test.describe("Markdown for agents", () => {
 		for (const [path] of PAGES) {
 			const res = await request.get(`${ROUTE}/md${path}`);
 			expect(res.headers().link, path).toBe(`<${SITE}${ROUTE}${path}>; rel="canonical"`);
-			expect(res.headers()["x-robots-tag"], path).toBe("noindex");
+			expect(res.headers()["x-robots-tag"], path).toBe("noindex, nofollow");
 		}
 	});
 
@@ -138,7 +138,7 @@ test.describe("Markdown for agents", () => {
 			const res = await request.get(`${ROUTE}${file}`);
 			expect(res.status(), file).toBe(200);
 			expect(res.headers()["content-type"], file).toContain("text/plain");
-			expect(res.headers()["x-robots-tag"], file).toBe("noindex");
+			expect(res.headers()["x-robots-tag"], file).toBe("noindex, nofollow");
 		}
 		const full = await (await request.get(`${ROUTE}/llms-full.txt`)).text();
 		for (const [, title] of PAGES.slice(1)) expect(full).toContain(`# ${title.replace(/ · Dawid Dao Xuan$/, "")}\n`);

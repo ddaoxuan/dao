@@ -9,7 +9,7 @@ export const SITE_NAME = PROFILE.name;
 export const HOME_TITLE = `${PROFILE.name} · ${PROFILE.role} at ${PROFILE.company}`;
 export const HOME_DESCRIPTION = `${PROFILE.lead} ${PROFILE.tagline}`;
 /** The copy is British English. */
-export const LOCALE = "en_GB";
+const LOCALE = "en_GB";
 
 const X_HANDLE = SOCIAL.find((link) => link.label === "X")?.handle;
 

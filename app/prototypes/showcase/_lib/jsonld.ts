@@ -18,7 +18,7 @@ export const WEBSITE_ID = `${HOME}#website`;
 const LANGUAGE = "en-GB";
 
 /** What he works on, as the home page's focus sections and the about page say it. */
-export const KNOWS_ABOUT = [
+const KNOWS_ABOUT = [
 	"AI agents",
 	"Software factories",
 	"Agentic engineering",
@@ -32,7 +32,7 @@ export const KNOWS_ABOUT = [
 const VERCEL = { "@type": "Organization", name: "Vercel", url: "https://vercel.com" };
 const PERSON_REF = { "@id": PERSON_ID };
 
-export function personNode(): Node {
+function personNode(): Node {
 	return {
 		"@type": "Person",
 		"@id": PERSON_ID,
@@ -46,7 +46,7 @@ export function personNode(): Node {
 	};
 }
 
-export function websiteNode(): Node {
+function websiteNode(): Node {
 	return {
 		"@type": "WebSite",
 		"@id": WEBSITE_ID,
