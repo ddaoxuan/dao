@@ -26,6 +26,22 @@ test.describe("content negotiation", () => {
 		expect(res.headers().link).toContain(`<${ROUTE}/md/projects>; rel="alternate"; type="text/markdown"`);
 	});
 
+	test("every prototype response asks search engines not to index it", async ({ request }) => {
+		for (const [path, headers] of [
+			["", { Accept: "text/html" }],
+			["/projects/enterprise-commerce", { Accept: "text/html" }],
+			["/projects", MARKDOWN],
+			["/md/about", {}],
+			["/llms.txt", {}],
+			["/opengraph-image", {}],
+		] as const) {
+			const res = await request.get(`${ROUTE}${path}`, { headers });
+			expect(res.headers()["x-robots-tag"], path || "/").toBe("noindex, nofollow");
+		}
+		const html = await (await request.get(`${ROUTE}/about`)).text();
+		expect(html).toContain('<meta name="robots" content="noindex, nofollow"/>');
+	});
+
 	test("llms.txt and OG images are not rewritten", async ({ request }) => {
 		const llms = await request.get(`${ROUTE}/llms.txt`, { headers: MARKDOWN });
 		expect(llms.headers()["content-type"]).toContain("text/plain");
