@@ -85,7 +85,7 @@ Every moving thing uses one of these motion types. Reach for an existing one bef
 
 **Interface motion**:
 - **Links:** text tints to `--dot`, and a dotted rule draws in underneath (1.5 px dots every 4 px). The tint takes 180 ms; the rule takes 320 ms with `cubic-bezier(0.22, 1, 0.36, 1)`.
-- **The way out:** the link from a project page to the live thing is bold, ends in ↗, and wears the dotted rule at rest in ink. Hover tints it like any other link.
+- **The way out:** the link from a project page to the live thing reads as its host name (`listedai.co`, never "Open the app"), is bold, ends in ↗, and wears the dotted rule at rest in ink. Hover tints it like any other link.
 - **Buttons:** fade to 86% opacity on hover and drop 1 px when pressed.
 - **Small state changes:** `--dur-micro` with `--ease-out`. Things that slide, like the contents-list marker and toasts, use `--ease-out` over about 280 to 400 ms.
 
