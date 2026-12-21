@@ -187,7 +187,10 @@ export function ParticleFace() {
 				my = (e.clientY - rect.top - h / 2) / s;
 				const pad = 48;
 				hoverTarget =
-					e.clientX > rect.left - pad && e.clientX < rect.right + pad && e.clientY > rect.top - pad && e.clientY < rect.bottom + pad
+					e.clientX > rect.left - pad &&
+					e.clientX < rect.right + pad &&
+					e.clientY > rect.top - pad &&
+					e.clientY < rect.bottom + pad
 						? 1
 						: 0;
 				kick();

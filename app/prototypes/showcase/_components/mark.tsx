@@ -29,10 +29,7 @@ export function Mark({ slug, size = "md" }: { slug: string; size?: "sm" | "md" |
 		case "virgin-experience-days":
 			return (
 				<span className={className} aria-hidden="true">
-					<span
-						className="mark__wordmark"
-						style={{ "--mark-url": `url(${virginLogo.src})` } as CSSProperties}
-					/>
+					<span className="mark__wordmark" style={{ "--mark-url": `url(${virginLogo.src})` } as CSSProperties} />
 				</span>
 			);
 		case "smaki-azji":

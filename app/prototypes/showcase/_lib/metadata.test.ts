@@ -23,7 +23,14 @@ describe("pageMetadata", () => {
 	});
 
 	it("sets Open Graph and X whole, so nothing is inherited from the layout", () => {
-		expect(about.openGraph).toMatchObject({ type: "profile", siteName: "Dawid Dao Xuan", locale: "en_GB", url: `${BASE}/about`, title: "About", description: "Bio." });
+		expect(about.openGraph).toMatchObject({
+			type: "profile",
+			siteName: "Dawid Dao Xuan",
+			locale: "en_GB",
+			url: `${BASE}/about`,
+			title: "About",
+			description: "Bio.",
+		});
 		expect(about.twitter).toEqual({
 			card: "summary",
 			site: "@dawiddaoxuan",
@@ -35,11 +42,20 @@ describe("pageMetadata", () => {
 
 	it("leaves the title to the template, except where asked", () => {
 		expect(about.title).toBe("About");
-		expect(pageMetadata({ title: HOME_TITLE, absoluteTitle: true, description: "x", path: "" }).title).toEqual({ absolute: HOME_TITLE });
+		expect(pageMetadata({ title: HOME_TITLE, absoluteTitle: true, description: "x", path: "" }).title).toEqual({
+			absolute: HOME_TITLE,
+		});
 	});
 
 	it("dates and tags a note as an article", () => {
-		const note = pageMetadata({ title: "A note", description: "x", path: "/dump/a-note", type: "article", published: "2026-11-20", tags: ["Next.js"] });
+		const note = pageMetadata({
+			title: "A note",
+			description: "x",
+			path: "/dump/a-note",
+			type: "article",
+			published: "2026-11-20",
+			tags: ["Next.js"],
+		});
 		expect(note.openGraph).toMatchObject({ type: "article", publishedTime: "2026-11-20", tags: ["Next.js"] });
 		expect(note.alternates?.canonical).toBe(`${BASE}/dump/a-note`);
 	});

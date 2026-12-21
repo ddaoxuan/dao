@@ -76,7 +76,12 @@ export default function ShowcasePage() {
 								return (
 									<li key={entry.slug}>
 										{entry.external ? (
-											<a className="list-row list-row--compact" href={entry.external.href} target="_blank" rel="noopener noreferrer">
+											<a
+												className="list-row list-row--compact"
+												href={entry.external.href}
+												target="_blank"
+												rel="noopener noreferrer"
+											>
 												{inner}
 											</a>
 										) : (

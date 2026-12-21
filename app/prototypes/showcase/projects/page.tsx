@@ -14,7 +14,11 @@ import { pageMetadata } from "../_lib/metadata";
 import { href } from "../_lib/site";
 import { PROJECTS_PAGE } from "../_data/pages";
 
-export const metadata: Metadata = pageMetadata({ title: PROJECTS_PAGE.title, description: PROJECTS_PAGE.lead, path: "/projects" });
+export const metadata: Metadata = pageMetadata({
+	title: PROJECTS_PAGE.title,
+	description: PROJECTS_PAGE.lead,
+	path: "/projects",
+});
 
 function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?: boolean }) {
 	const shot = entry.shots.find((s) => s.kind === "desktop");
@@ -23,26 +27,26 @@ function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?
 		.join(" ");
 	const body = (
 		<>
-				{when ? <span className="list-row__when">{entryWhen(entry)}</span> : null}
-				<Mark slug={entry.slug} />
-				<span className="list-row__main">
-					<span className="list-row__title">
-						{entry.kind === "project" && entry.owner ? <span className="list-row__owner">{entry.owner}</span> : null}
-						{entryName(entry)}
-					</span>
-					{entry.kind === "work" ? <span className="list-row__sub">{employer(entry)}</span> : null}
-					<span className="list-row__summary">{entry.summary}</span>
-					{featured && entry.kind === "project" && entry.stars ? (
-						<span className="list-row__facts">
-							<StarBadge stars={entry.stars} link={false} />
-						</span>
-					) : null}
+			{when ? <span className="list-row__when">{entryWhen(entry)}</span> : null}
+			<Mark slug={entry.slug} />
+			<span className="list-row__main">
+				<span className="list-row__title">
+					{entry.kind === "project" && entry.owner ? <span className="list-row__owner">{entry.owner}</span> : null}
+					{entryName(entry)}
 				</span>
-				{shot ? (
-					<span className="list-row__thumb">
-						<Image src={shot.src} alt="" sizes={featured ? "400px" : "224px"} placeholder="blur" />
+				{entry.kind === "work" ? <span className="list-row__sub">{employer(entry)}</span> : null}
+				<span className="list-row__summary">{entry.summary}</span>
+				{featured && entry.kind === "project" && entry.stars ? (
+					<span className="list-row__facts">
+						<StarBadge stars={entry.stars} link={false} />
 					</span>
 				) : null}
+			</span>
+			{shot ? (
+				<span className="list-row__thumb">
+					<Image src={shot.src} alt="" sizes={featured ? "400px" : "224px"} placeholder="blur" />
+				</span>
+			) : null}
 		</>
 	);
 	return (
@@ -68,7 +72,9 @@ export default function ProjectsPage() {
 				<PageHead title={PROJECTS_PAGE.title} lead={PROJECTS_PAGE.lead} />
 				<div className="container lists">
 					<section className="list-group" aria-labelledby="work-head">
-						<h2 id="work-head" className="list-group__title">Work</h2>
+						<h2 id="work-head" className="list-group__title">
+							Work
+						</h2>
 						<ol className="list">
 							{WORK.map((entry) => (
 								<Row key={entry.slug} entry={entry} when />
@@ -76,7 +82,9 @@ export default function ProjectsPage() {
 						</ol>
 					</section>
 					<section className="list-group" aria-labelledby="oss-head">
-						<h2 id="oss-head" className="list-group__title">Open source</h2>
+						<h2 id="oss-head" className="list-group__title">
+							Open source
+						</h2>
 						<ol className="list">
 							{OPEN_SOURCE.map((entry) => (
 								<Row key={entry.slug} entry={entry} when={false} featured />
@@ -84,7 +92,9 @@ export default function ProjectsPage() {
 						</ol>
 					</section>
 					<section className="list-group" aria-labelledby="startup-head">
-						<h2 id="startup-head" className="list-group__title">Startup</h2>
+						<h2 id="startup-head" className="list-group__title">
+							Startup
+						</h2>
 						<ol className="list">
 							{STARTUPS.map((entry) => (
 								<Row key={entry.slug} entry={entry} when={false} featured />
@@ -92,7 +102,9 @@ export default function ProjectsPage() {
 						</ol>
 					</section>
 					<section className="list-group" aria-labelledby="side-head">
-						<h2 id="side-head" className="list-group__title">Side projects</h2>
+						<h2 id="side-head" className="list-group__title">
+							Side projects
+						</h2>
 						<ol className="list">
 							{SIDE_PROJECTS.map((entry) => (
 								<Row key={entry.slug} entry={entry} when={false} />
@@ -100,7 +112,9 @@ export default function ProjectsPage() {
 						</ol>
 					</section>
 					<section className="list-group" id="graveyard" aria-labelledby="graveyard-head">
-						<h2 id="graveyard-head" className="list-group__title">Graveyard</h2>
+						<h2 id="graveyard-head" className="list-group__title">
+							Graveyard
+						</h2>
 						<ul className="graveyard">
 							{GRAVEYARD.map((name) => (
 								<li key={name}>{name}</li>

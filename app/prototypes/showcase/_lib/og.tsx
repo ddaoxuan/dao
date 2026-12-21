@@ -41,13 +41,11 @@ export function previewImage(grid: Grid, span = 1000) {
 		),
 	);
 	return new ImageResponse(
-		(
-			<div style={{ display: "flex", width: "100%", height: "100%", background: FIELD }}>
-				<svg width={OG_SIZE.width} height={OG_SIZE.height} viewBox={`0 0 ${OG_SIZE.width} ${OG_SIZE.height}`}>
-					{dots}
-				</svg>
-			</div>
-		),
+		<div style={{ display: "flex", width: "100%", height: "100%", background: FIELD }}>
+			<svg width={OG_SIZE.width} height={OG_SIZE.height} viewBox={`0 0 ${OG_SIZE.width} ${OG_SIZE.height}`}>
+				{dots}
+			</svg>
+		</div>,
 		OG_SIZE,
 	);
 }

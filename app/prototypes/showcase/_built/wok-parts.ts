@@ -5,7 +5,18 @@ const TAU = Math.PI * 2;
 const RIM = 0.27;
 export const DEPTH = 0.6;
 
-type Strand = { hold: number; foot: number; footY: number; wave: number; phase: number; x: number; y: number; vx: number; vy: number; stiff: number };
+type Strand = {
+	hold: number;
+	foot: number;
+	footY: number;
+	wave: number;
+	phase: number;
+	x: number;
+	y: number;
+	vx: number;
+	vy: number;
+	stiff: number;
+};
 
 /** Where the chopsticks rest, in wok units. */
 export const REST = { x: 0.08, y: -1.12 };
@@ -67,8 +78,25 @@ export function wokParts() {
 	}
 	const strands: Strand[] = Array.from({ length: 13 }, (_, i) => {
 		const u = i / 12 - 0.5;
-		return { hold: u * 0.3, foot: u * 0.95 + (rand() - 0.5) * 0.12, footY: -0.02 + (rand() - 0.5) * 0.12, wave: 0.012 + rand() * 0.02, phase: rand() * TAU, x: 0, y: 0, vx: 0, vy: 0, stiff: 26 + rand() * 26 };
+		return {
+			hold: u * 0.3,
+			foot: u * 0.95 + (rand() - 0.5) * 0.12,
+			footY: -0.02 + (rand() - 0.5) * 0.12,
+			wave: 0.012 + rand() * 0.02,
+			phase: rand() * TAU,
+			x: 0,
+			y: 0,
+			vx: 0,
+			vy: 0,
+			stiff: 26 + rand() * 26,
+		};
 	});
-	const steam = Array.from({ length: 130 }, () => ({ x: (rand() - 0.5) * 1.5, t: rand(), speed: 0.07 + rand() * 0.07, phase: rand() * TAU, r: 0.6 + rand() * 0.7 }));
+	const steam = Array.from({ length: 130 }, () => ({
+		x: (rand() - 0.5) * 1.5,
+		t: rand(),
+		speed: 0.07 + rand() * 0.07,
+		phase: rand() * TAU,
+		r: 0.6 + rand() * 0.7,
+	}));
 	return { shell, rim, keel, handle, pile, strands, steam };
 }

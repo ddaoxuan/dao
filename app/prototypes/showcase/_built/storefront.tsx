@@ -93,7 +93,10 @@ export function Storefront({ product, price, children }: { product: string; pric
 				const uy = kayak.y[i] - 0.27;
 				const tilt = still ? 0 : Math.sin(time * 0.7) * 0.012;
 				const bob = still ? 0 : Math.sin(time * 0.9) * 0.004;
-				return [k.x + (0.5 + ux * Math.cos(tilt) - uy * Math.sin(tilt)) * k.w, k.y + (0.27 + ux * Math.sin(tilt) + uy * Math.cos(tilt) + bob) * k.w];
+				return [
+					k.x + (0.5 + ux * Math.cos(tilt) - uy * Math.sin(tilt)) * k.w,
+					k.y + (0.27 + ux * Math.sin(tilt) + uy * Math.cos(tilt) + bob) * k.w,
+				];
 			};
 
 			stage = runStage(canvas, (inks, kick) => {
@@ -201,7 +204,10 @@ export function Storefront({ product, price, children }: { product: string; pric
 						for (let i = 0; i < bag.outline.length; i += 2) dot(ctx, bx(bag.outline[i]), by(bag.outline[i + 1]), br);
 						ctx.fill();
 						const lit = Math.round(Math.min(shown, 1) * bag.fill.length);
-						for (const [from, to, colour, scale] of [[0, lit, inks.signal, 1.25], [lit, bag.fill.length, inks.quiet, 0.5]] as const) {
+						for (const [from, to, colour, scale] of [
+							[0, lit, inks.signal, 1.25],
+							[lit, bag.fill.length, inks.quiet, 0.5],
+						] as const) {
 							ctx.fillStyle = colour;
 							ctx.beginPath();
 							for (let i = from; i < to; i++) dot(ctx, bx(bag.fill[i][0]), by(bag.fill[i][1]), br * scale);
@@ -247,7 +253,12 @@ export function Storefront({ product, price, children }: { product: string; pric
 					{product}
 					<span>From {price}</span>
 				</p>
-				<Button className={`button built-shop__add${added ? " button--quiet" : ""}`} onClick={add} disabled={added} focusableWhenDisabled>
+				<Button
+					className={`button built-shop__add${added ? " button--quiet" : ""}`}
+					onClick={add}
+					disabled={added}
+					focusableWhenDisabled
+				>
 					{added ? "In your bag" : "Add to bag"}
 				</Button>
 				<span className="built-sr" role="status">

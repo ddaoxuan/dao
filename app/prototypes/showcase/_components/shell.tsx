@@ -16,11 +16,7 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 /** Every showcase page: the token wrapper, the skip link, the page, the footer and the toast region. */
-export function Shell({
-	children,
-}: {
-	children: ReactNode;
-}) {
+export function Shell({ children }: { children: ReactNode }) {
 	return (
 		<div className={`sc ${GeistSans.variable}`}>
 			<a className="skip" href="#main">

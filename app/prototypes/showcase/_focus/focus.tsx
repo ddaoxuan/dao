@@ -31,9 +31,20 @@ function Sec({
 	end,
 	compact,
 	marker = true,
-}: { shape?: AccentShape; labelledBy: string; children: ReactNode; end?: boolean; compact?: boolean; marker?: boolean }) {
+}: {
+	shape?: AccentShape;
+	labelledBy: string;
+	children: ReactNode;
+	end?: boolean;
+	compact?: boolean;
+	marker?: boolean;
+}) {
 	return (
-		<section className={`focus__sec${compact ? " focus__sec--compact" : ""}`} aria-labelledby={labelledBy} data-topic={shape}>
+		<section
+			className={`focus__sec${compact ? " focus__sec--compact" : ""}`}
+			aria-labelledby={labelledBy}
+			data-topic={shape}
+		>
 			{marker && shape ? <span className="focus__at" data-accent-at={shape} /> : null}
 			<div className="container focus__grid">
 				{shape ? <FocusMark shape={shape} /> : null}

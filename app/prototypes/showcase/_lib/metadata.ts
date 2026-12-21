@@ -45,7 +45,15 @@ type PageMeta = {
  * Next.js merges metadata shallowly, so each page sets openGraph and twitter whole rather than inheriting
  * half of them from the layout. Images come from each segment's opengraph-image, and X reuses them.
  */
-export function pageMetadata({ title, description, path, absoluteTitle, type = "website", published, tags }: PageMeta): Metadata {
+export function pageMetadata({
+	title,
+	description,
+	path,
+	absoluteTitle,
+	type = "website",
+	published,
+	tags,
+}: PageMeta): Metadata {
 	const url = href(path);
 	const shared = { siteName: SITE_NAME, locale: LOCALE, url, title, description };
 	const openGraph: Metadata["openGraph"] =

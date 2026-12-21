@@ -15,7 +15,8 @@ export type Mark = { x: number; y: number; r: number; tone: Tone; opacity?: numb
 type Cell = { tone: Tone; size: number; opacity?: number };
 export type Grid = (Cell | null)[][];
 
-const blank = (cols: number, rows: number): Grid => Array.from({ length: rows }, () => Array.from({ length: cols }, () => null));
+const blank = (cols: number, rows: number): Grid =>
+	Array.from({ length: rows }, () => Array.from({ length: cols }, () => null));
 
 /** The square around a picture's marks, trimmed of strays, so every picture fills its preview alike. */
 function bounds(marks: Mark[], pad: number) {
@@ -77,7 +78,9 @@ function inside(px: number, py: number, poly: number[][]) {
 function cubes(spec: { at: [number, number, number]; accent?: boolean }[], N = 40, inset = 0.07, fill = 0.82): Grid {
 	const grid = blank(N, N);
 	const unit = (x: number, y: number, z: number) => [(x - y) * 0.866, (x + y) * 0.5 - z];
-	const corners = spec.flatMap(({ at: [x, y, z] }) => [0, 1].flatMap((a) => [0, 1].flatMap((b) => [0, 1].map((c) => unit(x + a, y + b, z + c)))));
+	const corners = spec.flatMap(({ at: [x, y, z] }) =>
+		[0, 1].flatMap((a) => [0, 1].flatMap((b) => [0, 1].map((c) => unit(x + a, y + b, z + c)))),
+	);
 	const xs = corners.map((p) => p[0]);
 	const ys = corners.map((p) => p[1]);
 	const s = (N * fill) / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
@@ -98,17 +101,39 @@ function cubes(spec: { at: [number, number, number]; accent?: boolean }[], N = 4
 		at: [x, y, z],
 		accent,
 	} of order) {
-		faces.push({ poly: [iso(x, y, z + 1), iso(x + 1, y, z + 1), iso(x + 1, y, z), iso(x + 1, y + 1, z), iso(x, y + 1, z), iso(x, y + 1, z + 1)], cell: null });
-		faces.push({ poly: shrink([iso(x, y + 1, z + 1), iso(x + 1, y + 1, z + 1), iso(x + 1, y + 1, z), iso(x, y + 1, z)]), cell: { tone: "ink", size: 0.62, opacity: 0.85 } });
-		faces.push({ poly: shrink([iso(x + 1, y, z + 1), iso(x + 1, y + 1, z + 1), iso(x + 1, y + 1, z), iso(x + 1, y, z)]), cell: { tone: "ink", size: 0.4, opacity: 0.45 } });
-		faces.push({ poly: shrink([iso(x, y, z + 1), iso(x + 1, y, z + 1), iso(x + 1, y + 1, z + 1), iso(x, y + 1, z + 1)]), cell: { tone: accent ? "signal" : "name", size: 0.85 } });
+		faces.push({
+			poly: [
+				iso(x, y, z + 1),
+				iso(x + 1, y, z + 1),
+				iso(x + 1, y, z),
+				iso(x + 1, y + 1, z),
+				iso(x, y + 1, z),
+				iso(x, y + 1, z + 1),
+			],
+			cell: null,
+		});
+		faces.push({
+			poly: shrink([iso(x, y + 1, z + 1), iso(x + 1, y + 1, z + 1), iso(x + 1, y + 1, z), iso(x, y + 1, z)]),
+			cell: { tone: "ink", size: 0.62, opacity: 0.85 },
+		});
+		faces.push({
+			poly: shrink([iso(x + 1, y, z + 1), iso(x + 1, y + 1, z + 1), iso(x + 1, y + 1, z), iso(x + 1, y, z)]),
+			cell: { tone: "ink", size: 0.4, opacity: 0.45 },
+		});
+		faces.push({
+			poly: shrink([iso(x, y, z + 1), iso(x + 1, y, z + 1), iso(x + 1, y + 1, z + 1), iso(x, y + 1, z + 1)]),
+			cell: { tone: accent ? "signal" : "name", size: 0.85 },
+		});
 	}
-	for (const face of faces) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (inside(x + 0.5, y + 0.5, face.poly)) grid[y][x] = face.cell;
+	for (const face of faces)
+		for (let y = 0; y < N; y++)
+			for (let x = 0; x < N; x++) if (inside(x + 0.5, y + 0.5, face.poly)) grid[y][x] = face.cell;
 	return grid;
 }
 
 /** /projects: things built as blocks. Three cubes in an L and one on top, its top in ochre: the newest. */
-export const blocks = () => cubes([{ at: [0, 1.15, 0] }, { at: [1.15, 0, 0] }, { at: [0, 0, 0] }, { at: [0, 0, 1.15], accent: true }]);
+export const blocks = () =>
+	cubes([{ at: [0, 1.15, 0] }, { at: [1.15, 0, 0] }, { at: [0, 0, 0] }, { at: [0, 0, 1.15], accent: true }]);
 
 /** The dump: a short note as rows of dots, a title, a few lines of text and one phrase in ochre. */
 export function note(): Grid {
@@ -118,7 +143,15 @@ export function note(): Grid {
 	};
 	row(4, 3, 12, { tone: "name", size: 0.95 });
 	row(5, 3, 12, { tone: "name", size: 0.95 });
-	for (const [y, length] of [[9, 18], [11, 16], [13, 18], [15, 11], [18, 17], [20, 9]]) row(y, 3, length, { tone: "ink", size: 0.55, opacity: 0.7 });
+	for (const [y, length] of [
+		[9, 18],
+		[11, 16],
+		[13, 18],
+		[15, 11],
+		[18, 17],
+		[20, 9],
+	])
+		row(y, 3, length, { tone: "ink", size: 0.55, opacity: 0.7 });
 	row(13, 9, 6, { tone: "signal", size: 0.7 });
 	return grid;
 }
@@ -141,12 +174,15 @@ export function globe(N = 30): Grid {
 			const light = Math.max(0, -u * 0.5 - v * 0.45 + w * 0.75);
 			// A parallel (the equator, tilted) and a meridian, where the surface crosses them.
 			const line = Math.abs(v - 0.28 * w + 0.05) < 0.06 || Math.abs(u - 0.32 * w) < 0.06;
-			grid[y][x] = line ? { tone: "ink", size: 0.45, opacity: 0.6 } : { tone: "name", size: 0.3 + light * 0.6, opacity: 0.55 + light * 0.45 };
+			grid[y][x] = line
+				? { tone: "ink", size: 0.45, opacity: 0.6 }
+				: { tone: "name", size: 0.3 + light * 0.6, opacity: 0.55 + light * 0.45 };
 		}
 	// The pin: a head of three by three over a stem, cleared around so it stands off the surface.
 	const pin = { x: Math.round(c - r * 0.25), y: Math.round(c - r * 0.55) };
 	for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 5; dy++) grid[pin.y + dy][pin.x + dx] = null;
-	for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) grid[pin.y + dy][pin.x + dx] = { tone: "signal", size: 1 };
+	for (let dx = -1; dx <= 1; dx++)
+		for (let dy = -1; dy <= 1; dy++) grid[pin.y + dy][pin.x + dx] = { tone: "signal", size: 1 };
 	for (let dy = 2; dy <= 4; dy++) grid[pin.y + dy][pin.x] = { tone: "signal", size: 0.5 };
 	return grid;
 }

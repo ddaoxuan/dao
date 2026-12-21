@@ -13,14 +13,18 @@ describe("sitemap", () => {
 		expect(new Set(urls).size).toBe(urls.length);
 		for (const url of urls) expect(url.startsWith(`${SITE_URL}/`)).toBe(true);
 		// Every page has a Markdown twin; the sitemap holds the pages, never the twins.
-		expect(new Set(urls)).toEqual(new Set(markdownRoutes().map((segments) => absolute(segments.length ? `/${segments.join("/")}` : ""))));
+		expect(new Set(urls)).toEqual(
+			new Set(markdownRoutes().map((segments) => absolute(segments.length ? `/${segments.join("/")}` : ""))),
+		);
 		expect(urls.length).toBe(4 + ENTRIES.length + permalinkEntries().length);
 		expect(urls.some((url) => url.includes("/md"))).toBe(false);
 	});
 
 	it("dates notes with the date they carry", () => {
 		for (const entry of permalinkEntries()) {
-			expect(sitemapEntries().find((item) => item.url === absolute(`/dump/${entry.slug}`))?.lastModified).toBe(entry.date);
+			expect(sitemapEntries().find((item) => item.url === absolute(`/dump/${entry.slug}`))?.lastModified).toBe(
+				entry.date,
+			);
 		}
 	});
 });

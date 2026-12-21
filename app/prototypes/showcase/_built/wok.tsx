@@ -40,8 +40,12 @@ export function Wok() {
 				const X = (x: number) => cx + x * unit;
 				const Y = (y: number) => cy + y * unit;
 				const px = Math.max(0.9, unit * 0.0062);
-				const goalX = aim.on ? REST.x + Math.max(-0.4, Math.min(0.14, (aim.x - REST.x) * 0.7)) : REST.x + (still ? 0 : Math.sin(time * 0.7) * 0.05);
-				const goalY = aim.on ? Math.max(-1.45, Math.min(-0.75, aim.y)) : REST.y + (still ? 0 : Math.sin(time * 0.9) * 0.09);
+				const goalX = aim.on
+					? REST.x + Math.max(-0.4, Math.min(0.14, (aim.x - REST.x) * 0.7))
+					: REST.x + (still ? 0 : Math.sin(time * 0.7) * 0.05);
+				const goalY = aim.on
+					? Math.max(-1.45, Math.min(-0.75, aim.y))
+					: REST.y + (still ? 0 : Math.sin(time * 0.9) * 0.09);
 				const follow = 1 - Math.exp(-dt * 5);
 				sticks.x += (goalX - sticks.x) * follow;
 				sticks.y += (goalY - sticks.y) * follow;
@@ -57,8 +61,13 @@ export function Wok() {
 				for (const s of steam) {
 					if (!still) s.t = (s.t + dt * s.speed) % 1;
 					const y = -0.15 + (top + 0.2) * s.t;
-					const x = s.x * (1 - s.t * 0.35) + Math.sin(s.t * 7 + s.phase + time * 0.25 * (still ? 0 : 1)) * 0.1 * (0.3 + s.t) + (sticks.x - REST.x) * 0.5 * s.t;
-					paint(inks.quiet, Math.sin(Math.min(1, s.t * 1.04) * Math.PI) ** 1.2 * 0.6, () => dot(ctx, X(x), Y(y), px * s.r));
+					const x =
+						s.x * (1 - s.t * 0.35) +
+						Math.sin(s.t * 7 + s.phase + time * 0.25 * (still ? 0 : 1)) * 0.1 * (0.3 + s.t) +
+						(sticks.x - REST.x) * 0.5 * s.t;
+					paint(inks.quiet, Math.sin(Math.min(1, s.t * 1.04) * Math.PI) ** 1.2 * 0.6, () =>
+						dot(ctx, X(x), Y(y), px * s.r),
+					);
 				}
 
 				paint(inks.quiet, 1, () => {
@@ -70,7 +79,8 @@ export function Wok() {
 					for (let i = 0; i < rim.length; i += 2) dot(ctx, X(rim[i]), Y(rim[i + 1]), px);
 				});
 				paint(inks.signal, 1, () => {
-					for (const path of pile) for (let i = 0; i < path.length; i += 2) dot(ctx, X(path[i]), Y(path[i + 1]), px * 1.15);
+					for (const path of pile)
+						for (let i = 0; i < path.length; i += 2) dot(ctx, X(path[i]), Y(path[i + 1]), px * 1.15);
 				});
 
 				for (const s of strands) {

@@ -13,7 +13,11 @@ import { pageMetadata } from "../_lib/metadata";
 import { href } from "../_lib/site";
 import { DUMP_PAGE } from "../_data/pages";
 
-export const metadata: Metadata = pageMetadata({ title: DUMP_PAGE.title, description: DUMP_PAGE.description, path: "/dump" });
+export const metadata: Metadata = pageMetadata({
+	title: DUMP_PAGE.title,
+	description: DUMP_PAGE.description,
+	path: "/dump",
+});
 
 function Entry({ entry }: { entry: DumpEntry }) {
 	const permalink = href(`/dump/${entry.slug}`);

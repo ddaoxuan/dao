@@ -42,7 +42,13 @@ export const PROJECTS: ProjectEntry[] = [
 			{ label: "next-enterprise-commerce.vercel.app", href: "https://next-enterprise-commerce.vercel.app" },
 			{ label: "Source on GitHub", href: "https://github.com/Blazity/enterprise-commerce" },
 		],
-		shots: [{ src: commerceShot, alt: "The enterprise-commerce demo storefront: a kayak hero, category menu and search.", kind: "desktop" }],
+		shots: [
+			{
+				src: commerceShot,
+				alt: "The enterprise-commerce demo storefront: a kayak hero, category menu and search.",
+				kind: "desktop",
+			},
+		],
 	},
 	{
 		kind: "project",
@@ -50,7 +56,8 @@ export const PROJECTS: ProjectEntry[] = [
 		group: "startup",
 		label: "Startup, exited",
 		title: "ListedAI",
-		summary: "A directory of AI tools you can search and filter by category, cost and features. I co-founded it, built it and exited.",
+		summary:
+			"A directory of AI tools you can search and filter by category, cost and features. I co-founded it, built it and exited.",
 		period: "2023 – 2024",
 		tone: "paper",
 		facts: [{ term: "Listings", detail: "5,618 in 158 categories (as the site showed in December 2026)" }],
@@ -68,8 +75,16 @@ export const PROJECTS: ProjectEntry[] = [
 		stack: ["Next.js (App Router)", "Vercel", "Algolia", "AI SDK", "NextAuth", "Cloudinary", "Vercel Postgres"],
 		links: [{ label: "listedai.co", href: "https://www.listedai.co/" }],
 		shots: [
-			{ src: listedDesktop, alt: "ListedAI home page on desktop: the category sidebar, filters and a grid of AI tool cards.", kind: "desktop" },
-			{ src: listedDetail, alt: "ListedAI image and design category page with subcategory cards and their tool counts.", kind: "desktop" },
+			{
+				src: listedDesktop,
+				alt: "ListedAI home page on desktop: the category sidebar, filters and a grid of AI tool cards.",
+				kind: "desktop",
+			},
+			{
+				src: listedDetail,
+				alt: "ListedAI image and design category page with subcategory cards and their tool counts.",
+				kind: "desktop",
+			},
 			{ src: listedMobile, alt: "ListedAI home page on a phone.", kind: "mobile" },
 		],
 	},
@@ -101,8 +116,16 @@ export const PROJECTS: ProjectEntry[] = [
 		stack: ["Next.js (App Router)", "Vercel", "Vercel Blob"],
 		links: [{ label: "smakiazjisiemianowice.pl", href: "https://smakiazjisiemianowice.pl/" }],
 		shots: [
-			{ src: smakiDesktop, alt: "Smaki Azji home page on desktop: noodles lifted from a flaming wok behind the restaurant’s name, under an orange order bar.", kind: "desktop" },
-			{ src: smakiDetail, alt: "Smaki Azji menu page with the Pyszne.pl ordering box and cards for new dishes.", kind: "desktop" },
+			{
+				src: smakiDesktop,
+				alt: "Smaki Azji home page on desktop: noodles lifted from a flaming wok behind the restaurant’s name, under an orange order bar.",
+				kind: "desktop",
+			},
+			{
+				src: smakiDetail,
+				alt: "Smaki Azji menu page with the Pyszne.pl ordering box and cards for new dishes.",
+				kind: "desktop",
+			},
 			{ src: smakiMobile, alt: "Smaki Azji home page on a phone.", kind: "mobile" },
 		],
 	},
@@ -140,8 +163,16 @@ export const PROJECTS: ProjectEntry[] = [
 				alt: "land-visualizer: a 40 by 60 metre plot drawn to scale with a house, terrace, garage, driveway, pond, vegetable beds, greenhouse and orchard, labelled with their sizes, beside a dark green panel of saved layouts and plot settings.",
 				kind: "desktop",
 			},
-			{ src: landDetail, alt: "land-visualizer’s ready-made plans: a family garden, a small town plot, an allotment and a rural homestead, each with a drawn preview.", kind: "desktop" },
-			{ src: landMobile, alt: "land-visualizer on a phone: the plot with its labelled elements, over a sheet listing each element and its area.", kind: "mobile" },
+			{
+				src: landDetail,
+				alt: "land-visualizer’s ready-made plans: a family garden, a small town plot, an allotment and a rural homestead, each with a drawn preview.",
+				kind: "desktop",
+			},
+			{
+				src: landMobile,
+				alt: "land-visualizer on a phone: the plot with its labelled elements, over a sheet listing each element and its area.",
+				kind: "mobile",
+			},
 		],
 	},
 	{
@@ -154,7 +185,9 @@ export const PROJECTS: ProjectEntry[] = [
 		period: null,
 		tone: "paper",
 		facts: [],
-		context: ["A globe drawn in dots, with a pin and a count of places on each visited country. You drag it to turn it, or pick a country from the list to turn the globe to it."],
+		context: [
+			"A globe drawn in dots, with a pin and a count of places on each visited country. You drag it to turn it, or pick a country from the list to turn the globe to it.",
+		],
 		owned: ["Everything: the idea, the design and the code."],
 		built: [
 			"A 3D globe whose land is drawn in dots, generated once from Natural Earth map data.",
@@ -173,7 +206,11 @@ export const PROJECTS: ProjectEntry[] = [
 				alt: "places-visited: a dotted globe turned to Europe with pins on the United Kingdom, Poland, the Czech Republic, Spain, Greece and Turkey, beside a list of seven countries and 24 places.",
 				kind: "desktop",
 			},
-			{ src: placesMobile, alt: "places-visited on a phone: the dotted globe under the title, with the countries in a sheet at the bottom.", kind: "mobile" },
+			{
+				src: placesMobile,
+				alt: "places-visited on a phone: the dotted globe under the title, with the countries in a sheet at the bottom.",
+				kind: "mobile",
+			},
 		],
 	},
 ];

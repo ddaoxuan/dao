@@ -25,10 +25,45 @@ export const COUNTS = { desktop: 2400, mobile: 1500 };
 const SIZE = 460;
 // Head and shoulders, traced by hand on the 460×460 portrait (the background is a busy hedge).
 const SILHOUETTE = [
-	[50, 422], [57, 395], [68, 355], [92, 315], [120, 285], [145, 268], [150, 245], [148, 222], [140, 200], [132, 170],
-	[128, 135], [130, 100], [138, 72], [152, 48], [175, 30], [205, 19], [240, 16], [272, 22], [296, 32], [316, 46],
-	[329, 64], [334, 85], [336, 110], [339, 140], [338, 160], [344, 182], [340, 196], [328, 203], [334, 218], [331, 232],
-	[326, 248], [318, 262], [302, 272], [285, 280], [270, 292], [278, 330], [300, 370], [322, 410], [327, 422],
+	[50, 422],
+	[57, 395],
+	[68, 355],
+	[92, 315],
+	[120, 285],
+	[145, 268],
+	[150, 245],
+	[148, 222],
+	[140, 200],
+	[132, 170],
+	[128, 135],
+	[130, 100],
+	[138, 72],
+	[152, 48],
+	[175, 30],
+	[205, 19],
+	[240, 16],
+	[272, 22],
+	[296, 32],
+	[316, 46],
+	[329, 64],
+	[334, 85],
+	[336, 110],
+	[339, 140],
+	[338, 160],
+	[344, 182],
+	[340, 196],
+	[328, 203],
+	[334, 218],
+	[331, 232],
+	[326, 248],
+	[318, 262],
+	[302, 272],
+	[285, 280],
+	[270, 292],
+	[278, 330],
+	[300, 370],
+	[322, 410],
+	[327, 422],
 ];
 // Crop and unit mapping: y runs -1..1 over the crop's height.
 const CX = 222;
@@ -144,7 +179,11 @@ const HX = 232;
 const HY = 128;
 
 async function load() {
-	const { data } = await sharp(join(here, "../_images/portrait.jpg")).resize(SIZE, SIZE).greyscale().raw().toBuffer({ resolveWithObject: true });
+	const { data } = await sharp(join(here, "../_images/portrait.jpg"))
+		.resize(SIZE, SIZE)
+		.greyscale()
+		.raw()
+		.toBuffer({ resolveWithObject: true });
 	const lum = new Float32Array(SIZE * SIZE);
 	for (let i = 0; i < lum.length; i++) lum[i] = (data[i] / 255) ** 2.2; // to linear light
 	const hard = new Float32Array(SIZE * SIZE);
@@ -185,7 +224,8 @@ async function load() {
 			streak[i] = smooth(0.22, 0.82, fbm(phi * 15 + 5, r / 13));
 			crisp[i] = profile;
 			rim[i] = Math.exp(-(((t + feather * 0.6) / (feather * 0.7 + 2)) ** 2));
-			if (t > 0 && hairZone > 0.05) strays[i] = hairZone * Math.exp(-t / 9) * smooth(0.45, 0.8, noise(phi * 40 + 7, r / 6));
+			if (t > 0 && hairZone > 0.05)
+				strays[i] = hairZone * Math.exp(-t / 9) * smooth(0.45, 0.8, noise(phi * 40 + 7, r / 6));
 			loose[i] = hairZone * smooth(-40, -6, t) * 3.4 + shoulder * smooth(-20, 0, t) * 1.6;
 		}
 	return { lum, mask, outlineMask: blur(hard, 2), hair, strays, loose, crisp, rim, streak, feat };
@@ -196,7 +236,10 @@ function densities({ lum, mask, outlineMask, hair, strays, crisp, rim, streak, f
 	// Fine local contrast: the strands and sheen in the hair.
 	const coarse = blur(lum, 3);
 	const detail = lum.map((v, i) => Math.abs(v - coarse[i]));
-	const detailHi = percentile(detail.filter((_, i) => hair[i] > 0.5 && mask[i] > 0.5), 0.9);
+	const detailHi = percentile(
+		detail.filter((_, i) => hair[i] > 0.5 && mask[i] > 0.5),
+		0.9,
+	);
 	// Contrast normalisation inside the figure only, so the hedge does not set the range.
 	const inside = [];
 	for (let i = 0; i < soft.length; i++) if (mask[i] > 0.5) inside.push(soft[i]);
@@ -211,12 +254,20 @@ function densities({ lum, mask, outlineMask, hair, strays, crisp, rim, streak, f
 		for (let x = 1; x < SIZE - 1; x++) {
 			const i = y * SIZE + x;
 			const gx = g[i + 1] - g[i - 1] + 0.5 * (g[i + 1 - SIZE] - g[i - 1 - SIZE] + g[i + 1 + SIZE] - g[i - 1 + SIZE]);
-			const gy = g[i + SIZE] - g[i - SIZE] + 0.5 * (g[i + SIZE - 1] - g[i - SIZE - 1] + g[i + SIZE + 1] - g[i - SIZE + 1]);
+			const gy =
+				g[i + SIZE] - g[i - SIZE] + 0.5 * (g[i + SIZE - 1] - g[i - SIZE - 1] + g[i + SIZE + 1] - g[i - SIZE + 1]);
 			edge[i] = Math.hypot(gx, gy);
-			outline[i] = Math.hypot(outlineMask[i + 1] - outlineMask[i - 1], outlineMask[i + SIZE] - outlineMask[i - SIZE]) * crisp[i];
+			outline[i] =
+				Math.hypot(outlineMask[i + 1] - outlineMask[i - 1], outlineMask[i + SIZE] - outlineMask[i - SIZE]) * crisp[i];
 		}
-	const edgeHi = percentile(edge.filter((_, i) => mask[i] > 0.5), 0.97);
-	const outHi = percentile(outline.filter((v) => v > 0.01), 0.9);
+	const edgeHi = percentile(
+		edge.filter((_, i) => mask[i] > 0.5),
+		0.97,
+	);
+	const outHi = percentile(
+		outline.filter((v) => v > 0.01),
+		0.9,
+	);
 	// The features run off the unblurred image: its tone with the local contrast pushed up (the eye,
 	// the nostril and the line of the lips go dark against the skin), and its fine edges.
 	const inFeat = [];
@@ -229,11 +280,20 @@ function densities({ lum, mask, outlineMask, hair, strays, crisp, rim, streak, f
 	for (let y = 1; y < SIZE - 1; y++)
 		for (let x = 1; x < SIZE - 1; x++) {
 			const i = y * SIZE + x;
-			const gx = sharpTone[i + 1] - sharpTone[i - 1] + 0.5 * (sharpTone[i + 1 - SIZE] - sharpTone[i - 1 - SIZE] + sharpTone[i + 1 + SIZE] - sharpTone[i - 1 + SIZE]);
-			const gy = sharpTone[i + SIZE] - sharpTone[i - SIZE] + 0.5 * (sharpTone[i + SIZE - 1] - sharpTone[i - SIZE - 1] + sharpTone[i + SIZE + 1] - sharpTone[i - SIZE + 1]);
+			const gx =
+				sharpTone[i + 1] -
+				sharpTone[i - 1] +
+				0.5 * (sharpTone[i + 1 - SIZE] - sharpTone[i - 1 - SIZE] + sharpTone[i + 1 + SIZE] - sharpTone[i - 1 + SIZE]);
+			const gy =
+				sharpTone[i + SIZE] -
+				sharpTone[i - SIZE] +
+				0.5 * (sharpTone[i + SIZE - 1] - sharpTone[i - SIZE - 1] + sharpTone[i + SIZE + 1] - sharpTone[i - SIZE + 1]);
 			fine[i] = Math.hypot(gx, gy);
 		}
-	const fineHi = percentile(fine.filter((_, i) => feat[i] > 0.5 && mask[i] > 0.5), 0.92);
+	const fineHi = percentile(
+		fine.filter((_, i) => feat[i] > 0.5 && mask[i] > 0.5),
+		0.92,
+	);
 	const d = new Float32Array(SIZE * SIZE);
 	for (let y = 0; y < SIZE; y++)
 		for (let x = 0; x < SIZE; x++) {
@@ -280,7 +340,7 @@ function stipple(density, n, seed, loose, feat) {
 		}
 	const px = new Float32Array(n);
 	const py = new Float32Array(n);
-	for (let k = 0; k < n; ) {
+	for (let k = 0; k < n;) {
 		const i = pixels[Math.floor(rand() * pixels.length)];
 		if (rand() * max < density[i]) {
 			px[k] = (i % SIZE) + rand();
@@ -292,7 +352,10 @@ function stipple(density, n, seed, loose, feat) {
 	const cells = Math.ceil(SIZE / cell);
 	for (let iter = 0; iter < 60; iter++) {
 		const buckets = Array.from({ length: cells * cells }, () => []);
-		for (let k = 0; k < n; k++) buckets[Math.min(cells - 1, Math.floor(py[k] / cell)) * cells + Math.min(cells - 1, Math.floor(px[k] / cell))].push(k);
+		for (let k = 0; k < n; k++)
+			buckets[
+				Math.min(cells - 1, Math.floor(py[k] / cell)) * cells + Math.min(cells - 1, Math.floor(px[k] / cell))
+			].push(k);
 		const sx = new Float64Array(n);
 		const sy = new Float64Array(n);
 		const sw = new Float64Array(n);

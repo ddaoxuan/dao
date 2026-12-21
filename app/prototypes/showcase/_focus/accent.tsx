@@ -137,7 +137,8 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 		box.dataset.progress = progress.toFixed(3);
 		box.dataset.alpha = alpha.toFixed(2);
 		box.dataset.step = moved.toFixed(3);
-		box.dataset.settled = !morphing && drawn === want && (drawn === "none" ? alpha === 0 : alpha === 1) ? "true" : "false";
+		box.dataset.settled =
+			!morphing && drawn === want && (drawn === "none" ? alpha === 0 : alpha === 1) ? "true" : "false";
 	};
 
 	const snap = (name: AccentShape) => {

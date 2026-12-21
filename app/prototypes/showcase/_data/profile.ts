@@ -10,7 +10,12 @@ export const PROFILE = {
 /** The go.daoxuan.dev short links are the hrefs; the canonical profile URLs feed JSON-LD sameAs. */
 export const SOCIAL = [
 	{ label: "X", handle: "@dawiddaoxuan", href: "https://go.daoxuan.dev/x", canonical: "https://x.com/dawiddaoxuan" },
-	{ label: "GitHub", handle: "ddaoxuan", href: "https://go.daoxuan.dev/github", canonical: "https://github.com/ddaoxuan" },
+	{
+		label: "GitHub",
+		handle: "ddaoxuan",
+		href: "https://go.daoxuan.dev/github",
+		canonical: "https://github.com/ddaoxuan",
+	},
 	{
 		label: "LinkedIn",
 		handle: "dawid-dao-xuan",

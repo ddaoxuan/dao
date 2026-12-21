@@ -84,7 +84,9 @@ export function positionLine(position: Position): string {
 
 /** One row per position held, newest first, for the /about timeline. */
 export function timeline(): { entry: WorkEntry; position: Position; when: string }[] {
-	return WORK.flatMap((entry) => entry.positions.map((position) => ({ entry, position, when: years(position.from, position.to) })));
+	return WORK.flatMap((entry) =>
+		entry.positions.map((position) => ({ entry, position, when: years(position.from, position.to) })),
+	);
 }
 
 export function adjacentEntries(slug: string): { prev: Entry | null; next: Entry | null } {

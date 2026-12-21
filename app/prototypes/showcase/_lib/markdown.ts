@@ -27,7 +27,10 @@ import { BASE, absolute, markdownHref, SITE_URL } from "./site";
 
 /** Joins sections with one blank line between them and a trailing newline. */
 function doc(parts: (string | null | false | undefined)[]): string {
-	return `${parts.filter((part): part is string => Boolean(part)).join("\n\n").trim()}\n`;
+	return `${parts
+		.filter((part): part is string => Boolean(part))
+		.join("\n\n")
+		.trim()}\n`;
 }
 
 function list(items: string[], ordered = false): string {
@@ -44,9 +47,12 @@ function entryLine(entry: Entry): string {
 export function projectMeta(entry: ProjectEntry): string[] {
 	// The page leaves out the Site fact (its live link says it), so the twin does too.
 	const facts = entry.facts.filter((fact) => fact.term !== "Site");
-	return [entry.label, entry.period, entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null, ...facts.map((fact) => `${fact.term}: ${fact.detail}`)].filter(
-		(item): item is string => Boolean(item),
-	);
+	return [
+		entry.label,
+		entry.period,
+		entry.stars ? `${starsPhrase(entry.stars)}: ${entry.stars.href}` : null,
+		...facts.map((fact) => `${fact.term}: ${fact.detail}`),
+	].filter((item): item is string => Boolean(item));
 }
 
 function dumpLine(entry: DumpEntry): string {
@@ -97,7 +103,8 @@ export function homeMarkdown(): string {
 		`## ${FOCUS.webTitle}`,
 		list(
 			WEB_TOPICS.map(
-				(topic) => `${topic.title}${topic.aside ? ` (${topic.aside})` : ""}: ${topic.line}${topic.link ? ` ${topic.link.external ? topic.link.href : absolute(topic.link.href.replace(BASE, ""))}` : ""}`,
+				(topic) =>
+					`${topic.title}${topic.aside ? ` (${topic.aside})` : ""}: ${topic.line}${topic.link ? ` ${topic.link.external ? topic.link.href : absolute(topic.link.href.replace(BASE, ""))}` : ""}`,
 			),
 		),
 		`## ${HOME_PAGE.builtTitle}`,
@@ -289,7 +296,9 @@ export function llmsTxt(): string {
 		"## Work",
 		WORK.map((entry) => projectLine(entry)).join("\n"),
 		"## Open source",
-		OPEN_SOURCE.map((entry) => `${projectLine(entry)}${entry.stars ? ` (${starsPhrase(entry.stars)})` : ""}`).join("\n"),
+		OPEN_SOURCE.map((entry) => `${projectLine(entry)}${entry.stars ? ` (${starsPhrase(entry.stars)})` : ""}`).join(
+			"\n",
+		),
 		"## Startup",
 		STARTUPS.map((entry) => projectLine(entry, ` (${entry.label})`)).join("\n"),
 		"## Side projects",
@@ -304,7 +313,8 @@ export function llmsTxt(): string {
 		"## Elsewhere",
 		list(SOCIAL.map((link) => `[${link.label}](${link.canonical})`)),
 		notes.length > 0 && "## Optional",
-		notes.length > 0 && list(notes.map((entry) => `[${entry.title}](${twin(`/dump/${entry.slug}`)}): ${entry.summary}`)),
+		notes.length > 0 &&
+			list(notes.map((entry) => `[${entry.title}](${twin(`/dump/${entry.slug}`)}): ${entry.summary}`)),
 	]);
 }
 

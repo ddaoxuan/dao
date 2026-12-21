@@ -8,7 +8,12 @@ const square = (grid: Grid) => grid.every((row) => row.length === grid.length);
 describe("halftone", () => {
 	const marks: Mark[] = [
 		...Array.from({ length: 400 }, (_, i) => ({ x: i % 20, y: Math.floor(i / 20), r: 0.4, tone: "name" as const })),
-		...Array.from({ length: 40 }, (_, i) => ({ x: 2 + (i % 4) * 0.2, y: 2 + Math.floor(i / 4) * 0.1, r: 0.4, tone: "signal" as const })),
+		...Array.from({ length: 40 }, (_, i) => ({
+			x: 2 + (i % 4) * 0.2,
+			y: 2 + Math.floor(i / 4) * 0.1,
+			r: 0.4,
+			tone: "signal" as const,
+		})),
 	];
 
 	it("fits any picture to a square grid of the given width", () => {

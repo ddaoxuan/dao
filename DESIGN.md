@@ -28,21 +28,21 @@ When rules pull against each other, the earlier one wins.
 
 The code is the source of truth for values. This file says what they are for. How the code is layered is in `docs/decisions/architecture.md`.
 
-| What | Where |
-| --- | --- |
-| Colour, type, space and timing tokens | `showcase.css` (`:root`) |
-| Buttons, nav, hover rule, marks, star badge, toasts | `ui.css` |
-| The terminal pager frame | `frame.css` |
-| Lists (/projects, /dump, /about) | `lists.css` |
-| Notes and project pages | `_article/` |
-| The hero face | `_hero/particles.tsx`, `_hero/face.json` |
-| Focus shapes and the follower | `_focus/` |
-| Shared dot utilities (seeded random, token colours, geometry) | `_lib/dots.ts` |
-| Things I've built (the miniatures) | `_built/` |
-| The stipple behind long reads | `_article/backdrop.tsx` |
-| All copy and facts | `_data/` |
-| Markdown for agents | `_lib/markdown.ts`, `md/`, `llms.txt` |
-| Link previews | `_lib/og.tsx`, `_lib/card-grid.ts`, each feature's `preview.ts`, `opengraph-image.tsx` |
+| What                                                          | Where                                                                                  |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Colour, type, space and timing tokens                         | `showcase.css` (`:root`)                                                               |
+| Buttons, nav, hover rule, marks, star badge, toasts           | `ui.css`                                                                               |
+| The terminal pager frame                                      | `frame.css`                                                                            |
+| Lists (/projects, /dump, /about)                              | `lists.css`                                                                            |
+| Notes and project pages                                       | `_article/`                                                                            |
+| The hero face                                                 | `_hero/particles.tsx`, `_hero/face.json`                                               |
+| Focus shapes and the follower                                 | `_focus/`                                                                              |
+| Shared dot utilities (seeded random, token colours, geometry) | `_lib/dots.ts`                                                                         |
+| Things I've built (the miniatures)                            | `_built/`                                                                              |
+| The stipple behind long reads                                 | `_article/backdrop.tsx`                                                                |
+| All copy and facts                                            | `_data/`                                                                               |
+| Markdown for agents                                           | `_lib/markdown.ts`, `md/`, `llms.txt`                                                  |
+| Link previews                                                 | `_lib/og.tsx`, `_lib/card-grid.ts`, each feature's `preview.ts`, `opengraph-image.tsx` |
 
 All paths are under `app/prototypes/showcase/`.
 
@@ -73,34 +73,38 @@ A shared link shows one square picture in dots on the field, with no text. The p
 
 Every moving thing uses one of these motion types. Reach for an existing one before you add a seventh.
 
-| Type | What happens | Where |
-| --- | --- | --- |
-| **Gather** | Dots travel once from scatter into their shape when first shown. | Hero face on load; kayak and directory when scrolled into view |
-| **Drift** | A tiny idle sway, so a picture feels alive. | Hero face; miniatures while on screen |
-| **Part** | Dots near a mouse pointer ease away, then **settle** exactly back. | Hero face, kayak, stipple |
-| **Morph** | Each dot travels to the same-numbered dot of the next shape. | The focus follower between sections |
-| **Respond** | Motion that the visitor starts: a pour, a filter, a drag. It stops when they stop. | The miniatures |
-| **Still** | No motion of its own; only **part** and **settle**. | Notes and project pages (the stipple) |
+| Type        | What happens                                                                       | Where                                                          |
+| ----------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| **Gather**  | Dots travel once from scatter into their shape when first shown.                   | Hero face on load; kayak and directory when scrolled into view |
+| **Drift**   | A tiny idle sway, so a picture feels alive.                                        | Hero face; miniatures while on screen                          |
+| **Part**    | Dots near a mouse pointer ease away, then **settle** exactly back.                 | Hero face, kayak, stipple                                      |
+| **Morph**   | Each dot travels to the same-numbered dot of the next shape.                       | The focus follower between sections                            |
+| **Respond** | Motion that the visitor starts: a pour, a filter, a drag. It stops when they stop. | The miniatures                                                 |
+| **Still**   | No motion of its own; only **part** and **settle**.                                | Notes and project pages (the stipple)                          |
 
 **Gather** and **drift** belong to the home page, where nothing long is being read. Reading surfaces stay **still**.
 
 **Morph**, as the follower does it (constants in `_focus/accent.tsx`):
+
 - It is timed, not tied to the scroll: about 1.45 s, with dot starts staggered over the first third.
 - Each dot bows a little sideways as it flies, so the dots read as one flow.
 - A new target mid-flight re-aims every dot from where it is. Dots never jump.
 - It fires when the next section's top passes three-quarters down the screen, so the shape has landed before its heading is read.
 
 **Part**:
+
 - Mouse pointers only. Touch scrolls.
 - The push eases in and out, and the dots return to their exact place, so a page left alone is exactly the page at rest.
 
 **Interface motion**:
+
 - **Links:** text tints to `--dot`, and a dotted rule draws in underneath (1.5 px dots every 4 px). The tint takes 180 ms; the rule takes 320 ms with `cubic-bezier(0.22, 1, 0.36, 1)`.
 - **The way out:** the link from a project page to the live thing reads as its host name (`listedai.co`, never "Open the app"), is bold, ends in ↗, and wears the dotted rule at rest in ink. Hover tints it like any other link.
 - **Buttons:** fade to 86% opacity on hover and drop 1 px when pressed.
 - **Small state changes:** `--dur-micro` with `--ease-out`. Things that slide, like the contents-list marker and toasts, use `--ease-out` over about 280 to 400 ms.
 
 **Budget**:
+
 - A canvas asks for frames only while it is on screen (an `IntersectionObserver`), the tab is visible, and something is still moving. At rest it draws nothing. `runStage` in `_built/stage.ts` does all three for you.
 - Scrolling stays native. Sections stay unpinned. The hero name stays put.
 - One-shot actions play once: "Add to bag" fills the bag on the first click, then reads "In your bag".
@@ -111,11 +115,11 @@ Every moving thing uses one of these motion types. Reach for an existing one bef
 
 One palette, graphite: a charcoal **field**, warm **paper**, a darker **night**, and one ochre accent. Each surface has its own ink set. Use the set that belongs to the surface you're on.
 
-| Surface | Background | Text | Quiet text | Rules | Used for |
-| --- | --- | --- | --- | --- | --- |
-| Field | `--color-field` | `--color-field-ink`, `--color-name` for the biggest type | `--color-field-ink` | `--color-field-rule` | Hero, top bar, About band, footer |
-| Paper | `--color-paper` | `--color-ink`, `--color-ink-2` | `--color-quiet` | `--color-rule` | Focus, Dump, every inner page |
-| Night | `--color-night` | `--color-night-ink` | `--color-night-quiet` | `--color-night-rule` | Things I've built, code blocks |
+| Surface | Background      | Text                                                     | Quiet text            | Rules                | Used for                          |
+| ------- | --------------- | -------------------------------------------------------- | --------------------- | -------------------- | --------------------------------- |
+| Field   | `--color-field` | `--color-field-ink`, `--color-name` for the biggest type | `--color-field-ink`   | `--color-field-rule` | Hero, top bar, About band, footer |
+| Paper   | `--color-paper` | `--color-ink`, `--color-ink-2`                           | `--color-quiet`       | `--color-rule`       | Focus, Dump, every inner page     |
+| Night   | `--color-night` | `--color-night-ink`                                      | `--color-night-quiet` | `--color-night-rule` | Things I've built, code blocks    |
 
 - `--dot` is the hover and accent colour for text. It switches by itself: `--color-signal` on field and night, a deeper ochre on paper.
 - `--color-focus` is the focus ring.

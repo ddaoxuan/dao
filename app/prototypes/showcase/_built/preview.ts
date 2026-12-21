@@ -22,7 +22,13 @@ export function kayakMarks(): Mark[] {
 		rand();
 		rand();
 		const r = kayak.hull[i] ? 1.3 + kayak.tone[i] * 1.1 : 1.35;
-		marks.push({ x: kayak.x[i], y: kayak.y[i], r, tone: kayak.hull[i] ? (bright ? "name" : "signal") : "ink", opacity: kayak.hull[i] ? 1 : 0.45 });
+		marks.push({
+			x: kayak.x[i],
+			y: kayak.y[i],
+			r,
+			tone: kayak.hull[i] ? (bright ? "name" : "signal") : "ink",
+			opacity: kayak.hull[i] ? 1 : 0.45,
+		});
 	}
 	return marks;
 }
@@ -46,7 +52,8 @@ export function wokMarks(): Mark[] {
 	const { shell, rim, keel, handle, pile, strands } = wokParts();
 	const marks: Mark[] = [];
 	const add = (points: number[], step: number, r: (i: number) => number, tone: Mark["tone"], opacity = 1) => {
-		for (let i = 0; i < points.length; i += step) marks.push({ x: points[i], y: points[i + 1], r: r(i), tone, opacity });
+		for (let i = 0; i < points.length; i += step)
+			marks.push({ x: points[i], y: points[i + 1], r: r(i), tone, opacity });
 	};
 	add(shell, 3, (i) => shell[i + 2], "ink", 0.6);
 	add(handle, 2, () => 0.85, "ink", 0.6);
@@ -70,7 +77,12 @@ export function wokMarks(): Mark[] {
 	for (const gap of [-0.035, 0.045])
 		for (let i = 0; i < 84; i++) {
 			const t = i / 83;
-			marks.push({ x: REST.x - 0.3 + t * 1.15, y: REST.y + 0.07 - t * 0.38 + gap * (1 + t * 1.4), r: 0.8, tone: "name" });
+			marks.push({
+				x: REST.x - 0.3 + t * 1.15,
+				y: REST.y + 0.07 - t * 0.38 + gap * (1 + t * 1.4),
+				r: 0.8,
+				tone: "name",
+			});
 		}
 	return marks;
 }
@@ -97,9 +109,16 @@ export function landMarks(): Mark[] {
 	for (let v = 0.5; v < PLOT.h; v += 1)
 		for (let u = 0.5; u < PLOT.w; u += 1) {
 			const hit = ELEMENTS.find((e) => u >= e.x && u < e.x + e.w && v >= e.y && v < e.y + e.h);
-			marks.push({ x: u, y: v, r: hit ? 0.3 : 0.13, tone: hit?.house ? "signal" : hit ? "name" : "ink", opacity: hit ? (hit.house ? 1 : 0.9) : 0.32 });
+			marks.push({
+				x: u,
+				y: v,
+				r: hit ? 0.3 : 0.13,
+				tone: hit?.house ? "signal" : hit ? "name" : "ink",
+				opacity: hit ? (hit.house ? 1 : 0.9) : 0.32,
+			});
 		}
 	for (let u = 0; u <= PLOT.w; u += 0.5) for (const v of [0, PLOT.h]) marks.push({ x: u, y: v, r: 0.21, tone: "name" });
-	for (let v = 0.5; v < PLOT.h; v += 0.5) for (const u of [0, PLOT.w]) marks.push({ x: u, y: v, r: 0.21, tone: "name" });
+	for (let v = 0.5; v < PLOT.h; v += 0.5)
+		for (const u of [0, PLOT.w]) marks.push({ x: u, y: v, r: 0.21, tone: "name" });
 	return marks;
 }

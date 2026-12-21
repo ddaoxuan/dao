@@ -1,14 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-	adjacentPermalinks,
-	DUMP,
-	dumpBySlug,
-	KIND_LABEL,
-	feedOrder,
-	permalinkEntries,
-	readingMinutes,
-} from "./dump";
+import { adjacentPermalinks, DUMP, dumpBySlug, KIND_LABEL, feedOrder, permalinkEntries, readingMinutes } from "./dump";
 import type { DumpEntry } from "./dump-types";
 
 const BANNED_DASHES = /[–—]/;
