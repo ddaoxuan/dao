@@ -92,6 +92,7 @@ export const WORK: WorkEntry[] = [
 		kind: "work",
 		slug: "self-employed",
 		title: "Self-employed",
+		page: false,
 		company: null,
 		positions: [{ title: "JavaScript Developer", terms: "Self-employed", from: "2016-01", to: "2019-07" }],
 		summary: "Websites for local businesses, among them restaurants and independent professionals.",

@@ -134,6 +134,21 @@ test.describe("Markdown for agents", () => {
 		}
 	});
 
+	test("a path with no page answers an agent with a Markdown 404 that points to llms.txt", async ({ request }) => {
+		for (const path of ["/nope", "/projects/nope", "/md/nope"]) {
+			const res = await request.get(`${ROUTE}${path}`, { headers: { Accept: "text/markdown" } });
+			expect(res.status(), path).toBe(404);
+			expect(res.headers()["content-type"], path).toContain("text/markdown");
+			const body = await res.text();
+			expect(body.startsWith("# Not found"), path).toBe(true);
+			expect(body, path).toContain(`${SITE}${ROUTE}/llms.txt`);
+		}
+		// A browser still gets the HTML 404 page.
+		const html = await request.get(`${ROUTE}/nope`);
+		expect(html.status()).toBe(404);
+		expect(html.headers()["content-type"]).toContain("text/html");
+	});
+
 	test("llms.txt and llms-full.txt are plain text, out of search", async ({ request }) => {
 		for (const file of ["/llms.txt", "/llms-full.txt"]) {
 			const res = await request.get(`${ROUTE}${file}`);

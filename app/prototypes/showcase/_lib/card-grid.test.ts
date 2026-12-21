@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { type Grid, type Mark, blocks, globe, halftone, note, screens } from "./card-grid";
+import { type Grid, type Mark, blocks, globe, halftone, note } from "./card-grid";
 
 const tones = (grid: Grid) => new Set(grid.flat().flatMap((cell) => (cell ? [cell.tone] : [])));
 const square = (grid: Grid) => grid.every((row) => row.length === grid.length);
@@ -36,7 +36,6 @@ describe("the drawn pictures", () => {
 	for (const [name, grid] of [
 		["blocks", blocks()],
 		["note", note()],
-		["screens", screens()],
 		["globe", globe()],
 	] as const) {
 		it(`${name} is a square grid with one touch of ochre`, () => {

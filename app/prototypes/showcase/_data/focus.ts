@@ -45,7 +45,7 @@ export const WEB_TOPICS: WebTopic[] = [
 	{
 		id: "perf",
 		title: "Web performance",
-		line: "At Virgin Experience Days the US storefront came to respond faster and serve smaller pages. At Vercel I wrote up how to run Speed Insights behind a reverse proxy.",
+		line: "At Virgin Experience Days the US storefront got faster and its pages smaller. At Vercel I wrote up how to run Speed Insights behind a reverse proxy.",
 		link: speedInsights ? { label: `Read it on ${speedInsights.site}`, href: speedInsights.href, external: true } : undefined,
 	},
 ];
