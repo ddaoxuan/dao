@@ -25,7 +25,7 @@ describe("pageMetadata", () => {
 	it("sets Open Graph and X whole, so nothing is inherited from the layout", () => {
 		expect(about.openGraph).toMatchObject({ type: "profile", siteName: "Dawid Dao Xuan", locale: "en_GB", url: `${BASE}/about`, title: "About", description: "Bio." });
 		expect(about.twitter).toEqual({
-			card: "summary_large_image",
+			card: "summary",
 			site: "@dawiddaoxuan",
 			creator: "@dawiddaoxuan",
 			title: "About",

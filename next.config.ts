@@ -7,10 +7,6 @@ const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)tex
 const PAGE = ":path((?!md(?:/|$)|(?:.*/)?(?:opengraph|twitter)-image)(?:.*/)?[^./]*)";
 
 const nextConfig: NextConfig = {
-	// The link previews (app/prototypes/showcase/_lib/og.tsx) read Geist from the geist package at render time.
-	outputFileTracingIncludes: {
-		[`${SHOWCASE}/**/opengraph-image*`]: ["./node_modules/geist/dist/fonts/geist-sans/*.ttf", "./node_modules/geist/dist/fonts/geist-mono/*.ttf"],
-	},
 	async rewrites() {
 		return {
 			beforeFiles: [

@@ -42,6 +42,7 @@ The code is the source of truth for values. This file says what they are for. Ho
 | The stipple behind long reads | `_article/backdrop.tsx` |
 | All copy and facts | `_data/` |
 | Markdown for agents | `_lib/markdown.ts`, `md/`, `llms.txt` |
+| Link previews | `_lib/og.tsx`, `_lib/card-grid.ts`, each feature's `preview.ts`, `opengraph-image.tsx` |
 
 All paths are under `app/prototypes/showcase/`.
 
@@ -57,6 +58,16 @@ All paths are under `app/prototypes/showcase/`.
 - **Size follows the drawing.** Dot radius scales with the drawn size of the shape, so a stipple keeps its grain at any size. Texture dots stay fine; dots that are counted items (one per listing) or pins may be larger, so they read as things.
 - **Canvases are decoration.** They sit in `aria-hidden` boxes. The meaning lives in the text beside them.
 - **A dotted letter is the smallest mark.** At favicon size, a free cloud of particles blurs. The favicon is a D on a 7×7 dot grid on the field.
+
+## Link previews
+
+A shared link shows one square picture in dots on the field, with no text. The platform prints the page's title and description beside it, so the picture doesn't repeat them.
+
+- **Small cards.** Pages ask for X's small card (`twitter:card` summary). X, Slack and Discord show the square at about 120 pixels beside the title. Platforms that always show a large image (iMessage, LinkedIn, Facebook) show the same square, or a wide crop of its middle, so each picture sits centred with room around it.
+- **A coarse grid.** At 120 pixels the site's fine particles vanish. Each picture is re-drawn on a grid of about 30 to 44 cells, one dot per cell, sized by how much of the picture falls in it (`halftone()` in `_lib/card-grid.ts`). The grid dots stand for coverage, not for items, so a preview never counts anything.
+- **The page's own picture.** Home and /about show the hero's face. A project shows its miniature from "Things I've built"; a role shows the focus shape of its work (the factory for Vercel, the gauge for Virgin Experience Days, the bag for Devzone). With no picture on the page, it gets a plain one of what it is: building blocks for /projects, a note for the dump, a browser and a phone for websites, a globe for places-visited.
+- **Ochre as on the site.** One touch per picture: the newest block, a phrase in the note, the subject of a miniature.
+- **Where they live.** The pictures that need a feature's data come from that feature (`_hero/preview.ts`, `_focus/preview.ts`, `_built/preview.ts`); the drawn ones and the grid from `_lib/card-grid.ts`; the image itself from `previewImage()` in `_lib/og.tsx`, 1200 × 1200 PNG. Each `opengraph-image.tsx` picks its picture.
 
 ## Motion
 

@@ -1,0 +1,174 @@
+/*
+ * The pictures in the link previews, as coarse dot grids. A preview is shown as a small square beside the page's
+ * title, about 120 pixels wide, where the site's fine particles would vanish. So each picture is re-drawn on a grid
+ * of about 30 cells, one dot per cell, sized by how much of the picture falls in it: a halftone of the same data
+ * the page draws. Colours are tone names here; `_lib/og.tsx` turns them into the graphite tokens.
+ */
+
+/** name: the light dots; ink: the quiet ones; signal: the ochre accent. */
+export type Tone = "name" | "ink" | "signal";
+
+/** One dot of a source picture, in any units. */
+export type Mark = { x: number; y: number; r: number; tone: Tone; opacity?: number };
+
+/** One grid cell's dot: its tone, its size as a share of the cell, and its opacity (ink defaults to quiet). */
+type Cell = { tone: Tone; size: number; opacity?: number };
+export type Grid = (Cell | null)[][];
+
+const blank = (cols: number, rows: number): Grid => Array.from({ length: rows }, () => Array.from({ length: cols }, () => null));
+
+/** The square around a picture's marks, trimmed of strays, so every picture fills its preview alike. */
+function bounds(marks: Mark[], pad: number) {
+	const at = (values: number[], p: number) => values.sort((a, b) => a - b)[Math.floor((values.length - 1) * p)];
+	const xs = marks.map((m) => m.x);
+	const ys = marks.map((m) => m.y);
+	const [x0, x1, y0, y1] = [at([...xs], 0.005), at([...xs], 0.995), at([...ys], 0.005), at([...ys], 0.995)];
+	const side = Math.max(x1 - x0, y1 - y0) * (1 + pad * 2);
+	return { x: (x0 + x1) / 2 - side / 2, y: (y0 + y1) / 2 - side / 2, side };
+}
+
+/**
+ * A halftone of a picture on a `cols`-wide square grid. Each cell sums the area of the marks that fall in it; its dot
+ * grows with that coverage (scaled so the fullest tenth of cells is full, times `gain`) and takes the tone that
+ * dominates it. Ochre wins from 28%, since on the site it is the accent a few dots carry.
+ */
+export function halftone(marks: Mark[], cols: number, gain = 1, pad = 0.04): Grid {
+	const box = bounds(marks, pad);
+	const pitch = box.side / cols;
+	const sums = Array.from({ length: cols }, () => Array.from({ length: cols }, () => ({ name: 0, ink: 0, signal: 0 })));
+	for (const mark of marks) {
+		const cx = Math.floor((mark.x - box.x) / pitch);
+		const cy = Math.floor((mark.y - box.y) / pitch);
+		if (cx < 0 || cy < 0 || cx >= cols || cy >= cols) continue;
+		sums[cy][cx][mark.tone] += Math.PI * mark.r * mark.r * (mark.opacity ?? 1);
+	}
+	const totals = sums
+		.flat()
+		.map((s) => s.name + s.ink + s.signal)
+		.filter((t) => t > 0)
+		.sort((a, b) => a - b);
+	const full = totals[Math.floor(totals.length * 0.9)] ?? 1;
+	return sums.map((row) =>
+		row.map((s) => {
+			const total = s.name + s.ink + s.signal;
+			if (total <= full * 0.04) return null;
+			const tone: Tone = s.signal > total * 0.28 ? "signal" : s.name >= s.ink ? "name" : "ink";
+			return { tone, size: Math.max(0.28, Math.min(1, Math.sqrt((total / full) * gain))) };
+		}),
+	);
+}
+
+/** Whether a point lies inside a polygon (even-odd). */
+function inside(px: number, py: number, poly: number[][]) {
+	let hit = false;
+	for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+		const [xi, yi] = poly[i];
+		const [xj, yj] = poly[j];
+		if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) hit = !hit;
+	}
+	return hit;
+}
+
+/**
+ * Cubes in isometric view, fitted to an N-cell grid. Each face is inset towards its centre so a dark seam parts it
+ * from its neighbours, and the faces take three tones (the top light, the left side mid, the right side dark) so
+ * each cube reads as solid at thumbnail size. Nearer cubes are drawn last and hide what is behind them.
+ */
+function cubes(spec: { at: [number, number, number]; accent?: boolean }[], N = 40, inset = 0.07, fill = 0.82): Grid {
+	const grid = blank(N, N);
+	const unit = (x: number, y: number, z: number) => [(x - y) * 0.866, (x + y) * 0.5 - z];
+	const corners = spec.flatMap(({ at: [x, y, z] }) => [0, 1].flatMap((a) => [0, 1].flatMap((b) => [0, 1].map((c) => unit(x + a, y + b, z + c)))));
+	const xs = corners.map((p) => p[0]);
+	const ys = corners.map((p) => p[1]);
+	const s = (N * fill) / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+	const cx = N / 2 - ((Math.min(...xs) + Math.max(...xs)) / 2) * s;
+	const cy = N / 2 - ((Math.min(...ys) + Math.max(...ys)) / 2) * s;
+	const iso = (x: number, y: number, z: number) => {
+		const [u, v] = unit(x, y, z);
+		return [cx + u * s, cy + v * s];
+	};
+	const shrink = (poly: number[][]) => {
+		const mx = poly.reduce((a, p) => a + p[0], 0) / poly.length;
+		const my = poly.reduce((a, p) => a + p[1], 0) / poly.length;
+		return poly.map(([x, y]) => [x + (mx - x) * inset, y + (my - y) * inset]);
+	};
+	const faces: { poly: number[][]; cell: Cell | null }[] = [];
+	const order = [...spec].sort((a, b) => a.at[0] + a.at[1] + a.at[2] - (b.at[0] + b.at[1] + b.at[2]));
+	for (const {
+		at: [x, y, z],
+		accent,
+	} of order) {
+		faces.push({ poly: [iso(x, y, z + 1), iso(x + 1, y, z + 1), iso(x + 1, y, z), iso(x + 1, y + 1, z), iso(x, y + 1, z), iso(x, y + 1, z + 1)], cell: null });
+		faces.push({ poly: shrink([iso(x, y + 1, z + 1), iso(x + 1, y + 1, z + 1), iso(x + 1, y + 1, z), iso(x, y + 1, z)]), cell: { tone: "ink", size: 0.62, opacity: 0.85 } });
+		faces.push({ poly: shrink([iso(x + 1, y, z + 1), iso(x + 1, y + 1, z + 1), iso(x + 1, y + 1, z), iso(x + 1, y, z)]), cell: { tone: "ink", size: 0.4, opacity: 0.45 } });
+		faces.push({ poly: shrink([iso(x, y, z + 1), iso(x + 1, y, z + 1), iso(x + 1, y + 1, z + 1), iso(x, y + 1, z + 1)]), cell: { tone: accent ? "signal" : "name", size: 0.85 } });
+	}
+	for (const face of faces) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (inside(x + 0.5, y + 0.5, face.poly)) grid[y][x] = face.cell;
+	return grid;
+}
+
+/** /projects: things built as blocks. Three cubes in an L and one on top, its top in ochre: the newest. */
+export const blocks = () => cubes([{ at: [0, 1.15, 0] }, { at: [1.15, 0, 0] }, { at: [0, 0, 0] }, { at: [0, 0, 1.15], accent: true }]);
+
+/** The dump: a short note as rows of dots, a title, a few lines of text and one phrase in ochre. */
+export function note(): Grid {
+	const grid = blank(24, 24);
+	const row = (y: number, from: number, length: number, cell: Cell) => {
+		for (let x = from; x < from + length; x++) grid[y][x] = cell;
+	};
+	row(4, 3, 12, { tone: "name", size: 0.95 });
+	row(5, 3, 12, { tone: "name", size: 0.95 });
+	for (const [y, length] of [[9, 18], [11, 16], [13, 18], [15, 11], [18, 17], [20, 9]]) row(y, 3, length, { tone: "ink", size: 0.55, opacity: 0.7 });
+	row(13, 9, 6, { tone: "signal", size: 0.7 });
+	return grid;
+}
+
+/** Websites: a browser window with a phone in front, as a project page shows a site on desktop and on a phone. */
+export function screens(): Grid {
+	const grid = blank(30, 30);
+	const set = (x: number, y: number, cell: Cell | null) => {
+		grid[y][x] = cell;
+	};
+	const frame = (x0: number, y0: number, x1: number, y1: number) => {
+		for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) if (x === x0 || x === x1 || y === y0 || y === y1) set(x, y, { tone: "name", size: 0.8 });
+	};
+	frame(1, 4, 23, 21);
+	for (let x = 2; x <= 22; x++) set(x, 6, { tone: "name", size: 0.45 });
+	for (const x of [3, 4, 5]) set(x, 5, { tone: "signal", size: 0.75 });
+	for (let x = 3; x <= 13; x++) for (let y = 8; y <= 14; y++) set(x, y, { tone: "ink", size: 0.7, opacity: 0.5 });
+	for (const [y, length] of [[8, 7], [10, 6], [12, 5]]) for (let x = 15; x < 15 + length; x++) set(x, y, { tone: "name", size: 0.45, opacity: 0.85 });
+	for (const [y, length] of [[17, 17], [19, 12]]) for (let x = 3; x < 3 + length; x++) set(x, y, { tone: "ink", size: 0.45, opacity: 0.55 });
+	for (let x = 18; x <= 28; x++) for (let y = 11; y <= 28; y++) set(x, y, null);
+	frame(19, 12, 27, 27);
+	for (let x = 21; x <= 25; x++) for (let y = 14; y <= 18; y++) set(x, y, { tone: "signal", size: 0.7 });
+	for (const [y, length] of [[20, 5], [22, 4], [24, 5]]) for (let x = 21; x < 21 + length; x++) set(x, y, { tone: "ink", size: 0.45, opacity: 0.6 });
+	return grid;
+}
+
+/**
+ * places-visited: a globe, lit from the upper left, with a parallel and a meridian in ink and a pin in ochre. Plain
+ * geometry: the preview claims no country.
+ */
+export function globe(N = 30): Grid {
+	const grid = blank(N, N);
+	const r = N * 0.42;
+	const c = N / 2;
+	for (let y = 0; y < N; y++)
+		for (let x = 0; x < N; x++) {
+			const u = (x + 0.5 - c) / r;
+			const v = (y + 0.5 - c) / r;
+			const d = u * u + v * v;
+			if (d > 1) continue;
+			const w = Math.sqrt(1 - d);
+			const light = Math.max(0, -u * 0.5 - v * 0.45 + w * 0.75);
+			// A parallel (the equator, tilted) and a meridian, where the surface crosses them.
+			const line = Math.abs(v - 0.28 * w + 0.05) < 0.06 || Math.abs(u - 0.32 * w) < 0.06;
+			grid[y][x] = line ? { tone: "ink", size: 0.45, opacity: 0.6 } : { tone: "name", size: 0.3 + light * 0.6, opacity: 0.55 + light * 0.45 };
+		}
+	// The pin: a head of three by three over a stem, cleared around so it stands off the surface.
+	const pin = { x: Math.round(c - r * 0.25), y: Math.round(c - r * 0.55) };
+	for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 5; dy++) grid[pin.y + dy][pin.x + dx] = null;
+	for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) grid[pin.y + dy][pin.x + dx] = { tone: "signal", size: 1 };
+	for (let dy = 2; dy <= 4; dy++) grid[pin.y + dy][pin.x] = { tone: "signal", size: 0.5 };
+	return grid;
+}

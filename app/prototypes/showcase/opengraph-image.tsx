@@ -1,43 +1,11 @@
-import { ImageResponse } from "next/og";
+import { faceMarks } from "./_hero/preview";
+import { halftone } from "./_lib/card-grid";
+import { OG_SIZE, OG_TYPE, previewImage } from "./_lib/og";
 
-export const alt = "Dawid Dao Xuan, Forward Deployed Engineer at Vercel";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const alt = "The hero's portrait of Dawid Dao Xuan, in dots";
+export const size = OG_SIZE;
+export const contentType = OG_TYPE;
 
-// Satori takes plain colour strings: the graphite tokens --color-field, --color-name and
-// --color-field-ink, converted from oklch.
-const FIELD = "#252729";
-const PAPER = "#eeebe5";
-const INK = "#d0cdc9";
-
-export default function OpengraphImage() {
-	return new ImageResponse(
-		(
-			<div
-				style={{
-					width: "100%",
-					height: "100%",
-					display: "flex",
-					flexDirection: "column",
-					justifyContent: "flex-end",
-					padding: 64,
-					background: FIELD,
-				}}
-			>
-				<div style={{ fontSize: 180, fontWeight: 700, lineHeight: 0.86, letterSpacing: -8, color: PAPER }}>
-					Dawid
-				</div>
-				<div style={{ fontSize: 180, fontWeight: 700, lineHeight: 0.86, letterSpacing: -8, color: PAPER }}>
-					Dao Xuan
-				</div>
-				<div style={{ marginTop: 40, fontSize: 38, fontWeight: 700, color: PAPER }}>
-					AI agents, software factories, Next.js e-commerce
-				</div>
-				<div style={{ marginTop: 12, fontSize: 30, color: INK }}>
-					Forward Deployed Engineer at Vercel
-				</div>
-			</div>
-		),
-		size,
-	);
+export default function Image() {
+	return previewImage(halftone(faceMarks(), 44, 2.2), 1080);
 }
