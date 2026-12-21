@@ -3,7 +3,7 @@ name: daoxuan-dev-design
 description: How daoxuan.dev looks, moves and reads. Read it before adding, changing or removing anything visible on the site, so every part speaks the same particle language.
 metadata:
   version: "1.0.0"
-  scope: app/prototypes/showcase (the redesign; it becomes the site when promoted)
+  scope: app/ (the whole site)
 ---
 
 # Design like daoxuan.dev
@@ -28,23 +28,23 @@ When rules pull against each other, the earlier one wins.
 
 The code is the source of truth for values. This file says what they are for. How the code is layered is in `docs/decisions/architecture.md`.
 
-| What                                                          | Where                                                                                  |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Colour, type, space and timing tokens                         | `showcase.css` (`:root`)                                                               |
-| Buttons, nav, hover rule, marks, star badge, toasts           | `ui.css`                                                                               |
-| The terminal pager frame                                      | `frame.css`                                                                            |
-| Lists (/projects, /dump, /about)                              | `lists.css`                                                                            |
-| Notes and project pages                                       | `_article/`                                                                            |
-| The hero face                                                 | `_hero/particles.tsx`, `_hero/face.json`                                               |
-| Focus shapes and the follower                                 | `_focus/`                                                                              |
-| Shared dot utilities (seeded random, token colours, geometry) | `_lib/dots.ts`                                                                         |
-| Things I've built (the miniatures)                            | `_built/`                                                                              |
-| The stipple behind long reads                                 | `_article/backdrop.tsx`                                                                |
-| All copy and facts                                            | `_data/`                                                                               |
-| Markdown for agents                                           | `_lib/markdown.ts`, `md/`, `llms.txt`                                                  |
-| Link previews                                                 | `_lib/og.tsx`, `_lib/card-grid.ts`, each feature's `preview.ts`, `opengraph-image.tsx` |
+| What                                                          | Where                                                                                                                                                                   |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Colour, type, space and timing tokens                         | `showcase.css` (`:root`)                                                                                                                                                |
+| Buttons, nav, hover rule, marks, star badge, toasts           | `ui.css`                                                                                                                                                                |
+| The terminal pager frame                                      | `frame.css`                                                                                                                                                             |
+| Lists (/projects, /dump, /about)                              | `lists.css`                                                                                                                                                             |
+| Notes and project pages                                       | `_article/`                                                                                                                                                             |
+| The hero face                                                 | `_hero/particles.tsx`, `_hero/face.json` (generated from the portrait by `_hero/face-sample.mjs`: run `node app/_hero/face-sample.mjs`, only when the portrait changes) |
+| Focus shapes and the follower                                 | `_focus/`                                                                                                                                                               |
+| Shared dot utilities (seeded random, token colours, geometry) | `_lib/dots.ts`                                                                                                                                                          |
+| Things I've built (the miniatures)                            | `_built/`                                                                                                                                                               |
+| The stipple behind long reads                                 | `_article/backdrop.tsx`                                                                                                                                                 |
+| All copy and facts                                            | `_data/`                                                                                                                                                                |
+| Markdown for agents                                           | `_lib/markdown.ts`, `md/`, `llms.txt`                                                                                                                                   |
+| Link previews                                                 | `_lib/og.tsx`, `_lib/card-grid.ts`, each feature's `preview.ts`, `opengraph-image.tsx`                                                                                  |
 
-All paths are under `app/prototypes/showcase/`.
+All paths are under `app/`.
 
 ## Particles
 

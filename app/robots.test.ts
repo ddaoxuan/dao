@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 import robots from "./robots";
 
 describe("robots.txt", () => {
-	it("lets everything be crawled, so crawlers can read the noindex, and names no sitemap", () => {
-		expect(robots()).toEqual({ rules: [{ userAgent: "*", allow: "/" }] });
+	it("lets everything be crawled and names the sitemap", () => {
+		expect(robots()).toEqual({
+			rules: [{ userAgent: "*", allow: "/" }],
+			sitemap: "https://www.daoxuan.dev/sitemap.xml",
+		});
 	});
 });

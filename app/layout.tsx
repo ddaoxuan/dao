@@ -2,40 +2,22 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
-import "./globals.css";
+import "./ui.css";
+import "./showcase.css";
+import "./lists.css";
+import "./_article/article.css";
+import "./frame.css";
 
-const title = "Dawid Dao Xuan";
-const description =
-	"Forward Deployed Engineer at Vercel. 5+ years building high-performance e-commerce storefronts with Next.js.";
+import { SITE_METADATA } from "./_lib/metadata";
 
-export const metadata: Metadata = {
-	metadataBase: new URL("https://www.daoxuan.dev"),
-	title,
-	description,
-	openGraph: {
-		title,
-		description,
-		url: "/",
-		siteName: title,
-		type: "website",
-	},
-	twitter: {
-		card: "summary",
-		title,
-		description,
-	},
-};
+export const metadata: Metadata = SITE_METADATA;
 
-export default function RootLayout({
-	children,
-}: Readonly<{
-	children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
 	return (
-		<html lang="en" className="overflow-x-clip" data-scroll-behavior="smooth">
-			<body className={`${GeistSans.className} overflow-x-clip antialiased`}>
-				<div className="absolute inset-x-0 top-0 z-[-2] h-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
+		<html lang="en" className={GeistSans.variable} data-scroll-behavior="smooth">
+			<body>
 				{children}
 				<Analytics />
 				<SpeedInsights />

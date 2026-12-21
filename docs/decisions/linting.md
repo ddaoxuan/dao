@@ -10,7 +10,7 @@ oxlint lints the code and oxfmt formats it. `pnpm lint` runs oxlint and `pnpm fo
 - `react/no-deprecated` has no oxlint version. It catches React APIs that React 19 removed, and the typecheck catches those now.
 - `jsx-a11y/prefer-tag-over-role` is off. It came with the `correctness` category, not the old presets, and the swaps it asks for are wrong here: a `<span role="img">` with children can't become an `<img>`.
 
-The showcase rules apply to `app/prototypes/showcase/**`:
+The showcase rules apply to `app/**`:
 
 - `react/forbid-elements` bans raw `<button>`, `<input>`, `<select>`, `<textarea>` and `<dialog>`.
 - `no-restricted-imports` bans `useSearchParams` from `next/navigation`.
