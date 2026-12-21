@@ -8,6 +8,7 @@ Verify your change before you hand it off.
 - On macOS, headless Chromium has overlay scrollbars, so the e2e test "does not scroll sideways" fails there and passes on CI's Linux. A local failure of that test alone is expected.
 
 ## Read before you change
+
 - Before you add, change or remove anything visible on the site (layout, colour, type, motion, particles, copy), read DESIGN.md.
 - Before you add a file, move code between folders or import across folders under `app/prototypes/showcase`, read docs/decisions/architecture.md.
 - Before you change robots.txt, the sitemap or the robots meta, or promote the showcase, read docs/decisions/indexing.md.

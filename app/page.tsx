@@ -9,12 +9,10 @@ export default function Home() {
 						Hey<span className="text-4xl">&#128075;</span>, I&apos;m Dawid
 					</h1>
 					<p className="text-base mb-8 break-words">
-						Senior Software Engineer with over 5 years of experience building
-						enterprise-scale, high-performance e-commerce storefronts—primarily
-						using Next.js{" "}
+						Senior Software Engineer with over 5 years of experience building enterprise-scale, high-performance
+						e-commerce storefronts—primarily using Next.js{" "}
 						<span className="block mt-6 text-xs">
-							<span className="text-orange-500">Currently</span>: Senior
-							Frontend Developer @
+							<span className="text-orange-500">Currently</span>: Senior Frontend Developer @
 							<a
 								className="underline hover:text-orange-500 transition-colors"
 								target="_blank"

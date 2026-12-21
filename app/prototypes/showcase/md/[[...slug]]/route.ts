@@ -19,10 +19,17 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
 	const body = markdownFor(slug);
 	const headers = { "Content-Type": "text/markdown; charset=utf-8" };
 	if (body === null) {
-		return new Response(notFoundMarkdown(slug), { status: 404, headers: { ...headers, "X-Robots-Tag": "noindex, nofollow" } });
+		return new Response(notFoundMarkdown(slug), {
+			status: 404,
+			headers: { ...headers, "X-Robots-Tag": "noindex, nofollow" },
+		});
 	}
 	const page = absolute(slug.length ? `/${slug.join("/")}` : "");
 	return new Response(body, {
-		headers: { ...headers, Link: `<${page}>; rel="canonical"`, ...(INDEXED ? {} : { "X-Robots-Tag": "noindex, nofollow" }) },
+		headers: {
+			...headers,
+			Link: `<${page}>; rel="canonical"`,
+			...(INDEXED ? {} : { "X-Robots-Tag": "noindex, nofollow" }),
+		},
 	});
 }

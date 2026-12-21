@@ -40,7 +40,8 @@ export const WORK: WorkEntry[] = [
 			{ title: "Senior Developer", terms: "Contract", from: "2024-01", to: "2026-07" },
 			{ title: "Frontend Developer", terms: "Full-time", from: "2021-08", to: "2024-01" },
 		],
-		summary: "I helped move Virgin Experience Days’ storefronts from .NET and PHP to Next.js, and made them fast and easy to find in search.",
+		summary:
+			"I helped move Virgin Experience Days’ storefronts from .NET and PHP to Next.js, and made them fast and easy to find in search.",
 		facts: [{ term: "Focus", detail: "E-commerce migrations, SEO and web performance" }],
 		context: [
 			"Virgin Experience Days sells experience gifts online. I joined in 2021 as a frontend developer and from 2024 worked there as a senior developer on contract.",
@@ -74,9 +75,12 @@ export const WORK: WorkEntry[] = [
 		title: "Devzone",
 		company: "Devzone",
 		positions: [{ title: "React Developer", terms: "Full-time", from: "2019-01", to: "2021-08" }],
-		summary: "React front ends: a food event platform, a content site on AMP, and The Great Courses’ move from Magento to React.",
+		summary:
+			"React front ends: a food event platform, a content site on AMP, and The Great Courses’ move from Magento to React.",
 		facts: [],
-		context: ["At Devzone I was a React developer on several products, from a single-page app to a content site and an e-commerce migration."],
+		context: [
+			"At Devzone I was a React developer on several products, from a single-page app to a content site and an e-commerce migration.",
+		],
 		owned: ["Top11, a content platform built for speed, as its only developer."],
 		built: [
 			"A React single-page app for a food event platform, on GraphQL APIs.",

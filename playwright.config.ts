@@ -9,9 +9,7 @@ export default defineConfig({
 	forbidOnly: Boolean(process.env.CI),
 	retries: process.env.CI ? 2 : 0,
 	workers: process.env.CI ? 1 : undefined,
-	reporter: process.env.CI
-		? [["github"], ["html", { open: "never" }]]
-		: [["list"], ["html", { open: "never" }]],
+	reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : [["list"], ["html", { open: "never" }]],
 	use: {
 		baseURL,
 		trace: "on-first-retry",

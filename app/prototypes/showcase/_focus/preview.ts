@@ -11,5 +11,10 @@ const SHAPES = { factory: graphShape, bag: bagShape, gauge: gaugeShape };
 export function focusMarks(name: keyof typeof SHAPES, n = 1200): Mark[] {
 	const shape = SHAPES[name](n, mulberry32(3));
 	const pick = mulberry32(19);
-	return Array.from({ length: n }, (_, i) => ({ x: shape.xy[i * 2], y: shape.xy[i * 2 + 1], r: 1, tone: pick() < 0.08 ? "signal" : "name" }));
+	return Array.from({ length: n }, (_, i) => ({
+		x: shape.xy[i * 2],
+		y: shape.xy[i * 2 + 1],
+		r: 1,
+		tone: pick() < 0.08 ? "signal" : "name",
+	}));
 }

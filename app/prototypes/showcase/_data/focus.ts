@@ -6,9 +6,11 @@ const speedInsights = DUMP.find((entry) => entry.slug === "speed-insights-behind
 
 export const FOCUS = {
 	agentsTitle: "AI agents and software factories",
-	agentsLead: "I build them at Vercel with customer teams. Coding agents take a spec to a pull request that people review.",
+	agentsLead:
+		"I build them at Vercel with customer teams. Coding agents take a spec to a pull request that people review.",
 	commerceTitle: "Next.js e-commerce",
-	commerceLead: "I spent five years moving Virgin Experience Days’ storefronts from .NET and PHP to Next.js. I was also a core contributor to Blazity’s open-source enterprise-commerce.",
+	commerceLead:
+		"I spent five years moving Virgin Experience Days’ storefronts from .NET and PHP to Next.js. I was also a core contributor to Blazity’s open-source enterprise-commerce.",
 	webTitle: "SEO, AEO and web performance",
 };
 
@@ -46,6 +48,8 @@ export const WEB_TOPICS: WebTopic[] = [
 		id: "perf",
 		title: "Web performance",
 		line: "At Virgin Experience Days the US storefront got faster and its pages smaller. At Vercel I wrote up how to run Speed Insights behind a reverse proxy.",
-		link: speedInsights ? { label: `Read it on ${speedInsights.site}`, href: speedInsights.href, external: true } : undefined,
+		link: speedInsights
+			? { label: `Read it on ${speedInsights.site}`, href: speedInsights.href, external: true }
+			: undefined,
 	},
 ];

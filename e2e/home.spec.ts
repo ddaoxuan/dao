@@ -14,9 +14,7 @@ test.describe("home page", () => {
 		await expect(page.getByRole("heading", { level: 1 })).toContainText("Dawid");
 	});
 
-	test("points every social button at its destination, opened safely", async ({
-		page,
-	}) => {
+	test("points every social button at its destination, opened safely", async ({ page }) => {
 		await page.goto("/");
 
 		for (const { name, href } of SOCIAL_LINKS) {
@@ -33,12 +31,8 @@ test.describe("home page", () => {
 		const errors: string[] = [];
 
 		// Analytics and Speed Insights 404 on /_vercel/ outside a Vercel deployment.
-		const isDeploymentOnlyNoise = (message: {
-			text(): string;
-			location(): { url: string };
-		}) =>
-			message.text().includes("/_vercel/") ||
-			message.location().url.includes("/_vercel/");
+		const isDeploymentOnlyNoise = (message: { text(): string; location(): { url: string } }) =>
+			message.text().includes("/_vercel/") || message.location().url.includes("/_vercel/");
 
 		page.on("console", (message) => {
 			if (message.type() === "error" && !isDeploymentOnlyNoise(message)) {
@@ -56,11 +50,7 @@ test.describe("home page", () => {
 });
 
 test.describe("home page on a narrow screen with classic scrollbars", () => {
-	test("does not scroll sideways", async ({
-		playwright,
-		browserName,
-		baseURL,
-	}) => {
+	test("does not scroll sideways", async ({ playwright, browserName, baseURL }) => {
 		// Launch options can't change inside a describe group, so this test starts its own browser.
 		const browser = await playwright[browserName].launch({
 			// Headless Chromium hides scrollbars, and a classic scrollbar is what makes a 100vw background overflow.
@@ -103,37 +93,17 @@ test.describe("home page on a narrow screen with classic scrollbars", () => {
 test.describe("home page metadata", () => {
 	const SITE_URL = "https://www.daoxuan.dev";
 
-	test("describes the current role for search and link previews", async ({
-		page,
-	}) => {
+	test("describes the current role for search and link previews", async ({ page }) => {
 		await page.goto("/");
 
 		const meta = (selector: string) => page.locator(`head meta[${selector}]`);
 
-		await expect(meta('name="description"')).toHaveAttribute(
-			"content",
-			/^Forward Deployed Engineer at Vercel/,
-		);
-		await expect(meta('property="og:title"')).toHaveAttribute(
-			"content",
-			"Dawid Dao Xuan",
-		);
-		await expect(meta('property="og:description"')).toHaveAttribute(
-			"content",
-			/^Forward Deployed Engineer at Vercel/,
-		);
+		await expect(meta('name="description"')).toHaveAttribute("content", /^Forward Deployed Engineer at Vercel/);
+		await expect(meta('property="og:title"')).toHaveAttribute("content", "Dawid Dao Xuan");
+		await expect(meta('property="og:description"')).toHaveAttribute("content", /^Forward Deployed Engineer at Vercel/);
 		await expect(meta('property="og:url"')).toHaveAttribute("content", SITE_URL);
-		await expect(meta('name="twitter:card"')).toHaveAttribute(
-			"content",
-			"summary",
-		);
-		await expect(meta('name="twitter:title"')).toHaveAttribute(
-			"content",
-			"Dawid Dao Xuan",
-		);
-		await expect(meta('name="twitter:description"')).toHaveAttribute(
-			"content",
-			/^Forward Deployed Engineer at Vercel/,
-		);
+		await expect(meta('name="twitter:card"')).toHaveAttribute("content", "summary");
+		await expect(meta('name="twitter:title"')).toHaveAttribute("content", "Dawid Dao Xuan");
+		await expect(meta('name="twitter:description"')).toHaveAttribute("content", /^Forward Deployed Engineer at Vercel/);
 	});
 });

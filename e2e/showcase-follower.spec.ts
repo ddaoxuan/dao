@@ -35,18 +35,36 @@ async function recordFrames(page: Page) {
 				const r = box.getBoundingClientRect();
 				const seen = r.bottom > 0 && r.top < innerHeight ? 1 : 0;
 				const d = box.dataset;
-				w.__frames.push([d.drawn, d.alpha ?? "0", seen, d.from ?? "", d.progress ?? "1", d.step ?? "0", time.toFixed(1)].join("@"));
+				w.__frames.push(
+					[d.drawn, d.alpha ?? "0", seen, d.from ?? "", d.progress ?? "1", d.step ?? "0", time.toFixed(1)].join("@"),
+				);
 			}
 			requestAnimationFrame(tick);
 		};
 		requestAnimationFrame(tick);
 	});
 }
-type Sample = { drawn: string; alpha: number; seen: boolean; from: string; progress: number; step: number; time: number };
+type Sample = {
+	drawn: string;
+	alpha: number;
+	seen: boolean;
+	from: string;
+	progress: number;
+	step: number;
+	time: number;
+};
 const samples = async (page: Page): Promise<Sample[]> =>
 	(await page.evaluate(() => (window as unknown as { __frames: string[] }).__frames)).map((s) => {
 		const [drawn, alpha, seen, from, progress, step, time] = s.split("@");
-		return { drawn, alpha: Number(alpha), seen: seen === "1", from, progress: Number(progress), step: Number(step), time: Number(time) };
+		return {
+			drawn,
+			alpha: Number(alpha),
+			seen: seen === "1",
+			from,
+			progress: Number(progress),
+			step: Number(step),
+			time: Number(time),
+		};
 	});
 const distinct = (seq: string[]) => seq.filter((v, i) => i === 0 || seq[i - 1] !== v);
 
@@ -64,7 +82,8 @@ function morphs(seq: Sample[]) {
 	let cur: { from: string; to: string; t0: number; mid: boolean } | null = null;
 	for (const s of seq) {
 		const flowing = s.from !== "" && s.seen && s.alpha > 0;
-		if (flowing && (!cur || cur.from !== s.from || cur.to !== s.drawn)) cur = { from: s.from, to: s.drawn, t0: s.time, mid: false };
+		if (flowing && (!cur || cur.from !== s.from || cur.to !== s.drawn))
+			cur = { from: s.from, to: s.drawn, t0: s.time, mid: false };
 		if (flowing && cur && s.progress > 0.35 && s.progress < 0.65) cur.mid = true;
 		if (!flowing && cur) {
 			out.push({ from: cur.from, to: cur.to, ms: s.time - cur.t0, mid: cur.mid });
@@ -122,19 +141,28 @@ test.describe("the follower at 1440", () => {
 			await expect(row.locator(".focus__mark")).toHaveCount(0);
 			await expect(row.locator("[data-accent-at]")).toHaveCount(0);
 		}
-		const order = await page.locator("#focus [data-accent-at]").evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.accentAt));
+		const order = await page
+			.locator("#focus [data-accent-at]")
+			.evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.accentAt));
 		expect(order).toEqual(["graph", "bag", "gauge"]);
 	});
 
-	test("each section change is a visible, timed morph that flows from one finished shape to the next", async ({ page }) => {
+	test("each section change is a visible, timed morph that flows from one finished shape to the next", async ({
+		page,
+	}) => {
 		await recordFrames(page);
 		await page.goto(ROUTE);
 		await centre(page, "#agents-head");
 		await expectFinished(page, "graph");
-		for (const [head, shape] of [["#commerce-head", "bag"], ["#web-head", "gauge"]] as const) {
+		for (const [head, shape] of [
+			["#commerce-head", "bag"],
+			["#web-head", "gauge"],
+		] as const) {
 			await centre(page, head);
 			// Not scrubbed: with the page still, the dots are mid-flow, then land on their own.
-			await expect.poll(async () => Number(await page.locator("#focus .focus__stick").getAttribute("data-progress"))).toBeGreaterThan(0.2);
+			await expect
+				.poll(async () => Number(await page.locator("#focus .focus__stick").getAttribute("data-progress")))
+				.toBeGreaterThan(0.2);
 			await expectFinished(page, shape);
 		}
 		const seq = await samples(page);
@@ -177,7 +205,9 @@ test.describe("the follower at 1440", () => {
 		for (const s of await samples(page)) expect(["none", "graph"]).toContain(s.drawn);
 	});
 
-	test("fast scrolls re-aim the dots from where they are, never jump, and land on the right shape", async ({ page }) => {
+	test("fast scrolls re-aim the dots from where they are, never jump, and land on the right shape", async ({
+		page,
+	}) => {
 		await recordFrames(page);
 		await page.goto(ROUTE);
 		await page.mouse.move(700, 450);
@@ -194,7 +224,9 @@ test.describe("the follower at 1440", () => {
 		const seq = await samples(page);
 		expectNoJumps(seq);
 		// At least one morph was re-aimed mid-flow (a new target while the last had not landed).
-		const retargets = seq.filter((s, i) => i > 0 && s.seen && s.from !== "" && seq[i - 1].from !== "" && s.drawn !== seq[i - 1].drawn).length;
+		const retargets = seq.filter(
+			(s, i) => i > 0 && s.seen && s.from !== "" && seq[i - 1].from !== "" && s.drawn !== seq[i - 1].drawn,
+		).length;
 		expect(retargets).toBeGreaterThan(0);
 	});
 
@@ -211,7 +243,11 @@ test.describe("the follower at 1440", () => {
 		expectNoJumps(seq);
 	});
 
-	for (const [head, shape] of [["#commerce-head", "bag"], ["#seo-head", "gauge"], ["#perf-head", "gauge"]] as const) {
+	for (const [head, shape] of [
+		["#commerce-head", "bag"],
+		["#seo-head", "gauge"],
+		["#perf-head", "gauge"],
+	] as const) {
 		test(`a deep link to ${head} lands the heading at reading height beside its own shape`, async ({ page }) => {
 			await recordFrames(page);
 			await page.goto(`${ROUTE}${head}`);
@@ -251,7 +287,9 @@ test.describe("the section shapes at 390", () => {
 				continue;
 			}
 			await centre(page, head);
-			const mark = page.locator(head === "#web-head" ? ".focus__runhead .focus__mark" : `.focus__sec:has(${head}) .focus__mark`);
+			const mark = page.locator(
+				head === "#web-head" ? ".focus__runhead .focus__mark" : `.focus__sec:has(${head}) .focus__mark`,
+			);
 			await expect(mark).toBeInViewport();
 			await expect(mark).toHaveAttribute("data-shape", shape);
 			await expect(mark).toHaveAttribute("data-drawn", shape);

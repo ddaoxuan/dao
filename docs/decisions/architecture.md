@@ -6,14 +6,14 @@ The site under `app/prototypes/showcase` is built in layers, and imports flow on
 
 Each layer may import from the layers below it, never from one above or beside it.
 
-| Layer | Folders | Holds | May import |
-| --- | --- | --- | --- |
-| Routes | every file outside an underscore folder: `page.tsx`, `layout.tsx`, `opengraph-image.tsx`, `md/`, `llms.txt/` | Pages, metadata, the Markdown and image routes | Anything below. Nothing imports a route. |
-| Features | `_hero`, `_focus`, `_built`, `_article` | One part of a page each, with its own CSS and canvas | Components, lib, data, images. Never another feature. |
-| Components | `_components` | UI every page shares: the shell, nav, marks, star badge, toasts | Lib, data, images |
-| Lib | `_lib` | Helpers with no UI: site paths, Markdown, link-preview images, dot geometry and colours, stars wording | Data, images |
-| Data | `_data` | Every fact and every line of copy | Images, `_lib/site.ts` (paths) |
-| Images | `_images` | Screenshots, marks, the portrait | Nothing |
+| Layer      | Folders                                                                                                      | Holds                                                                                                  | May import                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| Routes     | every file outside an underscore folder: `page.tsx`, `layout.tsx`, `opengraph-image.tsx`, `md/`, `llms.txt/` | Pages, metadata, the Markdown and image routes                                                         | Anything below. Nothing imports a route.              |
+| Features   | `_hero`, `_focus`, `_built`, `_article`                                                                      | One part of a page each, with its own CSS and canvas                                                   | Components, lib, data, images. Never another feature. |
+| Components | `_components`                                                                                                | UI every page shares: the shell, nav, marks, star badge, toasts                                        | Lib, data, images                                     |
+| Lib        | `_lib`                                                                                                       | Helpers with no UI: site paths, Markdown, link-preview images, dot geometry and colours, stars wording | Data, images                                          |
+| Data       | `_data`                                                                                                      | Every fact and every line of copy                                                                      | Images, `_lib/site.ts` (paths)                        |
+| Images     | `_images`                                                                                                    | Screenshots, marks, the portrait                                                                       | Nothing                                               |
 
 - **Shared code goes down a layer.** Two features that need the same code get it from `_lib` (logic) or `_components` (UI). This is why the dot utilities live in `_lib/dots.ts` and the focus shapes in `_focus`.
 - **The showcase stands alone.** It imports nothing from the rest of `app/`, and nothing there imports it, so promoting it is a move, not a merge.

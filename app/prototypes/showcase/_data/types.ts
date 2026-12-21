@@ -23,7 +23,12 @@ type CaseStudy = {
 type Publication = { title: string; href: string; site: string; series?: string; date: string };
 
 /** One title held at a company, as LinkedIn lists it. Months are "YYYY-MM"; `to` is null while it lasts. */
-export type Position = { title: string; terms: "Full-time" | "Contract" | "Self-employed"; from: string; to: string | null };
+export type Position = {
+	title: string;
+	terms: "Full-time" | "Contract" | "Self-employed";
+	from: string;
+	to: string | null;
+};
 
 export type WorkEntry = CaseStudy & {
 	kind: "work";

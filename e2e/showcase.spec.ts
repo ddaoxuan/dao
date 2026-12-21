@@ -12,10 +12,7 @@ const PROJECT_SLUGS = [
 	"places-visited",
 ];
 const PAGES = ["", "/projects", "/about", "/dump"];
-const ALL_ROUTES = [
-	...PAGES,
-	...PROJECT_SLUGS.map((slug) => `/projects/${slug}`),
-];
+const ALL_ROUTES = [...PAGES, ...PROJECT_SLUGS.map((slug) => `/projects/${slug}`)];
 
 // His employer does not allow outside offerings, so the site must never read as one.
 const BANNED = [
@@ -48,10 +45,15 @@ test.describe("showcase home", () => {
 		await expect(page.getByRole("heading", { level: 2, name: "AI agents and software factories" })).toBeVisible();
 		await expect(page.getByRole("heading", { level: 2, name: "Next.js e-commerce" })).toBeVisible();
 		await expect(page.getByRole("heading", { level: 2, name: "SEO, AEO and web performance" })).toBeVisible();
-		for (const name of ["SEO", "AEO", "Web performance"]) await expect(page.getByRole("heading", { level: 3, name, exact: false }).first()).toBeVisible();
+		for (const name of ["SEO", "AEO", "Web performance"])
+			await expect(page.getByRole("heading", { level: 3, name, exact: false }).first()).toBeVisible();
 		// Agents first, then commerce, then the web run.
 		const order = await page.locator("#focus h2").allTextContents();
-		expect(order.map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["AI agents and software factories", "Next.js e-commerce", "SEO, AEO and web performance"]);
+		expect(order.map((t) => t.replace(/\s+/g, " ").trim())).toEqual([
+			"AI agents and software factories",
+			"Next.js e-commerce",
+			"SEO, AEO and web performance",
+		]);
 		await expect(page.getByRole("heading", { level: 2, name: "From the dump" })).toBeVisible();
 		await expect(page.locator("#dump .latest__head p")).not.toContainText(/sample/i);
 		await expect(page.locator("#dump .latest__head p")).toContainText("The first one is published on vercel.com.");
@@ -71,7 +73,9 @@ test.describe("showcase home", () => {
 		await expect(commerce.locator(".focus__lead")).toHaveText(
 			"I spent five years moving Virgin Experience Days’ storefronts from .NET and PHP to Next.js. I was also a core contributor to Blazity’s open-source enterprise-commerce.",
 		);
-		await expect(page.locator("#focus")).not.toContainText("An open-source Next.js storefront with Shopify and Algolia.");
+		await expect(page.locator("#focus")).not.toContainText(
+			"An open-source Next.js storefront with Shopify and Algolia.",
+		);
 		const vedButton = commerce.locator(".focus__actions a.button");
 		await expect(vedButton).toHaveCount(1);
 		await expect(vedButton).toHaveText("The work at Virgin Experience Days");
@@ -107,7 +111,9 @@ test.describe("showcase home", () => {
 
 	test("the field and the night band keep the graphite colours", async ({ page }) => {
 		await page.goto(ROUTE);
-		const [hero, about, band] = await page.evaluate(() => [".hero", ".about", ".projects"].map((s) => getComputedStyle(document.querySelector(s)!).backgroundColor));
+		const [hero, about, band] = await page.evaluate(() =>
+			[".hero", ".about", ".projects"].map((s) => getComputedStyle(document.querySelector(s)!).backgroundColor),
+		);
 		expect(about).toBe(hero);
 		expect(band).not.toBe(hero);
 	});
@@ -188,7 +194,9 @@ test.describe("showcase pages", () => {
 		await expect(page.locator("main .mark svg, main .mark .mark__wordmark")).toHaveCount(3);
 	});
 
-	test("social links show handles, are named by network, and sit once in the hero and once in the footer", async ({ page }) => {
+	test("social links show handles, are named by network, and sit once in the hero and once in the footer", async ({
+		page,
+	}) => {
 		await page.goto(ROUTE);
 		const handles = { X: "@dawiddaoxuan", GitHub: "ddaoxuan", LinkedIn: "dawid-dao-xuan" } as const;
 		for (const [network, handle] of Object.entries(handles)) {
@@ -211,7 +219,10 @@ test.describe("showcase pages", () => {
 	test("projects lead with enterprise-commerce, then the startup, then side projects in order", async ({ page }) => {
 		await page.goto(`${ROUTE}/projects`);
 		await expect(page.getByRole("heading", { level: 2, name: "Open source" })).toBeVisible();
-		await expect(page.locator('section[aria-labelledby="startup-head"] a.list-row--featured')).toHaveAttribute("href", /\/projects\/listedai/);
+		await expect(page.locator('section[aria-labelledby="startup-head"] a.list-row--featured')).toHaveAttribute(
+			"href",
+			/\/projects\/listedai/,
+		);
 		const side = page.locator('section[aria-labelledby="side-head"] a.list-row');
 		const order = await side.evaluateAll((rows) => rows.map((a) => a.getAttribute("href")?.split("/").pop()));
 		expect(order).toEqual(["smaki-azji", "land-visualizer", "places-visited"]);
@@ -222,7 +233,10 @@ test.describe("showcase pages", () => {
 		const repo = "https://github.com/Blazity/enterprise-commerce";
 		await page.goto(ROUTE);
 		for (const scope of ["#focus", "#projects"]) {
-			const badge = page.locator(scope).first().getByRole("link", { name: /^708 stars on GitHub/ });
+			const badge = page
+				.locator(scope)
+				.first()
+				.getByRole("link", { name: /^708 stars on GitHub/ });
 			await expect(badge).toHaveAttribute("href", repo);
 			await expect(badge).toHaveAttribute("target", "_blank");
 		}
@@ -230,12 +244,17 @@ test.describe("showcase pages", () => {
 		await expect(page.locator("main")).not.toContainText("My commits");
 
 		await page.goto(`${ROUTE}/projects`);
-		await expect(page.locator('section[aria-labelledby="oss-head"] .stars')).toHaveAccessibleName("708 stars on GitHub");
+		await expect(page.locator('section[aria-labelledby="oss-head"] .stars')).toHaveAccessibleName(
+			"708 stars on GitHub",
+		);
 		await expect(page.locator("main")).not.toContainText("My commits");
 		await expect(page.locator('section[aria-labelledby="startup-head"] .list-row__facts')).toHaveCount(0);
 
 		await page.goto(`${ROUTE}/projects/enterprise-commerce`);
-		await expect(page.locator(".article__meta").getByRole("link", { name: /^708 stars on GitHub/ })).toHaveAttribute("href", repo);
+		await expect(page.locator(".article__meta").getByRole("link", { name: /^708 stars on GitHub/ })).toHaveAttribute(
+			"href",
+			repo,
+		);
 		await expect(page.locator(".article__meta")).not.toContainText("commits");
 	});
 
@@ -269,18 +288,16 @@ test.describe("showcase pages", () => {
 		await expect(item.locator(".prose-list__meta")).toHaveText("(FDE Field Notes, vercel.com, 19 November 2026)");
 	});
 
-	test("Things I’ve built: three titled projects in order, each linked, with no errors or sideways scroll", async ({ page }) => {
+	test("Things I’ve built: three titled projects in order, each linked, with no errors or sideways scroll", async ({
+		page,
+	}) => {
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
 		for (const width of [1440, 820, 375]) {
 			await page.setViewportSize({ width, height: 900 });
 			await page.goto(ROUTE);
 			const projects = page.locator("#projects .built");
-			await expect(projects.locator("h3")).toHaveText([
-				/enterprise-\s*commerce/,
-				/ListedAI/,
-				/Smaki Azji/,
-			]);
+			await expect(projects.locator("h3")).toHaveText([/enterprise-\s*commerce/, /ListedAI/, /Smaki Azji/]);
 			for (const slug of ["enterprise-commerce", "listedai", "smaki-azji"]) {
 				await expect(projects.locator(`a[href^="${ROUTE}/projects/${slug}"]`).first()).toBeAttached();
 			}
@@ -289,7 +306,10 @@ test.describe("showcase pages", () => {
 			await expect(projects.getByText("Startup, exited").first()).toBeVisible();
 			await expect(projects.locator("a.stars")).toHaveCount(1);
 			await projects.scrollIntoViewIfNeeded();
-			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+			const widths = await page.evaluate(() => [
+				document.documentElement.scrollWidth,
+				document.documentElement.clientWidth,
+			]);
 			expect(widths[0]).toBeLessThanOrEqual(widths[1]);
 		}
 		expect(errors).toEqual([]);
@@ -331,7 +351,13 @@ test.describe("showcase pages", () => {
 		await page.goto(ROUTE);
 		const filters = page.locator(".built-dir__filters button");
 		await filters.first().scrollIntoViewIfNeeded();
-		const boxes = () => filters.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width)]; }));
+		const boxes = () =>
+			filters.evaluateAll((els) =>
+				els.map((el) => {
+					const r = el.getBoundingClientRect();
+					return [Math.round(r.x), Math.round(r.y), Math.round(r.width)];
+				}),
+			);
 		const before = await boxes();
 		for (const name of ["Software Development & IT", "Education & Information", "Business", "Marketing"]) {
 			await page.getByRole("button", { name: new RegExp(`^${name.replace("&", "\\&")}`) }).click();
@@ -347,7 +373,10 @@ test.describe("showcase pages", () => {
 			await page.goto(`${ROUTE}${path}`);
 			await expect(page.locator(".backdrop canvas")).toHaveCount(1);
 			await expect(page.getByRole("navigation", { name: "Preview options" })).toHaveCount(0);
-			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+			const widths = await page.evaluate(() => [
+				document.documentElement.scrollWidth,
+				document.documentElement.clientWidth,
+			]);
 			expect(widths[0]).toBeLessThanOrEqual(widths[1]);
 		}
 		for (const path of ["", "/projects", "/about", "/dump"]) {
@@ -382,15 +411,29 @@ test.describe("showcase pages", () => {
 
 	test("text blocks and rows carry no line numbers", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
-		for (const [path, selector] of [["/projects/smaki-azji", ".article__body > p"], ["/projects", ".list > li"]]) {
+		for (const [path, selector] of [
+			["/projects/smaki-azji", ".article__body > p"],
+			["/projects", ".list > li"],
+		]) {
 			await page.goto(`${ROUTE}${path}`);
-			const content = await page.locator(selector).first().evaluate((el) => getComputedStyle(el, "::before").content);
+			const content = await page
+				.locator(selector)
+				.first()
+				.evaluate((el) => getComputedStyle(el, "::before").content);
 			expect(content, path).toBe("none");
 		}
 	});
 
 	test("no family ties and no city anywhere: pages, Markdown, llms.txt and JSON-LD", async ({ page, request }) => {
-		for (const path of ["/llms.txt", "/md", "/md/projects", "/md/about", "/md/projects/vercel", "/md/projects/smaki-azji", "/md/projects/places-visited"]) {
+		for (const path of [
+			"/llms.txt",
+			"/md",
+			"/md/projects",
+			"/md/about",
+			"/md/projects/vercel",
+			"/md/projects/smaki-azji",
+			"/md/projects/places-visited",
+		]) {
 			const text = await (await request.get(`${ROUTE}${path}`)).text();
 			expect(text, path).not.toMatch(/cousin|family|we’ve been|London/i);
 		}
@@ -425,7 +468,12 @@ test.describe("showcase pages", () => {
 		const response = await request.get(`${ROUTE}/llms.txt`);
 		expect(response.status()).toBe(200);
 		const text = await response.text();
-		for (const needle of ["# Dawid Dao Xuan", "ListedAI", "enterprise-commerce", "speed-insights-behind-reverse-proxy"]) {
+		for (const needle of [
+			"# Dawid Dao Xuan",
+			"ListedAI",
+			"enterprise-commerce",
+			"speed-insights-behind-reverse-proxy",
+		]) {
 			expect(text).toContain(needle);
 		}
 		expect(text).not.toContain("## Dump");
@@ -446,12 +494,17 @@ test.describe("showcase pages", () => {
 	test("/dump shows the published entry linking to vercel.com, with no mention of samples", async ({ page }) => {
 		await page.goto(`${ROUTE}/dump`);
 		const lead = page.locator(".pagehead__lead");
-		await expect(lead).toHaveText("Short notes, things I learned, links and snippets. Not essays. The first one is published on vercel.com.");
+		await expect(lead).toHaveText(
+			"Short notes, things I learned, links and snippets. Not essays. The first one is published on vercel.com.",
+		);
 		await expect(lead).not.toContainText(/sample/i);
 		const items = page.locator(".feed-item");
 		await expect(items).toHaveCount(1);
 		const first = items.first();
-		await expect(first.getByRole("link")).toHaveAttribute("href", "https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy");
+		await expect(first.getByRole("link")).toHaveAttribute(
+			"href",
+			"https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
+		);
 		await expect(first).toContainText("vercel.com");
 		await expect(first.locator(".feed-item__kind")).toHaveText("vercel.com");
 		for (const emptyKind of ["TIL", "Link", "Snippet"]) {
@@ -507,7 +560,11 @@ test.describe("narrow screens", () => {
 		});
 	}
 
-	test("home does not scroll sideways at 375px with classic scrollbars", async ({ playwright, browserName, baseURL }) => {
+	test("home does not scroll sideways at 375px with classic scrollbars", async ({
+		playwright,
+		browserName,
+		baseURL,
+	}) => {
 		const browser = await playwright[browserName].launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
 		try {
 			const page = await browser.newPage({ baseURL, viewport: { width: 375, height: 700 } });
@@ -526,9 +583,14 @@ test.describe("narrow screens", () => {
 });
 
 test.describe("defaults", () => {
-	test("the old prototype params change nothing: the server sends the same page, with no option menus", async ({ page, request }) => {
+	test("the old prototype params change nothing: the server sends the same page, with no option menus", async ({
+		page,
+		request,
+	}) => {
 		const plain = await (await request.get(ROUTE)).text();
-		const old = await (await request.get(`${ROUTE}?palette=moss&hero=2&frame=1&hover=1&built=3&glyph=2&pillars=3&bg=1`)).text();
+		const old = await (
+			await request.get(`${ROUTE}?palette=moss&hero=2&frame=1&hover=1&built=3&glyph=2&pillars=3&bg=1`)
+		).text();
 		expect(old).toBe(plain);
 		await page.goto(ROUTE);
 		await expect(page.getByRole("navigation", { name: /Palette|Preview options/ })).toHaveCount(0);
@@ -538,7 +600,10 @@ test.describe("defaults", () => {
 		await page.setViewportSize({ width: 375, height: 700 });
 		await page.goto(ROUTE);
 		await page.locator("#focus").scrollIntoViewIfNeeded();
-		const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+		const widths = await page.evaluate(() => [
+			document.documentElement.scrollWidth,
+			document.documentElement.clientWidth,
+		]);
 		expect(widths[0]).toBeLessThanOrEqual(widths[1]);
 	});
 });
@@ -567,7 +632,10 @@ test.describe("frame and agent touches", () => {
 		await page.setViewportSize({ width: 375, height: 700 });
 		for (const path of ["", "/projects", "/projects/smaki-azji", "/about", "/dump"]) {
 			await page.goto(`${ROUTE}${path}`);
-			const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+			const widths = await page.evaluate(() => [
+				document.documentElement.scrollWidth,
+				document.documentElement.clientWidth,
+			]);
 			expect(widths[0], path).toBeLessThanOrEqual(widths[1]);
 		}
 	});

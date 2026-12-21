@@ -87,7 +87,10 @@
 					"error",
 					{
 						"forbid": [
-							{ "element": "button", "message": "Use Button or Toggle from @ui-sdk/react (see DESIGN.md, Components)." },
+							{
+								"element": "button",
+								"message": "Use Button or Toggle from @ui-sdk/react (see DESIGN.md, Components)."
+							},
 							{ "element": "input", "message": "Use the @ui-sdk/react form parts (see DESIGN.md, Components)." },
 							{ "element": "select", "message": "Use the @ui-sdk/react form parts (see DESIGN.md, Components)." },
 							{ "element": "textarea", "message": "Use the @ui-sdk/react form parts (see DESIGN.md, Components)." },

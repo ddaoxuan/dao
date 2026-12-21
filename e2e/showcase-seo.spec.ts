@@ -15,7 +15,8 @@ const PAGES = [
 	["/dump", "Dump · Dawid Dao Xuan"],
 ] as const;
 
-const meta = (page: Page, attr: "name" | "property", key: string) => page.locator(`head meta[${attr}="${key}"]`).first().getAttribute("content");
+const meta = (page: Page, attr: "name" | "property", key: string) =>
+	page.locator(`head meta[${attr}="${key}"]`).first().getAttribute("content");
 
 /** Width and height from a PNG's IHDR chunk. */
 function pngSize(body: Buffer): { width: number; height: number } {
@@ -31,7 +32,10 @@ test.describe("metadata on every page", () => {
 			await expect(page).toHaveTitle(title);
 			expect((await meta(page, "name", "description"))?.length).toBeGreaterThan(40);
 			await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", url);
-			await expect(page.locator('head link[rel="alternate"][type="text/markdown"]')).toHaveAttribute("href", `${SITE}${ROUTE}/md${path}`);
+			await expect(page.locator('head link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+				"href",
+				`${SITE}${ROUTE}/md${path}`,
+			);
 			await expect(page.locator('head meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
 
 			expect(await meta(page, "property", "og:url")).toBe(url);
@@ -51,8 +55,14 @@ test.describe("metadata on every page", () => {
 			expect(await meta(page, "name", "twitter:title")).toBe(await meta(page, "property", "og:title"));
 			expect(await meta(page, "name", "twitter:image")).toBe(await meta(page, "property", "og:image"));
 
-			await expect(page.locator('head link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", new RegExp(`^${ROUTE}/icon.svg`));
-			await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute("href", new RegExp(`^${ROUTE}/apple-icon.png`));
+			await expect(page.locator('head link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
+				"href",
+				new RegExp(`^${ROUTE}/icon.svg`),
+			);
+			await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute(
+				"href",
+				new RegExp(`^${ROUTE}/apple-icon.png`),
+			);
 		});
 
 		test(`${path || "/"}: its card is a 1200 × 1200 PNG`, async ({ page, request }) => {
@@ -86,7 +96,9 @@ test.describe("metadata on every page", () => {
 });
 
 test.describe("crawl", () => {
-	test("robots.txt lets everything be crawled and names no sitemap while the showcase is noindex", async ({ request }) => {
+	test("robots.txt lets everything be crawled and names no sitemap while the showcase is noindex", async ({
+		request,
+	}) => {
 		const res = await request.get("/robots.txt");
 		expect(res.status()).toBe(200);
 		const text = await res.text();
@@ -112,7 +124,9 @@ test.describe("Markdown for agents", () => {
 		}
 	});
 
-	test("a negotiated response is the twin: it names the page as canonical, not itself as an alternate", async ({ request }) => {
+	test("a negotiated response is the twin: it names the page as canonical, not itself as an alternate", async ({
+		request,
+	}) => {
 		for (const [path] of PAGES) {
 			const res = await request.get(`${ROUTE}${path}`, { headers: { Accept: "text/markdown, text/html, */*" } });
 			expect(res.headers()["content-type"], path).toContain("text/markdown");
@@ -164,7 +178,10 @@ test.describe("Markdown for agents", () => {
 		test(`${path || "/"}: the twin carries the page's headings and lead`, async ({ page, request }) => {
 			const md = await (await request.get(`${ROUTE}/md${path}`)).text();
 			const flat = (text: string) => text.replace(/\s+/g, " ").replace(/[’]/g, "'").trim();
-			const headings = md.split("\n").filter((line) => /^#{1,3} /.test(line)).map((line) => flat(line.replace(/^#+ /, "")));
+			const headings = md
+				.split("\n")
+				.filter((line) => /^#{1,3} /.test(line))
+				.map((line) => flat(line.replace(/^#+ /, "")));
 			await page.goto(`${ROUTE}${path}`);
 			const main = page.locator("main");
 			const pageHeadings = (await main.locator("h2").allTextContents()).map((text) => flat(text.replace(/#$/, "")));

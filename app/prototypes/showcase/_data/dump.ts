@@ -54,11 +54,7 @@ function blockText(block: Block): string {
 }
 
 function wordCount(entry: Pick<DumpEntry, "body">): number {
-	return entry.body
-		.map(blockText)
-		.join(" ")
-		.split(/\s+/)
-		.filter(Boolean).length;
+	return entry.body.map(blockText).join(" ").split(/\s+/).filter(Boolean).length;
 }
 
 /** Words / 220 (code included), rounded up, at least 1. */

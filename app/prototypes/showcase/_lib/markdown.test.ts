@@ -107,7 +107,13 @@ describe("page markdown", () => {
 			links: [],
 			published: [
 				{ title: "Older post", href: "https://example.com/older", site: "example.com", date: "2026-01-10" },
-				{ title: "Newer post", href: "https://example.com/newer", site: "example.com", series: "Notes", date: "2026-08-05" },
+				{
+					title: "Newer post",
+					href: "https://example.com/newer",
+					site: "example.com",
+					series: "Notes",
+					date: "2026-08-05",
+				},
 			],
 			shots: [],
 		};
@@ -137,7 +143,10 @@ describe("page markdown", () => {
 
 	it("home carries the Virgin Experience Days e-commerce lead, web topics and About copy without repeating the enterprise-commerce summary", () => {
 		const markdown = homeMarkdown();
-		const commerceSection = markdown.slice(markdown.indexOf("## Next.js e-commerce"), markdown.indexOf("## SEO, AEO and web performance"));
+		const commerceSection = markdown.slice(
+			markdown.indexOf("## Next.js e-commerce"),
+			markdown.indexOf("## SEO, AEO and web performance"),
+		);
 		expect(commerceSection).toContain(
 			"## Next.js e-commerce\n\nI spent five years moving Virgin Experience Days’ storefronts from .NET and PHP to Next.js. I was also a core contributor to Blazity’s open-source enterprise-commerce. Blazity/enterprise-commerce has 708 stars on GitHub.",
 		);
@@ -202,13 +211,28 @@ describe("llms.txt", () => {
 		expect(lines[0]).toBe("# Dawid Dao Xuan");
 		expect(lines[2]).toMatch(/^> Forward Deployed Engineer at Vercel\./);
 		expect(text.match(/^# /gm)).toHaveLength(1);
-		for (const section of ["## When to use this site", "## Pages", "## Work", "## Open source", "## Startup", "## Side projects", "## Published", "## Elsewhere"]) {
+		for (const section of [
+			"## When to use this site",
+			"## Pages",
+			"## Work",
+			"## Open source",
+			"## Startup",
+			"## Side projects",
+			"## Published",
+			"## Elsewhere",
+		]) {
 			expect(text).toContain(`\n${section}\n`);
 		}
 		// Optional lists the dump's own notes, last, and only once there are any.
 		const notes = permalinkEntries().length > 0;
 		expect(text.includes("\n## Optional\n")).toBe(notes);
-		expect(text.trimEnd().split("\n## ").at(-1)?.startsWith(notes ? "Optional" : "Elsewhere")).toBe(true);
+		expect(
+			text
+				.trimEnd()
+				.split("\n## ")
+				.at(-1)
+				?.startsWith(notes ? "Optional" : "Elsewhere"),
+		).toBe(true);
 		expectAbsoluteLinks(text);
 	});
 

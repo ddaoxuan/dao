@@ -17,7 +17,8 @@ const plugin = {
 			create(context) {
 				return {
 					Literal(node) {
-						if (typeof node.value === "string" && COLOUR_LITERAL.test(node.value)) context.report({ node, message: COLOUR });
+						if (typeof node.value === "string" && COLOUR_LITERAL.test(node.value))
+							context.report({ node, message: COLOUR });
 					},
 					TemplateElement(node) {
 						if (COLOUR_TEMPLATE.test(node.value.raw)) context.report({ node, message: COLOUR });
@@ -33,7 +34,8 @@ const plugin = {
 						if (node.name === "searchParams") context.report({ node, message: STATIC });
 					},
 					NewExpression(node) {
-						if (node.callee.type === "Identifier" && node.callee.name === "URLSearchParams") context.report({ node, message: STATIC });
+						if (node.callee.type === "Identifier" && node.callee.name === "URLSearchParams")
+							context.report({ node, message: STATIC });
 					},
 				};
 			},

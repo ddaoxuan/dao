@@ -66,13 +66,27 @@ function graph(...nodes: Node[]): Node {
 /** The page node every page shares: its URL, name, language and the site it belongs to. */
 function page(type: string, path: string, name: string, description: string, extra: Node = {}): Node {
 	const url = absolute(path);
-	return { "@type": type, "@id": url, url, name, description, inLanguage: LANGUAGE, isPartOf: { "@id": WEBSITE_ID }, ...extra };
+	return {
+		"@type": type,
+		"@id": url,
+		url,
+		name,
+		description,
+		inLanguage: LANGUAGE,
+		isPartOf: { "@id": WEBSITE_ID },
+		...extra,
+	};
 }
 
 function breadcrumb(trail: { name: string; path: string }[]): Node {
 	return {
 		"@type": "BreadcrumbList",
-		itemListElement: trail.map((step, i) => ({ "@type": "ListItem", position: i + 1, name: step.name, item: absolute(step.path) })),
+		itemListElement: trail.map((step, i) => ({
+			"@type": "ListItem",
+			position: i + 1,
+			name: step.name,
+			item: absolute(step.path),
+		})),
 	};
 }
 
@@ -104,7 +118,9 @@ export function projectsLd(entries: Entry[]): Node {
 /** What a project page is about: the thing itself, with who made it as the page says it. */
 function projectSubject(entry: Entry): Node | null {
 	if (entry.kind === "work") {
-		return entry.company ? { "@type": "Organization", name: entry.company, ...(entry.links[0] ? { url: entry.links[0].href } : {}) } : null;
+		return entry.company
+			? { "@type": "Organization", name: entry.company, ...(entry.links[0] ? { url: entry.links[0].href } : {}) }
+			: null;
 	}
 	const repo = entry.links.find((link) => link.href.startsWith("https://github.com/"))?.href;
 	const live = entry.links.find((link) => !link.href.startsWith("https://github.com/"))?.href;
@@ -172,7 +188,8 @@ export function dumpLd(): Node {
 					datePublished: entry.date,
 					url: entry.external?.href,
 					author: PERSON_REF,
-					publisher: entry.external?.site === "vercel.com" ? VERCEL : { "@type": "Organization", name: entry.external?.site },
+					publisher:
+						entry.external?.site === "vercel.com" ? VERCEL : { "@type": "Organization", name: entry.external?.site },
 				})),
 				...permalinkEntries().map(posting),
 			],

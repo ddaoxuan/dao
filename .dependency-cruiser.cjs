@@ -19,7 +19,8 @@ module.exports = {
 		{
 			name: "showcase-stands-alone",
 			severity: "error",
-			comment: "The showcase is promoted as a whole: it imports nothing from the rest of app/, and nothing outside it imports it.",
+			comment:
+				"The showcase is promoted as a whole: it imports nothing from the rest of app/, and nothing outside it imports it.",
 			from: { path: S },
 			to: { path: "^app/", pathNot: S },
 		},
@@ -47,14 +48,16 @@ module.exports = {
 		{
 			name: "components-are-shared",
 			severity: "error",
-			comment: "_components are the shared UI every page uses: they may not depend on one page's feature or on a route.",
+			comment:
+				"_components are the shared UI every page uses: they may not depend on one page's feature or on a route.",
 			from: { path: `${S}_components/` },
 			to: { path: [`${S}${FEATURES}/`, ROUTES] },
 		},
 		{
 			name: "features-stand-alone",
 			severity: "error",
-			comment: "A feature (_hero, _focus, _built, _article) may use _components, _lib, _data and _images, never another feature. Share through _lib or _components.",
+			comment:
+				"A feature (_hero, _focus, _built, _article) may use _components, _lib, _data and _images, never another feature. Share through _lib or _components.",
 			from: { path: `${S}${FEATURES}/` },
 			to: { path: `${S}${FEATURES}/`, pathNot: `${S}$1/` },
 		},
@@ -78,6 +81,9 @@ module.exports = {
 		exclude: { path: "_shots" },
 		tsConfig: { fileName: "tsconfig.json" },
 		tsPreCompilationDeps: true,
-		enhancedResolveOptions: { exportsFields: ["exports"], conditionNames: ["import", "require", "node", "default", "types"] },
+		enhancedResolveOptions: {
+			exportsFields: ["exports"],
+			conditionNames: ["import", "require", "node", "default", "types"],
+		},
 	},
 };

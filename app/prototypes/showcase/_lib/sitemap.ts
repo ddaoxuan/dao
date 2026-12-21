@@ -18,4 +18,3 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
 		...permalinkEntries().map((entry) => ({ url: absolute(`/dump/${entry.slug}`), lastModified: entry.date })),
 	];
 }
-

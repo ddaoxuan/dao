@@ -53,7 +53,9 @@ export default function AboutPage() {
 
 				<div className="container lists">
 					<section className="list-group" aria-labelledby="experience-head">
-						<h2 id="experience-head" className="list-group__title">Experience</h2>
+						<h2 id="experience-head" className="list-group__title">
+							Experience
+						</h2>
 						<ol className="list">
 							{timeline().map(({ entry, position, when }) => (
 								<li key={`${entry.slug}-${position.title}`}>

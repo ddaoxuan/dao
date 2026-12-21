@@ -64,6 +64,9 @@ describe("showcase styles", () => {
 				})
 				.map((name) => `${path}: .${name}`);
 		});
-		expect(unused, "Styled in CSS but rendered by no component: delete the rule, or the component lost its class.").toEqual([]);
+		expect(
+			unused,
+			"Styled in CSS but rendered by no component: delete the rule, or the component lost its class.",
+		).toEqual([]);
 	});
 });

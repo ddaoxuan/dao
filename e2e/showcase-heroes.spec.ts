@@ -67,7 +67,9 @@ test.describe("hero", () => {
 			.toBeGreaterThan(1000);
 	});
 
-	test("the default hero is one screen tall; its dots follow beside the sections, then stay behind", async ({ page }) => {
+	test("the default hero is one screen tall; its dots follow beside the sections, then stay behind", async ({
+		page,
+	}) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
 		const height = await page.locator("header.hero").evaluate((el) => el.getBoundingClientRect().height);
@@ -79,7 +81,10 @@ test.describe("hero", () => {
 			page.evaluate(
 				([s, f]) => {
 					const el = document.querySelector(s as string)!;
-					window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * (f as number), behavior: "instant" });
+					window.scrollTo({
+						top: el.getBoundingClientRect().top + scrollY - innerHeight * (f as number),
+						behavior: "instant",
+					});
 				},
 				[selector, at],
 			);
@@ -112,7 +117,12 @@ test.describe("hero", () => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(ROUTE);
 		const accent = (await page.locator("#focus .focus__stick").boundingBox())!;
-		for (const lead of ["#agents-head + .focus__lead", "#commerce-head + .focus__lead", "#seo-head + .focus__line", "#perf-head + .focus__line"]) {
+		for (const lead of [
+			"#agents-head + .focus__lead",
+			"#commerce-head + .focus__lead",
+			"#seo-head + .focus__line",
+			"#perf-head + .focus__line",
+		]) {
 			const text = (await page.locator(lead).boundingBox())!;
 			expect(accent.x + accent.width).toBeLessThanOrEqual(text.x);
 		}
@@ -123,8 +133,15 @@ test.describe("hero", () => {
 		await page.goto(ROUTE);
 		const lines = page.locator("header.hero .hero__line > span");
 		await expect(lines).toHaveCount(2);
-		for (const line of await lines.all()) expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
-		const at = () => lines.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY]; }));
+		for (const line of await lines.all())
+			expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+		const at = () =>
+			lines.evaluateAll((els) =>
+				els.map((el) => {
+					const r = el.getBoundingClientRect();
+					return [r.left, r.top + scrollY];
+				}),
+			);
 		const before = await at();
 		await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.6, behavior: "instant" }));
 		await page.waitForTimeout(200);
@@ -152,7 +169,9 @@ test.describe("hero", () => {
 		}
 	});
 
-	test("the default hero with reduced motion: a still face, still shapes per section, nothing following", async ({ browser }) => {
+	test("the default hero with reduced motion: a still face, still shapes per section, nothing following", async ({
+		browser,
+	}) => {
 		const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
 		const page = await context.newPage();
 		await page.goto(ROUTE);
