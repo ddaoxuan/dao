@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
-import { type Entry, employer, entryName, entryPath, entryWhen } from "../_data/entries";
+import { type Entry, employer, entryName, entryPath, entryWhen, hasPage } from "../_data/entries";
 import { GRAVEYARD } from "../_data/graveyard";
 import { OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import { StarBadge } from "../_components/star-badge";
@@ -21,9 +21,8 @@ function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?
 	const classes = ["list-row", "list-row--marked", when ? "" : "list-row--nowhen", featured ? "list-row--featured" : ""]
 		.filter(Boolean)
 		.join(" ");
-	return (
-		<li>
-			<Link className={classes} href={href(entryPath(entry))}>
+	const body = (
+		<>
 				{when ? <span className="list-row__when">{entryWhen(entry)}</span> : null}
 				<Mark slug={entry.slug} />
 				<span className="list-row__main">
@@ -44,13 +43,23 @@ function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?
 						<Image src={shot.src} alt="" sizes={featured ? "400px" : "224px"} placeholder="blur" />
 					</span>
 				) : null}
-			</Link>
+		</>
+	);
+	return (
+		<li>
+			{hasPage(entry) ? (
+				<Link className={classes} href={href(entryPath(entry))}>
+					{body}
+				</Link>
+			) : (
+				<div className={classes}>{body}</div>
+			)}
 		</li>
 	);
 }
 
 export default function ProjectsPage() {
-	const ld = projectsLd([...WORK, ...OPEN_SOURCE, ...STARTUPS, ...SIDE_PROJECTS]);
+	const ld = projectsLd([...WORK, ...OPEN_SOURCE, ...STARTUPS, ...SIDE_PROJECTS].filter(hasPage));
 	return (
 		<Shell>
 			<JsonLd data={ld} />

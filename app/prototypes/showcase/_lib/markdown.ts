@@ -11,6 +11,7 @@ import {
 	entryPath,
 	entryTitle,
 	entryWhen,
+	hasPage,
 	positionLine,
 	timeline,
 	workDates,
@@ -35,7 +36,8 @@ function list(items: string[], ordered = false): string {
 
 function entryLine(entry: Entry): string {
 	const stars = entry.kind === "project" && entry.stars ? ` (${starsPhrase(entry.stars)})` : "";
-	return `[${entryTitle(entry)}](${absolute(entryPath(entry))}): ${entry.summary}${stars}`;
+	const name = hasPage(entry) ? `[${entryTitle(entry)}](${absolute(entryPath(entry))})` : entryTitle(entry);
+	return `${name}: ${entry.summary}${stars}`;
 }
 
 /** A project's facts for its Markdown meta list: its label, its years, the star count, then its own facts. */
@@ -171,7 +173,12 @@ export function aboutMarkdown(): string {
 		`# ${ABOUT_PAGE.title}`,
 		...ABOUT_PAGE.bio,
 		"## Experience",
-		list(timeline().map(({ entry, position, when }) => `[${position.title}, ${employer(entry)}](${absolute(entryPath(entry))}) (${when})`)),
+		list(
+			timeline().map(({ entry, position, when }) => {
+				const name = `${position.title}, ${employer(entry)}`;
+				return `${hasPage(entry) ? `[${name}](${absolute(entryPath(entry))})` : name} (${when})`;
+			}),
+		),
 		"## Elsewhere",
 		list(SOCIAL.map((link) => `${link.label}: ${link.canonical}`)),
 	]);
@@ -226,6 +233,16 @@ export function markdownFor(segments: string[]): string | null {
 	return null;
 }
 
+/** The Markdown an agent gets for a path with no page: what happened, and where the pages are listed. */
+export function notFoundMarkdown(segments: string[]): string {
+	const path = segments.length ? `/${segments.join("/")}` : "";
+	return doc([
+		"# Not found",
+		`There is no page at ${absolute(path)}.`,
+		list([`Every page, as Markdown: ${absolute("/llms.txt")}`, `Home: ${absolute("")}`]),
+	]);
+}
+
 /** Every route that has a Markdown form, as segments, for static generation. */
 export function markdownRoutes(): string[][] {
 	return [
@@ -251,7 +268,8 @@ function twin(path: string): string {
 export function llmsTxt(): string {
 	const published = DUMP.filter((entry) => entry.external);
 	const notes = permalinkEntries();
-	const projectLine = (entry: Entry, extra = "") => `- [${entryTitle(entry)}](${twin(entryPath(entry))})${extra}: ${entry.summary}`;
+	const projectLine = (entry: Entry, extra = "") =>
+		`- ${hasPage(entry) ? `[${entryTitle(entry)}](${twin(entryPath(entry))})` : entryTitle(entry)}${extra}: ${entry.summary}`;
 	return doc([
 		`# ${PROFILE.name}`,
 		`> ${PROFILE.lead} ${PROFILE.tagline}`,

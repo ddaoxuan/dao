@@ -123,28 +123,6 @@ export function note(): Grid {
 	return grid;
 }
 
-/** Websites: a browser window with a phone in front, as a project page shows a site on desktop and on a phone. */
-export function screens(): Grid {
-	const grid = blank(30, 30);
-	const set = (x: number, y: number, cell: Cell | null) => {
-		grid[y][x] = cell;
-	};
-	const frame = (x0: number, y0: number, x1: number, y1: number) => {
-		for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) if (x === x0 || x === x1 || y === y0 || y === y1) set(x, y, { tone: "name", size: 0.8 });
-	};
-	frame(1, 4, 23, 21);
-	for (let x = 2; x <= 22; x++) set(x, 6, { tone: "name", size: 0.45 });
-	for (const x of [3, 4, 5]) set(x, 5, { tone: "signal", size: 0.75 });
-	for (let x = 3; x <= 13; x++) for (let y = 8; y <= 14; y++) set(x, y, { tone: "ink", size: 0.7, opacity: 0.5 });
-	for (const [y, length] of [[8, 7], [10, 6], [12, 5]]) for (let x = 15; x < 15 + length; x++) set(x, y, { tone: "name", size: 0.45, opacity: 0.85 });
-	for (const [y, length] of [[17, 17], [19, 12]]) for (let x = 3; x < 3 + length; x++) set(x, y, { tone: "ink", size: 0.45, opacity: 0.55 });
-	for (let x = 18; x <= 28; x++) for (let y = 11; y <= 28; y++) set(x, y, null);
-	frame(19, 12, 27, 27);
-	for (let x = 21; x <= 25; x++) for (let y = 14; y <= 18; y++) set(x, y, { tone: "signal", size: 0.7 });
-	for (const [y, length] of [[20, 5], [22, 4], [24, 5]]) for (let x = 21; x < 21 + length; x++) set(x, y, { tone: "ink", size: 0.45, opacity: 0.6 });
-	return grid;
-}
-
 /**
  * places-visited: a globe, lit from the upper left, with a parallel and a meridian in ink and a pin in ochre. Plain
  * geometry: the preview claims no country.

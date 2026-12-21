@@ -4,8 +4,13 @@ import { WORK } from "./work";
 
 export type Entry = WorkEntry | ProjectEntry;
 
+/** Whether an entry has a page of its own. A role may be listed with its dates and no page. */
+export function hasPage(entry: Entry): boolean {
+	return entry.kind === "project" || entry.page !== false;
+}
+
 /** Every page under /projects: roles first (newest first), then side projects. */
-export const ENTRIES: Entry[] = [...WORK, ...PROJECTS];
+export const ENTRIES: Entry[] = [...WORK, ...PROJECTS].filter(hasPage);
 
 export function entryBySlug(slug: string): Entry | undefined {
 	return ENTRIES.find((entry) => entry.slug === slug);

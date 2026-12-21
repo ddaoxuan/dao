@@ -175,7 +175,7 @@
 	.feed-item__title a,
 	.built-link
 ):is(:hover, :focus-visible),
-.sc .list-row:is(:hover, :focus-visible) .list-row__title,
+.sc a.list-row:is(:hover, :focus-visible) .list-row__title,
 .sc .pager__link:is(:hover, :focus-visible) .pager__title {
 	color: var(--dot);
 }
@@ -211,7 +211,7 @@
 	.feed-item__title a,
 	.built-link
 ):is(:hover, :focus-visible),
-.sc .list-row:is(:hover, :focus-visible) .list-row__title,
+.sc a.list-row:is(:hover, :focus-visible) .list-row__title,
 .sc .pager__link:is(:hover, :focus-visible) .pager__title {
 	background-size: 100% 1.5px;
 }
@@ -227,7 +227,7 @@
 .sc :is(.list-row__title, .pager__title) { justify-self: start; width: fit-content; max-width: 100%; }
 .sc .pager__link--next .pager__title { justify-self: end; }
 .sc .list-row__owner { transition: color 180ms ease; }
-.sc .list-row:is(:hover, :focus-visible) .list-row__owner { color: color-mix(in oklch, var(--dot) 70%, var(--color-quiet)); }
+.sc a.list-row:is(:hover, :focus-visible) .list-row__owner { color: color-mix(in oklch, var(--dot) 70%, var(--color-quiet)); }
 
 /* Current page in the nav: the settled hover, tinted with the rule drawn in. */
 .sc .site-nav [data-slot="navigation-menu-link"][data-current] { color: var(--dot); }

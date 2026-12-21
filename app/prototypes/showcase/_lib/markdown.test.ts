@@ -15,6 +15,7 @@ import {
 	llmsTxt,
 	markdownFor,
 	markdownRoutes,
+	notFoundMarkdown,
 	projectMeta,
 	projectsMarkdown,
 } from "./markdown";
@@ -145,7 +146,7 @@ describe("page markdown", () => {
 			"- SEO: At Virgin Experience Days the site reached #1 on Google for “spa days” for the first time. Every page on this site carries JSON-LD structured data and its own Open Graph image.",
 		);
 		expect(markdown).toContain(
-			"- Web performance: At Virgin Experience Days the US storefront came to respond faster and serve smaller pages. At Vercel I wrote up how to run Speed Insights behind a reverse proxy. https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
+			"- Web performance: At Virgin Experience Days the US storefront got faster and its pages smaller. At Vercel I wrote up how to run Speed Insights behind a reverse proxy. https://vercel.com/kb/fde/speed-insights-behind-reverse-proxy",
 		);
 		expect(markdown).toContain(
 			"## About\n\nBefore Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
@@ -248,5 +249,14 @@ describe("twins match their pages", () => {
 		expect(home).toContain(`[The work at Vercel](${SITE_URL}${BASE}/projects/vercel)`);
 		expect(home).toContain(`[The work at Virgin Experience Days](${SITE_URL}${BASE}/projects/virgin-experience-days)`);
 		expect(home).toContain(`[enterprise-commerce](${SITE_URL}${BASE}/projects/enterprise-commerce)`);
+	});
+});
+
+describe("notFoundMarkdown", () => {
+	it("says there is no page at the path and links llms.txt and home", () => {
+		const text = notFoundMarkdown(["projects", "nope"]);
+		expect(text.startsWith("# Not found\n")).toBe(true);
+		expect(text).toContain(`${SITE_URL}${BASE}/projects/nope`);
+		expect(text).toContain(`${SITE_URL}${BASE}/llms.txt`);
 	});
 });

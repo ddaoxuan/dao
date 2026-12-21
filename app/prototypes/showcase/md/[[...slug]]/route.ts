@@ -1,10 +1,9 @@
-import { notFound } from "next/navigation";
-
-import { markdownFor, markdownRoutes } from "../../_lib/markdown";
+import { markdownFor, markdownRoutes, notFoundMarkdown } from "../../_lib/markdown";
 import { INDEXED, absolute } from "../../_lib/site";
 
 export const dynamic = "force-static";
-export const dynamicParams = false;
+// Any other path answers too, with a Markdown 404, so an agent that asks for Markdown never gets an HTML error page.
+export const dynamicParams = true;
 
 export function generateStaticParams() {
 	return markdownRoutes().map((slug) => ({ slug }));
@@ -18,13 +17,13 @@ export function generateStaticParams() {
 export async function GET(_request: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
 	const { slug = [] } = await params;
 	const body = markdownFor(slug);
-	if (body === null) notFound();
+	// Vary: Accept, since the same page URL serves HTML or this Markdown by the Accept header.
+	const headers = { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept" };
+	if (body === null) {
+		return new Response(notFoundMarkdown(slug), { status: 404, headers: { ...headers, "X-Robots-Tag": "noindex, nofollow" } });
+	}
 	const page = absolute(slug.length ? `/${slug.join("/")}` : "");
 	return new Response(body, {
-		headers: {
-			"Content-Type": "text/markdown; charset=utf-8",
-			Link: `<${page}>; rel="canonical"`,
-			...(INDEXED ? {} : { "X-Robots-Tag": "noindex, nofollow" }),
-		},
+		headers: { ...headers, Link: `<${page}>; rel="canonical"`, ...(INDEXED ? {} : { "X-Robots-Tag": "noindex, nofollow" }) },
 	});
 }

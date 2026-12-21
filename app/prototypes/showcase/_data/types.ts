@@ -31,6 +31,8 @@ export type WorkEntry = CaseStudy & {
 	company: string | null;
 	/** Newest first. The first is the title the page goes by. */
 	positions: [Position, ...Position[]];
+	/** false: listed with its dates on /projects and /about, with no page of its own. */
+	page?: false;
 	/** Real pieces published from this role, linked out. */
 	published?: Publication[];
 };

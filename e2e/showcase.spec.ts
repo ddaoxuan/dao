@@ -5,7 +5,6 @@ const PROJECT_SLUGS = [
 	"vercel",
 	"virgin-experience-days",
 	"devzone",
-	"self-employed",
 	"enterprise-commerce",
 	"listedai",
 	"smaki-azji",
@@ -91,7 +90,7 @@ test.describe("showcase home", () => {
 			"At Virgin Experience Days the site reached #1 on Google for “spa days” for the first time. Every page on this site carries JSON-LD structured data and its own Open Graph image.",
 		);
 		await expect(webRun).toContainText(
-			"At Virgin Experience Days the US storefront came to respond faster and serve smaller pages. At Vercel I wrote up how to run Speed Insights behind a reverse proxy.",
+			"At Virgin Experience Days the US storefront got faster and its pages smaller. At Vercel I wrote up how to run Speed Insights behind a reverse proxy.",
 		);
 		await expect(page.locator("#about .about__body > p").first()).toHaveText(
 			"Before Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
