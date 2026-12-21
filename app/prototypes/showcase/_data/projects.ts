@@ -1,5 +1,6 @@
 import commerceShot from "../_images/commerce.jpg";
 import landShot from "../_images/land.jpg";
+import landDetail from "../_images/land-detail.jpg";
 import landMobile from "../_images/land-mobile.jpg";
 import listedDesktop from "../_images/listed-desktop.jpg";
 import listedDetail from "../_images/listed-detail.jpg";
@@ -115,12 +116,17 @@ export const PROJECTS: ProjectEntry[] = [
 		period: null,
 		tone: "night",
 		facts: [{ term: "Interface", detail: "Polish" }],
-		context: ["A planner for a plot of land: set its width and length in metres, add a house, a terrace, beds or trees, and drag them into place with a mouse or a finger. Each element is drawn as a plan symbol, at scale."],
+		context: [
+			"A planner for a plot of land: set its width and length in metres, add a house, a terrace, beds or trees, and drag them into place with a mouse or a finger. Each element is drawn as a plan symbol, at scale.",
+			"I first built it in 2024 and redesigned it in December 2026 to look like a garden plan.",
+		],
 		owned: ["Everything: the idea, the design and the code."],
 		built: [
 			"A plot drawn to scale, with edge guides, a scale bar and a warning when the house stands closer than 4 m to a boundary.",
 			"22 kinds of element in four groups, each drawn as a plan symbol, dragged and resized with Pointer Events and snapped to 0.5 m.",
+			"A breakdown of the plot by use, with its share of biologically active surface.",
 			"Undo and redo for every change, several saved layouts and share links; on a phone the panels sit in a sheet under the plot.",
+			"Four ready-made plans to start from, each with a drawn preview, which open as a new layout.",
 		],
 		impact: null,
 		stack: ["Next.js 16", "React 19", "Tailwind CSS 4"],
@@ -134,6 +140,7 @@ export const PROJECTS: ProjectEntry[] = [
 				alt: "land-visualizer: a 40 by 60 metre plot drawn to scale with a house, terrace, garage, driveway, pond, vegetable beds, greenhouse and orchard, labelled with their sizes, beside a dark green panel of saved layouts and plot settings.",
 				kind: "desktop",
 			},
+			{ src: landDetail, alt: "land-visualizer’s ready-made plans: a family garden, a small town plot, an allotment and a rural homestead, each with a drawn preview.", kind: "desktop" },
 			{ src: landMobile, alt: "land-visualizer on a phone: the plot with its labelled elements, over a sheet listing each element and its area.", kind: "mobile" },
 		],
 	},
