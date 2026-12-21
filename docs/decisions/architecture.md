@@ -22,6 +22,7 @@ Each layer may import from the layers below it, never from one above or beside i
 
 ## Rules the tools hold
 
+- **Lint:** oxlint holds the controls, colours and static-pages rules below (`pnpm lint`). How it is set up is in `docs/decisions/linting.md`.
 - **Architecture:** `.dependency-cruiser.cjs` encodes the layers above (`pnpm check:arch`).
 - **Unused code:** `knip` fails on unused files, exports and dependencies (`pnpm knip`). A file used only by its own test counts as unused.
 - **Controls:** buttons and form controls come from `@ui-sdk/react`. oxlint forbids raw `<button>`, `<input>`, `<select>`, `<textarea>` and `<dialog>` in the showcase.
@@ -31,8 +32,8 @@ Each layer may import from the layers below it, never from one above or beside i
 
 ## When the checks run
 
-- **On every commit:** a git hook runs `pnpm check`: lint, typecheck, knip and the architecture rules. It installs on `pnpm install` (the `prepare` script).
-- **In CI, on every pull request:** lint, knip and the architecture rules, then typecheck, unit tests (including the styles test) and e2e, each as its own job.
+- **On every commit:** a git hook runs `pnpm check`: lint, format check, typecheck, knip and the architecture rules. It installs on `pnpm install` (the `prepare` script).
+- **In CI, on every pull request:** lint, format check, knip and the architecture rules, then typecheck, unit tests (including the styles test) and e2e, each as its own job.
 
 ## Considered
 
