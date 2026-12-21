@@ -7,6 +7,8 @@ const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)tex
 const PAGE = ":path((?!md(?:/|$)|(?:.*/)?(?:opengraph|twitter)-image)(?:.*/)?[^./]*)";
 
 const nextConfig: NextConfig = {
+	// oxlint lints the code (`pnpm lint`), not ESLint, so the build does not look for it. See docs/decisions/linting.md.
+	eslint: { ignoreDuringBuilds: true },
 	async rewrites() {
 		return {
 			beforeFiles: [

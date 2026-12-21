@@ -45,7 +45,7 @@ function BlockView({ block }: { block: Block }) {
 						{block.filename ? <span className="prose-code__lang">{block.lang}</span> : null}
 						<CopyButton code={block.code} label={`Copy the code from ${caption}`} />
 					</figcaption>
-					{/* tabIndex lets keyboard users scroll a long line sideways. */}
+					{/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- tabIndex lets keyboard users scroll a long line sideways. */}
 					<pre tabIndex={0} aria-label={`Code: ${caption}`}>
 						<code>{block.code}</code>
 					</pre>

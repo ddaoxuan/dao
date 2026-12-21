@@ -24,9 +24,9 @@ Each layer may import from the layers below it, never from one above or beside i
 
 - **Architecture:** `.dependency-cruiser.cjs` encodes the layers above (`pnpm check:arch`).
 - **Unused code:** `knip` fails on unused files, exports and dependencies (`pnpm knip`). A file used only by its own test counts as unused.
-- **Controls:** buttons and form controls come from `@ui-sdk/react`. ESLint forbids raw `<button>`, `<input>`, `<select>`, `<textarea>` and `<dialog>` in the showcase.
-- **Colours:** come from the CSS tokens. ESLint forbids colour literals in showcase code. Only the link-preview images (`_lib/og.tsx`, `opengraph-image.tsx`), which cannot read CSS, use hex.
-- **Static pages:** showcase pages read no query string. ESLint forbids `searchParams`, `useSearchParams` and `URLSearchParams` there, so every page builds as static.
+- **Controls:** buttons and form controls come from `@ui-sdk/react`. oxlint forbids raw `<button>`, `<input>`, `<select>`, `<textarea>` and `<dialog>` in the showcase.
+- **Colours:** come from the CSS tokens. oxlint forbids colour literals in showcase code. Only the link-preview images (`_lib/og.tsx`, `opengraph-image.tsx`), which cannot read CSS, use hex.
+- **Static pages:** showcase pages read no query string. oxlint forbids `searchParams`, `useSearchParams` and `URLSearchParams` there, so every page builds as static.
 - **Styles:** `app/prototypes/showcase/styles.test.ts` fails when a CSS custom property is defined and never read, read and never defined, or when a CSS class is styled but rendered by no component.
 
 ## When the checks run
