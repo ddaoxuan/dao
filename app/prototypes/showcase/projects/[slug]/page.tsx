@@ -23,7 +23,9 @@ import {
 	workDates,
 } from "../../_data/entries";
 import type { Shot } from "../../_data/types";
-import { BASE, absolute, href } from "../../_lib/site";
+import { entryLd } from "../../_lib/jsonld";
+import { pageMetadata } from "../../_lib/metadata";
+import { href } from "../../_lib/site";
 
 type Params = Promise<{ slug: string }>;
 
@@ -36,52 +38,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
 	const entry = entryBySlug((await params).slug);
 	if (!entry) return {};
-	const title = entryTitle(entry);
-	const url = `${BASE}${entryPath(entry)}`;
-	return {
-		title,
-		description: entry.summary,
-		alternates: { canonical: url },
-		openGraph: { title, description: entry.summary, url },
-	};
-}
-
-const AUTHOR = { "@type": "Person", name: "Dawid Dao Xuan", url: absolute("") };
-
-function jsonLd(entry: Entry) {
-	const url = absolute(entryPath(entry));
-	if (entry.kind === "project") {
-		return {
-			"@context": "https://schema.org",
-			"@type": "CreativeWork",
-			name: entryTitle(entry),
-			description: entry.summary,
-			...(entry.links[0] ? { url: entry.links[0].href } : {}),
-			mainEntityOfPage: url,
-			author: AUTHOR,
-		};
-	}
-	return {
-		"@context": "https://schema.org",
-		"@type": "WebPage",
-		name: entryTitle(entry),
-		description: entry.summary,
-		url,
-		...(entry.company ? { about: { "@type": "Organization", name: entry.company } } : {}),
-		author: AUTHOR,
-		...(entry.published?.length
-			? {
-					hasPart: entry.published.map((piece) => ({
-						"@type": "Article",
-						headline: piece.title,
-						url: piece.href,
-						datePublished: piece.date,
-						author: AUTHOR,
-						publisher: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-					})),
-				}
-			: {}),
-	};
+	return pageMetadata({ title: entryTitle(entry), description: entry.summary, path: entryPath(entry) });
 }
 
 function Frame({ shot, priority, phone }: { shot: Shot; priority?: boolean; phone?: boolean }) {
@@ -196,7 +153,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
 	return (
 		<Shell>
-			<JsonLd data={jsonLd(entry)} />
+			<JsonLd data={entryLd(entry)} />
 			<PageBar current="projects" />
 			<Article
 				back={{ label: "All projects", href: href("/projects") }}

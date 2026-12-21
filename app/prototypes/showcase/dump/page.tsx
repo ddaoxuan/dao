@@ -6,17 +6,14 @@ import { formatShortDate, readingLabel } from "../_article/format";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
 import { ExternalLink } from "lucide-react";
 
-import { DUMP, KIND_LABEL, feedOrder, readingMinutes } from "../_data/dump";
+import { KIND_LABEL, feedOrder, readingMinutes } from "../_data/dump";
 import type { DumpEntry } from "../_data/dump-types";
-import { BASE, absolute, href } from "../_lib/site";
+import { dumpLd } from "../_lib/jsonld";
+import { pageMetadata } from "../_lib/metadata";
+import { href } from "../_lib/site";
 import { DUMP_PAGE } from "../_data/pages";
 
-export const metadata: Metadata = {
-	title: "Dump",
-	description: "Short notes, things I learned, links and snippets on AI agents, software factories and Next.js e-commerce.",
-	alternates: { canonical: `${BASE}/dump` },
-	openGraph: { title: "Dump", url: `${BASE}/dump` },
-};
+export const metadata: Metadata = pageMetadata({ title: DUMP_PAGE.title, description: DUMP_PAGE.description, path: "/dump" });
 
 function Entry({ entry }: { entry: DumpEntry }) {
 	const permalink = href(`/dump/${entry.slug}`);
@@ -74,32 +71,9 @@ function Entry({ entry }: { entry: DumpEntry }) {
 }
 
 export default function DumpPage() {
-	const ld = {
-		"@context": "https://schema.org",
-		"@type": "CollectionPage",
-		name: "Dump",
-		url: absolute("/dump"),
-		hasPart: [
-			...DUMP.filter((entry) => entry.external).map((entry) => ({
-				"@type": "Article",
-				headline: entry.title,
-				description: entry.summary,
-				datePublished: entry.date,
-				url: entry.external?.href,
-				author: { "@type": "Person", name: "Dawid Dao Xuan", url: absolute("") },
-				publisher: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-			})),
-			...DUMP.filter((entry) => entry.permalink).map((entry) => ({
-				"@type": "BlogPosting",
-				headline: entry.title,
-				datePublished: entry.date,
-				url: absolute(`/dump/${entry.slug}`),
-			})),
-		],
-	};
 	return (
 		<Shell>
-			<JsonLd data={ld} />
+			<JsonLd data={dumpLd()} />
 			<PageBar current="dump" />
 			<main id="main">
 				<PageHead title={DUMP_PAGE.title} lead={DUMP_PAGE.lead} />

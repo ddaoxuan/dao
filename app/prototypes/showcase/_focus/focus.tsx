@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { type AccentShape, FocusFollower, FocusMark } from "./accent";
-import { FOCUS, WEB_TOPICS as WEB, type WebTopic } from "../_data/focus";
+import { FOCUS, FOCUS_LINKS, WEB_TOPICS as WEB, type WebTopic } from "../_data/focus";
 import { PROJECTS } from "../_data/projects";
 import { StarBadge } from "../_components/star-badge";
 import { href } from "../_lib/site";
@@ -58,8 +58,8 @@ export function Focus() {
 				<h2 id="agents-head">{FOCUS.agentsTitle}</h2>
 				<p className="focus__lead">{FOCUS.agentsLead}</p>
 				<p className="focus__actions">
-					<Button className="button" render={<Link href={href("/projects/vercel")} />}>
-						The work at Vercel
+					<Button className="button" render={<Link href={href(FOCUS_LINKS.agents[0].path)} />}>
+						{FOCUS_LINKS.agents[0].label}
 					</Button>
 				</p>
 			</Sec>
@@ -70,11 +70,11 @@ export function Focus() {
 				</h2>
 				<p className="focus__lead">{FOCUS.commerceLead}</p>
 				<p className="focus__actions">
-					<Button className="button" render={<Link href={href("/projects/virgin-experience-days")} />}>
-						The work at Virgin Experience Days
+					<Button className="button" render={<Link href={href(FOCUS_LINKS.commerce[0].path)} />}>
+						{FOCUS_LINKS.commerce[0].label}
 					</Button>
-					<Link className="textlink" href={href("/projects/enterprise-commerce")}>
-						enterprise-commerce
+					<Link className="textlink" href={href(FOCUS_LINKS.commerce[1].path)}>
+						{FOCUS_LINKS.commerce[1].label}
 					</Link>
 					{commerce?.stars ? <StarBadge stars={commerce.stars} /> : null}
 				</p>
