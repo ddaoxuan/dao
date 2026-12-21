@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { permalinkEntries } from "../_data/dump";
 import type { DumpEntry } from "../_data/dump-types";
 import { ENTRIES, entryBySlug, entryName } from "../_data/entries";
 import type { WorkEntry } from "../_data/types";
@@ -200,10 +201,13 @@ describe("llms.txt", () => {
 		expect(lines[0]).toBe("# Dawid Dao Xuan");
 		expect(lines[2]).toMatch(/^> Forward Deployed Engineer at Vercel\./);
 		expect(text.match(/^# /gm)).toHaveLength(1);
-		for (const section of ["## Pages", "## Work", "## Open source", "## Startup", "## Side projects", "## Published", "## Elsewhere", "## Optional"]) {
+		for (const section of ["## Pages", "## Work", "## Open source", "## Startup", "## Side projects", "## Published", "## Elsewhere"]) {
 			expect(text).toContain(`\n${section}\n`);
 		}
-		expect(text.trimEnd().split("\n## ").at(-1)?.startsWith("Optional")).toBe(true);
+		// Optional lists the dump's own notes, last, and only once there are any.
+		const notes = permalinkEntries().length > 0;
+		expect(text.includes("\n## Optional\n")).toBe(notes);
+		expect(text.trimEnd().split("\n## ").at(-1)?.startsWith(notes ? "Optional" : "Elsewhere")).toBe(true);
 		expectAbsoluteLinks(text);
 	});
 

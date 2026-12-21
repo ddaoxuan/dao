@@ -20,7 +20,6 @@ Responses carry no `Vary: Accept`. Next.js 15 sets `Vary` itself on app routes a
 ## Promoting the showcase
 1. Set `INDEXED = true`, drop the `/prototypes` `X-Robots-Tag` headers from `next.config.ts` (for the promoted route only, if other prototypes remain), and add `sitemap: "https://www.daoxuan.dev/sitemap.xml"` to `app/robots.ts`.
 2. Moving the showcase to the site root is a separate change. Move the route and set `BASE` to `""` in `_lib/site.ts`; `absolute()`, the canonical URLs, the JSON-LD `@id`s and the sitemap all follow it. Retire the old `app/page.tsx` and `app/favicon.ico`: the root favicon is still listed before the showcase's `icon.svg` on every page. Update `SHOWCASE` in `next.config.ts`.
-3. Replace or remove the sample notes in `_data/dump.ts` first. The sitemap and `llms.txt` list them, and the note pages carry `BlogPosting` data.
 
 ## Considered
 - We rejected `Disallow: /prototypes/` in `robots.txt` because it hides the noindex from crawlers.

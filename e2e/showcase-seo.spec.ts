@@ -8,11 +8,11 @@ const PAGES = [
 	["", "Dawid Dao Xuan · Forward Deployed Engineer at Vercel"],
 	["/projects", "Projects · Dawid Dao Xuan"],
 	["/projects/vercel", "Forward Deployed Engineer at Vercel · Dawid Dao Xuan"],
+	["/projects/virgin-experience-days", "Senior Developer at Virgin Experience Days · Dawid Dao Xuan"],
 	["/projects/enterprise-commerce", "Blazity/enterprise-commerce · Dawid Dao Xuan"],
 	["/projects/smaki-azji", "Smaki Azji · Dawid Dao Xuan"],
 	["/about", "About · Dawid Dao Xuan"],
 	["/dump", "Dump · Dawid Dao Xuan"],
-	["/dump/what-a-software-factory-is", "What a software factory is · Dawid Dao Xuan"],
 ] as const;
 
 const meta = (page: Page, attr: "name" | "property", key: string) => page.locator(`head meta[${attr}="${key}"]`).first().getAttribute("content");
@@ -124,7 +124,7 @@ test.describe("Markdown for agents", () => {
 			["/index.md", "# Dawid Dao Xuan"],
 			["/projects.md", "# Projects"],
 			["/projects/vercel.md", "# Forward Deployed Engineer at Vercel"],
-			["/dump/what-a-software-factory-is.md", "# What a software factory is"],
+			["/projects/virgin-experience-days.md", "# Senior Developer at Virgin Experience Days"],
 		] as const) {
 			const res = await request.get(`${ROUTE}${path}`);
 			expect(res.status(), path).toBe(200);
