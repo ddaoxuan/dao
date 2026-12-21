@@ -19,6 +19,7 @@ Each layer may import from the layers below it, never from one above or beside i
 - **The showcase stands alone.** It imports nothing from the rest of `app/`, and nothing there imports it, so promoting it is a move, not a merge.
 - **Shipped code imports no devDependency.**
 - **No import cycles.**
+- **One route imports another.** `projects/[slug]/opengraph-image/card/route.ts` prerenders the cards that `opengraph-image.tsx` declares and draws, at the URL it declares. Next.js 16 replaces that file's `generateStaticParams` with its own because the file exports `generateImageMetadata`, so it prerenders no slug ([vercel/next.js#100899](https://github.com/vercel/next.js/pull/100899)). Delete the card route when Next.js fixes this.
 
 ## Rules the tools hold
 
@@ -37,6 +38,9 @@ Each layer may import from the layers below it, never from one above or beside i
 
 ## Considered
 
+- We rejected rendering the project cards on demand because the build then ships without them, and a slug with no card gets an empty 404 instead of the 404 page.
+- We rejected dropping `generateImageMetadata` because each card would lose its own alt text and its URL would change.
+- We rejected moving the card pictures out of the route file because they draw from two features, and no layer below the routes may import a feature.
 - We rejected running unit tests, the build or e2e in a git hook because they are slow; CI runs them on every pull request.
 - We rejected a pre-push hook because the pre-commit checks and CI cover it.
 - We rejected banned-word and Markdown-twin tests over the copy because whether a sentence is wrong is a judgement, not a check a tool can make reliably.

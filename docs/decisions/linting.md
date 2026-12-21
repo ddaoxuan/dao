@@ -1,6 +1,6 @@
 # Linting and formatting
 
-oxlint lints the code and oxfmt formats it. `pnpm lint` runs oxlint and `pnpm format:check` runs oxfmt in check mode; both run in `pnpm check` on every commit and in the CI lint job. `pnpm format` rewrites the files. ESLint is not installed, and `next.config.ts` sets `eslint.ignoreDuringBuilds` so `next build` doesn't look for it.
+oxlint lints the code and oxfmt formats it. `pnpm lint` runs oxlint and `pnpm format:check` runs oxfmt in check mode; both run in `pnpm check` on every commit and in the CI lint job. `pnpm format` rewrites the files. ESLint is not installed, and `next build` runs no linter.
 
 ## Lint rules
 
@@ -27,7 +27,7 @@ oxfmt skips CSS and `_hero/face.json`. The CSS is written as one-line rules on p
 
 ## Considered
 
-- We rejected `next lint` because Next.js deprecated it and removes it in Next 16.
+- We rejected `next lint` because Next.js removed it in Next 16.
 - We rejected keeping ESLint alongside oxlint for the `no-restricted-syntax` rules because the JS plugin covers them with one linter.
 - We rejected a separate check script for the showcase rules because the JS plugin reports them through `pnpm lint`, with file and line, like every other rule.
 - We rejected formatting CSS because it would undo the one-line rules. stylelint, deferred in `architecture.md`, would be the place for CSS rules.

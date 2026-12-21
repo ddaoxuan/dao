@@ -33,7 +33,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" className="overflow-x-clip">
+		<html lang="en" className="overflow-x-clip" data-scroll-behavior="smooth">
 			<body className={`${GeistSans.className} overflow-x-clip antialiased`}>
 				<div className="absolute inset-x-0 top-0 z-[-2] h-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
 				{children}

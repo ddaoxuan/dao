@@ -15,7 +15,7 @@ Two things sit outside `INDEXED`, because the architecture rules keep the rest o
 
 `sitemapEntries()` in the showcase's `_lib/sitemap.ts` holds the full list, tested while the served sitemap is empty. It never lists the Markdown twins. A twin's `Link: <page>; rel="canonical"` header folds it into its page.
 
-Responses carry no `Vary: Accept`. Next.js 15 sets `Vary` itself on app routes and drops a value from `next.config`, both under `next start` and on Vercel. Vercel's CDN applies the `Accept: text/markdown` rewrite before its cache, so it keeps HTML and Markdown apart. A shared cache in front of Vercel could still mix them.
+Responses carry no `Vary: Accept`, and `next.config` sets none. Next.js 16.5.3 sets `Vary` itself on pages and drops a value from `next.config`. Route handlers, such as the Markdown twins and `llms.txt`, keep the value. Both were measured under `next start`. Vercel was last checked on Next.js 15, on a preview deployment, and it dropped the value too. Nothing on Vercel has been re-checked on Next.js 16. We rely on Vercel's CDN applying the `Accept: text/markdown` rewrite before its cache, which keeps HTML and Markdown apart. No check of that is recorded. A shared cache in front of Vercel could still mix HTML and Markdown.
 
 ## Promoting the showcase
 

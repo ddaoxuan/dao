@@ -41,14 +41,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 	return pageMetadata({ title: entryTitle(entry), description: entry.summary, path: entryPath(entry) });
 }
 
-function Frame({ shot, priority, phone }: { shot: Shot; priority?: boolean; phone?: boolean }) {
+function Frame({ shot, preload, phone }: { shot: Shot; preload?: boolean; phone?: boolean }) {
 	return (
 		<div className={phone ? "article-frame article-frame--phone" : "article-frame"}>
 			<Image
 				src={shot.src}
 				alt={shot.alt}
 				sizes={phone ? "(max-width: 40rem) 60vw, 300px" : "(max-width: 64rem) 100vw, 1024px"}
-				priority={priority}
+				preload={preload}
 				placeholder="blur"
 			/>
 		</div>
@@ -59,10 +59,10 @@ function Figure({ entry }: { entry: Entry }) {
 	const lead = entry.shots.find((shot) => shot.kind === "desktop");
 	const mobile = entry.shots.find((shot) => shot.kind === "mobile");
 	if (!lead) return null;
-	if (!mobile) return <Frame shot={lead} priority />;
+	if (!mobile) return <Frame shot={lead} preload />;
 	return (
 		<div className="article-figure-pair">
-			<Frame shot={lead} priority />
+			<Frame shot={lead} preload />
 			<Frame shot={mobile} phone />
 		</div>
 	);
