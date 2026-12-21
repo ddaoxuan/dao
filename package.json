@@ -15,7 +15,7 @@
 		"test:e2e": "playwright test",
 		"knip": "knip --no-progress",
 		"check:arch": "depcruise app --config .dependency-cruiser.cjs",
-		"check": "oxlint && tsc --noEmit && knip --no-progress && depcruise app --config .dependency-cruiser.cjs",
+		"check": "oxlint && oxfmt --check && tsc --noEmit && knip --no-progress && depcruise app --config .dependency-cruiser.cjs",
 		"prepare": "simple-git-hooks || true"
 	},
 	"dependencies": {
