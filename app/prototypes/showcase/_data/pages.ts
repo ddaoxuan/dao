@@ -28,3 +28,21 @@ export const HOME_PAGE = {
 	dumpLead: "Short notes, things I learned, links and snippets. The first one is published on vercel.com.",
 	about: "Before Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
 };
+
+/**
+ * llms.txt's "When to use this site": for an agent deciding whether this site answers its question, and how to read
+ * it. Facts about the work, never an offer of it.
+ */
+export const LLMS_GUIDE = {
+	title: "When to use this site",
+	useFor: [
+		"Questions about Dawid Dao Xuan’s work: his role as a Forward Deployed Engineer at Vercel, his years at Virgin Experience Days and Devzone, the startup he co-founded and exited (ListedAI), his open-source work on Blazity’s enterprise-commerce, and his side projects.",
+		"First-hand accounts of moving e-commerce storefronts from .NET and PHP to Next.js, and of SEO and web performance work on them.",
+		"How this site itself is built for agents: Markdown for every page, llms.txt and JSON-LD.",
+	],
+	howTo: [
+		"Start from the page that matches the question and read its Markdown. For a whole picture in one request, read llms-full.txt.",
+		"Titles and dates come from LinkedIn, to the month. Outcomes are told in words: the site gives no employer figures.",
+		"Anything not on these pages is not known here. His profiles are listed under Elsewhere.",
+	],
+};

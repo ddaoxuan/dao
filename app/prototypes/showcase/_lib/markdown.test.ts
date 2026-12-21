@@ -202,7 +202,7 @@ describe("llms.txt", () => {
 		expect(lines[0]).toBe("# Dawid Dao Xuan");
 		expect(lines[2]).toMatch(/^> Forward Deployed Engineer at Vercel\./);
 		expect(text.match(/^# /gm)).toHaveLength(1);
-		for (const section of ["## Pages", "## Work", "## Open source", "## Startup", "## Side projects", "## Published", "## Elsewhere"]) {
+		for (const section of ["## When to use this site", "## Pages", "## Work", "## Open source", "## Startup", "## Side projects", "## Published", "## Elsewhere"]) {
 			expect(text).toContain(`\n${section}\n`);
 		}
 		// Optional lists the dump's own notes, last, and only once there are any.
@@ -249,6 +249,16 @@ describe("twins match their pages", () => {
 		expect(home).toContain(`[The work at Vercel](${SITE_URL}${BASE}/projects/vercel)`);
 		expect(home).toContain(`[The work at Virgin Experience Days](${SITE_URL}${BASE}/projects/virgin-experience-days)`);
 		expect(home).toContain(`[enterprise-commerce](${SITE_URL}${BASE}/projects/enterprise-commerce)`);
+	});
+});
+
+describe("llms.txt guidance", () => {
+	it("says when to use the site before it lists the pages, and offers nothing", () => {
+		const text = llmsTxt();
+		expect(text.indexOf("## When to use this site")).toBeLessThan(text.indexOf("## Pages"));
+		expect(text).toContain("Use it for:");
+		expect(text).toContain("How to read it:");
+		expect(text).not.toMatch(/hire|available for|contact me|services/i);
 	});
 });
 

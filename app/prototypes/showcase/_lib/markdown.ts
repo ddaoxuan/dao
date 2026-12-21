@@ -17,7 +17,7 @@ import {
 	workDates,
 } from "../_data/entries";
 import { FOCUS, FOCUS_LINKS, WEB_TOPICS } from "../_data/focus";
-import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, PROJECTS_PAGE } from "../_data/pages";
+import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, LLMS_GUIDE, PROJECTS_PAGE } from "../_data/pages";
 import { PROFILE, SOCIAL } from "../_data/profile";
 import { HOME_BUILT, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import type { ProjectEntry, WorkEntry } from "../_data/types";
@@ -274,6 +274,11 @@ export function llmsTxt(): string {
 		`# ${PROFILE.name}`,
 		`> ${PROFILE.lead} ${PROFILE.tagline}`,
 		`Every page on this site is also served as Markdown: send \`Accept: text/markdown\` to the page's URL, or fetch it under ${absolute("/md")}. The links below go straight to the Markdown; each names its page as canonical. All of it in one file: ${absolute("/llms-full.txt")}`,
+		`## ${LLMS_GUIDE.title}`,
+		"Use it for:",
+		list(LLMS_GUIDE.useFor),
+		"How to read it:",
+		list(LLMS_GUIDE.howTo),
 		"## Pages",
 		list([
 			`[Home](${twin("")}): ${PROFILE.tagline}`,
