@@ -41,10 +41,11 @@ test.describe("metadata on every page", () => {
 			expect(await meta(page, "property", "og:description")).toBe(await meta(page, "name", "description"));
 			expect(await meta(page, "property", "og:image")).toMatch(new RegExp(`^${SITE}${ROUTE}${path}/opengraph-image`));
 			expect(await meta(page, "property", "og:image:width")).toBe("1200");
-			expect(await meta(page, "property", "og:image:height")).toBe("630");
+			expect(await meta(page, "property", "og:image:height")).toBe("1200");
 			expect((await meta(page, "property", "og:image:alt"))?.length).toBeGreaterThan(5);
 
-			expect(await meta(page, "name", "twitter:card")).toBe("summary_large_image");
+			// The small card: a square picture beside the title, which the platform prints.
+			expect(await meta(page, "name", "twitter:card")).toBe("summary");
 			expect(await meta(page, "name", "twitter:site")).toBe("@dawiddaoxuan");
 			expect(await meta(page, "name", "twitter:creator")).toBe("@dawiddaoxuan");
 			expect(await meta(page, "name", "twitter:title")).toBe(await meta(page, "property", "og:title"));
@@ -54,15 +55,15 @@ test.describe("metadata on every page", () => {
 			await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute("href", new RegExp(`^${ROUTE}/apple-icon.png`));
 		});
 
-		test(`${path || "/"}: its card is a 1200 × 630 PNG`, async ({ page, request }) => {
+		test(`${path || "/"}: its card is a 1200 × 1200 PNG`, async ({ page, request }) => {
 			await page.goto(`${ROUTE}${path}`);
 			const image = new URL((await meta(page, "property", "og:image")) ?? "");
 			const res = await request.get(`${image.pathname}${image.search}`);
 			expect(res.status()).toBe(200);
 			expect(res.headers()["content-type"]).toBe("image/png");
 			const body = await res.body();
-			expect(pngSize(body)).toEqual({ width: 1200, height: 630 });
-			// X's limit for summary_large_image.
+			expect(pngSize(body)).toEqual({ width: 1200, height: 1200 });
+			// X's limit for a card image.
 			expect(body.length).toBeLessThan(5 * 1024 * 1024);
 		});
 

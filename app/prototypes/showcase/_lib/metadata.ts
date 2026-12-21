@@ -57,6 +57,6 @@ export function pageMetadata({ title, description, path, absoluteTitle, type = "
 		description,
 		alternates: { canonical: url, types: { "text/markdown": markdownHref(path) } },
 		openGraph,
-		twitter: { card: "summary_large_image", site: X_HANDLE, creator: X_HANDLE, title, description },
+		twitter: { card: "summary", site: X_HANDLE, creator: X_HANDLE, title, description },
 	};
 }

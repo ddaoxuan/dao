@@ -4,27 +4,12 @@ import { Button } from "@ui-sdk/react/button";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { mulberry32 } from "../_lib/dots";
-import { type Stage, bytes, dot, reducedMotion, runStage } from "./stage";
+import { unpack } from "./kayak";
+import { type Stage, dot, reducedMotion, runStage } from "./stage";
 
 /** The kayak was stippled from the demo's product photo, 1200 by 680. */
 const PHOTO = { w: 1200, h: 680 };
 const POUR = 1.7;
-
-type Kayak = { n: number; x: Float32Array; y: Float32Array; tone: Float32Array; hull: Uint8Array };
-
-function unpack(base64: string): Kayak {
-	const raw = bytes(base64);
-	const n = raw.length / 4;
-	const kayak = { n, x: new Float32Array(n), y: new Float32Array(n), tone: new Float32Array(n), hull: new Uint8Array(n) };
-	for (let i = 0; i < n; i++) {
-		const [a, b, c, d] = raw.subarray(i * 4, i * 4 + 4);
-		kayak.x[i] = ((a << 4) | (b >> 4)) / 4095;
-		kayak.y[i] = (((b & 15) << 8) | c) / 4095;
-		kayak.tone[i] = (d & 15) / 15;
-		kayak.hull[i] = d >> 4;
-	}
-	return kayak;
-}
 
 /** The bag's outline and its filling, in a box 1 wide and 1.12 tall; the filling is sorted from the bottom up. */
 function bagShape() {
