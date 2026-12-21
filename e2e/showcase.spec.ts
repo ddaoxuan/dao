@@ -414,8 +414,8 @@ test.describe("showcase pages", () => {
 		// The heading only: no line under it.
 		await expect(graveyard.locator("p")).toHaveCount(0);
 		// Names only: no links, no pages of their own.
-		await expect(graveyard.locator(".graveyard li").first()).toHaveText("sfgrok");
-		expect(await graveyard.locator(".graveyard li").count()).toBeGreaterThan(5);
+		await expect(graveyard.locator(".graveyard li").first()).toHaveText("alcepto");
+		await expect(graveyard.locator(".graveyard li")).toHaveCount(5);
 		await expect(graveyard.locator("a")).toHaveCount(0);
 		const heads = await page.locator(".list-group__title").allTextContents();
 		expect(heads.at(-1)).toBe("Graveyard");
