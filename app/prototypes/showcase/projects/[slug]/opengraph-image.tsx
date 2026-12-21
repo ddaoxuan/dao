@@ -1,6 +1,5 @@
 import { focusMarks } from "../../_focus/preview";
 import { kayakMarks, landMarks, listedMarks, wokMarks } from "../../_built/preview";
-import { ENTRIES } from "../../_data/entries";
 import { type Grid, blocks, globe, halftone } from "../../_lib/card-grid";
 import { OG_SIZE, OG_TYPE, previewImage } from "../../_lib/og";
 
@@ -45,15 +44,11 @@ const FALLBACK = { alt: "Building blocks in dots: three cubes and one on top in 
 /** The image's id; Next puts it in the image's URL (…/opengraph-image/card). */
 const ID = "card";
 
-export function generateStaticParams() {
-	return ENTRIES.map((entry) => ({ slug: entry.slug, __metadata_id__: ID }));
-}
-
 /** One image per page, so each gets its own alt text. */
 export function generateImageMetadata({ params }: { params: { slug: string } }) {
 	return [{ id: ID, alt: (PICTURES[params.slug] ?? FALLBACK).alt, size: OG_SIZE, contentType: OG_TYPE }];
 }
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
 	return previewImage((PICTURES[(await params).slug] ?? FALLBACK).grid());
 }

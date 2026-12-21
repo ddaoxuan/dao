@@ -7,8 +7,8 @@ const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)tex
 const PAGE = ":path((?!md(?:/|$)|(?:.*/)?(?:opengraph|twitter)-image)(?:.*/)?[^./]*)";
 
 const nextConfig: NextConfig = {
-	// oxlint lints the code (`pnpm lint`), not ESLint, so the build does not look for it. See docs/decisions/linting.md.
-	eslint: { ignoreDuringBuilds: true },
+	agentRules: false,
+	experimental: { agentUpgrade: false },
 	async rewrites() {
 		return {
 			beforeFiles: [
@@ -27,9 +27,6 @@ const nextConfig: NextConfig = {
 		// Prototypes stay out of search until one is promoted. The header covers what a meta tag can't:
 		// the Markdown twins, llms.txt and the card images. No robots.txt Disallow, or crawlers never see it.
 		const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
-		// The HTML names its Markdown twin. A negotiated response is the twin itself, which names the page as canonical.
-		// No Vary: Accept here: Next.js 15 sets Vary itself on app routes and drops ours, locally and on Vercel. Vercel's
-		// CDN evaluates the Accept rewrite before its cache, so it never serves one form for the other.
 		const alternate = (path: string) => ({
 			missing: wantsMarkdown,
 			headers: [{ key: "Link", value: `<${path}>; rel="alternate"; type="text/markdown"` }],

@@ -47,7 +47,7 @@ export default function AboutPage() {
 						</div>
 					</PageHead>
 					<figure className="about-page__portrait">
-						<Image src={portrait} alt="Dawid Dao Xuan in a black roll-neck, in profile." sizes="240px" priority />
+						<Image src={portrait} alt="Dawid Dao Xuan in a black roll-neck, in profile." sizes="240px" preload />
 					</figure>
 				</div>
 

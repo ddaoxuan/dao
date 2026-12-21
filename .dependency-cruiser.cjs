@@ -5,6 +5,8 @@ const S = "^app/prototypes/showcase/";
 const FEATURES = "(_hero|_focus|_built|_article)";
 /** Route files: everything in the showcase outside an underscore folder, except its stylesheets. */
 const ROUTES = `${S}(?!_)[^]*\\.(ts|tsx)$`;
+const CARD_IMAGE = `${S}projects/\\[slug\\]/opengraph-image\\.tsx$`;
+const CARD_ROUTE = `${S}projects/\\[slug\\]/opengraph-image/card/route\\.ts$`;
 
 /** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
@@ -64,9 +66,17 @@ module.exports = {
 		{
 			name: "routes-are-leaves",
 			severity: "error",
-			comment: "Routes compose everything else; nothing imports a route file.",
-			from: { path: S },
+			comment:
+				"Routes compose everything else, and nothing imports a route file. The one exception lets the card route import its image file (see docs/decisions/architecture.md).",
+			from: { path: S, pathNot: CARD_ROUTE },
 			to: { path: ROUTES },
+		},
+		{
+			name: "card-route-imports-only-its-image",
+			severity: "error",
+			comment: "The card route may import its image file and no other route file.",
+			from: { path: CARD_ROUTE },
+			to: { path: ROUTES, pathNot: CARD_IMAGE },
 		},
 		{
 			name: "no-dev-deps-in-the-site",

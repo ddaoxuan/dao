@@ -15,7 +15,7 @@ describe("next.config content negotiation", () => {
 	it("rewrites Accept: text/markdown and the .md suffix to the twins", async () => {
 		const rewrites = await config.rewrites?.();
 		if (!rewrites || Array.isArray(rewrites)) throw new Error("expected phased rewrites");
-		expect(rewrites.beforeFiles.map((rule) => rule.destination)).toEqual([`${SHOWCASE}/md`, `${SHOWCASE}/md/:path`]);
+		expect(rewrites.beforeFiles?.map((rule) => rule.destination)).toEqual([`${SHOWCASE}/md`, `${SHOWCASE}/md/:path`]);
 		expect(rewrites.afterFiles).toContainEqual({ source: `${SHOWCASE}/index.md`, destination: `${SHOWCASE}/md` });
 	});
 });
