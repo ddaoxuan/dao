@@ -17,8 +17,7 @@ export function generateStaticParams() {
 export async function GET(_request: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
 	const { slug = [] } = await params;
 	const body = markdownFor(slug);
-	// Vary: Accept, since the same page URL serves HTML or this Markdown by the Accept header.
-	const headers = { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept" };
+	const headers = { "Content-Type": "text/markdown; charset=utf-8" };
 	if (body === null) {
 		return new Response(notFoundMarkdown(slug), { status: 404, headers: { ...headers, "X-Robots-Tag": "noindex, nofollow" } });
 	}
