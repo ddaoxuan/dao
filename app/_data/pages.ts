@@ -26,8 +26,7 @@ export const HOME_PAGE = {
 	builtTitle: "Things I’ve built",
 	builtLead: "An open-source storefront I helped build, a startup I co-founded and exited, and a restaurant’s website.",
 	dumpTitle: "From the dump",
-	dumpLead:
-		"What I work out building on Vercel and Next.js. The first, Speed Insights behind a reverse proxy, is on vercel.com.",
+	dumpLead: "Thoughts and writing, unstructured. The first piece is on vercel.com.",
 	about:
 		"Before Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
 };
