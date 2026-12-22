@@ -9,8 +9,8 @@ export const DUMP_PAGE = {
 	title: "Dump",
 	/** For search results and link previews; the lead below is the page's own intro. */
 	description:
-		"Short notes, things I learned, links and snippets. The first, on running Vercel Speed Insights behind a reverse proxy, is published on vercel.com.",
-	lead: "Short notes, things I learned, links and snippets. Not essays. The first one is published on vercel.com.",
+		"Notes from building on Vercel and Next.js: the fix, the config and why it works. The first, on running Vercel Speed Insights behind a reverse proxy, is published on vercel.com.",
+	lead: "What I work out building on Vercel and Next.js: the fix, the config and why it works. The first, Speed Insights behind a reverse proxy, is on vercel.com.",
 };
 
 export const ABOUT_PAGE = {
@@ -26,7 +26,8 @@ export const HOME_PAGE = {
 	builtTitle: "Things I’ve built",
 	builtLead: "An open-source storefront I helped build, a startup I co-founded and exited, and a restaurant’s website.",
 	dumpTitle: "From the dump",
-	dumpLead: "Short notes, things I learned, links and snippets. The first one is published on vercel.com.",
+	dumpLead:
+		"What I work out building on Vercel and Next.js. The first, Speed Insights behind a reverse proxy, is on vercel.com.",
 	about:
 		"Before Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
 };

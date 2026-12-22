@@ -55,7 +55,7 @@ test.describe("home", () => {
 		]);
 		await expect(page.getByRole("heading", { level: 2, name: "From the dump" })).toBeVisible();
 		await expect(page.locator("#dump .latest__head p")).not.toContainText(/sample/i);
-		await expect(page.locator("#dump .latest__head p")).toContainText("The first one is published on vercel.com.");
+		await expect(page.locator("#dump .latest__head p")).toContainText("The first, Speed Insights behind a reverse proxy, is on vercel.com.");
 		await expect(page.locator("#dump li")).toHaveCount(1);
 		await expect(page.locator("#dump li a")).toHaveAttribute(
 			"href",
@@ -508,7 +508,7 @@ test.describe("pages", () => {
 		await page.goto("/dump");
 		const lead = page.locator(".pagehead__lead");
 		await expect(lead).toHaveText(
-			"Short notes, things I learned, links and snippets. Not essays. The first one is published on vercel.com.",
+			"What I work out building on Vercel and Next.js: the fix, the config and why it works. The first, Speed Insights behind a reverse proxy, is on vercel.com.",
 		);
 		await expect(lead).not.toContainText(/sample/i);
 		const items = page.locator(".feed-item");

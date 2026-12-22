@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { Mark } from "../_components/mark";
 import { JsonLd, PageBar, PageHead, Shell } from "../_components/shell";
-import { type Entry, employer, entryName, entryPath, entryWhen, hasPage } from "../_data/entries";
+import { type Entry, employer, entryName, entryPath, entryWhen, hasPage, workTenure } from "../_data/entries";
 import { GRAVEYARD } from "../_data/graveyard";
 import { OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/projects";
 import { StarBadge } from "../_components/star-badge";
@@ -27,7 +27,12 @@ function Row({ entry, when, featured }: { entry: Entry; when: boolean; featured?
 		.join(" ");
 	const body = (
 		<>
-			{when ? <span className="list-row__when">{entryWhen(entry)}</span> : null}
+			{when ? (
+				<span className="list-row__when">
+					<span>{entryWhen(entry)}</span>
+					{entry.kind === "work" ? <span>{workTenure(entry)}</span> : null}
+				</span>
+			) : null}
 			<Mark slug={entry.slug} />
 			<span className="list-row__main">
 				<span className="list-row__title">
