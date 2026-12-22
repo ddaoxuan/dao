@@ -27,13 +27,6 @@ export function Shell({ children }: { children: ReactNode }) {
 					<a className="footer__top" href="#top">
 						Back to the top
 					</a>
-					<p className="footer__agents">
-						For AI agents:{" "}
-						{/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- /llms.txt is a route handler, not a page */}
-						<a className="footer__llms" href="/llms.txt">
-							/llms.txt
-						</a>
-					</p>
 				</div>
 			</footer>
 			<Toasts />
