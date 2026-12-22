@@ -43,6 +43,6 @@ Each layer may import from the layers below it, never from one above or beside i
 - We rejected moving the card pictures out of the route file because they draw from two features, and no layer below the routes may import a feature.
 - We rejected running unit tests, the build or e2e in a git hook because they are slow; CI runs them on every pull request.
 - We rejected a pre-push hook because the pre-commit checks and CI cover it.
-- We rejected banned-word and Markdown-twin tests over the copy because whether a sentence is wrong is a judgement, not a check a tool can make reliably.
+- We rejected judging copy quality by test, because whether a sentence is wrong is a judgement, not a check a tool can make reliably. The exception is a scan for fixed offering patterns and private details, described in `testing.md`.
 - We deferred a test that every path named in `DESIGN.md` exists.
 - We deferred stylelint. It would hold the CSS to the tokens (colours, sizes, radii, timings); today `styles.test.ts` and review cover that.
