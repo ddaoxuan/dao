@@ -55,7 +55,9 @@ test.describe("home", () => {
 		]);
 		await expect(page.getByRole("heading", { level: 2, name: "From the dump" })).toBeVisible();
 		await expect(page.locator("#dump .latest__head p")).not.toContainText(/sample/i);
-		await expect(page.locator("#dump .latest__head p")).toContainText("The first, Speed Insights behind a reverse proxy, is on vercel.com.");
+		await expect(page.locator("#dump .latest__head p")).toContainText(
+			"The first, Speed Insights behind a reverse proxy, is on vercel.com.",
+		);
 		await expect(page.locator("#dump li")).toHaveCount(1);
 		await expect(page.locator("#dump li a")).toHaveAttribute(
 			"href",
