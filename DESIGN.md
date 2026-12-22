@@ -48,7 +48,7 @@ All paths are under `app/`.
 
 ## Particles
 
-**Dots** are the only ornament. Gradients, glows, illustrations, emoji and decorative icons all give way to dots drawn on a canvas.
+**Dots** are the only ornament. Gradients, glows, illustrations, emoji and decorative icons all give way to dots drawn on a canvas. The one exception is a company's real logo, kept whole: in its mark slot, and in its role's link preview.
 
 - **Ink first, ochre as accent.** Most dots take the surface's ink colours. A few, roughly one in twenty to one in seven, take the accent: about 5% in the face, 6% in the stipple, 3 of 20 in the favicon. On dark surfaces the accent is `--color-signal`; on paper it is `--color-accent`.
 - **Ochre means "this one".** Beyond the sprinkle, ochre marks the item that matters: the picked category, the bag filling, the current page, the hovered link. In a miniature, the subject itself may be ochre (the kayak, the noodles), because it is the one thing that piece is about. Give ochre that same meaning anywhere new.
@@ -65,9 +65,10 @@ A shared link shows one square picture in dots on the field, with no text. The p
 
 - **Small cards.** Pages ask for X's small card (`twitter:card` summary). X, Slack and Discord show the square at about 120 pixels beside the title. Platforms that always show a large image (iMessage, LinkedIn, Facebook) show the same square, or a wide crop of its middle, so each picture sits centred with room around it.
 - **A coarse grid.** At 120 pixels the site's fine particles vanish. Each picture is re-drawn on a grid of about 30 to 44 cells, one dot per cell, sized by how much of the picture falls in it (`halftone()` in `_lib/card-grid.ts`). The grid dots stand for coverage, not for items, so a preview never counts anything.
-- **The page's own picture.** Home and /about show the hero's face. A project shows its miniature from "Things I've built"; a role shows the focus shape of its work (the factory for Vercel, the gauge for Virgin Experience Days, the bag for Devzone). With no picture on the page, it gets a plain one of what it is: building blocks for /projects, a note for the dump, a globe for places-visited.
+- **The page's own picture.** Home and /about show the hero's face. A project shows its miniature from "Things I've built". With no picture on the page, it gets a plain one of what it is: building blocks for /projects, a note for the dump, a globe for places-visited.
+- **A role shows the pager prompt:** `$`, the company, then the cursor, in one frame and at one scale for every role, so the roles read as a set. The company is its real logo, unmodified, in the light variant the company publishes for dark grounds (Vercel's symbol, Virgin Experience Days' white badge), laid over the dots. A company with no logo gets its monogram in dots (DZ for Devzone). The cursor is the ochre touch.
 - **Ochre as on the site.** One touch per picture: the newest block, a phrase in the note, the subject of a miniature.
-- **Where they live.** The pictures that need a feature's data come from that feature (`_hero/preview.ts`, `_focus/preview.ts`, `_built/preview.ts`); the drawn ones and the grid from `_lib/card-grid.ts`; the image itself from `previewImage()` in `_lib/og.tsx`, 1200 × 1200 PNG. Each `opengraph-image.tsx` picks its picture.
+- **Where they live.** The pictures that need a feature's data come from that feature (`_hero/preview.ts`, `_built/preview.ts`); the drawn ones, the prompt and the grid from `_lib/card-grid.ts`; the image itself from `previewImage()` in `_lib/og.tsx`, 1200 × 1200 PNG, and a role's from `promptImage()`, which also holds the logos. Each `opengraph-image.tsx` picks its picture.
 
 ## Motion
 

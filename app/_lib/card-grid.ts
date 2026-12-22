@@ -33,8 +33,13 @@ function bounds(marks: Mark[], pad: number) {
  * grows with that coverage (scaled so the fullest tenth of cells is full, times `gain`) and takes the tone that
  * dominates it. Ochre wins from 28%, since on the site it is the accent a few dots carry.
  */
-export function halftone(marks: Mark[], cols: number, gain = 1, pad = 0.04): Grid {
-	const box = bounds(marks, pad);
+export function halftone(
+	marks: Mark[],
+	cols: number,
+	gain = 1,
+	pad = 0.04,
+	box: { x: number; y: number; side: number } = bounds(marks, pad),
+): Grid {
 	const pitch = box.side / cols;
 	const sums = Array.from({ length: cols }, () => Array.from({ length: cols }, () => ({ name: 0, ink: 0, signal: 0 })));
 	for (const mark of marks) {
@@ -185,4 +190,127 @@ export function globe(N = 30): Grid {
 		for (let dy = -1; dy <= 1; dy++) grid[pin.y + dy][pin.x + dx] = { tone: "signal", size: 1 };
 	for (let dy = 2; dy <= 4; dy++) grid[pin.y + dy][pin.x] = { tone: "signal", size: 0.5 };
 	return grid;
+}
+
+/*
+ * A role's preview: the pager prompt, `$ <mark> ▌`. The prompt is quiet, the cursor is the one ochre touch, and the
+ * mark between them is the company's real logo, kept whole and laid over the dots by `_lib/og.tsx`, or, for a company
+ * with no logo, its monogram in dots. Every role shares the frame and its scale, so the three read as one set.
+ */
+
+type Point = [number, number];
+/** A glyph in cap-height units (cap height 1, y down): strokes of width STROKE, and filled polygons. */
+type Glyph = { w: number; strokes?: Point[][]; fills?: Point[][] };
+const STROKE = 0.2;
+
+const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number, steps = 24): Point[] =>
+	Array.from({ length: steps + 1 }, (_, i) => {
+		const angle = ((from + ((to - from) * i) / steps) * Math.PI) / 180;
+		return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)];
+	});
+
+const GLYPHS: Record<string, Glyph> = {
+	$: {
+		w: 0.6,
+		strokes: [
+			[...arc(0.3, 0.28, 0.28, 0.23, -20, -270), ...arc(0.3, 0.73, 0.28, 0.24, -90, 160)],
+			[
+				[0.3, -0.12],
+				[0.3, 1.12],
+			],
+		],
+	},
+	"▌": {
+		w: 0.5,
+		fills: [
+			[
+				[0, -0.1],
+				[0.5, -0.1],
+				[0.5, 1.1],
+				[0, 1.1],
+			],
+		],
+	},
+	D: {
+		w: 0.66,
+		strokes: [
+			[
+				[0, 0],
+				[0, 1],
+			],
+			[[0, 0], [0.24, 0], ...arc(0.24, 0.5, 0.42, 0.5, -90, 90), [0, 1]],
+		],
+	},
+	Z: {
+		w: 0.62,
+		strokes: [
+			[
+				[0, 0],
+				[0.62, 0],
+				[0, 1],
+				[0.62, 1],
+			],
+		],
+	},
+};
+
+function nearSegment(px: number, py: number, [ax, ay]: Point, [bx, by]: Point): boolean {
+	const [dx, dy] = [bx - ax, by - ay];
+	const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
+	return Math.hypot(px - (ax + t * dx), py - (ay + t * dy)) <= STROKE / 2;
+}
+
+function inGlyph(glyph: Glyph, x: number, y: number): boolean {
+	const strokes = glyph.strokes ?? [];
+	return (
+		strokes.some((line) => line.slice(1).some((end, i) => nearSegment(x, y, line[i], end))) ||
+		(glyph.fills ?? []).some((poly) => inside(x, y, poly))
+	);
+}
+
+/** What stands between the prompt and the cursor: a logo's width and height in cap heights, or letters in dots. */
+export type PromptMark = { logo: { width: number; height: number } } | { monogram: string };
+/** Where the logo goes, in grid cells from the top left. */
+export type Slot = { x: number; y: number; w: number; h: number };
+
+const PROMPT_COLS = 44;
+/** Half the frame's side, in cap heights: wide enough for the widest mark, VED's badge. */
+const PROMPT_HALF = 2.8;
+
+export function prompt(mark: PromptMark): { grid: Grid; slot: Slot | null } {
+	const placed: { glyph: Glyph; x: number; tone: Tone; opacity?: number }[] = [];
+	let x = 0;
+	const put = (char: string, tone: Tone, gap: number, opacity?: number) => {
+		placed.push({ glyph: GLYPHS[char], x, tone, opacity });
+		x += GLYPHS[char].w + gap;
+	};
+	put("$", "ink", 0.5, 0.45);
+	let logoAt: number | null = null;
+	if ("logo" in mark) {
+		logoAt = x;
+		x += mark.logo.width + 0.3;
+	} else {
+		for (const char of mark.monogram) put(char, "name", 0.3);
+	}
+	x += 0.3;
+	put("▌", "signal", 0);
+	// Centre the run on the origin, then sample it on a fine lattice: the marks halftone() turns into the grid.
+	const [ox, oy] = [-x / 2, -0.5];
+	const step = 0.012;
+	const marks: Mark[] = [];
+	for (let y = -0.2; y <= 1.2; y += step) {
+		for (let px = 0; px <= x; px += step) {
+			const hit = placed.find((item) => inGlyph(item.glyph, px - item.x, y));
+			if (hit) marks.push({ x: px + ox, y: y + oy, r: 1, tone: hit.tone, opacity: hit.opacity });
+		}
+	}
+	const box = { x: -PROMPT_HALF, y: -PROMPT_HALF, side: PROMPT_HALF * 2 };
+	const grid = halftone(marks, PROMPT_COLS, 1.2, 0, box);
+	if (logoAt === null || !("logo" in mark)) return { grid, slot: null };
+	const pitch = box.side / PROMPT_COLS;
+	const { width, height } = mark.logo;
+	return {
+		grid,
+		slot: { x: (logoAt + ox - box.x) / pitch, y: (-height / 2 - box.y) / pitch, w: width / pitch, h: height / pitch },
+	};
 }

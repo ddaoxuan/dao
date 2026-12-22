@@ -1,25 +1,17 @@
-import { focusMarks } from "../../_focus/preview";
+import type { ImageResponse } from "next/og";
+
 import { kayakMarks, landMarks, listedMarks, wokMarks } from "../../_built/preview";
 import { type Grid, blocks, globe, halftone } from "../../_lib/card-grid";
-import { OG_SIZE, OG_TYPE, previewImage } from "../../_lib/og";
+import { OG_SIZE, OG_TYPE, previewImage, promptImage } from "../../_lib/og";
 
 // Only the pages that exist get a card; any other slug is a 404, as its page is.
 export const dynamicParams = false;
 
 /**
- * Each entry's picture and its alt text. A project shows its own miniature from "Things I've built" (or, with none
- * on the page, a picture of what it is); a role shows the focus shape for its work.
+ * Each project's picture and its alt text: its own miniature from "Things I've built" or, with none on the page, a
+ * picture of what it is. Roles are in ROLES below.
  */
 const PICTURES: Record<string, { alt: string; grid: () => Grid }> = {
-	vercel: {
-		alt: "A software factory in dots: a sawtooth-roofed shed with a smoking chimney",
-		grid: () => halftone(focusMarks("factory"), 30, 1.4),
-	},
-	"virgin-experience-days": {
-		alt: "A speed gauge in dots, its needle near the top",
-		grid: () => halftone(focusMarks("gauge"), 30, 1.4),
-	},
-	devzone: { alt: "A shopping bag in dots", grid: () => halftone(focusMarks("bag"), 30, 1.4) },
 	"enterprise-commerce": {
 		alt: "The enterprise-commerce demo's kayak in dots, its hull in ochre",
 		grid: () => halftone(kayakMarks(), 36, 1.2),
@@ -38,6 +30,19 @@ const PICTURES: Record<string, { alt: string; grid: () => Grid }> = {
 	},
 	"places-visited": { alt: "A globe in dots with one pin in ochre", grid: globe },
 };
+/** A role's picture: the pager prompt in dots, with the company's real logo, or its monogram when it has none. */
+const ROLES: Record<string, { alt: string; draw: () => ImageResponse }> = {
+	vercel: { alt: "A shell prompt in dots with the Vercel logo and an ochre cursor", draw: () => promptImage("vercel") },
+	"virgin-experience-days": {
+		alt: "A shell prompt in dots with the Virgin Experience Days logo and an ochre cursor",
+		draw: () => promptImage("virgin-experience-days"),
+	},
+	devzone: {
+		alt: "A shell prompt in dots: DZ, for Devzone, and an ochre cursor",
+		draw: () => promptImage({ monogram: "DZ" }),
+	},
+};
+
 /** dynamicParams keeps every slug to an entry; the blocks of /projects stand in for one with no picture yet. */
 const FALLBACK = { alt: "Building blocks in dots: three cubes and one on top in ochre", grid: blocks };
 
@@ -46,9 +51,12 @@ const ID = "card";
 
 /** One image per page, so each gets its own alt text. */
 export function generateImageMetadata({ params }: { params: { slug: string } }) {
-	return [{ id: ID, alt: (PICTURES[params.slug] ?? FALLBACK).alt, size: OG_SIZE, contentType: OG_TYPE }];
+	const alt = (ROLES[params.slug] ?? PICTURES[params.slug] ?? FALLBACK).alt;
+	return [{ id: ID, alt, size: OG_SIZE, contentType: OG_TYPE }];
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-	return previewImage((PICTURES[(await params).slug] ?? FALLBACK).grid());
+	const { slug } = await params;
+	const role = ROLES[slug];
+	return role ? role.draw() : previewImage((PICTURES[slug] ?? FALLBACK).grid());
 }
