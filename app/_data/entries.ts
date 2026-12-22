@@ -50,6 +50,26 @@ function months(from: string, to: string | null): string {
 	return `${month(from)} – ${to ? month(to) : "now"}`;
 }
 
+/** "2026-12" for the current month: the end of a position that still lasts. Read at build time, as the page is. */
+function thisMonth(now = new Date()): string {
+	return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+/**
+ * Time spent, counted as LinkedIn counts it: whole months, the first and last month both included, e.g. "2 yrs 7 mos"
+ * for Jan 2024 – Jul 2026. A position that still lasts runs to the current month.
+ */
+export function tenure(from: string, to: string | null, now?: Date): string {
+	const index = (value: string) => {
+		const [year, monthIndex] = value.split("-").map(Number);
+		return year * 12 + monthIndex - 1;
+	};
+	const total = index(to ?? thisMonth(now)) - index(from) + 1;
+	const [yrs, mos] = [Math.floor(total / 12), total % 12];
+	const parts = [yrs ? `${yrs} ${yrs === 1 ? "yr" : "yrs"}` : "", mos ? `${mos} ${mos === 1 ? "mo" : "mos"}` : ""];
+	return parts.filter(Boolean).join(" ");
+}
+
 /** A span of years for a list's narrow column: "Now" while it lasts, else "2021 – 2026" (or one year). */
 function years(from: string, to: string | null): string {
 	if (!to) return "Now";
@@ -77,9 +97,16 @@ export function workDates(entry: WorkEntry): string {
 	return months(from, to);
 }
 
-/** One position as a line: "Senior Developer, contract, Jan 2024 – Jul 2026". */
+/** The whole time at a company, from the first position's start to the last one's end: "5 yrs". */
+export function workTenure(entry: WorkEntry): string {
+	const { from, to } = span(entry);
+	return tenure(from, to);
+}
+
+/** One position as a line: "Senior Developer, contract, Jan 2024 – Jul 2026 (2 yrs 7 mos)". */
 export function positionLine(position: Position): string {
-	return `${position.title}, ${position.terms.toLowerCase()}, ${months(position.from, position.to)}`;
+	const { title, terms, from, to } = position;
+	return `${title}, ${terms.toLowerCase()}, ${months(from, to)} (${tenure(from, to)})`;
 }
 
 /** One row per position held, newest first, for the /about timeline. */

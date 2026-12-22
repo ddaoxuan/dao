@@ -21,6 +21,7 @@ import {
 	entryTitle,
 	positionLine,
 	workDates,
+	workTenure,
 } from "../../_data/entries";
 import type { Shot } from "../../_data/types";
 import { entryLd } from "../../_lib/jsonld";
@@ -118,6 +119,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 			{entry.kind === "work" ? (
 				<>
 					<span>{workDates(entry)}</span>
+					<span>{workTenure(entry)}</span>
 					{entry.company ? (
 						live ? (
 							<a className="article__company" href={live.href} target="_blank" rel="noopener noreferrer">

@@ -15,6 +15,7 @@ import {
 	positionLine,
 	timeline,
 	workDates,
+	workTenure,
 } from "../_data/entries";
 import { FOCUS, FOCUS_LINKS, WEB_TOPICS } from "../_data/focus";
 import { ABOUT_PAGE, DUMP_PAGE, HOME_PAGE, LLMS_GUIDE, PROJECTS_PAGE } from "../_data/pages";
@@ -127,7 +128,7 @@ export function projectsMarkdown(): string {
 		`# ${PROJECTS_PAGE.title}`,
 		PROJECTS_PAGE.lead,
 		"## Work",
-		list(WORK.map((entry) => `${entryLine(entry)} (${entryWhen(entry)})`)),
+		list(WORK.map((entry) => `${entryLine(entry)} (${entryWhen(entry)}, ${workTenure(entry)})`)),
 		"## Open source",
 		list(OPEN_SOURCE.map(entryLine)),
 		"## Startup",
@@ -147,7 +148,7 @@ function section(title: string, body: string | null): string | null {
 /** A role's Markdown meta list: its dates, the employer, and its terms or, for more than one title, each position. */
 function workMeta(entry: WorkEntry): string[] {
 	const positions = entry.positions.length > 1 ? entry.positions.map(positionLine) : [entry.positions[0].terms];
-	return [workDates(entry), employer(entry), ...positions];
+	return [`${workDates(entry)} (${workTenure(entry)})`, employer(entry), ...positions];
 }
 
 function publishedLine(piece: NonNullable<WorkEntry["published"]>[number]): string {

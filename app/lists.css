@@ -28,7 +28,7 @@
 	transition: background-color var(--dur-micro) var(--ease-out);
 }
 .list-row:focus-visible { outline-offset: -2px; }
-.list-row__when { padding-top: 0.3em; color: var(--color-quiet); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.list-row__when { display: grid; gap: var(--space-2xs); align-content: start; padding-top: 0.3em; color: var(--color-quiet); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .list-row__main { display: grid; gap: var(--space-2xs); min-width: 0; }
 .list-row__title { font-family: var(--font-display); font-size: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
 .list-row__owner { color: var(--color-quiet); font-weight: 400; }
@@ -82,7 +82,7 @@
 	:root { --when-col: 1fr; }
 	.list-row, .feed-item { grid-template-columns: minmax(0, 1fr); }
 	.list-row--marked, .list-row--marked.list-row--nowhen { grid-template-columns: auto minmax(0, 1fr); }
-	.list-row--marked .list-row__when { grid-column: 1 / -1; }
+	.list-row--marked .list-row__when { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; gap: var(--space-md); }
 	.list-row__thumb, .list-row--featured .list-row__thumb { grid-column: 1 / -1; }
 	.feed-item__when { grid-auto-flow: column; justify-content: start; gap: var(--space-md); padding-top: 0; }
 }
