@@ -118,7 +118,7 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 	let left: AccentShape | "none" = "none";
 	let want: AccentShape | "none" = "none";
 	let morphing = false;
-	let start = 0;
+	let elapsed = 0;
 	let curve = ease;
 	let stagger = STAGGER;
 	let progress = 1;
@@ -182,7 +182,7 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 		ctx.globalAlpha = 1;
 	};
 
-	const step = (time: number, dt: number) => {
+	const step = (dt: number) => {
 		moved = 0;
 		if (want === "none") {
 			alpha = Math.max(0, alpha - dt / OUT);
@@ -193,7 +193,8 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 			}
 		} else alpha = Math.min(1, alpha + dt / IN);
 		if (!morphing || !to) return;
-		const k = (time - start) / 1000 / MORPH;
+		elapsed += dt;
+		const k = elapsed / MORPH;
 		progress = clamp01(k);
 		const span = 1 - stagger;
 		for (let i = 0; i < n; i++) {
@@ -224,7 +225,7 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 		raf = 0;
 		const dt = prev ? Math.min(0.05, (time - prev) / 1000) : 1 / 60;
 		prev = time;
-		step(time, dt);
+		step(dt);
 		draw(time);
 		mark();
 		if (running() && (drawn !== "none" || want !== "none")) raf = requestAnimationFrame(frame);
@@ -305,7 +306,7 @@ function runDots(box: HTMLElement, canvas: HTMLCanvasElement, shapes: Map<Accent
 					stagger = morphing ? 0 : STAGGER;
 					drawn = name;
 					morphing = to !== null;
-					start = performance.now();
+					elapsed = 0;
 					progress = 0;
 				}
 			}
