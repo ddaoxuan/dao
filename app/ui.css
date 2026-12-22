@@ -77,7 +77,6 @@
 .footer__links { grid-column: 4 / span 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
 .footer__top { grid-column: 12 / -1; justify-self: end; padding-block: var(--space-xs); white-space: nowrap; }
 .footer__agents { grid-column: 1 / -1; color: color-mix(in oklab, var(--color-field-ink) 78%, var(--color-field)); }
-.footer__legal { grid-column: 1 / -1; max-width: var(--measure); color: color-mix(in oklab, var(--color-field-ink) 78%, var(--color-field)); font-size: var(--text-sm); }
 .footer__llms { display: inline-block; padding-block: var(--space-xs); color: var(--color-field-ink); font-family: var(--font-code); font-size: var(--text-label); }
 @media (max-width: 60rem) {
 	.footer__name, .footer__links { grid-column: 1 / -1; }
