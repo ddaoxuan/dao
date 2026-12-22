@@ -10,14 +10,14 @@ oxlint lints the code and oxfmt formats it. `pnpm lint` runs oxlint and `pnpm fo
 - `react/no-deprecated` has no oxlint version. It catches React APIs that React 19 removed, and the typecheck catches those now.
 - `jsx-a11y/prefer-tag-over-role` is off. It came with the `correctness` category, not the old presets, and the swaps it asks for are wrong here: a `<span role="img">` with children can't become an `<img>`.
 
-The showcase rules apply to `app/**`:
+The site rules apply to `app/**`:
 
 - `react/forbid-elements` bans raw `<button>`, `<input>`, `<select>`, `<textarea>` and `<dialog>`.
 - `no-restricted-imports` bans `useSearchParams` from `next/navigation`.
-- `showcase/no-colour-literal` bans hex and `rgb`/`hsl`/`oklch`/`oklab` colours in strings and template strings. It is off for the link-preview images (`_lib/og.tsx`, `opengraph-image.tsx`, `twitter-image.tsx`), which cannot read CSS.
-- `showcase/no-query-string` bans the `searchParams` identifier and `new URLSearchParams`.
+- `site/no-colour-literal` bans hex and `rgb`/`hsl`/`oklch`/`oklab` colours in strings and template strings. It is off for the link-preview images (`_lib/og.tsx`, `opengraph-image.tsx`, `twitter-image.tsx`), which cannot read CSS.
+- `site/no-query-string` bans the `searchParams` identifier and `new URLSearchParams`.
 
-The two `showcase/` rules live in `lint/showcase.mjs`, a JS plugin that `.oxlintrc.json` loads. oxlint has no `no-restricted-syntax`, so the plugin carries the AST selectors ESLint had. oxlint marks JS plugins as alpha and outside semver, so `oxlint` and `oxfmt` are pinned to exact versions; after a bump, check that a deliberate violation of each showcase rule still fails `pnpm lint`.
+The two `site/` rules live in `lint/site.mjs`, a JS plugin that `.oxlintrc.json` loads. oxlint has no `no-restricted-syntax`, so the plugin carries the AST selectors ESLint had. oxlint marks JS plugins as alpha and outside semver, so `oxlint` and `oxfmt` are pinned to exact versions; after a bump, check that a deliberate violation of each site rule still fails `pnpm lint`.
 
 ## Format
 
@@ -29,6 +29,6 @@ oxfmt skips CSS and `_hero/face.json`. The CSS is written as one-line rules on p
 
 - We rejected `next lint` because Next.js removed it in Next 16.
 - We rejected keeping ESLint alongside oxlint for the `no-restricted-syntax` rules because the JS plugin covers them with one linter.
-- We rejected a separate check script for the showcase rules because the JS plugin reports them through `pnpm lint`, with file and line, like every other rule.
+- We rejected a separate check script for the site rules because the JS plugin reports them through `pnpm lint`, with file and line, like every other rule.
 - We rejected formatting CSS because it would undo the one-line rules. stylelint, deferred in `architecture.md`, would be the place for CSS rules.
 - We rejected Prettier and Biome because oxfmt is faster and comes from the same toolchain as oxlint.

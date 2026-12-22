@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { BASE } from "../_lib/site";
 import { SocialRow } from "./social-row";
 import { type Section, SiteNav } from "./site-nav";
 import { Toasts } from "./toasts";
@@ -16,7 +15,7 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 
 export function Shell({ children }: { children: ReactNode }) {
 	return (
-		<div className="sc">
+		<div className="site">
 			<a className="skip" href="#main">
 				Skip to content
 			</a>
@@ -34,7 +33,8 @@ export function Shell({ children }: { children: ReactNode }) {
 					</p>
 					<p className="footer__agents">
 						For AI agents:{" "}
-						<a className="footer__llms" href={`${BASE}/llms.txt`}>
+						{/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- /llms.txt is a route handler, not a page */}
+						<a className="footer__llms" href="/llms.txt">
 							/llms.txt
 						</a>
 					</p>

@@ -1,7 +1,7 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
 	"plugins": ["nextjs", "react", "typescript", "jsx-a11y", "import"],
-	"jsPlugins": ["./lint/showcase.mjs"],
+	"jsPlugins": ["./lint/site.mjs"],
 	"env": { "browser": true, "node": true },
 	"categories": { "correctness": "error" },
 	"rules": {
@@ -110,13 +110,13 @@
 						]
 					}
 				],
-				"showcase/no-colour-literal": "error",
-				"showcase/no-query-string": "error"
+				"site/no-colour-literal": "error",
+				"site/no-query-string": "error"
 			}
 		},
 		{
 			"files": ["app/_lib/og.tsx", "app/**/opengraph-image.tsx", "app/**/twitter-image.tsx"],
-			"rules": { "showcase/no-colour-literal": "off" }
+			"rules": { "site/no-colour-literal": "off" }
 		}
 	]
 }

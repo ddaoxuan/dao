@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import "./ui.css";
-import "./showcase.css";
+import "./site.css";
 import "./lists.css";
 import "./_article/article.css";
 import "./frame.css";

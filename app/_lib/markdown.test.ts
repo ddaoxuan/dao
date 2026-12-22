@@ -19,7 +19,7 @@ import {
 	projectMeta,
 	projectsMarkdown,
 } from "./markdown";
-import { BASE, SITE_URL } from "./site";
+import { SITE_URL } from "./site";
 
 const MARKDOWN_LINK = /\]\(([^)]+)\)/g;
 
@@ -57,7 +57,7 @@ describe("page markdown", () => {
 	}
 
 	it("links pages on the site's own origin", () => {
-		expect(projectsMarkdown()).toContain(`(${SITE_URL}${BASE}/projects/vercel)`);
+		expect(projectsMarkdown()).toContain(`(${SITE_URL}/projects/vercel)`);
 	});
 
 	for (const entry of ENTRIES) {
@@ -77,7 +77,7 @@ describe("page markdown", () => {
 			if (entry.kind === "work" && entry.published?.length) expect(markdown).toContain("## Published");
 			else expect(markdown).not.toContain("## Published");
 			expect(markdown).not.toMatch(/to come/i);
-			expect(markdown).toContain(`Source: ${SITE_URL}${BASE}/projects/${entry.slug}`);
+			expect(markdown).toContain(`Source: ${SITE_URL}/projects/${entry.slug}`);
 		});
 	}
 
@@ -176,7 +176,7 @@ describe("page markdown", () => {
 		const markdown = dumpEntryMarkdown(note);
 		expect(h1(markdown)).toBe("# Example note");
 		expect(markdown).toContain("First paragraph.");
-		expect(markdown).toContain(`Source: ${SITE_URL}${BASE}/dump/example-note`);
+		expect(markdown).toContain(`Source: ${SITE_URL}/dump/example-note`);
 	});
 
 	it("the dump lists the published Speed Insights entry and mentions no samples", () => {
@@ -237,14 +237,14 @@ describe("llms.txt", () => {
 	});
 
 	it("links every page to its Markdown twin", () => {
-		for (const entry of ENTRIES) expect(text).toContain(`(${SITE_URL}${BASE}/md/projects/${entry.slug})`);
-		for (const entry of permalinkEntries()) expect(text).toContain(`(${SITE_URL}${BASE}/md/dump/${entry.slug})`);
-		for (const path of ["", "/projects", "/about", "/dump"]) expect(text).toContain(`(${SITE_URL}${BASE}/md${path})`);
+		for (const entry of ENTRIES) expect(text).toContain(`(${SITE_URL}/md/projects/${entry.slug})`);
+		for (const entry of permalinkEntries()) expect(text).toContain(`(${SITE_URL}/md/dump/${entry.slug})`);
+		for (const path of ["", "/projects", "/about", "/dump"]) expect(text).toContain(`(${SITE_URL}/md${path})`);
 	});
 
 	it("says how to get Markdown and where the full text is", () => {
 		expect(text).toContain("Accept: text/markdown");
-		expect(text).toContain(`${SITE_URL}${BASE}/llms-full.txt`);
+		expect(text).toContain(`${SITE_URL}/llms-full.txt`);
 	});
 });
 
@@ -270,9 +270,9 @@ describe("twins match their pages", () => {
 
 	it("home carries the focus links the page shows", () => {
 		const home = homeMarkdown();
-		expect(home).toContain(`[The work at Vercel](${SITE_URL}${BASE}/projects/vercel)`);
-		expect(home).toContain(`[The work at Virgin Experience Days](${SITE_URL}${BASE}/projects/virgin-experience-days)`);
-		expect(home).toContain(`[enterprise-commerce](${SITE_URL}${BASE}/projects/enterprise-commerce)`);
+		expect(home).toContain(`[The work at Vercel](${SITE_URL}/projects/vercel)`);
+		expect(home).toContain(`[The work at Virgin Experience Days](${SITE_URL}/projects/virgin-experience-days)`);
+		expect(home).toContain(`[enterprise-commerce](${SITE_URL}/projects/enterprise-commerce)`);
 	});
 });
 
@@ -290,7 +290,7 @@ describe("notFoundMarkdown", () => {
 	it("says there is no page at the path and links llms.txt and home", () => {
 		const text = notFoundMarkdown(["projects", "nope"]);
 		expect(text.startsWith("# Not found\n")).toBe(true);
-		expect(text).toContain(`${SITE_URL}${BASE}/projects/nope`);
-		expect(text).toContain(`${SITE_URL}${BASE}/llms.txt`);
+		expect(text).toContain(`${SITE_URL}/projects/nope`);
+		expect(text).toContain(`${SITE_URL}/llms.txt`);
 	});
 });

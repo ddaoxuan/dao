@@ -39,7 +39,7 @@
 .built .built-shop__bag-art { aspect-ratio: 1 / 1.12; }
 .built .built-shop[data-added] .built-shop__kayak { cursor: default; }
 /* Done, not unavailable: the full-strength quiet button, without the disabled fade. */
-.sc .built .built-shop__add[data-disabled] { cursor: default; opacity: 1; transform: none; }
+.site .built .built-shop__add[data-disabled] { cursor: default; opacity: 1; transform: none; }
 .built .built-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- ListedAI: the directory, one dot per listing ---------- */
