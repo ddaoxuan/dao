@@ -34,6 +34,7 @@ describe("JSON-LD", () => {
 			expect(ofType(ld, "Person")).toMatchObject({
 				"@id": PERSON_ID,
 				name: "Dawid Dao Xuan",
+				description: expect.stringContaining("Forward Deployed Engineer at Vercel"),
 				jobTitle: "Forward Deployed Engineer",
 				worksFor: { "@type": "Organization", name: "Vercel" },
 				sameAs: SAME_AS,
