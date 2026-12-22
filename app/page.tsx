@@ -40,7 +40,6 @@ export default function HomePage() {
 					<div className="container">
 						<div className="projects__head">
 							<h2 id="projects-head">{HOME_PAGE.builtTitle}</h2>
-							<p>{HOME_PAGE.builtLead}</p>
 						</div>
 						<Built />
 						<p className="projects__more">
@@ -56,7 +55,6 @@ export default function HomePage() {
 					<div className="container">
 						<div className="latest__head">
 							<h2 id="dump-head">{HOME_PAGE.dumpTitle}</h2>
-							<p>{HOME_PAGE.dumpLead}</p>
 						</div>
 						<ol className="list">
 							{latest.map((entry) => {

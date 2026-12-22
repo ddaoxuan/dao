@@ -27,10 +27,6 @@ export function Shell({ children }: { children: ReactNode }) {
 					<a className="footer__top" href="#top">
 						Back to the top
 					</a>
-					<p className="footer__legal">
-						Vercel and the Vercel logo are trademarks of Vercel, Inc. Virgin is a trademark of Virgin Enterprises
-						Limited. Company names and logos appear here only to say where I have worked.
-					</p>
 					<p className="footer__agents">
 						For AI agents:{" "}
 						{/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- /llms.txt is a route handler, not a page */}

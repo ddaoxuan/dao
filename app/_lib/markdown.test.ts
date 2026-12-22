@@ -127,9 +127,7 @@ describe("page markdown", () => {
 
 	it("home lists enterprise-commerce, ListedAI and Smaki Azji under Things I’ve built, without places-visited", () => {
 		const markdown = homeMarkdown();
-		expect(markdown).toContain(
-			"An open-source storefront I helped build, a startup I co-founded and exited, and a restaurant’s website.",
-		);
+		expect(markdown).not.toContain("An open-source storefront I helped build");
 		const builtSection = markdown.slice(markdown.indexOf("## Things I’ve built"), markdown.indexOf("## From the dump"));
 		const commercePos = builtSection.indexOf("enterprise-commerce");
 		const listedPos = builtSection.indexOf("ListedAI");

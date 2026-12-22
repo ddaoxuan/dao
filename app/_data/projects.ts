@@ -56,8 +56,7 @@ export const PROJECTS: ProjectEntry[] = [
 		group: "startup",
 		label: "Startup, exited",
 		title: "ListedAI",
-		summary:
-			"A directory of AI tools you can search and filter by category, cost and features. I co-founded it, built it and exited.",
+		summary: "A directory of AI tools you can search and filter by category, cost and features.",
 		period: "2023 – 2024",
 		tone: "paper",
 		facts: [{ term: "Listings", detail: "5,618 in 158 categories (as the site showed in December 2026)" }],

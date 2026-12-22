@@ -8,9 +8,8 @@ export const PROJECTS_PAGE = {
 export const DUMP_PAGE = {
 	title: "Dump",
 	/** For search results and link previews; the lead below is the page's own intro. */
-	description:
-		"Thoughts and writing by Dawid Dao Xuan, unstructured. The first piece, on running Vercel Speed Insights behind a reverse proxy, is on vercel.com.",
-	lead: "Thoughts and writing, unstructured. The first piece is on vercel.com.",
+	description: "Thoughts and writing by Dawid Dao Xuan, unstructured.",
+	lead: "Thoughts and writing, unstructured.",
 };
 
 export const ABOUT_PAGE = {
@@ -24,9 +23,7 @@ export const ABOUT_PAGE = {
 
 export const HOME_PAGE = {
 	builtTitle: "Things I’ve built",
-	builtLead: "An open-source storefront I helped build, a startup I co-founded and exited, and a restaurant’s website.",
 	dumpTitle: "From the dump",
-	dumpLead: "Thoughts and writing, unstructured. The first piece is on vercel.com.",
 	about:
 		"Before Vercel I was at Virgin Experience Days, first as a frontend developer and then as a senior developer. Before that I built React front ends at Devzone, and websites for local businesses on my own.",
 };

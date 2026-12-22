@@ -54,8 +54,8 @@ test.describe("home", () => {
 			"SEO, AEO and web performance",
 		]);
 		await expect(page.getByRole("heading", { level: 2, name: "From the dump" })).toBeVisible();
-		await expect(page.locator("#dump .latest__head p")).not.toContainText(/sample/i);
-		await expect(page.locator("#dump .latest__head p")).toContainText("The first piece is on vercel.com.");
+		await expect(page.locator("#dump .latest__head p")).toHaveCount(0);
+		await expect(page.locator("#projects .projects__head p")).toHaveCount(0);
 		await expect(page.locator("#dump li")).toHaveCount(1);
 		await expect(page.locator("#dump li a")).toHaveAttribute(
 			"href",
@@ -507,7 +507,7 @@ test.describe("pages", () => {
 	test("/dump shows the published entry linking to vercel.com, with no mention of samples", async ({ page }) => {
 		await page.goto("/dump");
 		const lead = page.locator(".pagehead__lead");
-		await expect(lead).toHaveText("Thoughts and writing, unstructured. The first piece is on vercel.com.");
+		await expect(lead).toHaveText("Thoughts and writing, unstructured.");
 		await expect(lead).not.toContainText(/sample/i);
 		const items = page.locator(".feed-item");
 		await expect(items).toHaveCount(1);
