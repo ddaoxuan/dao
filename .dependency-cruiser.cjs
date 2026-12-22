@@ -1,9 +1,8 @@
 // The import rules for the site. The why behind each layer is in docs/decisions/architecture.md.
 // Run with `pnpm check:arch`.
 
-const S = "^app/prototypes/showcase/";
+const S = "^app/";
 const FEATURES = "(_hero|_focus|_built|_article)";
-/** Route files: everything in the showcase outside an underscore folder, except its stylesheets. */
 const ROUTES = `${S}(?!_)[^]*\\.(ts|tsx)$`;
 const CARD_IMAGE = `${S}projects/\\[slug\\]/opengraph-image\\.tsx$`;
 const CARD_ROUTE = `${S}projects/\\[slug\\]/opengraph-image/card/route\\.ts$`;
@@ -17,21 +16,6 @@ module.exports = {
 			comment: "Imports flow one way, so no module reaches itself.",
 			from: {},
 			to: { circular: true },
-		},
-		{
-			name: "showcase-stands-alone",
-			severity: "error",
-			comment:
-				"The showcase is promoted as a whole: it imports nothing from the rest of app/, and nothing outside it imports it.",
-			from: { path: S },
-			to: { path: "^app/", pathNot: S },
-		},
-		{
-			name: "site-leaves-showcase-alone",
-			severity: "error",
-			comment: "The current site does not reach into the showcase.",
-			from: { path: "^app/", pathNot: S },
-			to: { path: S },
 		},
 		{
 			name: "data-is-content",
@@ -67,8 +51,8 @@ module.exports = {
 			name: "routes-are-leaves",
 			severity: "error",
 			comment:
-				"Routes compose everything else, and nothing imports a route file. The one exception lets the card route import its image file (see docs/decisions/architecture.md).",
-			from: { path: S, pathNot: CARD_ROUTE },
+				"No shipped module imports a route; tests sit outside this rule because a test imports what it tests. The one other exception lets the card route import its image file (see docs/decisions/architecture.md).",
+			from: { path: S, pathNot: [CARD_ROUTE, "\\.test\\.tsx?$"] },
 			to: { path: ROUTES },
 		},
 		{
@@ -82,7 +66,7 @@ module.exports = {
 			name: "no-dev-deps-in-the-site",
 			severity: "error",
 			comment: "Code that ships may not import a devDependency.",
-			from: { path: "^app/", pathNot: "\\.(test|spec)\\.tsx?$|\\.mjs$" },
+			from: { path: S, pathNot: "\\.(test|spec)\\.tsx?$|\\.mjs$" },
 			to: { dependencyTypes: ["npm-dev"] },
 		},
 	],

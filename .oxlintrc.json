@@ -81,7 +81,7 @@
 	},
 	"overrides": [
 		{
-			"files": ["app/prototypes/showcase/**/*.{ts,tsx}"],
+			"files": ["app/**/*.{ts,tsx}"],
 			"rules": {
 				"react/forbid-elements": [
 					"error",
@@ -105,7 +105,7 @@
 							{
 								"name": "next/navigation",
 								"importNames": ["useSearchParams"],
-								"message": "Showcase pages are static: they read no query string (see docs/decisions/architecture.md)."
+								"message": "Pages are static: they read no query string (see docs/decisions/architecture.md)."
 							}
 						]
 					}
@@ -115,11 +115,7 @@
 			}
 		},
 		{
-			"files": [
-				"app/prototypes/showcase/_lib/og.tsx",
-				"app/prototypes/showcase/**/opengraph-image.tsx",
-				"app/prototypes/showcase/**/twitter-image.tsx"
-			],
+			"files": ["app/_lib/og.tsx", "app/**/opengraph-image.tsx", "app/**/twitter-image.tsx"],
 			"rules": { "showcase/no-colour-literal": "off" }
 		}
 	]

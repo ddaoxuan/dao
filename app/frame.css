@@ -1,0 +1,131 @@
+/* Hallmark · shape: frame layer over every page · genre: modern-minimal · theme: custom · job: hire · idea: "the site read in a pager: a fixed shell prompt for the nav, man-page sections set flush-left in bold mono with the body indented under them, and (END) where the page stops" · vibe: "plain, exact, at home in a shell"
+ * paper: colour tokens · accent: colour tokens · display: Geist 700 · body: Geist 400 · labels: ui-monospace (--font-code), sentence case, bold for section heads · hero: untouched, the frame only draws over it · nav: a fixed prompt line, "Dawid Dao Xuan:~ $", with the pages as the directories you can go to; the current page is marked on its link only, so the prompt never changes width · footer: shared colophon under a reverse-video (END) · imagery: none · signature: the prompt and cursor
+ * axes: light/grotesk-heavy/cool · posture: restrained (the prompt's cursor is the one thing that moves, and it is static under reduced motion) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, terminal chrome is a familiar developer costume; every piece is a real pager or shell convention (prompt cwd, man-page section layout, (END)) and it carries real state only */
+/* Hallmark · dismissed eyebrow · the section heads are the existing sentence-case "02 / Projects" indices in bold mono, set flush-left like a man page section, not tracked caps; they stay hidden from assistive tech as duplicates */
+
+/* The pager frame: the prompt, the section heads and (END). */
+
+.sc {
+	/* Man pages set section heads at column 0 and the body a few columns in: the heads hang this far left of the content edge. */
+	--t-hang: calc(var(--gutter) / 2);
+	/* How far article text sits in from its section heads. */
+	--t-indent: 1.75rem;
+	--t-head: var(--color-ink);
+	--t-surface: var(--color-paper);
+}
+.sc :is(.hero, .pagebar, .about, .footer, .frame-band--field) {
+	--t-head: var(--color-name);
+	--t-surface: var(--color-field);
+}
+.sc :is(.projects, .frame-band--night) {
+	--t-head: var(--color-night-ink);
+	--t-surface: var(--color-night);
+}
+
+/* ---------- Nav: a fixed prompt line. "Dawid Dao Xuan:~ $ ▌  projects/  about/  dump/" ---------- */
+
+.sc .topbar { font-family: var(--font-code); }
+.sc .site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) 2ch; font-size: var(--text-label); }
+.sc .site-nav [data-slot="navigation-menu-item"] { display: inline-flex; align-items: center; }
+.sc .site-nav__home { margin-right: 2ch; }
+
+/* The home link is the user part of the prompt; the working directory and the $ follow it as generated text. */
+.sc .site-nav__home [data-slot="navigation-menu-link"] { text-decoration: none; }
+.sc .site-nav__home [data-slot="navigation-menu-link"]::after {
+	content: ":~\00a0$" / "";
+	font-weight: 400;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* The cursor sits at the end of the prompt, where the next command would go. A block one mono cell wide. */
+.sc .site-nav__home::after {
+	content: "";
+	flex: none;
+	width: 0.62em;
+	height: 1.2em;
+	margin-left: 1ch;
+	background: currentColor;
+	opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.sc .site-nav__home::after { animation: frame-cursor 1.1s steps(1, end) infinite; }
+}
+@keyframes frame-cursor {
+	0%, 55% { opacity: 0.85; }
+	55.01%, 100% { opacity: 0; }
+}
+
+/* The other pages read as the directories you can cd into: lower case, a trailing slash. */
+.sc .site-nav__home ~ [data-slot="navigation-menu-item"] [data-slot="navigation-menu-link"] { text-transform: lowercase; }
+.sc .site-nav__home ~ [data-slot="navigation-menu-item"] [data-slot="navigation-menu-link"]::after { content: "/" / ""; }
+
+
+/* ---------- Section heads: man-page style, bold mono at the left margin, the body indented under them ---------- */
+
+.frame-band { position: relative; z-index: 1; background: var(--t-surface); }
+.sc .frame-band__row { display: flex; align-items: flex-end; min-height: var(--space-3xl); }
+.sc .frame-label {
+	margin-left: calc(-1 * var(--t-hang));
+	font-family: var(--font-code);
+	font-size: var(--text-label-head);
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--t-head);
+	font-variant-numeric: tabular-nums;
+}
+/* The section starts a short step under its head, as the body does under a man-page heading. */
+.sc .frame-band + :is(section, #focus) { padding-top: var(--space-xl); }
+
+/* Inner pages: list group heads take the same hanging bold mono. */
+.sc .list-group__title {
+	margin-left: calc(-1 * var(--t-hang));
+	font-family: var(--font-code);
+	font-size: var(--text-label-head);
+	letter-spacing: 0;
+}
+
+/* Article sections (notes and project pages): heads at the margin, the text a few columns in. */
+@media (min-width: 40.01rem) {
+	.sc .article__body > :not(.prose-h2) { margin-left: var(--t-indent); }
+}
+.sc .article__body > :is(.prose-h2, .prose-h3) { font-family: var(--font-code); letter-spacing: 0; }
+.sc .article__body > .prose-h2 { font-size: var(--text-prose); }
+.sc .article__body > .prose-h3 { font-size: calc(var(--text-prose) * 0.94); }
+.sc .prose :not(pre) > code { border-radius: 0; }
+
+/* The contents rail reads as the section list. Type only: the rail keeps its sticky position and its own scroll. */
+.sc .toc { font-family: var(--font-code); font-size: var(--text-label); }
+
+/* Dates read as a column of the listing. */
+.sc :is(.list-row__when, .feed-item__when, .article__meta, .list-row__facts, .stars) { font-family: var(--font-code); font-size: var(--text-label); }
+
+/* ---------- The end of the page: less marks it with (END) in reverse video ---------- */
+
+.sc .footer { padding-top: var(--space-xl); }
+.sc .footer__grid { border-top-color: transparent; }
+.sc .footer__grid::before {
+	content: "(END)" / "";
+	grid-column: 1 / -1;
+	justify-self: start;
+	margin-left: calc(-1 * var(--t-hang));
+	padding: 0.1em 0.5ch;
+	background: var(--color-field-ink);
+	color: var(--color-field);
+	font-family: var(--font-code);
+	font-size: var(--text-label);
+	line-height: 1.4;
+}
+.sc .footer__llms { font-family: var(--font-code); }
+
+/* ---------- Narrow screens: the prompt shortens to the last directory, heads stop hanging ---------- */
+
+@media (max-width: 40rem) {
+	.sc { --t-hang: 0px; }
+	.sc .site-nav [data-slot="navigation-menu-list"] { gap: var(--space-2xs) 2ch; font-size: 0.75rem; }
+	.sc .site-nav__home { flex-basis: 100%; margin-right: 0; }
+	.sc .site-nav__home [data-slot="navigation-menu-link"]::after { content: ":~\00a0$" / ""; }
+	.sc .frame-band__row { min-height: var(--space-2xl); }
+	.sc .frame-band + :is(section, #focus) { padding-top: var(--space-lg); }
+}

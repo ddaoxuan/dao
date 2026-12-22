@@ -1,70 +1,124 @@
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Button } from "@ui-sdk/react/button";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-export default function Home() {
+import { FrameBand, JsonLd, Shell } from "./_components/shell";
+import { Hero } from "./_hero/hero";
+import { Focus } from "./_focus/focus";
+import { Built } from "./_built";
+import { formatShortDate } from "./_article/format";
+import { KIND_LABEL, feedOrder } from "./_data/dump";
+import { HOME_PAGE } from "./_data/pages";
+import { homeLd } from "./_lib/jsonld";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "./_lib/metadata";
+import { href } from "./_lib/site";
+
+export const metadata: Metadata = pageMetadata({
+	title: HOME_TITLE,
+	absoluteTitle: true,
+	description: HOME_DESCRIPTION,
+	path: "",
+	type: "profile",
+});
+
+export default function HomePage() {
+	const latest = feedOrder().slice(0, 4);
+
 	return (
-		<div className="flex flex-col min-h-dvh text-white">
-			<main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8">
-				<div className="max-w-md mx-auto text-center">
-					<h1 className="text-5xl mb-6">
-						Hey<span className="text-4xl">&#128075;</span>, I&apos;m Dawid
-					</h1>
-					<p className="text-base mb-8 break-words">
-						Senior Software Engineer with over 5 years of experience building enterprise-scale, high-performance
-						e-commerce storefronts—primarily using Next.js{" "}
-						<span className="block mt-6 text-xs">
-							<span className="text-orange-500">Currently</span>: Senior Frontend Developer @
-							<a
-								className="underline hover:text-orange-500 transition-colors"
-								target="_blank"
-								rel="noopener noreferrer"
-								href="https://virginexperiencedays.co.uk"
-							>
-								Virgin Experience Days
-							</a>
-						</span>
-					</p>
-					<div className="space-y-4">
-						<a
-							target="_blank"
-							rel="noopener noreferrer"
-							href="https://go.daoxuan.dev/x?utm_source=website"
-							className="flex items-center justify-center space-x-2 p-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600"
-						>
-							<Twitter className="w-5 h-5" />
-							<span>Follow me on Twitter</span>
-						</a>
-						<a
-							target="_blank"
-							rel="noopener noreferrer"
-							href="https://go.daoxuan.dev/linkedin?utm_source=website"
-							className="flex items-center justify-center space-x-2 p-2 rounded-lg bg-blue-700 text-white hover:bg-blue-800"
-						>
-							<Linkedin className="w-5 h-5" />
-							<span>Connect on LinkedIn</span>
-						</a>
-						<a
-							target="_blank"
-							rel="noopener noreferrer"
-							href="https://go.daoxuan.dev/github?utm_source=website"
-							className="flex items-center justify-center space-x-2 p-2 rounded-lg bg-gray-800 text-white hover:bg-gray-900"
-						>
-							<Github className="w-5 h-5" />
-							<span>Check out my GitHub</span>
-						</a>
+		<Shell>
+			<JsonLd data={homeLd()} />
+
+			<Hero />
+
+			<main id="main">
+				<FrameBand index="01" label="Focus" />
+				<Focus />
+
+				<FrameBand index="02" label="Projects" tone="night" />
+
+				<section className="projects" id="projects" aria-labelledby="projects-head">
+					<div className="container">
+						<div className="projects__head">
+							<h2 id="projects-head">{HOME_PAGE.builtTitle}</h2>
+							<p>{HOME_PAGE.builtLead}</p>
+						</div>
+						<Built />
+						<p className="projects__more">
+							<Button className="button" render={<Link href={href("/projects")} />}>
+								All projects
+							</Button>
+						</p>
 					</div>
-					<span className="text-xs text-gray-500 mt-2">
-						Yes, I made it with{" "}
-						<a
-							className="underline hover:text-orange-500 transition-colors"
-							target="_blank"
-							rel="noopener noreferrer"
-							href="https://v0.dev/"
-						>
-							v0
-						</a>
-					</span>
-				</div>
+				</section>
+
+				<FrameBand index="03" label="Dump" />
+				<section className="latest" id="dump" aria-labelledby="dump-head">
+					<div className="container">
+						<div className="latest__head">
+							<h2 id="dump-head">{HOME_PAGE.dumpTitle}</h2>
+							<p>{HOME_PAGE.dumpLead}</p>
+						</div>
+						<ol className="list">
+							{latest.map((entry) => {
+								const inner = (
+									<>
+										<span className="list-row__when">
+											<time dateTime={entry.date}>{formatShortDate(entry.date)}</time>
+										</span>
+										<span className="list-row__main">
+											<span className="list-row__title">{entry.title}</span>
+											<span className="list-row__sub">
+												{entry.external ? `Published on ${entry.external.site}` : KIND_LABEL[entry.kind]}
+											</span>
+										</span>
+									</>
+								);
+								return (
+									<li key={entry.slug}>
+										{entry.external ? (
+											<a
+												className="list-row list-row--compact"
+												href={entry.external.href}
+												target="_blank"
+												rel="noopener noreferrer"
+											>
+												{inner}
+											</a>
+										) : (
+											<Link
+												className="list-row list-row--compact"
+												href={href(entry.permalink ? `/dump/${entry.slug}` : `/dump#${entry.slug}`)}
+											>
+												{inner}
+											</Link>
+										)}
+									</li>
+								);
+							})}
+						</ol>
+						<p className="latest__more">
+							<Button className="button button--quiet" render={<Link href={href("/dump")} />}>
+								The whole dump
+							</Button>
+						</p>
+					</div>
+				</section>
+
+				<FrameBand index="04" label="About" tone="field" />
+				<section className="about" id="about" aria-labelledby="about-head">
+					<div className="container about__grid">
+						<h2 id="about-head">About</h2>
+						<div className="about__body">
+							<p>{HOME_PAGE.about}</p>
+							<p className="about__more">
+								<Button className="button" render={<Link href={href("/about")} />}>
+									More about me
+								</Button>
+							</p>
+						</div>
+					</div>
+				</section>
 			</main>
-		</div>
+		</Shell>
 	);
 }

@@ -1,5 +1,5 @@
 {
 	"$schema": "https://unpkg.com/knip@6/schema.json",
-	"entry": ["app/prototypes/showcase/_hero/face-sample.mjs"],
-	"ignoreDependencies": ["postcss-load-config", "sharp"]
+	"entry": ["app/_hero/face-sample.mjs"],
+	"ignoreDependencies": ["sharp"]
 }
