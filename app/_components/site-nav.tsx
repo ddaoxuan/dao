@@ -18,7 +18,7 @@ const PAGES: { key: Exclude<Section, "home">; label: string; path: string }[] = 
 	{ key: "dump", label: "Dump", path: "/dump" },
 ];
 
-export function SiteNav({ current }: { current: Section }) {
+export function SiteNav({ current }: { current?: Section }) {
 	return (
 		<NavigationMenu aria-label="Site" className="site-nav">
 			<NavigationMenuList>

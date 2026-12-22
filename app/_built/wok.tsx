@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-import { dot, reducedMotion, runStage } from "./stage";
+import { dot } from "../_lib/dots";
+import { reducedMotion, runStage } from "./stage";
 import { DEPTH, REST, wokParts } from "./wok-parts";
 
 /**

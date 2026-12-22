@@ -8,7 +8,7 @@ The site is served from the domain root and is open to search. One constant deci
 
 Setting it to `false` turns the pages to `noindex, nofollow`, sends the same as `X-Robots-Tag` on the twins and the llms files, and empties the sitemap.
 
-`robots.txt` (`app/robots.ts`) allows everything and names `https://www.daoxuan.dev/sitemap.xml`. A twin's `Link: <page>; rel="canonical"` header folds it into its page. A path with no page answers 404, which keeps it out of search on its own.
+`robots.txt` (`app/robots.ts`) allows everything and names `https://www.daoxuan.dev/sitemap.xml`. A twin's `Link: <page>; rel="canonical"` header folds it into its page. A path with no page answers 404, which keeps it out of search on its own. The 404 page sets its own `robots: { index: false }` in `app/not-found.tsx`, because the layout's `index, follow` would otherwise sit beside the `noindex` Next.js adds to a 404.
 
 The Markdown twins send `Vary: Accept` from their route handler (`app/md/[[...slug]]/route.ts`), on 200s and 404s alike. Agent-readiness checks such as Is Agentic require it on the negotiated home page, and it tells a shared cache that the URL also answers with HTML. HTML pages carry no `Vary: Accept`: Next.js 16.5.3 sets `Vary` itself on pages and drops a value from `next.config`, while a route handler's own value is kept and appended to Next's. Both were measured under `next start`. On Vercel, the CDN applies the `Accept: text/markdown` rewrite before its cache, so HTML and Markdown sit under different paths and stay apart.
 

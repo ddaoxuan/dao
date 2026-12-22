@@ -44,6 +44,33 @@ test("every page renders", async ({ page }) => {
 	}
 });
 
+test("a path with no page answers 404, marks no nav item current, and suggests the page it was probably meant for", async ({
+	page,
+}) => {
+	const shownPath = (path: string) => expect(page.locator(".lost__path code")).toHaveText(path);
+
+	const response = await page.goto("/projects/vercl");
+	expect(response?.status()).toBe(404);
+	await shownPath("/projects/vercl");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+	await expect(page.getByRole("navigation", { name: "Site" }).locator("[aria-current]")).toHaveCount(0);
+	await expect(page.getByRole("link", { name: "Forward Deployed Engineer at Vercel" })).toHaveAttribute(
+		"href",
+		"/projects/vercel",
+	);
+
+	const robots = await page
+		.locator('meta[name="robots"]')
+		.evaluateAll((tags) => tags.map((tag) => tag.getAttribute("content")));
+	expect(robots.some((content) => content?.includes("noindex"))).toBe(true);
+	expect(robots.some((content) => content?.includes("index, follow"))).toBe(false);
+
+	await page.goto("/missing");
+	await shownPath("/missing");
+	await expect(page.getByRole("heading", { level: 2, name: "Browse the site" })).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Suggested page" })).toHaveCount(0);
+});
+
 test("no private details or offering wording in what agents read", async ({ page, request }) => {
 	const files = ["/llms.txt", "/llms-full.txt", ...ROUTES.map((path) => `/md${path}`)];
 	for (const path of files) {
@@ -57,12 +84,15 @@ test("no private details or offering wording in what agents read", async ({ page
 	}
 });
 
+const LONG_MISSING_PATH = `/${"x".repeat(120)}`;
+
 test("no page scrolls sideways at 375px", async ({ playwright, browserName, baseURL }) => {
 	const browser = await playwright[browserName].launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
 	try {
 		const page = await browser.newPage({ baseURL, viewport: { width: 375, height: 700 } });
-		for (const path of ROUTES) {
+		for (const path of [...ROUTES, LONG_MISSING_PATH]) {
 			await page.goto(path || "/");
+			if (path === LONG_MISSING_PATH) await expect(page.locator(".lost__path code")).toHaveText(path);
 			const layout = await page.evaluate(() => {
 				const root = document.documentElement;
 				window.scrollTo(500, 0);

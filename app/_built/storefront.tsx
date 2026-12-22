@@ -3,9 +3,9 @@
 import { Button } from "@ui-sdk/react/button";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { mulberry32 } from "../_lib/dots";
+import { dot, mulberry32 } from "../_lib/dots";
 import { unpack } from "./kayak";
-import { type Stage, dot, reducedMotion, runStage } from "./stage";
+import { type Stage, reducedMotion, runStage } from "./stage";
 
 /** The kayak was stippled from the demo's product photo, 1200 by 680. */
 const PHOTO = { w: 1200, h: 680 };
