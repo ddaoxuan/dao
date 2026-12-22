@@ -117,7 +117,6 @@
 	font-size: var(--text-label);
 	line-height: 1.4;
 }
-.site .footer__llms { font-family: var(--font-code); }
 
 /* ---------- Narrow screens: the prompt shortens to the last directory, heads stop hanging ---------- */
 
