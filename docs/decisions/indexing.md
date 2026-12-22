@@ -10,7 +10,7 @@ Setting it to `false` turns the pages to `noindex, nofollow`, sends the same as 
 
 `robots.txt` (`app/robots.ts`) allows everything and names `https://www.daoxuan.dev/sitemap.xml`. A twin's `Link: <page>; rel="canonical"` header folds it into its page. A path with no page answers 404, which keeps it out of search on its own.
 
-Responses carry no `Vary: Accept`, and `next.config` sets none. Next.js 16.5.3 sets `Vary` itself on pages and drops a value from `next.config`. Route handlers, such as the Markdown twins and `llms.txt`, keep the value. Both were measured under `next start`. Vercel was last checked on Next.js 15, on a preview deployment, and it dropped the value too. Nothing on Vercel has been re-checked on Next.js 16. We rely on Vercel's CDN applying the `Accept: text/markdown` rewrite before its cache, which keeps HTML and Markdown apart. No check of that is recorded. A shared cache in front of Vercel could still mix HTML and Markdown.
+The Markdown twins send `Vary: Accept` from their route handler (`app/md/[[...slug]]/route.ts`), on 200s and 404s alike. Agent-readiness checks such as Is Agentic require it on the negotiated home page, and it tells a shared cache that the URL also answers with HTML. HTML pages carry no `Vary: Accept`: Next.js 16.5.3 sets `Vary` itself on pages and drops a value from `next.config`, while a route handler's own value is kept and appended to Next's. Both were measured under `next start`. On Vercel, the CDN applies the `Accept: text/markdown` rewrite before its cache, so HTML and Markdown sit under different paths and stay apart.
 
 History: the site was built under `/prototypes/showcase`, kept out of search there, and then moved to the root and indexed.
 
@@ -21,3 +21,4 @@ History: the site was built under `/prototypes/showcase`, kept out of search the
 - We rejected serving a full sitemap while the pages are noindex. Even unlinked, a sitemap listing pages that ask not to be indexed sends crawlers mixed signals.
 - We rejected per-bot rules for AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others). The `*` rule already allows them, and the site wants to be read.
 - We rejected listing the Markdown twins in the sitemap because they would be duplicate URLs. `llms.txt` and the `Link` headers point agents at them instead.
+- We rejected adding `Vary: Accept` to the HTML pages through `proxy.ts`. It would run on every page request only to set one header, and the checks read it only from the Markdown response.

@@ -14,6 +14,7 @@ test.describe("content negotiation", () => {
 			const res = await request.get(path || "/", { headers: MARKDOWN });
 			expect(res.status()).toBe(200);
 			expect(res.headers()["content-type"]).toContain("text/markdown");
+			expect(res.headers().vary?.split(/,\s*/)).toContain("Accept");
 			expect((await res.text()).startsWith(heading)).toBe(true);
 		});
 	}

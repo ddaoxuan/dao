@@ -33,6 +33,7 @@ function personNode(): Node {
 		"@type": "Person",
 		"@id": PERSON_ID,
 		name: PROFILE.name,
+		description: HOME_DESCRIPTION,
 		url: HOME,
 		image: PROFILE.portrait,
 		jobTitle: PROFILE.role,

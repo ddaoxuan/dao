@@ -17,7 +17,9 @@ export function generateStaticParams() {
 export async function GET(_request: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
 	const { slug = [] } = await params;
 	const body = markdownFor(slug);
-	const headers = { "Content-Type": "text/markdown; charset=utf-8" };
+	// Vary: Accept tells caches this URL also answers with HTML, so neither variant is served for the other. Next.js
+	// keeps a route handler's own Vary (it drops one from next.config on pages); see docs/decisions/indexing.md.
+	const headers = { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept" };
 	if (body === null) {
 		return new Response(notFoundMarkdown(slug), { status: 404, headers });
 	}
