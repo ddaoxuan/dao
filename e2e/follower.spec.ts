@@ -109,6 +109,23 @@ const centre = (page: Page, selector: string) =>
 		window.scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight / 2, behavior: "instant" });
 	}, selector);
 
+async function startMorphOnClockPausedBeforeLoad(page: Page) {
+	await page.clock.install({ time: 0 });
+	await page.clock.pauseAt(60_000);
+	await recordFrames(page);
+	await page.goto("/");
+	await centre(page, "#agents-head");
+	await page.clock.runFor(2000);
+	await expectFinished(page, "graph");
+	await centre(page, "#commerce-head");
+	await page.clock.runFor(200);
+	const box = page.locator("#focus .focus__stick");
+	await expect(box).toHaveAttribute("data-from", "graph");
+	const progress = Number(await box.getAttribute("data-progress"));
+	expect(progress).toBeGreaterThan(0);
+	expect(progress).toBeLessThan(1);
+}
+
 /** The wanted shape, complete and still once the morph has landed. */
 async function expectFinished(page: Page, shape: string) {
 	const box = page.locator("#focus .focus__stick");
@@ -226,6 +243,31 @@ test.describe("the follower at 1440", () => {
 			(s, i) => i > 0 && s.seen && s.from !== "" && seq[i - 1].from !== "" && s.drawn !== seq[i - 1].drawn,
 		).length;
 		expect(retargets).toBeGreaterThan(0);
+	});
+
+	test("a frame that arrives late mid-morph moves no dot more than a step", async ({ page }) => {
+		await startMorphOnClockPausedBeforeLoad(page);
+		await page.clock.fastForward(600);
+		await page.clock.runFor(3000);
+		await expectFinished(page, "bag");
+		expectNoJumps(await samples(page));
+	});
+
+	test("a morph that stood still while the page was hidden moves no dot more than a step when it returns", async ({
+		page,
+	}) => {
+		const setHidden = (hidden: boolean) =>
+			page.evaluate((h) => {
+				Object.defineProperty(document, "hidden", { configurable: true, get: () => h });
+				document.dispatchEvent(new Event("visibilitychange"));
+			}, hidden);
+		await startMorphOnClockPausedBeforeLoad(page);
+		await setHidden(true);
+		await page.clock.runFor(2000);
+		await setHidden(false);
+		await page.clock.runFor(3000);
+		await expectFinished(page, "bag");
+		expectNoJumps(await samples(page));
 	});
 
 	test("loading mid-page shows the shape for where you are, straight away", async ({ page }) => {
