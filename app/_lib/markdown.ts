@@ -45,7 +45,7 @@ function entryLine(entry: Entry): string {
 }
 
 /** A project's facts for its Markdown meta list: its label, its years, the star count, then its own facts. */
-export function projectMeta(entry: ProjectEntry): string[] {
+function projectMeta(entry: ProjectEntry): string[] {
 	// The page leaves out the Site fact (its live link says it), so the twin does too.
 	const facts = entry.facts.filter((fact) => fact.term !== "Site");
 	return [
@@ -87,7 +87,7 @@ export function blocksToMarkdown(blocks: Block[]): string {
 		.join("\n\n");
 }
 
-export function homeMarkdown(): string {
+function homeMarkdown(): string {
 	const latest = feedOrder().slice(0, 4);
 	const commerceStars = OPEN_SOURCE.filter((entry) => entry.stars)
 		.map((entry) => `${entry.owner ?? ""}${entry.title} has ${starsPhrase(entry.stars!)}.`)
@@ -121,7 +121,7 @@ export function homeMarkdown(): string {
 	]);
 }
 
-export function projectsMarkdown(): string {
+function projectsMarkdown(): string {
 	return doc([
 		`# ${PROJECTS_PAGE.title}`,
 		PROJECTS_PAGE.lead,
@@ -174,7 +174,7 @@ export function entryMarkdown(entry: Entry): string {
 	]);
 }
 
-export function aboutMarkdown(): string {
+function aboutMarkdown(): string {
 	return doc([
 		`# ${ABOUT_PAGE.title}`,
 		...ABOUT_PAGE.bio,
@@ -203,11 +203,11 @@ function feedEntry(entry: DumpEntry): string {
 	return `${head}\n\n${link}${blocksToMarkdown(entry.body)}`;
 }
 
-export function dumpMarkdown(): string {
+function dumpMarkdown(): string {
 	return doc([`# ${DUMP_PAGE.title}`, DUMP_PAGE.lead, ...feedOrder().map(feedEntry)]);
 }
 
-export function dumpEntryMarkdown(entry: DumpEntry): string {
+function dumpEntryMarkdown(entry: DumpEntry): string {
 	return doc([
 		`# ${entry.title}`,
 		entry.summary,

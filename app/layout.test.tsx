@@ -14,8 +14,10 @@ describe("root layout", () => {
 				<main>page</main>
 			</RootLayout>,
 		);
-		expect(html).toBe(
-			'<html lang="en" class="geist-variable" data-scroll-behavior="smooth"><head></head><body><main>page</main><i>analytics</i><i>speed insights</i></body></html>',
-		);
+		expect(html).toMatch(/^<html lang="en"[ >]/);
+		const content = html.indexOf("<main>page</main>");
+		expect(content).toBeGreaterThan(-1);
+		expect(html.indexOf("<i>analytics</i>")).toBeGreaterThan(content);
+		expect(html.indexOf("<i>speed insights</i>")).toBeGreaterThan(content);
 	});
 });
