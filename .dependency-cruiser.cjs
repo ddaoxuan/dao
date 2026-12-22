@@ -2,7 +2,7 @@
 // Run with `pnpm check:arch`.
 
 const S = "^app/";
-const FEATURES = "(_hero|_focus|_built|_article)";
+const FEATURES = "(_hero|_focus|_built|_article|_lost)";
 const ROUTES = `${S}(?!_)[^]*\\.(ts|tsx)$`;
 const CARD_IMAGE = `${S}projects/\\[slug\\]/opengraph-image\\.tsx$`;
 const CARD_ROUTE = `${S}projects/\\[slug\\]/opengraph-image/card/route\\.ts$`;
@@ -43,7 +43,7 @@ module.exports = {
 			name: "features-stand-alone",
 			severity: "error",
 			comment:
-				"A feature (_hero, _focus, _built, _article) may use _components, _lib, _data and _images, never another feature. Share through _lib or _components.",
+				"A feature (_hero, _focus, _built, _article, _lost) may use _components, _lib, _data and _images, never another feature. Share through _lib or _components.",
 			from: { path: `${S}${FEATURES}/` },
 			to: { path: `${S}${FEATURES}/`, pathNot: `${S}$1/` },
 		},

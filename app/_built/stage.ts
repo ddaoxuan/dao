@@ -95,9 +95,3 @@ export function bytes(base64: string) {
 	for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
 	return out;
 }
-
-/** Add a dot to the current path. */
-export function dot(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
-	ctx.moveTo(x + r, y);
-	ctx.arc(x, y, r, 0, Math.PI * 2);
-}

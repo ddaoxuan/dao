@@ -35,6 +35,7 @@ The code is the source of truth for values. This file says what they are for. Ho
 | The terminal pager frame                                      | `frame.css`                                                                                                                                                             |
 | Lists (/projects, /dump, /about)                              | `lists.css`                                                                                                                                                             |
 | Notes and project pages                                       | `_article/`                                                                                                                                                             |
+| The 404 page and its dotted "404"                             | `not-found.tsx`, `_lost/`; the page it suggests comes from `_lib/suggest.ts`                                                                                            |
 | The hero face                                                 | `_hero/particles.tsx`, `_hero/face.json` (generated from the portrait by `_hero/face-sample.mjs`: run `node app/_hero/face-sample.mjs`, only when the portrait changes) |
 | Focus shapes and the follower                                 | `_focus/`                                                                                                                                                               |
 | Shared dot utilities (seeded random, token colours, geometry) | `_lib/dots.ts`                                                                                                                                                          |
@@ -81,7 +82,7 @@ Every moving thing uses one of these motion types. Reach for an existing one bef
 | **Part**    | Dots near a mouse pointer ease away, then **settle** exactly back.                 | Hero face, kayak, stipple                                      |
 | **Morph**   | Each dot travels to the same-numbered dot of the next shape.                       | The focus follower between sections                            |
 | **Respond** | Motion that the visitor starts: a pour, a filter, a drag. It stops when they stop. | The miniatures                                                 |
-| **Still**   | No motion of its own; only **part** and **settle**.                                | Notes and project pages (the stipple)                          |
+| **Still**   | No motion of its own; only **part** and **settle**.                                | Notes and project pages (the stipple); the 404's dotted "404"  |
 
 **Gather** and **drift** belong to the home page, where nothing long is being read. Reading surfaces stay **still**.
 

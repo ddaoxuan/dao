@@ -35,7 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
 }
 
 /** The nav row. On home it sits inside the hero; elsewhere it is a thin band of the field. */
-export function TopBar({ current }: { current: Section }) {
+export function TopBar({ current }: { current?: Section }) {
 	return (
 		<div className="container topbar">
 			<SiteNav current={current} />
@@ -44,7 +44,7 @@ export function TopBar({ current }: { current: Section }) {
 }
 
 /** The thin field band at the top of every page but home. */
-export function PageBar({ current }: { current: Section }) {
+export function PageBar({ current }: { current?: Section }) {
 	return (
 		<header className="pagebar" id="top">
 			<TopBar current={current} />
