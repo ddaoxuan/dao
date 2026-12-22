@@ -509,9 +509,7 @@ test.describe("pages", () => {
 	test("/dump shows the published entry linking to vercel.com, with no mention of samples", async ({ page }) => {
 		await page.goto("/dump");
 		const lead = page.locator(".pagehead__lead");
-		await expect(lead).toHaveText(
-			"What I work out building on Vercel and Next.js: the fix, the config and why it works. The first, Speed Insights behind a reverse proxy, is on vercel.com.",
-		);
+		await expect(lead).toHaveText("Thoughts and writing, unstructured. The first piece is on vercel.com.");
 		await expect(lead).not.toContainText(/sample/i);
 		const items = page.locator(".feed-item");
 		await expect(items).toHaveCount(1);

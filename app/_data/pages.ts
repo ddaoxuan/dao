@@ -9,8 +9,8 @@ export const DUMP_PAGE = {
 	title: "Dump",
 	/** For search results and link previews; the lead below is the page's own intro. */
 	description:
-		"Notes from building on Vercel and Next.js: the fix, the config and why it works. The first, on running Vercel Speed Insights behind a reverse proxy, is published on vercel.com.",
-	lead: "What I work out building on Vercel and Next.js: the fix, the config and why it works. The first, Speed Insights behind a reverse proxy, is on vercel.com.",
+		"Thoughts and writing by Dawid Dao Xuan, unstructured. The first piece, on running Vercel Speed Insights behind a reverse proxy, is on vercel.com.",
+	lead: "Thoughts and writing, unstructured. The first piece is on vercel.com.",
 };
 
 export const ABOUT_PAGE = {
