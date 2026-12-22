@@ -29,7 +29,7 @@ type PageMeta = {
 	/** The page's own title; the layout's template adds the site name. */
 	title: string;
 	description: string;
-	/** The page's path below BASE: "" for home, "/about", "/dump/<slug>". */
+	/** The page's path: "" for home, "/about", "/dump/<slug>". */
 	path: string;
 	/** Use the title as it is, without the template (the home page). */
 	absoluteTitle?: boolean;

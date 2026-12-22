@@ -142,7 +142,7 @@ ol.prose-list { list-style: decimal; }
 }
 .prose-code__file { font-family: var(--font-code); min-width: 0; overflow-wrap: anywhere; }
 .prose-code__lang { flex: none; color: var(--color-night-quiet); }
-.sc .prose-copy { margin-left: auto; color: var(--color-night-ink); }
+.site .prose-copy { margin-left: auto; color: var(--color-night-ink); }
 .prose-code pre {
 	margin: 0;
 	padding: var(--space-lg);

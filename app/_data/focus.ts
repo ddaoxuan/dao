@@ -1,5 +1,4 @@
 // The home sections after the hero, shared by the page and its Markdown twin. Only what this repo shows.
-import { BASE } from "../_lib/site";
 import { DUMP } from "./dump";
 
 const speedInsights = DUMP.find((entry) => entry.slug === "speed-insights-behind-reverse-proxy")?.external;
@@ -14,7 +13,7 @@ export const FOCUS = {
 	webTitle: "SEO, AEO and web performance",
 };
 
-/** The links under the first two focus sections, for the page and its Markdown twin. Paths are below BASE. */
+/** The links under the first two focus sections, for the page and its Markdown twin. Paths are site paths. */
 export const FOCUS_LINKS = {
 	agents: [{ label: "The work at Vercel", path: "/projects/vercel" }],
 	commerce: [
@@ -42,7 +41,7 @@ export const WEB_TOPICS: WebTopic[] = [
 		title: "AEO",
 		aside: "answer-engine optimisation",
 		line: "Every page on this site answers Accept: text/markdown with Markdown built from the same data, and the site serves an llms.txt.",
-		link: { label: "/llms.txt", href: `${BASE}/llms.txt` },
+		link: { label: "/llms.txt", href: "/llms.txt" },
 	},
 	{
 		id: "perf",

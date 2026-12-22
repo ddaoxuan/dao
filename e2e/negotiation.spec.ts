@@ -82,7 +82,7 @@ test.describe("content negotiation", () => {
 		expect(insights.headers()["content-type"]).not.toContain("text/markdown");
 	});
 
-	test("the old showcase URLs redirect permanently to the root", async ({ request }) => {
+	test("the old prototype URLs redirect permanently to the root", async ({ request }) => {
 		for (const [from, to] of [
 			["/prototypes/showcase", "/"],
 			["/prototypes/showcase/about", "/about"],

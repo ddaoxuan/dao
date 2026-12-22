@@ -1,7 +1,7 @@
 /* Hallmark · shape: the home sections after the hero (agents, commerce, then SEO, AEO and web performance) · genre: modern-minimal · theme: custom · job: hire · idea: "each section beside its own shape in dots, the hero's dots following down the left column" · vibe: "quiet, exact, one thing moving"
- * paper: colour tokens · accent: colour tokens · display: Geist 700 · body: Geist 400 · hero: n/a, see showcase.css · nav: n/a · footer: n/a · imagery: none · signature: the follower, a finished dot shape per section, the dots flowing from one to the next
+ * paper: colour tokens · accent: colour tokens · display: Geist 700 · body: Geist 400 · hero: n/a, see site.css · nav: n/a · footer: n/a · imagery: none · signature: the follower, a finished dot shape per section, the dots flowing from one to the next
  * axes: light/grotesk-heavy/cool · posture: restrained (one cloud moves; still under reduced motion) · contrast: pass · fold: n/a · v2.0.0 */
-/* Hallmark · states: links and buttons here take their hover dots and focus ring from showcase.css and ui.css; nothing here is a form control, so there is no :active or :disabled of its own */
+/* Hallmark · states: links and buttons here take their hover dots and focus ring from site.css and ui.css; nothing here is a form control, so there is no :active or :disabled of its own */
 /* The home sections after the hero: agents, commerce, then SEO, AEO and web performance. On wide
  * screens a side column on the left holds the hero's dots, small and quiet, as each section's own
  * shape; the text sits on the right. The side column is reserved throughout, so the dots never sit over text. */

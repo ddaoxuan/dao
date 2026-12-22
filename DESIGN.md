@@ -30,7 +30,7 @@ The code is the source of truth for values. This file says what they are for. Ho
 
 | What                                                          | Where                                                                                                                                                                   |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Colour, type, space and timing tokens                         | `showcase.css` (`:root`)                                                                                                                                                |
+| Colour, type, space and timing tokens                         | `site.css` (`:root`)                                                                                                                                                    |
 | Buttons, nav, hover rule, marks, star badge, toasts           | `ui.css`                                                                                                                                                                |
 | The terminal pager frame                                      | `frame.css`                                                                                                                                                             |
 | Lists (/projects, /dump, /about)                              | `lists.css`                                                                                                                                                             |

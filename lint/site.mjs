@@ -7,7 +7,7 @@ const COLOUR = "Colours come from the CSS tokens: read them with tokenRgb() from
 const STATIC = "Pages are static: they read no query string (see docs/decisions/architecture.md).";
 
 const plugin = {
-	meta: { name: "showcase" },
+	meta: { name: "site" },
 	rules: {
 		"no-colour-literal": {
 			meta: { type: "problem", docs: { description: "Ban colour literals; colours come from the CSS tokens." } },

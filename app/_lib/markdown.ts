@@ -24,7 +24,7 @@ import { HOME_BUILT, OPEN_SOURCE, SIDE_PROJECTS, STARTUPS } from "../_data/proje
 import type { ProjectEntry, WorkEntry } from "../_data/types";
 import { starsPhrase } from "./stars";
 import { WORK } from "../_data/work";
-import { BASE, absolute, markdownHref, SITE_URL } from "./site";
+import { absolute, markdownHref, SITE_URL } from "./site";
 
 /** Joins sections with one blank line between them and a trailing newline. */
 function doc(parts: (string | null | false | undefined)[]): string {
@@ -105,7 +105,7 @@ export function homeMarkdown(): string {
 		list(
 			WEB_TOPICS.map(
 				(topic) =>
-					`${topic.title}${topic.aside ? ` (${topic.aside})` : ""}: ${topic.line}${topic.link ? ` ${topic.link.external ? topic.link.href : absolute(topic.link.href.replace(BASE, ""))}` : ""}`,
+					`${topic.title}${topic.aside ? ` (${topic.aside})` : ""}: ${topic.line}${topic.link ? ` ${topic.link.external ? topic.link.href : absolute(topic.link.href)}` : ""}`,
 			),
 		),
 		`## ${HOME_PAGE.builtTitle}`,
@@ -220,7 +220,7 @@ export function dumpEntryMarkdown(entry: DumpEntry): string {
 }
 
 /**
- * The Markdown for a route below BASE, as segments ([] is home, ["dump", slug] a note), or null when there is none.
+ * The Markdown for a site path, as segments ([] is home, ["dump", slug] a note), or null when there is none.
  * Serves content negotiation: each page as Markdown, for agents sending Accept: text/markdown.
  */
 export function markdownFor(segments: string[]): string | null {

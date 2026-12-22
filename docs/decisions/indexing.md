@@ -16,7 +16,7 @@ History: the site was built under `/prototypes/showcase`, kept out of search the
 
 ## Considered
 
-- We rejected letting the old showcase URLs answer 404, because links shared while the site lived there should keep working. `next.config.ts` redirects each one permanently to the same path at the root.
+- We rejected letting the old prototype URLs answer 404, because links shared while the site lived there should keep working. `next.config.ts` redirects each one permanently to the same path at the root.
 - We rejected `Disallow` in `robots.txt` as a way to keep a page out of search because it hides the noindex from crawlers.
 - We rejected serving a full sitemap while the pages are noindex. Even unlinked, a sitemap listing pages that ask not to be indexed sends crawlers mixed signals.
 - We rejected per-bot rules for AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others). The `*` rule already allows them, and the site wants to be read.

@@ -81,11 +81,11 @@
 
 html, body { overflow-x: clip; }
 body { margin: 0; }
-html:has(.sc) { scrollbar-color: var(--color-quiet) var(--color-paper); }
-html:has(.sc) { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html:has(.sc) { scroll-behavior: auto; } }
+html:has(.site) { scrollbar-color: var(--color-quiet) var(--color-paper); }
+html:has(.site) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.site) { scroll-behavior: auto; } }
 
-.sc {
+.site {
 	--color-shade: color-mix(in oklab, var(--color-night) 45%, transparent);
 	position: relative;
 	isolation: isolate;
@@ -99,17 +99,17 @@ html:has(.sc) { scroll-behavior: smooth; }
 	-webkit-text-size-adjust: 100%;
 	-webkit-tap-highlight-color: transparent;
 }
-:where(.sc) *, :where(.sc) *::before, :where(.sc) *::after { box-sizing: border-box; }
-:where(.sc) ::selection { background: var(--color-select-bg); color: var(--color-select-ink); }
+:where(.site) *, :where(.site) *::before, :where(.site) *::after { box-sizing: border-box; }
+:where(.site) ::selection { background: var(--color-select-bg); color: var(--color-select-ink); }
 /* Selection per surface: on the field the name colour carries it, on the night band the night ink. */
-.sc :is(.hero, .pagebar, .about, .footer) ::selection { background: var(--color-name); color: var(--color-field); }
-.sc .projects ::selection { background: var(--color-night-ink); color: var(--color-night); }
-:where(.sc) :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 2px; }
-:where(.sc) :is(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-weight: 700; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-:where(.sc) p { margin: 0; text-wrap: pretty; }
-:where(.sc) :is(ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; list-style: none; }
-:where(.sc) img { display: block; max-width: 100%; height: auto; }
-:where(.sc) a { color: inherit; text-decoration-line: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.site :is(.hero, .pagebar, .about, .footer) ::selection { background: var(--color-name); color: var(--color-field); }
+.site .projects ::selection { background: var(--color-night-ink); color: var(--color-night); }
+:where(.site) :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 2px; }
+:where(.site) :is(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-weight: 700; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+:where(.site) p { margin: 0; text-wrap: pretty; }
+:where(.site) :is(ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; list-style: none; }
+:where(.site) img { display: block; max-width: 100%; height: auto; }
+:where(.site) a { color: inherit; text-decoration-line: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 
 .nowrap { white-space: nowrap; }
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }

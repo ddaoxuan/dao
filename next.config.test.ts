@@ -27,7 +27,7 @@ describe("next.config content negotiation", () => {
 });
 
 describe("next.config redirects", () => {
-	it("sends the old showcase URLs to the root for good", async () => {
+	it("sends the old prototype URLs to the root for good", async () => {
 		expect(await config.redirects?.()).toEqual([
 			{ source: "/prototypes/showcase", destination: "/", permanent: true },
 			{ source: "/prototypes/showcase/:path*", destination: "/:path*", permanent: true },
